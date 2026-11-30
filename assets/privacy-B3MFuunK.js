@@ -1,0 +1,1 @@
+import{d as e,f as t,m as n,p as r,u as i}from"./Chrome-W8JR3p9u.js";import{t as a}from"./Legal-C_Juebfa.js";var o=n(r(),1),s=t(),c=i();(0,s.createRoot)(document.getElementById(`root`)).render((0,c.jsx)(o.StrictMode,{children:(0,c.jsx)(a,{page:`privacy`})})),e();
