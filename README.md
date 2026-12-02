@@ -24,7 +24,7 @@
 
 ---
 
-**KabirUI** is an individual open-source project by **Kabir Gagneja** ([kabirinvents.com](https://kabirinvents.com)). This repository hosts both the **Android launcher** (`android/`, currently on `next` for `6.0.0`) and the **landing page + wallpaper & update API** (`kabirui.kabirinvents.com`, deployed from `main`).
+**KabirUI** is an individual open-source project by **Kabir Gagneja** ([kabirinvents.com](https://kabirinvents.com)). This repository hosts both the **Android launcher** (`android/`, currently on `staging` for `6.0.0`) and the **landing page + wallpaper & update API** (`kabirui.kabirinvents.com`, deployed from `main`).
 
 ## Highlights
 
@@ -42,7 +42,7 @@
 | Path / Branch | Purpose |
 | --- | --- |
 | `main` branch | Live website (`kabirui.kabirinvents.com`), API, wallpaper catalog, and `version.json` (`5.2.0` live). |
-| `next` branch | `6.0.0` Android app (`android/`) + website and API (default branch for PRs). |
+| `staging` branch | `6.0.0` Android app (`android/`) + website and API (target this branch for PRs). |
 | [`android/`](android/) | Full Android Studio / Gradle project (Jetpack Compose). |
 | [`api/`](api/) & [`tests/`](tests/) | Vercel serverless feedback API ([`api/feedback.js`](api/feedback.js)) and Node.js test suite. |
 | [`wallpapers/`](wallpapers/) & [`wallpapers.json`](wallpapers.json) | Wallpaper WebP assets and catalog metadata. |
@@ -50,7 +50,7 @@
 
 ---
 
-## Building the Android App (`next` branch)
+## Building the Android App (`staging` branch)
 
 Requires Android SDK 37 and JDK 21:
 
