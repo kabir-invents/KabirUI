@@ -24,12 +24,12 @@
 
 ---
 
-**KabirUI** is an individual open-source project by **Kabir Gagneja** ([kabirinvents.com](https://kabirinvents.com)). This repository hosts both the **Android launcher** (`android/`, currently on `beta` for `6.0.0`) and the **landing page + wallpaper & update API** (`kabirui.kabirinvents.com`, deployed from `main`).
+**KabirUI** is an individual open-source project by **Kabir Gagneja** ([kabirinvents.com](https://kabirinvents.com)). This repository hosts both the **Android launcher** (`android/`, currently on `staging` for `6.0.0`) and the **landing page + wallpaper & update API** (`kabirui.kabirinvents.com`, deployed from `main`).
 
 ## Highlights
 
 - **58 Clock Faces & 58 Battery Designs** — Mix and match minimal, expressive widgets across your home screen.
-- **93 Curated Wallpapers** — *Dusk* is built in, with 92 additional scenes (plus 10 bundled AMOLED space scenes) available in 720p, 1080p, 2K, and 4K WebP.
+- **73+ Curated Wallpapers** — *Dusk* is built in, with 73 downloadable scenes in `/api/wallpapers` (plus 10 bundled AMOLED space scenes) in 720p, 1080p, 2K, and 4K WebP.
 - **Today Page** — A personal side page one swipe away for weather, calendar, headlines, tasks, photos, and quick info.
 - **Home Modes** — Separate layouts, wallpapers, and styles for work, home, or focus—switched manually or on a schedule.
 - **Universal Font & Adaptive Home** — Carry one typeface across KabirUI and surface useful apps based on on-device launches.
@@ -42,7 +42,7 @@
 | Path / Branch | Purpose |
 | --- | --- |
 | `main` branch | Live website (`kabirui.kabirinvents.com`), API, wallpaper catalog, and `version.json` (`5.2.0` live). |
-| `beta` branch | `6.0.0` Android app (`android/`) + website and API. |
+| `staging` branch | `6.0.0` Android app (`android/`) + website and API (target this branch for PRs). |
 | [`android/`](android/) | Full Android Studio / Gradle project (Jetpack Compose). |
 | [`api/`](api/) & [`tests/`](tests/) | Vercel serverless feedback API ([`api/feedback.js`](api/feedback.js)) and Node.js test suite. |
 | [`wallpapers/`](wallpapers/) & [`wallpapers.json`](wallpapers.json) | Wallpaper WebP assets and catalog metadata. |
@@ -50,7 +50,7 @@
 
 ---
 
-## Building the Android App (`beta` branch)
+## Building the Android App (`staging` branch)
 
 Requires Android SDK 37 and JDK 21:
 
