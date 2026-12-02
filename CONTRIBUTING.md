@@ -16,5 +16,4 @@ Please **always target `staging`** when opening a Pull Request.
 3. Test your changes:
    - **Android unit tests:** `cd android && ./gradlew :app:testDebugUnitTest`
    - **Android debug build:** `cd android && ./gradlew :app:assembleDebug`
-   - **API tests:** `node --test tests/feedback-api.test.js`
 4. Open a **Pull Request** into **`staging`** with a clear description of what changed and why.

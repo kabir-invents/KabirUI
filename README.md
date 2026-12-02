@@ -44,7 +44,6 @@
 | `main` branch | Live website (`kabirui.kabirinvents.com`), API, wallpaper catalog, and `version.json` (`5.2.0` live). |
 | `staging` branch | `6.0.0` Android app (`android/`) + website and API (target this branch for PRs). |
 | [`android/`](android/) | Full Android Studio / Gradle project (Jetpack Compose). |
-| [`api/`](api/) & [`tests/`](tests/) | Vercel serverless feedback API ([`api/feedback.js`](api/feedback.js)) and Node.js test suite. |
 | [`wallpapers/`](wallpapers/) & [`wallpapers.json`](wallpapers.json) | Wallpaper WebP assets and catalog metadata. |
 | [`version.json`](version.json) | Live release metadata served at `/api/version`. |
 
@@ -61,12 +60,6 @@ cd android
 
 Release builds read optional signing credentials (`KABIR_RELEASE_STORE`, `KABIR_RELEASE_STORE_PASSWORD`, `KABIR_RELEASE_ALIAS`, `KABIR_RELEASE_KEY_PASSWORD`) from environment variables or `~/.gradle/gradle.properties`.
 
-Run the feedback API tests from the repo root:
-
-```bash
-node --test tests/feedback-api.test.js
-```
-
 ---
 
 ## Website & API
@@ -79,7 +72,6 @@ Hosted on Vercel from `main` ([`vercel.json`](vercel.json)):
 | `GET /api/categories` | [`categories.json`](categories.json) | Wallpaper categories. |
 | `GET /api/features` | [`features.json`](features.json) | Featured launcher capabilities and previews. |
 | `GET /api/version` | [`version.json`](version.json) | Current launcher release metadata (`versionCode`, notes, update policy). |
-| `POST /api/feedback` | [`api/feedback.js`](api/feedback.js) | Anonymous ratings and bug reports (see [`FEEDBACK_SETUP.md`](FEEDBACK_SETUP.md)). |
 
 ---
 
