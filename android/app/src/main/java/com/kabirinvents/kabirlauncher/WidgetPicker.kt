@@ -1,0 +1,284 @@
+package com.kabirinvents.kabirlauncher
+
+import android.appwidget.AppWidgetProviderInfo
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.*
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.*
+import androidx.compose.foundation.shape.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.*
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.*
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.*
+import androidx.core.graphics.drawable.toBitmap
+import kotlinx.coroutines.*
+import kotlin.math.ceil
+
+private data class StudioWidget(val info:AppWidgetProviderInfo,val title:String)
+private data class StudioApp(val key:String,val name:String,val icon:ImageBitmap?,val widgets:List<StudioWidget>)
+
+internal object WidgetPickerFavorites {
+ fun builtInKey(kind:String)="builtin:$kind"
+ fun appWidgetKey(provider:String)="app:$provider"
+ fun toggle(current:Set<String>,key:String):Set<String> = if(key in current)current-key else current+key
+}
+
+internal fun appWidgetGridSize(
+ a:MainActivity,
+ info:AppWidgetProviderInfo
+):Pair<Int,Int>{
+ val metrics=a.resources.displayMetrics
+ val density=metrics.density
+ val cellW=((metrics.widthPixels/density-32)/a.columns).coerceAtLeast(36f)
+ val cellH=((metrics.heightPixels/density-200)/a.rows).coerceAtLeast(36f)
+ val width=ceil((info.minWidth/density+8)/cellW).toInt().coerceIn(1,a.columns)
+ val height=ceil((info.minHeight/density+8)/cellH).toInt().coerceIn(1,a.rows)
+ return width to height
+}
+
+@Composable
+private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
+ OutlinedButton(
+  onClick=onAdd,
+  modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)
+   .semantics{contentDescription=uiFormat(R.string.add_title_widget,"title" to title)}
+ ){
+  Text(uiString(R.string.add_to_home),modifier=Modifier.weight(1f))
+  Text(sizeLabel,style=MaterialTheme.typography.labelMedium)
+ }
+}
+
+@Composable internal fun WidgetsScreen(a:MainActivity,currentPage:Int,importWidgetId:String?=null,onBack:()->Unit){
+ var tab by remember(importWidgetId){mutableIntStateOf(if(importWidgetId==null)0 else 1)}
+ var query by remember{mutableStateOf("")}
+ var loading by remember{mutableStateOf(true)}
+ var failed by remember{mutableStateOf(false)}
+ var apps by remember{mutableStateOf<List<StudioApp>>(emptyList())}
+ var refresh by remember{mutableIntStateOf(0)}
+ var favoritesOnly by remember{mutableStateOf(false)}
+ val favoritePrefs=remember{a.getSharedPreferences("widget_studio",android.content.Context.MODE_PRIVATE)}
+ var favorites by remember {
+  val retiredKeys = KabirUiFeatureModules.retiredWidgetKinds.map(WidgetPickerFavorites::builtInKey).toSet()
+  mutableStateOf(favoritePrefs.getStringSet("favorites", emptySet()).orEmpty() - retiredKeys)
+ }
+ fun toggleFavorite(key:String){favorites=WidgetPickerFavorites.toggle(favorites,key);favoritePrefs.edit().putStringSet("favorites",favorites).apply()}
+
+ // Recently used widgets persistence
+ val recentPrefs = remember { a.getSharedPreferences("widget_picker_recents", android.content.Context.MODE_PRIVATE) }
+ var recentKeys by remember {
+  mutableStateOf(recentPrefs.getStringSet("recent_keys", emptySet()).orEmpty().toList())
+ }
+ fun recordWidgetUsage(key: String) {
+  val updated = listOf(key) + (recentKeys - key)
+  val limited = updated.take(15)
+  recentKeys = limited
+  recentPrefs.edit().putStringSet("recent_keys", limited.toSet()).apply()
+ }
+
+ // Scroll position persistence
+ val scrollStatePrefs = remember { a.getSharedPreferences("widget_picker_scroll", android.content.Context.MODE_PRIVATE) }
+ val listState = rememberLazyListState(
+  initialFirstVisibleItemIndex = scrollStatePrefs.getInt("scroll_index", 0),
+  initialFirstVisibleItemScrollOffset = scrollStatePrefs.getInt("scroll_offset", 0)
+ )
+ LaunchedEffect(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset) {
+  scrollStatePrefs.edit()
+   .putInt("scroll_index", listState.firstVisibleItemIndex)
+   .putInt("scroll_offset", listState.firstVisibleItemScrollOffset)
+   .apply()
+ }
+
+ var visibleBuiltInCount=0
+ fun showBuiltIn(kind:String,terms:String):Boolean{
+  val visible=(query.isBlank()||terms.contains(query.trim(),true))&&(!favoritesOnly||WidgetPickerFavorites.builtInKey(kind) in favorites)
+  if(visible)visibleBuiltInCount++
+  return visible
+ }
+ LaunchedEffect(refresh){
+  loading=true;failed=false
+  try{apps=withContext(Dispatchers.IO){a.providers().groupBy{it.provider.packageName}.map{(pkg,providers)->
+   val pm=a.packageManager
+   StudioApp(pkg,runCatching{pm.getApplicationLabel(pm.getApplicationInfo(pkg,0)).toString()}.getOrDefault(pkg),runCatching{pm.getApplicationIcon(pkg).toBitmap(80,80).asImageBitmap()}.getOrNull(),providers.map{StudioWidget(it,it.loadLabel(pm))})
+  }.sortedBy{it.name.lowercase()}}}catch(e:CancellationException){throw e}catch(_:Exception){failed=true}finally{loading=false}
+ }
+ val filtered=remember(apps,query,favoritesOnly,favorites){apps.mapNotNull{app->val widgets=app.widgets.filter{widget->(query.isBlank()||app.name.contains(query.trim(),true)||widget.title.contains(query.trim(),true))&&(!favoritesOnly||WidgetPickerFavorites.appWidgetKey(widget.info.provider.flattenToString()) in favorites)};app.takeIf{widgets.isNotEmpty()}?.copy(widgets=widgets)}}
+ 
+ // Map of all available built-in widgets
+ val builtInWidgetsMap: Map<String, @Composable () -> Unit> = mapOf(
+  "clock" to {
+   BuiltInWidgetCard("Clock and weather","Time, date, and local weather",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("clock"));a.addBuiltInWidget("clock",4,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("clock") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("clock"))},sizeLabel="4 × 2"){Clock()}
+  },
+  "weather" to {
+   BuiltInWidgetCard("Weather","Current temperature, forecast, humidity, and wind",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("weather"));a.addBuiltInWidget("weather",2,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("weather") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("weather"))},sizeLabel="2 × 2"){WeatherWidget(null,WeatherWidgetSettings(),reducedMotion=a.reducedMotion)}
+  },
+  "battery" to {
+   BuiltInWidgetCard("Battery","Battery level and charging status",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("battery"));a.addBuiltInWidget("battery",2,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("battery") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("battery"))},sizeLabel="2 × 2"){BatteryWidget(a.reducedMotion,preview=true)}
+  },
+  "changelog" to {
+   BuiltInWidgetCard("What’s new","Current version and release notes",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("changelog"));a.addBuiltInWidget("changelog",4,1,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("changelog") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("changelog"))},sizeLabel="4 × 1"){WhatsNewWidget(a.changelogVersionName)}
+  }
+ )
+
+ FocusedTheme(a){
+  BackHandler(onBack=onBack)
+  val sheetShape=RoundedCornerShape(topStart=24.dp,topEnd=24.dp)
+  Box(Modifier.fillMaxSize()){
+   Box(
+    Modifier
+     .fillMaxSize()
+     .background(Color.Black.copy(alpha=0.55f))
+     .clickable(interactionSource=remember{MutableInteractionSource()},indication=null,onClick=onBack)
+   )
+   Surface(
+    modifier=Modifier
+     .align(Alignment.BottomCenter)
+     .widthIn(max=680.dp)
+     .fillMaxWidth()
+     .fillMaxHeight(0.72f),
+    shape=sheetShape,
+    color=MaterialTheme.colorScheme.surface,
+    border=BorderStroke(1.dp,MaterialTheme.colorScheme.onSurface.copy(alpha=0.10f))
+   ){
+    Column(Modifier.fillMaxSize().navigationBarsPadding().imePadding().padding(horizontal=16.dp)){
+     Box(Modifier.fillMaxWidth().padding(top=12.dp,bottom=8.dp),contentAlignment=Alignment.Center){
+      Box(Modifier.width(36.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(MaterialTheme.colorScheme.onSurface.copy(alpha=0.22f)))
+     }
+     Row(Modifier.fillMaxWidth().padding(bottom=12.dp),verticalAlignment=Alignment.CenterVertically){
+      Text(
+       uiText("Widgets"),
+       fontSize=20.sp,
+       lineHeight=26.sp,
+       fontWeight=FontWeight.SemiBold,
+       modifier=Modifier.weight(1f).testTag("page_title")
+      )
+      Box(
+       Modifier
+        .size(36.dp)
+        .clip(KabirDesign.shape(KabirDesign.Radii.sm))
+        .background(MaterialTheme.colorScheme.onSurface.copy(alpha=0.08f))
+        .clickable(role=Role.Button,onClick=onBack)
+        .semantics{contentDescription=uiString(R.string.close)},
+       contentAlignment=Alignment.Center
+      ){
+       CloseGlyph(color=MaterialTheme.colorScheme.onSurfaceVariant,size=14.dp)
+      }
+     }
+     OutlinedTextField(
+      value=query,onValueChange={query=it},singleLine=true,
+      placeholder={Text(uiString(R.string.search_apps_and_widgets))},
+      leadingIcon={IconSearch(color=MaterialTheme.colorScheme.onSurfaceVariant)},
+      trailingIcon={if(query.isNotBlank())IconButton(onClick={query=""},modifier=Modifier.semantics{contentDescription=uiString(R.string.clear_search)}){CloseGlyph(color=MaterialTheme.colorScheme.onSurfaceVariant,size=14.dp)}},
+      shape=KabirDesign.shape(KabirDesign.Radii.field),
+      modifier=Modifier.fillMaxWidth().padding(bottom=8.dp).testTag("widget_search")
+     )
+     if(importWidgetId==null) Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+      FilterChip(tab==0&&!favoritesOnly,onClick={tab=0;favoritesOnly=false},label={Text(uiString(R.string.built_in))},modifier=Modifier.weight(1f).testTag("widget_tab_built_in"))
+      FilterChip(tab==1&&!favoritesOnly,onClick={tab=1;favoritesOnly=false},label={Text(uiString(R.string.apps))},modifier=Modifier.weight(1f).testTag("widget_tab_apps"))
+      FilterChip(favoritesOnly,onClick={favoritesOnly=true},label={Text(uiFormat(R.string.widget_saved_count,"count" to favorites.size))},modifier=Modifier.weight(1f).testTag("widget_tab_saved"))
+     }
+     LazyColumn(state = listState, modifier=Modifier.weight(1f).testTag("widget_market_list"),verticalArrangement=Arrangement.spacedBy(16.dp),contentPadding=PaddingValues(top=12.dp,bottom=24.dp)){
+      visibleBuiltInCount=0
+
+      // Recently used section (only shown when not searching, not in favorites-only mode, and on built-in or apps tab)
+      if (query.isBlank() && !favoritesOnly && recentKeys.isNotEmpty()) {
+       item {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+         Text("Recently Used", fontSize = 13.sp, letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant)
+         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          items(recentKeys, key = { it }) { key ->
+           if (key.startsWith("builtin:")) {
+            val kind = key.removePrefix("builtin:")
+            val builder = builtInWidgetsMap[kind]
+            if (builder != null) {
+             Box(Modifier.width(240.dp)) { builder() }
+            }
+           } else if (key.startsWith("app:")) {
+            val providerStr = key.removePrefix("app:")
+            // Find matching widget in apps
+            val widgetAndApp = apps.asSequence().flatMap { app -> app.widgets.map { it to app } }.firstOrNull { it.first.info.provider.flattenToString() == providerStr }
+            if (widgetAndApp != null) {
+             val (widget, app) = widgetAndApp
+             val favoriteKey = WidgetPickerFavorites.appWidgetKey(widget.info.provider.flattenToString())
+             val (spanW, spanH) = appWidgetGridSize(a, widget.info)
+             val sizeLabel = "$spanW × $spanH"
+             Surface(Modifier.width(240.dp), shape = KabirDesign.shape(KabirDesign.Radii.lg), color = MaterialTheme.colorScheme.surfaceVariant, border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = .08f))) {
+              Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+               AppWidgetPreview(a, widget.info, compact = true)
+               Text(widget.title, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+               Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(app.name, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                IconButton(onClick = { toggleFavorite(favoriteKey) }, modifier = Modifier.size(40.dp).semantics { contentDescription = if (favoriteKey in favorites) "Unsave ${widget.title} widget" else "Save ${widget.title} widget" }) {
+                 HeartGlyph(color = if (favoriteKey in favorites) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant, size = 20.dp)
+                }
+               }
+               AppWidgetGalleryAdd(widget.title, sizeLabel) {
+                recordWidgetUsage(favoriteKey)
+                if (a.addWidget(widget.info, currentPage, importWidgetId)) onBack()
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+
+      if(tab==1||favoritesOnly){
+       if(favoritesOnly)item{Text(uiString(R.string.saved_app_widgets),fontSize=13.sp,letterSpacing=0.sp,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurfaceVariant)}
+       if(loading)item{LinearProgressIndicator(Modifier.fillMaxWidth());Text(uiString(R.string.loading_widgets),modifier=Modifier.padding(top=12.dp),fontSize=13.sp)}
+       else if(failed)item{Text(uiString(R.string.couldnt_load_widgets));TextButton(onClick={refresh++}){Text(uiString(R.string.retry))}}
+       else if(filtered.isEmpty()&&!favoritesOnly)item{Surface(shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Text(if(query.isBlank())uiString(R.string.no_app_widgets_found) else uiString(R.string.no_widgets_match_your_search),modifier=Modifier.fillMaxWidth().padding(16.dp),fontSize=14.sp)}}
+       items(filtered,key={it.key}){app->
+        Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+         Row(verticalAlignment=Alignment.CenterVertically){app.icon?.let{Image(it,contentDescription=null,modifier=Modifier.size(32.dp))};Column(Modifier.padding(start=12.dp)){Text(app.name,fontSize=16.sp,fontWeight=FontWeight.Medium);Text(uiFormat(R.string.app_widget_count,"count" to app.widgets.size),fontSize=12.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)}}
+         LazyRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+          items(app.widgets,key={"${it.info.provider.flattenToString()}|${it.info.profile.hashCode()}"}){widget->
+           val favoriteKey=WidgetPickerFavorites.appWidgetKey(widget.info.provider.flattenToString())
+           val (spanW,spanH)=appWidgetGridSize(a,widget.info)
+           val sizeLabel="$spanW × $spanH"
+           Surface(Modifier.width(240.dp),shape=KabirDesign.shape(KabirDesign.Radii.lg),color=MaterialTheme.colorScheme.surfaceVariant,border=BorderStroke(1.dp,MaterialTheme.colorScheme.onSurface.copy(alpha=.08f))){
+            Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+             AppWidgetPreview(a,widget.info,compact=true)
+             Text(widget.title,fontSize=14.sp,fontWeight=FontWeight.Medium,maxLines=1,overflow=TextOverflow.Ellipsis)
+             Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+              Text(app.name,fontSize=11.sp,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.weight(1f),maxLines=1,overflow=TextOverflow.Ellipsis)
+              IconButton(onClick={toggleFavorite(favoriteKey)},modifier=Modifier.size(40.dp).testTag("widget_favorite_${widget.info.provider.packageName}_${widget.info.provider.className}").semantics{contentDescription=if(favoriteKey in favorites)"Unsave ${widget.title} widget" else "Save ${widget.title} widget"}){
+               HeartGlyph(color=if(favoriteKey in favorites)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,size=20.dp)
+              }
+             }
+             AppWidgetGalleryAdd(widget.title,sizeLabel){recordWidgetUsage(favoriteKey);if(a.addWidget(widget.info,currentPage,importWidgetId))onBack()}
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+      if(tab==0||favoritesOnly){
+       if(favoritesOnly)item{Text(uiString(R.string.saved_kabirui_widgets),fontSize=13.sp,letterSpacing=0.sp,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurfaceVariant)}
+       if(showBuiltIn("clock","clock weather time"))item{BuiltInWidgetCard("Clock and weather","Time, date, and local weather",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("clock"));a.addBuiltInWidget("clock",4,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("clock") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("clock"))},sizeLabel="4 × 2"){Clock()}}
+       if(showBuiltIn("weather","weather forecast temperature humidity wind rain sunrise sunset"))item{BuiltInWidgetCard("Weather","Current temperature, forecast, humidity, and wind",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("weather"));a.addBuiltInWidget("weather",2,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("weather") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("weather"))},sizeLabel="2 × 2"){WeatherWidget(null,WeatherWidgetSettings(),reducedMotion=a.reducedMotion)}}
+       if(showBuiltIn("battery","battery power"))item{BuiltInWidgetCard("Battery","Battery level and charging status",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("battery"));a.addBuiltInWidget("battery",2,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("battery") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("battery"))},sizeLabel="2 × 2"){BatteryWidget(a.reducedMotion,preview=true)}}
+       if(showBuiltIn("changelog","what's new changelog version release notes kabirui"))item{BuiltInWidgetCard("What’s new","Current version and release notes",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("changelog"));a.addBuiltInWidget("changelog",4,1,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("changelog") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("changelog"))},sizeLabel="4 × 1"){WhatsNewWidget(a.changelogVersionName)}}
+       if(tab==0&&!favoritesOnly&&query.isNotBlank()&&visibleBuiltInCount==0)item{Surface(Modifier.fillMaxWidth().testTag("widget_empty_built_in_search"),shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Text(uiString(R.string.no_widgets_match_your_search),modifier=Modifier.padding(16.dp),fontSize=14.sp)}}
+       if(favoritesOnly&&favorites.isEmpty())item{Surface(Modifier.fillMaxWidth().testTag("widget_empty_saved"),shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){Text(uiString(R.string.widget_favorites_empty_title),fontWeight=FontWeight.Medium);Text(uiString(R.string.widget_favorites_empty_message),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)}}}
+       else if(favoritesOnly&&!loading&&!failed&&query.isNotBlank()&&visibleBuiltInCount==0&&filtered.isEmpty())item{Surface(Modifier.fillMaxWidth().testTag("widget_empty_saved_search"),shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Text(uiString(R.string.no_widgets_match_your_search),modifier=Modifier.padding(16.dp),fontSize=14.sp)}}
+      }
+     }
+    }
+   }
+  }
+ }
+}
