@@ -1,5 +1,0 @@
-<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/kabirui_icon_background" />
-    <foreground android:drawable="@drawable/kabirui_icon_foreground_adaptive" />
-    <monochrome android:drawable="@drawable/kabirui_icon_monochrome_adaptive" />
-</adaptive-icon>
