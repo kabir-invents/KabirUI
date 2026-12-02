@@ -538,6 +538,7 @@ private object SettingsNavigationState {
      Text(uiString(R.string.links),style=MaterialTheme.typography.titleMedium,modifier=Modifier.padding(top=18.dp,bottom=4.dp))
      Text(uiString(R.string.updates_and_more_from_kabir_invents),fontSize=13.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(bottom=8.dp))
      NavigationCard(uiString(R.string.website),"kabirinvents.com"){a.open(Intent(Intent.ACTION_VIEW,android.net.Uri.parse("https://kabirinvents.com")))}
+     NavigationCard("GitHub","github.com/kabir-invents/KabirUI"){a.open(Intent(Intent.ACTION_VIEW,android.net.Uri.parse("https://github.com/kabir-invents/KabirUI")))}
      NavigationCard(uiString(R.string.instagram),"@kabir_invents"){a.open(Intent(Intent.ACTION_VIEW,android.net.Uri.parse("https://www.instagram.com/kabir_invents/")))}
      Text(uiString(R.string.ko_fi_tips_are_optional_and_dont_unlock_extra_features),fontSize=13.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=8.dp))
     }

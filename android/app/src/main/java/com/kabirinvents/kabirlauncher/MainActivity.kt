@@ -558,7 +558,7 @@ class MainActivity: AppCompatActivity() {
   kofiCardDismissed=true
  }
  fun openKofi(){
-  open(Intent(Intent.ACTION_VIEW,android.net.Uri.parse("https://ko-fi.com/kabirinvents")))
+  open(Intent(Intent.ACTION_VIEW,android.net.Uri.parse("https://ko-fi.com/Q6L6265ON7")))
  }
  fun deferImportantLauncherUpdate(){
   val release=availableLauncherUpdate?:return

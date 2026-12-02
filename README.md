@@ -29,7 +29,7 @@
 ## Highlights
 
 - **58 Clock Faces & 58 Battery Designs** — Mix and match minimal, expressive widgets across your home screen.
-- **93 Curated Wallpapers** — *Dusk* is built in, with 92 additional scenes (plus 10 bundled AMOLED space scenes) available in 720p, 1080p, 2K, and 4K WebP.
+- **73+ Curated Wallpapers** — *Dusk* is built in, with 73 downloadable scenes in `/api/wallpapers` (plus 10 bundled AMOLED space scenes) in 720p, 1080p, 2K, and 4K WebP.
 - **Today Page** — A personal side page one swipe away for weather, calendar, headlines, tasks, photos, and quick info.
 - **Home Modes** — Separate layouts, wallpapers, and styles for work, home, or focus—switched manually or on a schedule.
 - **Universal Font & Adaptive Home** — Carry one typeface across KabirUI and surface useful apps based on on-device launches.

@@ -15,10 +15,14 @@ class LauncherFeedbackTest {
     )
 
     @Test
-    fun validatesSupportBugFeedbackAndNewsletterInputs() {
+    fun validatesSupportBugAndFeedbackInputs() {
         assertEquals(
             ContactEmailError.SUPPORT_MESSAGE_REQUIRED,
             validateContactEmailInput(ContactEmailKind.SUPPORT, "Widgets", "   ", "", null),
+        )
+        assertEquals(
+            ContactEmailError.TOPIC_TOO_LONG,
+            validateContactEmailInput(ContactEmailKind.SUPPORT, "a".repeat(101), "Need help", "", null),
         )
         assertNull(validateContactEmailInput(ContactEmailKind.SUPPORT, "Widgets", "Need help with weather", "", null))
 
@@ -34,16 +38,10 @@ class LauncherFeedbackTest {
         )
         assertNull(validateContactEmailInput(ContactEmailKind.FEEDBACK, "", "", "", 5))
         assertNull(validateContactEmailInput(ContactEmailKind.FEEDBACK, "", "Great launcher", "", null))
-
-        assertNull(validateContactEmailInput(ContactEmailKind.NEWSLETTER, "", "", "", null))
-        assertEquals(
-            ContactEmailError.TOPIC_TOO_LONG,
-            validateContactEmailInput(ContactEmailKind.NEWSLETTER, "a".repeat(101), "", "", null),
-        )
     }
 
     @Test
-    fun buildsReadableSupportBugFeedbackAndNewsletterEmails() {
+    fun buildsReadableSupportBugAndFeedbackEmails() {
         val support = buildContactEmail(
             kind = ContactEmailKind.SUPPORT,
             topic = "Home Modes",
@@ -77,16 +75,6 @@ class LauncherFeedbackTest {
         assertEquals("[KabirUI Feedback] 5/5", feedback.subject)
         assertTrue(feedback.body.contains("Rating: 5 / 5"))
         assertTrue(feedback.body.contains("Love the AMOLED look"))
-
-        val newsletter = buildContactEmail(
-            kind = ContactEmailKind.NEWSLETTER,
-            topic = "Kabir",
-            newsletterTopics = listOf("New releases", "Wallpapers"),
-            info = sampleInfo,
-        )
-        assertEquals("[KabirUI Newsletter] Subscribe", newsletter.subject)
-        assertTrue(newsletter.body.contains("Name: Kabir"))
-        assertTrue(newsletter.body.contains("Topics: New releases, Wallpapers"))
     }
 
     @Test
