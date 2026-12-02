@@ -172,7 +172,7 @@ def main() -> int:
     if "Before you continue" in xml or "I agree to the Privacy Policy" in xml:
         tap_text("I agree to the Privacy Policy", wait=0.6)
         tap_text("I agree to the Terms of Use", wait=0.6)
-        tap_text("Continue", wait=1.5)
+        tap_text("Agree and continue", wait=1.5)
         xml = dump_ui()
     # Tier reveal / optimize page
     tier_tokens = (
