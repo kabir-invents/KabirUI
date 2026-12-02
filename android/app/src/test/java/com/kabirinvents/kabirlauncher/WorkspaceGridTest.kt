@@ -19,7 +19,7 @@ class WorkspaceGridTest {
   assertTrue(placeSetupWeather(weather,listOf(clock,battery,HomeItem("app","app",x=2,y=2)))!=null)
  }
  @Test fun collisionsAndBounds(){val a=HomeItem("a","widget",w=2,h=2);assertFalse(WorkspaceGrid.fits(a.copy(x=3),listOf(a),4,6));assertFalse(WorkspaceGrid.fits(HomeItem("b","app",x=1,y=1),listOf(a),4,6));assertTrue(WorkspaceGrid.fits(HomeItem("b","app",x=2),listOf(a),4,6))}
- @Test fun appsFormFolderButWidgetsDoNot(){val a=HomeItem("a","app",key="app.a");val b=HomeItem("b","app",key="app.b",x=1);val next=WorkspaceGrid.move(listOf(a,b),"a",0,1,0,4,6)!!;assertEquals(1,next.size);assertEquals("folder",next.single().kind);assertEquals(listOf("app.b","app.a"),next.single().children);assertEquals(1,next.single().x);assertNull(WorkspaceGrid.move(listOf(a,b.copy(kind="widget")),"a",0,1,0,4,6))}
+ @Test fun appsFormFolderButWidgetsDoNot(){val a=HomeItem("a","app",key="app.a");val b=HomeItem("b","app",key="app.b",x=1);val next=WorkspaceGrid.move(listOf(a,b),"a",0,1,0,4,6)!!;assertEquals(1,next.size);assertEquals("folder",next.single().kind);assertEquals(listOf("app.b","app.a"),next.single().children);assertEquals(1,next.single().x);val shifted=WorkspaceGrid.move(listOf(a,b.copy(kind="widget")),"a",0,1,0,4,6)!!;assertEquals(2,shifted.size);assertTrue(shifted.none{it.kind=="folder"})}
  @Test fun resizingGridPreservesEveryItemWithoutOverlap(){val items=(0..23).map{HomeItem("$it","app",x=it%6,y=it/6)};val next=WorkspaceGrid.reflow(items,4,4)!!;assertEquals(24,next.size);next.forEach{assertTrue(WorkspaceGrid.fits(it,next,4,4))};assertTrue(next.any{it.page>0})}
  @Test fun everyCornerKeepsOppositeCornerAnchored(){
   val item=HomeItem("w","clock",x=1,y=1,w=2,h=2)

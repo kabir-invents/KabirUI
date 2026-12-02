@@ -55,7 +55,7 @@ class ClockConfigTest {
 
     @Test fun invalidTypefaceSettingIsClampedToSupportedChoices() {
         assertEquals(0, ClockConfig.fromJson(JSONObject().put("typeface", -8)).typeface)
-        assertEquals(4, ClockConfig.fromJson(JSONObject().put("typeface", 100)).typeface)
+        assertEquals(clockTypefaceNames.lastIndex, ClockConfig.fromJson(JSONObject().put("typeface", 100)).typeface)
     }
 
     @Test fun accentColorsAppendWithoutChangingExistingClockColorChoices() {

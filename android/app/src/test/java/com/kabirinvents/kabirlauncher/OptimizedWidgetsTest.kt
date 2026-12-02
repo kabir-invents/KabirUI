@@ -6,10 +6,11 @@ import org.junit.Test
 class OptimizedWidgetsTest {
     @Test fun retiredWidgetsAreAbsentFromAppAndWidgetCatalogs(){
         val retired=KabirUiFeatureModules.retiredWidgetKinds
-        assertEquals(10,retired.size)
+        assertEquals(16,retired.size)
         assertTrue(KabirUiFeatureCatalog.optionalEntries().none{it.id in retired})
         assertTrue(KabirUiFeatureModules.drawerApps(retired).none{KabirUiFeatureModules.idForAppKey(it.key) in retired})
-        assertTrue(optimizedWidgetTemplates.none{it.kind in retired})
+        val retiredCollections=KabirUiFeatureModules.retiredCollectionWidgetKinds+"battery_trio"
+        assertTrue(optimizedWidgetTemplates.none{it.kind in retiredCollections})
         assertTrue(KabirUiFeatureModules.decode(KabirUiFeatureModules.encode(retired)).isEmpty())
     }
     @Test fun everyShapeFitsTheActualGrid(){
@@ -42,16 +43,16 @@ class OptimizedWidgetsTest {
         assertEquals(PocketWidgetAppearance(),PocketWidgetAppearance.decode("broken"))
     }
     @Test fun workspaceCleanupRemovesRetiredPlacementsAndKeepsOtherWidgets(){
-        val rows="""[{"id":"app","kind":"app","key":"kabirui://shopping_list"},{"kind":"shopping_list","settingsJson":"{}"},{"kind":"battery_trio"},{"id":"note","kind":"quick_note","settingsJson":"{}"}]"""
+        val rows="""[{"id":"app","kind":"app","key":"kabirui://shopping_list"},{"kind":"shopping_list","settingsJson":"{}"},{"kind":"battery_trio"},{"id":"weather","kind":"weather","settingsJson":"{}"}]"""
         val cleaned=org.json.JSONArray(NativeSettingsMigration.cleanWorkspace(rows))
         assertEquals(1,cleaned.length())
-        assertEquals("quick_note",cleaned.getJSONObject(0).getString("kind"))
-        assertEquals(listOf("quick_note"), LauncherWorkspaceStore.decodeWorkspace(cleaned.toString(), "").map { it.kind })
+        assertEquals("weather",cleaned.getJSONObject(0).getString("kind"))
+        assertEquals(listOf("weather"), LauncherWorkspaceStore.decodeWorkspace(cleaned.toString(), "").map { it.kind })
     }
     @Test fun removingTheActiveRetiredWidgetKeepsTheSurvivingStackVisible(){
-        val rows = """[{"kind":"battery_trio","stackId":"stack","stackActive":true},{"id":"clock","kind":"clock","stackId":"stack"},{"id":"music","kind":"music","stackId":"stack"}]"""
+        val rows = """[{"kind":"battery_trio","stackId":"stack","stackActive":true},{"id":"clock","kind":"clock","stackId":"stack"},{"id":"weather","kind":"weather","stackId":"stack"}]"""
         val cleaned = LauncherWorkspaceStore.decodeWorkspace(NativeSettingsMigration.cleanWorkspace(rows), "")
-        assertEquals(listOf("clock", "music"), cleaned.map { it.kind })
+        assertEquals(listOf("clock", "weather"), cleaned.map { it.kind })
         assertEquals("clock", cleaned.single { it.stackActive }.kind)
     }
     @Test fun oldCollectionWidgetDataAndPlacementsPassBackupValidation(){
