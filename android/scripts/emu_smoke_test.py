@@ -36,7 +36,7 @@ def record(name: str, ok: bool, detail: str = "") -> None:
     print(f"[{status}] {name}" + (f" — {detail}" if detail else ""), flush=True)
 
 
-def dump_ui(retries: int = 6, delay: float = 1.5) -> str:
+def dump_ui(retries: int = 8, delay: float = 1.5) -> str:
     remote = "/sdcard/kabir_ui.xml"
     for attempt in range(retries):
         adb("shell", "rm", "-f", remote, check=False)
@@ -46,6 +46,12 @@ def dump_ui(retries: int = 6, delay: float = 1.5) -> str:
             adb("pull", remote, str(local), check=False)
             if local.exists():
                 content = local.read_text(encoding="utf-8", errors="ignore")
+                if "isn't responding" in content or "has stopped" in content:
+                    hit = find_node(content, text="Close app") or find_node(content, text="OK")
+                    if hit:
+                        tap_xy(hit[0], hit[1])
+                        time.sleep(1.0)
+                        continue
                 if "<node" in content:
                     return content
         if attempt + 1 < retries:
