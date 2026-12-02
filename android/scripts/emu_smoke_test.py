@@ -153,26 +153,40 @@ def main() -> int:
     has_lang = "Language" in xml or "English" in xml or "System" in xml
     record("setup_language_visible", has_lang, "look for Language/English/System")
 
-    # Continue through language if possible
+    # Continue through language (and welcome/intro if shown)
     if tap_text("Continue") or tap_text("Next") or tap_text("English"):
         time.sleep(0.8)
         if "English" in dump_ui() and "Continue" in dump_ui():
             tap_text("Continue")
     time.sleep(1.2)
     xml = dump_ui()
+    if "Get started" in xml and "Matched to this phone" not in xml and "KabirUI+" not in xml:
+        tap_text("Get started", wait=1.5)
+        xml = dump_ui()
     # Tier reveal / optimize page
-    tierish = any(
-        s in xml
-        for s in (
-            "KabirUI+",
-            "KabirUI Ultra",
-            "Matched to this phone",
-            "Optimized for your phone",
-            "Continue with",
-            "Performance",
-        )
+    tier_tokens = (
+        "KabirUI+",
+        "KabirUI Ultra",
+        "Matched to this phone",
+        "Optimized for your phone",
+        "Continue with",
+        "Performance",
+        "Experience profile",
     )
-    record("optimize_tier_screen", tierish or "KabirUI" in xml, "tier reveal/preview after language")
+    tierish = any(s in xml for s in tier_tokens) or "KabirUI" in xml
+    if not tierish:
+        for _ in range(3):
+            time.sleep(1.5)
+            xml = dump_ui()
+            tierish = any(s in xml for s in tier_tokens) or "KabirUI" in xml
+            if tierish:
+                break
+    visible_texts = [t for t in re.findall(r'text="([^"]+)"', xml) if t.strip()][:8]
+    record(
+        "optimize_tier_screen",
+        tierish,
+        "tier reveal/preview after language" if tierish else f"texts={visible_texts}",
+    )
 
     # Try continue with recommended
     progressed = False
