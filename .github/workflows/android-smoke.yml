@@ -51,10 +51,9 @@ jobs:
           disable-animations: true
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
-            cd android
-            bash ./gradlew :app:installDebug
-            python3 scripts/emu_smoke_test.py
-            bash ./gradlew :app:connectedDebugAndroidTest
+            bash ./android/gradlew -p android :app:installDebug
+            python3 android/scripts/emu_smoke_test.py
+            bash ./android/gradlew -p android :app:connectedDebugAndroidTest
 
       - name: Upload Test Reports
         if: always()
