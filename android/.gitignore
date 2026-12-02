@@ -1,0 +1,17 @@
+.gradle/
+.tool-deps/
+.tool-tmp/
+.kotlin/
+.idea/
+**/build/
+work/
+local.properties
+.kabirwatch-private/
+watchfaces/source/**/compiled.zip
+watchfaces/source/**/unsigned.apk
+*.apk.idsig
+*.log
+__pycache__/
+*.pyc
+outputs-watch-*
+kabirwatch-build.log

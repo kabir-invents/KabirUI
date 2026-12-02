@@ -1,0 +1,4061 @@
+{
+  "version": 1,
+  "updatedAt": "2026-10-18T18:05:50.683Z",
+  "categories": [
+    {
+      "id": "Color",
+      "name": "Color"
+    },
+    {
+      "id": "AMOLED",
+      "name": "AMOLED"
+    },
+    {
+      "id": "Nature",
+      "name": "Nature"
+    },
+    {
+      "id": "Abstract",
+      "name": "Abstract"
+    },
+    {
+      "id": "Space",
+      "name": "Space"
+    },
+    {
+      "id": "Architecture",
+      "name": "Architecture"
+    },
+    {
+      "id": "Floral",
+      "name": "Floral"
+    }
+  ],
+  "resolutions": [
+    {
+      "id": "720p",
+      "label": "720P",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "id": "1080p",
+      "label": "1080P",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "2k",
+      "label": "2K",
+      "width": 1440,
+      "height": 2560
+    },
+    {
+      "id": "4k",
+      "label": "4K",
+      "width": 2160,
+      "height": 3840
+    }
+  ],
+  "wallpapers": [
+    {
+      "id": 0,
+      "slug": "dusk",
+      "name": "Dusk",
+      "category": "Color",
+      "description": "Soft blue hour",
+      "bundled": true,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/dusk/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 9092,
+          "mb": 0.009,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/dusk/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/dusk/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 17696,
+          "mb": 0.018,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/dusk/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/dusk/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 28252,
+          "mb": 0.028,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/dusk/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/dusk/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 53400,
+          "mb": 0.053,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/dusk/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/dusk/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 1,
+      "slug": "sage",
+      "name": "Sage",
+      "category": "Color",
+      "description": "Quiet garden tones",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/sage/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 9818,
+          "mb": 0.01,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/sage/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/sage/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 19196,
+          "mb": 0.019,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/sage/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/sage/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 30696,
+          "mb": 0.031,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/sage/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/sage/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 58866,
+          "mb": 0.059,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/sage/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/sage/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "slug": "ocean",
+      "name": "Ocean",
+      "category": "Color",
+      "description": "Deep sea blue",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/ocean/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 10232,
+          "mb": 0.01,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ocean/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ocean/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 19854,
+          "mb": 0.02,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ocean/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ocean/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 31232,
+          "mb": 0.031,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ocean/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ocean/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 59690,
+          "mb": 0.06,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ocean/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ocean/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "slug": "rose",
+      "name": "Rose",
+      "category": "Color",
+      "description": "Muted rose dusk",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/rose/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 10094,
+          "mb": 0.01,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/rose/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/rose/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 19560,
+          "mb": 0.02,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/rose/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/rose/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 31050,
+          "mb": 0.031,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/rose/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/rose/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 59344,
+          "mb": 0.059,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/rose/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/rose/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "slug": "sand",
+      "name": "Sand",
+      "category": "Color",
+      "description": "Warm neutral curves",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/sand/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 9452,
+          "mb": 0.009,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/sand/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/sand/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 18668,
+          "mb": 0.019,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/sand/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/sand/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 30310,
+          "mb": 0.03,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/sand/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/sand/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 58234,
+          "mb": 0.058,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/sand/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/sand/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "slug": "midnight",
+      "name": "Midnight",
+      "category": "AMOLED",
+      "description": "Low light abstract",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/midnight/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 8366,
+          "mb": 0.008,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/midnight/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/midnight/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 15970,
+          "mb": 0.016,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/midnight/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/midnight/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 24666,
+          "mb": 0.025,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/midnight/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/midnight/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 45846,
+          "mb": 0.046,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/midnight/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/midnight/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "slug": "orbit",
+      "name": "Orbit",
+      "category": "AMOLED",
+      "description": "Near-black orbital lines",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/orbit/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 34610,
+          "mb": 0.035,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/orbit/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/orbit/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 56602,
+          "mb": 0.057,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/orbit/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/orbit/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 80054,
+          "mb": 0.08,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/orbit/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/orbit/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 125684,
+          "mb": 0.126,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/orbit/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/orbit/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "slug": "halo",
+      "name": "Halo",
+      "category": "AMOLED",
+      "description": "Minimal luminous halo",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/halo/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 13806,
+          "mb": 0.014,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/halo/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/halo/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 22842,
+          "mb": 0.023,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/halo/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/halo/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 33702,
+          "mb": 0.034,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/halo/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/halo/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 57086,
+          "mb": 0.057,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/halo/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/halo/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "slug": "contour",
+      "name": "Contour",
+      "category": "AMOLED",
+      "description": "Black contour curves",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/contour/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 15002,
+          "mb": 0.015,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/contour/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/contour/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 24658,
+          "mb": 0.025,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/contour/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/contour/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 34960,
+          "mb": 0.035,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/contour/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/contour/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 60878,
+          "mb": 0.061,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/contour/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/contour/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "slug": "aurora",
+      "name": "Aurora",
+      "category": "Nature",
+      "description": "Mountain aurora",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/aurora/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 232152,
+          "mb": 0.232,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/aurora/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/aurora/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 431866,
+          "mb": 0.432,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/aurora/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/aurora/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 590750,
+          "mb": 0.591,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/aurora/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/aurora/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 1025344,
+          "mb": 1.025,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/aurora/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/aurora/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "slug": "dune",
+      "name": "Dune",
+      "category": "Nature",
+      "description": "Blue-hour desert",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/dune/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 148958,
+          "mb": 0.149,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/dune/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/dune/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 267172,
+          "mb": 0.267,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/dune/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/dune/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 404278,
+          "mb": 0.404,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/dune/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/dune/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 720950,
+          "mb": 0.721,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/dune/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/dune/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "slug": "botanical",
+      "name": "Botanical",
+      "category": "AMOLED",
+      "description": "Moonlit leaves on black",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/botanical/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 206362,
+          "mb": 0.206,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/botanical/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/botanical/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 364844,
+          "mb": 0.365,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/botanical/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/botanical/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 520164,
+          "mb": 0.52,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/botanical/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/botanical/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 884136,
+          "mb": 0.884,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/botanical/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/botanical/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "slug": "glass-tide",
+      "name": "Glass Tide",
+      "category": "Abstract",
+      "description": "Flowing teal glass",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/glass-tide/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 155750,
+          "mb": 0.156,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/glass-tide/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/glass-tide/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 276166,
+          "mb": 0.276,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/glass-tide/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/glass-tide/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 394694,
+          "mb": 0.395,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/glass-tide/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/glass-tide/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 688890,
+          "mb": 0.689,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/glass-tide/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/glass-tide/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "slug": "nebula",
+      "name": "Nebula",
+      "category": "Space",
+      "description": "Indigo and plum clouds",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/nebula/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 256854,
+          "mb": 0.257,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/nebula/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/nebula/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 467126,
+          "mb": 0.467,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/nebula/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/nebula/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 641656,
+          "mb": 0.642,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/nebula/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/nebula/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 1139528,
+          "mb": 1.14,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/nebula/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/nebula/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "slug": "moonlit",
+      "name": "Moonlit",
+      "category": "Space",
+      "description": "Quiet lunar sky",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/moonlit/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 196462,
+          "mb": 0.196,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/moonlit/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/moonlit/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 361024,
+          "mb": 0.361,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/moonlit/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/moonlit/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 491692,
+          "mb": 0.492,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/moonlit/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/moonlit/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 883104,
+          "mb": 0.883,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/moonlit/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/moonlit/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "slug": "mist-stone",
+      "name": "Mist & Stone",
+      "category": "Nature",
+      "description": "Quiet monochrome mountain mist",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/mist-stone/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 81564,
+          "mb": 0.082,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/mist-stone/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/mist-stone/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 136166,
+          "mb": 0.136,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/mist-stone/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/mist-stone/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 195922,
+          "mb": 0.196,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/mist-stone/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/mist-stone/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 320990,
+          "mb": 0.321,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/mist-stone/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/mist-stone/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "slug": "cobalt-glass",
+      "name": "Cobalt Glass",
+      "category": "Abstract",
+      "description": "Flowing cobalt glass",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/cobalt-glass/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 63538,
+          "mb": 0.064,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/cobalt-glass/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/cobalt-glass/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 105202,
+          "mb": 0.105,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/cobalt-glass/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/cobalt-glass/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 146684,
+          "mb": 0.147,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/cobalt-glass/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/cobalt-glass/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 235076,
+          "mb": 0.235,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/cobalt-glass/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/cobalt-glass/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "slug": "desert-dusk",
+      "name": "Desert Dusk",
+      "category": "Nature",
+      "description": "Warm dunes at sunset",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/desert-dusk/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 42528,
+          "mb": 0.043,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/desert-dusk/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/desert-dusk/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 73388,
+          "mb": 0.073,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/desert-dusk/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/desert-dusk/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 107210,
+          "mb": 0.107,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/desert-dusk/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/desert-dusk/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 185220,
+          "mb": 0.185,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/desert-dusk/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/desert-dusk/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "slug": "emerald-fern",
+      "name": "Emerald Fern",
+      "category": "AMOLED",
+      "description": "Dew-covered emerald fern",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/emerald-fern/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 146702,
+          "mb": 0.147,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/emerald-fern/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/emerald-fern/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 237986,
+          "mb": 0.238,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/emerald-fern/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/emerald-fern/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 322588,
+          "mb": 0.323,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/emerald-fern/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/emerald-fern/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 492104,
+          "mb": 0.492,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/emerald-fern/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/emerald-fern/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "slug": "soft-dawn",
+      "name": "Soft Dawn",
+      "category": "Color",
+      "description": "Pastel sunrise waves",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/soft-dawn/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 31044,
+          "mb": 0.031,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/soft-dawn/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/soft-dawn/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 51210,
+          "mb": 0.051,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/soft-dawn/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/soft-dawn/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 74064,
+          "mb": 0.074,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/soft-dawn/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/soft-dawn/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 127402,
+          "mb": 0.127,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/soft-dawn/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/soft-dawn/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 20,
+      "slug": "quiet-arch",
+      "name": "Quiet Arch",
+      "category": "Architecture",
+      "description": "Limestone and still water at dawn",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/quiet-arch/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 107210,
+          "mb": 0.107,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/quiet-arch/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/quiet-arch/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 194834,
+          "mb": 0.195,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/quiet-arch/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/quiet-arch/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 270782,
+          "mb": 0.271,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/quiet-arch/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/quiet-arch/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 449454,
+          "mb": 0.449,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/quiet-arch/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/quiet-arch/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 21,
+      "slug": "silkfold",
+      "name": "Silk Fold",
+      "category": "Abstract",
+      "description": "Sculpted copper on warm stone",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/silkfold/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 69460,
+          "mb": 0.069,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/silkfold/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/silkfold/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 148906,
+          "mb": 0.149,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/silkfold/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/silkfold/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 233962,
+          "mb": 0.234,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/silkfold/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/silkfold/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 426348,
+          "mb": 0.426,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/silkfold/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/silkfold/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 22,
+      "slug": "eclipse-bloom",
+      "name": "Eclipse Bloom",
+      "category": "AMOLED",
+      "description": "A violet flower on midnight water",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/eclipse-bloom/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 58204,
+          "mb": 0.058,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/eclipse-bloom/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/eclipse-bloom/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 99026,
+          "mb": 0.099,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/eclipse-bloom/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/eclipse-bloom/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 136736,
+          "mb": 0.137,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/eclipse-bloom/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/eclipse-bloom/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 246588,
+          "mb": 0.247,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/eclipse-bloom/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/eclipse-bloom/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 23,
+      "slug": "boreal-quiet",
+      "name": "Boreal Quiet",
+      "category": "Nature",
+      "description": "Fir trees in blue-green mist",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/boreal-quiet/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 55916,
+          "mb": 0.056,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/boreal-quiet/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/boreal-quiet/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 99822,
+          "mb": 0.1,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/boreal-quiet/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/boreal-quiet/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 140750,
+          "mb": 0.141,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/boreal-quiet/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/boreal-quiet/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 238110,
+          "mb": 0.238,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/boreal-quiet/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/boreal-quiet/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 24,
+      "slug": "citrine-haze",
+      "name": "Citrine Haze",
+      "category": "Abstract",
+      "description": "Glass ribbons across an amber dawn",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/citrine-haze/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 49288,
+          "mb": 0.049,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/citrine-haze/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/citrine-haze/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 84158,
+          "mb": 0.084,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/citrine-haze/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/citrine-haze/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 119636,
+          "mb": 0.12,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/citrine-haze/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/citrine-haze/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 208578,
+          "mb": 0.209,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/citrine-haze/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/citrine-haze/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 25,
+      "slug": "greenhouse-after-rain",
+      "name": "Greenhouse After Rain",
+      "category": "Nature",
+      "description": "Fern leaves in cool morning light",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/greenhouse-after-rain/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 154880,
+          "mb": 0.155,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/greenhouse-after-rain/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/greenhouse-after-rain/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 266224,
+          "mb": 0.266,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/greenhouse-after-rain/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/greenhouse-after-rain/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 363578,
+          "mb": 0.364,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/greenhouse-after-rain/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/greenhouse-after-rain/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 574768,
+          "mb": 0.575,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/greenhouse-after-rain/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/greenhouse-after-rain/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 26,
+      "slug": "midnight-geometry",
+      "name": "Midnight Geometry",
+      "category": "AMOLED",
+      "description": "Cobalt glass curves on near-black",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/midnight-geometry/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 34572,
+          "mb": 0.035,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/midnight-geometry/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/midnight-geometry/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 61918,
+          "mb": 0.062,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/midnight-geometry/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/midnight-geometry/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 91746,
+          "mb": 0.092,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/midnight-geometry/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/midnight-geometry/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 165806,
+          "mb": 0.166,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/midnight-geometry/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/midnight-geometry/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 27,
+      "slug": "sandstone-monolith",
+      "name": "Sandstone Monolith",
+      "category": "Architecture",
+      "description": "A sandstone courtyard at blue hour",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/sandstone-monolith/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 130040,
+          "mb": 0.13,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/sandstone-monolith/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/sandstone-monolith/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 234602,
+          "mb": 0.235,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/sandstone-monolith/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/sandstone-monolith/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 336118,
+          "mb": 0.336,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/sandstone-monolith/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/sandstone-monolith/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 559250,
+          "mb": 0.559,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/sandstone-monolith/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/sandstone-monolith/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 28,
+      "slug": "monsoon-glass",
+      "name": "Monsoon Glass",
+      "category": "Nature",
+      "description": "A still mountain lake under rain-softened dawn light.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/monsoon-glass/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 137026,
+          "mb": 0.137,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/monsoon-glass/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/monsoon-glass/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 234356,
+          "mb": 0.234,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/monsoon-glass/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/monsoon-glass/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 323718,
+          "mb": 0.324,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/monsoon-glass/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/monsoon-glass/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 520112,
+          "mb": 0.52,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/monsoon-glass/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/monsoon-glass/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 29,
+      "slug": "amethyst-current",
+      "name": "Amethyst Current",
+      "category": "AMOLED",
+      "description": "Violet and cyan silk flowing across midnight black.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/amethyst-current/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 63906,
+          "mb": 0.064,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/amethyst-current/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/amethyst-current/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 107344,
+          "mb": 0.107,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/amethyst-current/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/amethyst-current/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 151342,
+          "mb": 0.151,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/amethyst-current/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/amethyst-current/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 252534,
+          "mb": 0.253,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/amethyst-current/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/amethyst-current/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 30,
+      "slug": "petal-sundown",
+      "name": "Petal Sundown",
+      "category": "Floral",
+      "description": "A sculptural poppy glowing against deep burgundy.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/petal-sundown/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 89232,
+          "mb": 0.089,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/petal-sundown/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/petal-sundown/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 159974,
+          "mb": 0.16,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/petal-sundown/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/petal-sundown/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 229618,
+          "mb": 0.23,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/petal-sundown/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/petal-sundown/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 386364,
+          "mb": 0.386,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/petal-sundown/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/petal-sundown/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 31,
+      "slug": "saffron-strata",
+      "name": "Saffron Strata",
+      "category": "Nature",
+      "description": "Warm desert ridges at the first light of day.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/saffron-strata/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 115590,
+          "mb": 0.116,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/saffron-strata/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/saffron-strata/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 212282,
+          "mb": 0.212,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/saffron-strata/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/saffron-strata/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 297850,
+          "mb": 0.298,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/saffron-strata/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/saffron-strata/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 491066,
+          "mb": 0.491,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/saffron-strata/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/saffron-strata/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 32,
+      "slug": "rainlight",
+      "name": "Rainlight",
+      "category": "Architecture",
+      "description": "A quiet lantern-lit street reflected after rain.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/rainlight/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 180474,
+          "mb": 0.18,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/rainlight/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/rainlight/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 312894,
+          "mb": 0.313,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/rainlight/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/rainlight/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 432552,
+          "mb": 0.433,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/rainlight/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/rainlight/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 678482,
+          "mb": 0.678,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/rainlight/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/rainlight/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 33,
+      "slug": "salt-bloom",
+      "name": "Salt Bloom",
+      "category": "Floral",
+      "description": "A sculptural alabaster flower in soft morning light.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/salt-bloom/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 90342,
+          "mb": 0.09,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/salt-bloom/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/salt-bloom/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 154878,
+          "mb": 0.155,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/salt-bloom/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/salt-bloom/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 217310,
+          "mb": 0.217,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/salt-bloom/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/salt-bloom/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 379036,
+          "mb": 0.379,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/salt-bloom/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/salt-bloom/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 34,
+      "slug": "prismatic-current",
+      "name": "Prismatic Current",
+      "category": "Abstract",
+      "description": "Glacier-blue glass ribbons flowing through deep graphite.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/prismatic-current/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 58782,
+          "mb": 0.059,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/prismatic-current/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/prismatic-current/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 96972,
+          "mb": 0.097,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/prismatic-current/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/prismatic-current/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 131672,
+          "mb": 0.132,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/prismatic-current/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/prismatic-current/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 213484,
+          "mb": 0.213,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/prismatic-current/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/prismatic-current/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 35,
+      "slug": "cloud-garden",
+      "name": "Cloud Garden",
+      "category": "Nature",
+      "description": "An alpine lake and pine silhouettes in morning fog.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/cloud-garden/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 63932,
+          "mb": 0.064,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/cloud-garden/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/cloud-garden/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 109500,
+          "mb": 0.11,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/cloud-garden/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/cloud-garden/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 152334,
+          "mb": 0.152,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/cloud-garden/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/cloud-garden/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 247754,
+          "mb": 0.248,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/cloud-garden/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/cloud-garden/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 36,
+      "slug": "emberline",
+      "name": "Emberline",
+      "category": "Color",
+      "description": "Warm glass dunes under a quiet sunrise.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/emberline/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 62232,
+          "mb": 0.062,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/emberline/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/emberline/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 112296,
+          "mb": 0.112,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/emberline/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/emberline/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 160142,
+          "mb": 0.16,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/emberline/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/emberline/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 268712,
+          "mb": 0.269,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/emberline/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/emberline/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 37,
+      "slug": "nocturne-circuit",
+      "name": "Nocturne Circuit",
+      "category": "AMOLED",
+      "description": "Near-black etched contours with delicate silver glints.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/nocturne-circuit/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 62412,
+          "mb": 0.062,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/nocturne-circuit/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/nocturne-circuit/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 115486,
+          "mb": 0.115,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/nocturne-circuit/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/nocturne-circuit/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 166006,
+          "mb": 0.166,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/nocturne-circuit/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/nocturne-circuit/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 278114,
+          "mb": 0.278,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/nocturne-circuit/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/nocturne-circuit/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 38,
+      "slug": "cosmic-bloom",
+      "name": "Cosmic Bloom",
+      "category": "Space",
+      "description": "A soft violet and cyan nebula unfolding in deep space.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/cosmic-bloom/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 67028,
+          "mb": 0.067,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/cosmic-bloom/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/cosmic-bloom/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 116940,
+          "mb": 0.117,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/cosmic-bloom/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/cosmic-bloom/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 168584,
+          "mb": 0.169,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/cosmic-bloom/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/cosmic-bloom/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 292014,
+          "mb": 0.292,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/cosmic-bloom/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/cosmic-bloom/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 39,
+      "slug": "city-glass",
+      "name": "City Glass",
+      "category": "Architecture",
+      "description": "A contemporary glass atrium opening onto a rain garden.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/city-glass/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 200034,
+          "mb": 0.2,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/city-glass/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/city-glass/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 357824,
+          "mb": 0.358,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/city-glass/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/city-glass/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 501584,
+          "mb": 0.502,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/city-glass/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/city-glass/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 804494,
+          "mb": 0.804,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/city-glass/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/city-glass/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 40,
+      "slug": "lotus-afterglow",
+      "name": "Lotus Afterglow",
+      "category": "Floral",
+      "description": "A sculpted lotus catching the last light.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/lotus-afterglow/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 22560,
+          "mb": 0.023,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/lotus-afterglow/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/lotus-afterglow/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 38818,
+          "mb": 0.039,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/lotus-afterglow/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/lotus-afterglow/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 56514,
+          "mb": 0.057,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/lotus-afterglow/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/lotus-afterglow/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 97988,
+          "mb": 0.098,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/lotus-afterglow/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/lotus-afterglow/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 41,
+      "slug": "tidal-glass",
+      "name": "Tidal Glass",
+      "category": "Abstract",
+      "description": "Deep teal ribbons drifting beneath a glassy tide.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/tidal-glass/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 43386,
+          "mb": 0.043,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/tidal-glass/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/tidal-glass/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 82194,
+          "mb": 0.082,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/tidal-glass/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/tidal-glass/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 125502,
+          "mb": 0.126,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/tidal-glass/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/tidal-glass/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 225008,
+          "mb": 0.225,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/tidal-glass/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/tidal-glass/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 42,
+      "slug": "solar-loom",
+      "name": "Solar Loom",
+      "category": "Space",
+      "description": "A warm eclipse wrapped in fine orbital lines.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/solar-loom/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 37002,
+          "mb": 0.037,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/solar-loom/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/solar-loom/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 66826,
+          "mb": 0.067,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/solar-loom/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/solar-loom/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 99590,
+          "mb": 0.1,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/solar-loom/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/solar-loom/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 175764,
+          "mb": 0.176,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/solar-loom/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/solar-loom/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 43,
+      "slug": "mosslight",
+      "name": "Mosslight",
+      "category": "Nature",
+      "description": "Fern silhouettes and soft light in a quiet grove.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/mosslight/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 30246,
+          "mb": 0.03,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/mosslight/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/mosslight/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 53008,
+          "mb": 0.053,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/mosslight/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/mosslight/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 78228,
+          "mb": 0.078,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/mosslight/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/mosslight/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 134092,
+          "mb": 0.134,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/mosslight/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/mosslight/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 44,
+      "slug": "porcelain-sky",
+      "name": "Porcelain Sky",
+      "category": "Color",
+      "description": "Glazed blue forms over a warm porcelain horizon.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/porcelain-sky/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 20206,
+          "mb": 0.02,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/porcelain-sky/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/porcelain-sky/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 35464,
+          "mb": 0.035,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/porcelain-sky/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/porcelain-sky/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 52698,
+          "mb": 0.053,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/porcelain-sky/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/porcelain-sky/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 87224,
+          "mb": 0.087,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/porcelain-sky/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/porcelain-sky/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 45,
+      "slug": "prismfall",
+      "name": "Prismfall",
+      "category": "Abstract",
+      "description": "Layered indigo prisms with a rose-lit edge.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/prismfall/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 27176,
+          "mb": 0.027,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/prismfall/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/prismfall/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 49076,
+          "mb": 0.049,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/prismfall/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/prismfall/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 73108,
+          "mb": 0.073,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/prismfall/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/prismfall/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 123928,
+          "mb": 0.124,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/prismfall/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/prismfall/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 46,
+      "slug": "velvet-skyline",
+      "name": "Velvet Skyline",
+      "category": "Architecture",
+      "description": "A low city silhouette under an amber evening sky.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/velvet-skyline/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 40320,
+          "mb": 0.04,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/velvet-skyline/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/velvet-skyline/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 62210,
+          "mb": 0.062,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/velvet-skyline/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/velvet-skyline/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 82460,
+          "mb": 0.082,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/velvet-skyline/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/velvet-skyline/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 124916,
+          "mb": 0.125,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/velvet-skyline/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/velvet-skyline/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 47,
+      "slug": "perigee",
+      "name": "Perigee",
+      "category": "AMOLED",
+      "description": "A small luminous world crossing a dark orbit.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/perigee/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 25506,
+          "mb": 0.026,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/perigee/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/perigee/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 43344,
+          "mb": 0.043,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/perigee/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/perigee/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 65286,
+          "mb": 0.065,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/perigee/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/perigee/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 113126,
+          "mb": 0.113,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/perigee/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/perigee/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 48,
+      "slug": "glacier-bloom",
+      "name": "Glacier Bloom",
+      "category": "Nature",
+      "description": "Ice-blue aurora ribbons over a quiet glacial basin.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/glacier-bloom/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 38398,
+          "mb": 0.038,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/glacier-bloom/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/glacier-bloom/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 65326,
+          "mb": 0.065,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/glacier-bloom/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/glacier-bloom/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 93978,
+          "mb": 0.094,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/glacier-bloom/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/glacier-bloom/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 143808,
+          "mb": 0.144,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/glacier-bloom/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/glacier-bloom/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 49,
+      "slug": "copper-atlas",
+      "name": "Copper Atlas",
+      "category": "Architecture",
+      "description": "Fine copper orbits map a dark, measured horizon.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/copper-atlas/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 44920,
+          "mb": 0.045,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/copper-atlas/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/copper-atlas/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 86734,
+          "mb": 0.087,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/copper-atlas/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/copper-atlas/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 132186,
+          "mb": 0.132,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/copper-atlas/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/copper-atlas/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 214972,
+          "mb": 0.215,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/copper-atlas/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/copper-atlas/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 50,
+      "slug": "glass-orchid",
+      "name": "Glass Orchid",
+      "category": "Floral",
+      "description": "Translucent orchid petals catch a cool evening glow.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/glass-orchid/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 19374,
+          "mb": 0.019,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/glass-orchid/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/glass-orchid/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 33826,
+          "mb": 0.034,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/glass-orchid/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/glass-orchid/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 50348,
+          "mb": 0.05,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/glass-orchid/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/glass-orchid/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 83130,
+          "mb": 0.083,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/glass-orchid/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/glass-orchid/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 51,
+      "slug": "orchard-light",
+      "name": "Orchard Light",
+      "category": "Nature",
+      "description": "Warm lantern-like fruit hangs among soft branches.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/orchard-light/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 28432,
+          "mb": 0.028,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/orchard-light/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/orchard-light/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 47480,
+          "mb": 0.047,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/orchard-light/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/orchard-light/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 72076,
+          "mb": 0.072,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/orchard-light/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/orchard-light/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 127036,
+          "mb": 0.127,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/orchard-light/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/orchard-light/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 52,
+      "slug": "lunar-library",
+      "name": "Lunar Library",
+      "category": "AMOLED",
+      "description": "A quiet crescent and delicate paper-white orbit lines.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/lunar-library/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 21148,
+          "mb": 0.021,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/lunar-library/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/lunar-library/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 36986,
+          "mb": 0.037,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/lunar-library/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/lunar-library/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 55664,
+          "mb": 0.056,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/lunar-library/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/lunar-library/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 96700,
+          "mb": 0.097,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/lunar-library/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/lunar-library/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 53,
+      "slug": "coral-tide",
+      "name": "Coral Tide",
+      "category": "Abstract",
+      "description": "Coral and rose ribbons fold into a calm evening sea.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/coral-tide/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 33398,
+          "mb": 0.033,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/coral-tide/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/coral-tide/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 62688,
+          "mb": 0.063,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/coral-tide/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/coral-tide/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 96606,
+          "mb": 0.097,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/coral-tide/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/coral-tide/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 173774,
+          "mb": 0.174,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/coral-tide/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/coral-tide/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 54,
+      "slug": "dune-script",
+      "name": "Dune Script",
+      "category": "Color",
+      "description": "Layered sand curves trace a soft desert dusk.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/dune-script/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 32054,
+          "mb": 0.032,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/dune-script/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/dune-script/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 57966,
+          "mb": 0.058,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/dune-script/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/dune-script/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 86984,
+          "mb": 0.087,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/dune-script/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/dune-script/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 139398,
+          "mb": 0.139,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/dune-script/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/dune-script/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 55,
+      "slug": "ink-current",
+      "name": "Ink Current",
+      "category": "Space",
+      "description": "Indigo currents and luminous flecks drift through the dark.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/ink-current/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 35800,
+          "mb": 0.036,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ink-current/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ink-current/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 63588,
+          "mb": 0.064,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ink-current/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ink-current/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 94610,
+          "mb": 0.095,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ink-current/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ink-current/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 166106,
+          "mb": 0.166,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ink-current/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ink-current/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 56,
+      "slug": "tideglass",
+      "name": "Tideglass",
+      "category": "Abstract",
+      "description": "Translucent teal currents on a midnight sea.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/tideglass/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 84802,
+          "mb": 0.085,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/tideglass/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/tideglass/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 138162,
+          "mb": 0.138,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/tideglass/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/tideglass/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 200256,
+          "mb": 0.2,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/tideglass/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/tideglass/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 331018,
+          "mb": 0.331,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/tideglass/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/tideglass/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 57,
+      "slug": "verdant-afterglow",
+      "name": "Verdant Afterglow",
+      "category": "Nature",
+      "description": "Rain-lit leaves in a warm greenhouse at dusk.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/verdant-afterglow/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 180898,
+          "mb": 0.181,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/verdant-afterglow/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/verdant-afterglow/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 290008,
+          "mb": 0.29,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/verdant-afterglow/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/verdant-afterglow/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 396422,
+          "mb": 0.396,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/verdant-afterglow/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/verdant-afterglow/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 630478,
+          "mb": 0.63,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/verdant-afterglow/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/verdant-afterglow/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 58,
+      "slug": "opal-veil",
+      "name": "Opal Veil",
+      "category": "Color",
+      "description": "Soft porcelain folds in ivory, peach, and sage.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/opal-veil/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 80402,
+          "mb": 0.08,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/opal-veil/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/opal-veil/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 145794,
+          "mb": 0.146,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/opal-veil/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/opal-veil/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 219740,
+          "mb": 0.22,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/opal-veil/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/opal-veil/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 392908,
+          "mb": 0.393,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/opal-veil/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/opal-veil/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 59,
+      "slug": "ember-dunes",
+      "name": "Ember Dunes",
+      "category": "Nature",
+      "description": "Copper sand ridges under the last light.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/ember-dunes/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 75546,
+          "mb": 0.076,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ember-dunes/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ember-dunes/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 128916,
+          "mb": 0.129,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ember-dunes/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ember-dunes/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 185936,
+          "mb": 0.186,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ember-dunes/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ember-dunes/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 323408,
+          "mb": 0.323,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ember-dunes/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ember-dunes/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 60,
+      "slug": "polar-silence",
+      "name": "Polar Silence",
+      "category": "Nature",
+      "description": "A quiet glacier range just before sunrise.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/polar-silence/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 79628,
+          "mb": 0.08,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/polar-silence/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/polar-silence/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 132714,
+          "mb": 0.133,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/polar-silence/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/polar-silence/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 186918,
+          "mb": 0.187,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/polar-silence/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/polar-silence/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 316480,
+          "mb": 0.316,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/polar-silence/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/polar-silence/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 61,
+      "slug": "orchid-halo",
+      "name": "Orchid Halo",
+      "category": "Floral",
+      "description": "A dew-lit orchid framed by a plum-black night.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/orchid-halo/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 78046,
+          "mb": 0.078,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/orchid-halo/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/orchid-halo/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 127814,
+          "mb": 0.128,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/orchid-halo/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/orchid-halo/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 177508,
+          "mb": 0.178,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/orchid-halo/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/orchid-halo/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 301220,
+          "mb": 0.301,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/orchid-halo/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/orchid-halo/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 62,
+      "slug": "copper-rain",
+      "name": "Copper Rain",
+      "category": "AMOLED",
+      "description": "Fine copper light on a brushed charcoal surface.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/copper-rain/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 162374,
+          "mb": 0.162,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/copper-rain/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/copper-rain/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 272602,
+          "mb": 0.273,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/copper-rain/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/copper-rain/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 393522,
+          "mb": 0.394,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/copper-rain/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/copper-rain/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 662102,
+          "mb": 0.662,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/copper-rain/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/copper-rain/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 63,
+      "slug": "andromeda-halo",
+      "name": "Andromeda Halo",
+      "category": "Space",
+      "description": "A luminous spiral galaxy arcs through a deep violet star field.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/andromeda-halo/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 105690,
+          "mb": 0.106,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/andromeda-halo/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/andromeda-halo/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 188108,
+          "mb": 0.188,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/andromeda-halo/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/andromeda-halo/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 265266,
+          "mb": 0.265,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/andromeda-halo/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/andromeda-halo/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 438338,
+          "mb": 0.438,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/andromeda-halo/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/andromeda-halo/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 64,
+      "slug": "saturn-glass",
+      "name": "Saturn Glass",
+      "category": "Space",
+      "description": "A ringed gas giant glows against a quiet blue-black cosmos.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/saturn-glass/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 123780,
+          "mb": 0.124,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/saturn-glass/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/saturn-glass/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 221468,
+          "mb": 0.221,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/saturn-glass/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/saturn-glass/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 307146,
+          "mb": 0.307,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/saturn-glass/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/saturn-glass/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 505802,
+          "mb": 0.506,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/saturn-glass/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/saturn-glass/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 65,
+      "slug": "solar-flare",
+      "name": "Solar Flare",
+      "category": "Space",
+      "description": "A blazing gold corona rises over a dark planetary horizon.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/solar-flare/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 116334,
+          "mb": 0.116,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/solar-flare/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/solar-flare/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 205176,
+          "mb": 0.205,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/solar-flare/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/solar-flare/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 296458,
+          "mb": 0.296,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/solar-flare/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/solar-flare/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 480318,
+          "mb": 0.48,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/solar-flare/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/solar-flare/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 66,
+      "slug": "teal-nebula",
+      "name": "Teal Nebula",
+      "category": "Space",
+      "description": "Teal and indigo clouds fold around a field of distant stars.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/teal-nebula/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 110106,
+          "mb": 0.11,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/teal-nebula/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/teal-nebula/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 190518,
+          "mb": 0.191,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/teal-nebula/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/teal-nebula/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 275734,
+          "mb": 0.276,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/teal-nebula/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/teal-nebula/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 458694,
+          "mb": 0.459,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/teal-nebula/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/teal-nebula/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 67,
+      "slug": "eclipse-desert",
+      "name": "Eclipse Desert",
+      "category": "Space",
+      "description": "A quiet desert planet sits beneath a huge copper eclipse.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/eclipse-desert/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 83644,
+          "mb": 0.084,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/eclipse-desert/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/eclipse-desert/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 150852,
+          "mb": 0.151,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/eclipse-desert/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/eclipse-desert/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 207010,
+          "mb": 0.207,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/eclipse-desert/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/eclipse-desert/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 342220,
+          "mb": 0.342,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/eclipse-desert/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/eclipse-desert/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 68,
+      "slug": "deep-field",
+      "name": "Deep Field",
+      "category": "Space",
+      "description": "A dense telescope-like deep field of galaxies across black space.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/deep-field/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 113446,
+          "mb": 0.113,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/deep-field/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/deep-field/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 191252,
+          "mb": 0.191,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/deep-field/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/deep-field/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 264616,
+          "mb": 0.265,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/deep-field/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/deep-field/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 426206,
+          "mb": 0.426,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/deep-field/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/deep-field/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 69,
+      "slug": "rose-nebula",
+      "name": "Rose Nebula",
+      "category": "Space",
+      "description": "Rose-pink interstellar clouds bloom around a bright stellar core.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/rose-nebula/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 121066,
+          "mb": 0.121,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/rose-nebula/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/rose-nebula/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 209808,
+          "mb": 0.21,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/rose-nebula/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/rose-nebula/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 296266,
+          "mb": 0.296,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/rose-nebula/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/rose-nebula/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 493942,
+          "mb": 0.494,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/rose-nebula/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/rose-nebula/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 70,
+      "slug": "blue-supernova",
+      "name": "Blue Supernova",
+      "category": "Space",
+      "description": "An electric blue supernova radiates across a shadowed star field.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/blue-supernova/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 89532,
+          "mb": 0.09,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/blue-supernova/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/blue-supernova/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 155104,
+          "mb": 0.155,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/blue-supernova/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/blue-supernova/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 226950,
+          "mb": 0.227,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/blue-supernova/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/blue-supernova/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 377262,
+          "mb": 0.377,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/blue-supernova/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/blue-supernova/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 71,
+      "slug": "lunar-tide",
+      "name": "Lunar Tide",
+      "category": "Space",
+      "description": "A silver moon casts a long reflection through midnight space.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/lunar-tide/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 145860,
+          "mb": 0.146,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/lunar-tide/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/lunar-tide/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 251392,
+          "mb": 0.251,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/lunar-tide/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/lunar-tide/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 350486,
+          "mb": 0.35,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/lunar-tide/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/lunar-tide/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 546462,
+          "mb": 0.546,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/lunar-tide/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/lunar-tide/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 72,
+      "slug": "event-horizon",
+      "name": "Event Horizon",
+      "category": "Space",
+      "description": "A black hole bends a thin, brilliant ring of light into darkness.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/event-horizon/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 61798,
+          "mb": 0.062,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/event-horizon/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/event-horizon/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 112878,
+          "mb": 0.113,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/event-horizon/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/event-horizon/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 161464,
+          "mb": 0.161,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/event-horizon/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/event-horizon/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 287476,
+          "mb": 0.287,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/event-horizon/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/event-horizon/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 73,
+      "slug": "pulsar-gate",
+      "name": "Pulsar Gate",
+      "category": "AMOLED",
+      "description": "A quiet teal orbit frames a distant world against deep black.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/pulsar-gate/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 44668,
+          "mb": 0.045,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/pulsar-gate/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/pulsar-gate/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 81468,
+          "mb": 0.081,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/pulsar-gate/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/pulsar-gate/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 115176,
+          "mb": 0.115,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/pulsar-gate/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/pulsar-gate/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 190570,
+          "mb": 0.191,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/pulsar-gate/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/pulsar-gate/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 74,
+      "slug": "moonlit-orbit",
+      "name": "Moonlit Orbit",
+      "category": "AMOLED",
+      "description": "A graphite moon and fine silver ring float through the dark.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/moonlit-orbit/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 19184,
+          "mb": 0.019,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/moonlit-orbit/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/moonlit-orbit/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 35086,
+          "mb": 0.035,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/moonlit-orbit/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/moonlit-orbit/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 49352,
+          "mb": 0.049,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/moonlit-orbit/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/moonlit-orbit/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 83662,
+          "mb": 0.084,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/moonlit-orbit/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/moonlit-orbit/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 75,
+      "slug": "violet-supercluster",
+      "name": "Violet Supercluster",
+      "category": "AMOLED",
+      "description": "A soft violet star cloud fades into generous black space.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/violet-supercluster/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 67044,
+          "mb": 0.067,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/violet-supercluster/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/violet-supercluster/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 115800,
+          "mb": 0.116,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/violet-supercluster/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/violet-supercluster/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 158208,
+          "mb": 0.158,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/violet-supercluster/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/violet-supercluster/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 258332,
+          "mb": 0.258,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/violet-supercluster/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/violet-supercluster/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 76,
+      "slug": "solar-ember",
+      "name": "Solar Ember",
+      "category": "AMOLED",
+      "description": "A small amber sun and a delicate orbit warm a dark sky.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/solar-ember/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 12664,
+          "mb": 0.013,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/solar-ember/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/solar-ember/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 23336,
+          "mb": 0.023,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/solar-ember/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/solar-ember/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 34458,
+          "mb": 0.034,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/solar-ember/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/solar-ember/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 62494,
+          "mb": 0.062,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/solar-ember/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/solar-ember/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 77,
+      "slug": "saturn-shadow",
+      "name": "Saturn Shadow",
+      "category": "AMOLED",
+      "description": "A ringed planet slips into shadow beneath a cool blue rim.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/saturn-shadow/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 18970,
+          "mb": 0.019,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/saturn-shadow/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/saturn-shadow/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 34500,
+          "mb": 0.035,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/saturn-shadow/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/saturn-shadow/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 50524,
+          "mb": 0.051,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/saturn-shadow/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/saturn-shadow/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 93700,
+          "mb": 0.094,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/saturn-shadow/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/saturn-shadow/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 78,
+      "slug": "far-reach",
+      "name": "Far Reach",
+      "category": "AMOLED",
+      "description": "Tiny distant galaxies make a calm, open deep-space field.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/far-reach/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 22746,
+          "mb": 0.023,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/far-reach/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/far-reach/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 37146,
+          "mb": 0.037,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/far-reach/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/far-reach/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 51346,
+          "mb": 0.051,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/far-reach/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/far-reach/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 86240,
+          "mb": 0.086,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/far-reach/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/far-reach/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 79,
+      "slug": "celestial-current",
+      "name": "Celestial Current",
+      "category": "AMOLED",
+      "description": "A narrow teal dust stream drifts across a black void.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/celestial-current/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 67092,
+          "mb": 0.067,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/celestial-current/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/celestial-current/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 118928,
+          "mb": 0.119,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/celestial-current/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/celestial-current/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 171608,
+          "mb": 0.172,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/celestial-current/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/celestial-current/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 285514,
+          "mb": 0.286,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/celestial-current/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/celestial-current/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 80,
+      "slug": "graviton",
+      "name": "Graviton",
+      "category": "AMOLED",
+      "description": "A copper lens bends softly around a dark point in space.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/graviton/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 21664,
+          "mb": 0.022,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/graviton/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/graviton/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 37924,
+          "mb": 0.038,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/graviton/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/graviton/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 54294,
+          "mb": 0.054,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/graviton/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/graviton/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 93396,
+          "mb": 0.093,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/graviton/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/graviton/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 81,
+      "slug": "comet-wake",
+      "name": "Comet Wake",
+      "category": "AMOLED",
+      "description": "An icy comet leaves a fine blue-white trail through darkness.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/comet-wake/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 8554,
+          "mb": 0.009,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/comet-wake/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/comet-wake/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 14840,
+          "mb": 0.015,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/comet-wake/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/comet-wake/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 21750,
+          "mb": 0.022,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/comet-wake/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/comet-wake/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 40468,
+          "mb": 0.04,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/comet-wake/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/comet-wake/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 82,
+      "slug": "blue-dwarf",
+      "name": "Blue Dwarf",
+      "category": "AMOLED",
+      "description": "A small sapphire star glows inside a quiet orbital halo.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/blue-dwarf/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 22500,
+          "mb": 0.022,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/blue-dwarf/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/blue-dwarf/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 39716,
+          "mb": 0.04,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/blue-dwarf/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/blue-dwarf/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 56252,
+          "mb": 0.056,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/blue-dwarf/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/blue-dwarf/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 99238,
+          "mb": 0.099,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/blue-dwarf/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/blue-dwarf/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 83,
+      "slug": "jade-orbit",
+      "name": "Jade Orbit",
+      "category": "AMOLED",
+      "description": "An emerald ringed moon above a dark ocean of stars.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/jade-orbit/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 92842,
+          "mb": 0.093,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/jade-orbit/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/jade-orbit/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 159810,
+          "mb": 0.16,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/jade-orbit/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/jade-orbit/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 217818,
+          "mb": 0.218,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/jade-orbit/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/jade-orbit/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 345532,
+          "mb": 0.346,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/jade-orbit/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/jade-orbit/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 84,
+      "slug": "lavender-ridge",
+      "name": "Lavender Ridge",
+      "category": "AMOLED",
+      "description": "A violet gas giant rises over a quiet crystalline mountain ridge.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/lavender-ridge/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 99212,
+          "mb": 0.099,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/lavender-ridge/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/lavender-ridge/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 171350,
+          "mb": 0.171,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/lavender-ridge/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/lavender-ridge/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 230252,
+          "mb": 0.23,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/lavender-ridge/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/lavender-ridge/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 368252,
+          "mb": 0.368,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/lavender-ridge/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/lavender-ridge/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 85,
+      "slug": "glacial-mirror",
+      "name": "Glacial Mirror",
+      "category": "AMOLED",
+      "description": "A blue ice moon reflects a distant nebula across a black sea.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/glacial-mirror/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 157880,
+          "mb": 0.158,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/glacial-mirror/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/glacial-mirror/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 273964,
+          "mb": 0.274,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/glacial-mirror/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/glacial-mirror/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 370730,
+          "mb": 0.371,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/glacial-mirror/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/glacial-mirror/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 589080,
+          "mb": 0.589,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/glacial-mirror/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/glacial-mirror/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 86,
+      "slug": "ember-eclipse",
+      "name": "Ember Eclipse",
+      "category": "AMOLED",
+      "description": "A warm amber corona glows above a rust-colored lunar horizon.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/ember-eclipse/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 77950,
+          "mb": 0.078,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ember-eclipse/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ember-eclipse/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 139902,
+          "mb": 0.14,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ember-eclipse/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ember-eclipse/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 200820,
+          "mb": 0.201,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ember-eclipse/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ember-eclipse/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 329278,
+          "mb": 0.329,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ember-eclipse/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ember-eclipse/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 87,
+      "slug": "icebound-orbit",
+      "name": "Icebound Orbit",
+      "category": "AMOLED",
+      "description": "A crystalline blue planet turns beneath fine silver orbital lines.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/icebound-orbit/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 164562,
+          "mb": 0.165,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/icebound-orbit/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/icebound-orbit/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 290422,
+          "mb": 0.29,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/icebound-orbit/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/icebound-orbit/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 393414,
+          "mb": 0.393,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/icebound-orbit/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/icebound-orbit/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 608926,
+          "mb": 0.609,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/icebound-orbit/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/icebound-orbit/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 88,
+      "slug": "violet-veil",
+      "name": "Violet Veil",
+      "category": "AMOLED",
+      "description": "A ringed world drifts through a deep violet nebula.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/violet-veil/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 116254,
+          "mb": 0.116,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/violet-veil/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/violet-veil/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 197384,
+          "mb": 0.197,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/violet-veil/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/violet-veil/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 270444,
+          "mb": 0.27,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/violet-veil/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/violet-veil/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 431492,
+          "mb": 0.431,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/violet-veil/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/violet-veil/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 89,
+      "slug": "cosmic-lotus",
+      "name": "Cosmic Lotus",
+      "category": "AMOLED",
+      "description": "A jade and gold nebula flower opens above a distant moon.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/cosmic-lotus/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 161344,
+          "mb": 0.161,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/cosmic-lotus/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/cosmic-lotus/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 271482,
+          "mb": 0.271,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/cosmic-lotus/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/cosmic-lotus/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 367378,
+          "mb": 0.367,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/cosmic-lotus/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/cosmic-lotus/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 567048,
+          "mb": 0.567,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/cosmic-lotus/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/cosmic-lotus/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 90,
+      "slug": "aurora-eclipse",
+      "name": "Aurora Eclipse",
+      "category": "AMOLED",
+      "description": "A dark moon sits beneath a vivid teal aurora.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/aurora-eclipse/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 101552,
+          "mb": 0.102,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/aurora-eclipse/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/aurora-eclipse/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 179544,
+          "mb": 0.18,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/aurora-eclipse/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/aurora-eclipse/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 248104,
+          "mb": 0.248,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/aurora-eclipse/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/aurora-eclipse/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 403616,
+          "mb": 0.404,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/aurora-eclipse/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/aurora-eclipse/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 91,
+      "slug": "coral-nebula",
+      "name": "Coral Nebula",
+      "category": "AMOLED",
+      "description": "A small planet hangs in a cloud of coral and amber stardust.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/coral-nebula/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 98768,
+          "mb": 0.099,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/coral-nebula/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/coral-nebula/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 169192,
+          "mb": 0.169,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/coral-nebula/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/coral-nebula/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 233032,
+          "mb": 0.233,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/coral-nebula/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/coral-nebula/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 373864,
+          "mb": 0.374,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/coral-nebula/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/coral-nebula/4k.webp"
+        }
+      }
+    },
+    {
+      "id": 92,
+      "slug": "ringlit-sea",
+      "name": "Ringlit Sea",
+      "category": "AMOLED",
+      "description": "A pale gold ringed planet watches a midnight ocean.",
+      "bundled": false,
+      "preview": "https://kabirui.kabirinvents.com/wallpapers/ringlit-sea/720p.webp",
+      "variants": {
+        "720p": {
+          "width": 720,
+          "height": 1280,
+          "bytes": 109434,
+          "mb": 0.109,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ringlit-sea/720p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ringlit-sea/720p.webp"
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 186030,
+          "mb": 0.186,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ringlit-sea/1080p.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ringlit-sea/1080p.webp"
+        },
+        "2k": {
+          "width": 1440,
+          "height": 2560,
+          "bytes": 255360,
+          "mb": 0.255,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ringlit-sea/2k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ringlit-sea/2k.webp"
+        },
+        "4k": {
+          "width": 2160,
+          "height": 3840,
+          "bytes": 412562,
+          "mb": 0.413,
+          "url": "https://kabirui.kabirinvents.com/wallpapers/ringlit-sea/4k.webp",
+          "downloadUrl": "https://kabirui.kabirinvents.com/wallpapers/ringlit-sea/4k.webp"
+        }
+      }
+    }
+  ]
+}
