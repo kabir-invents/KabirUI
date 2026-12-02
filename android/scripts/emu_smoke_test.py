@@ -36,14 +36,20 @@ def record(name: str, ok: bool, detail: str = "") -> None:
     print(f"[{status}] {name}" + (f" — {detail}" if detail else ""), flush=True)
 
 
-def dump_ui() -> str:
+def dump_ui(retries: int = 6, delay: float = 1.5) -> str:
     remote = "/sdcard/kabir_ui.xml"
-    adb("shell", "uiautomator", "dump", remote, check=False)
-    with tempfile.TemporaryDirectory() as td:
-        local = Path(td) / "ui.xml"
-        adb("pull", remote, str(local), check=False)
-        if local.exists():
-            return local.read_text(encoding="utf-8", errors="ignore")
+    for attempt in range(retries):
+        adb("shell", "rm", "-f", remote, check=False)
+        adb("shell", "uiautomator", "dump", remote, check=False)
+        with tempfile.TemporaryDirectory() as td:
+            local = Path(td) / "ui.xml"
+            adb("pull", remote, str(local), check=False)
+            if local.exists():
+                content = local.read_text(encoding="utf-8", errors="ignore")
+                if "<node" in content:
+                    return content
+        if attempt + 1 < retries:
+            time.sleep(delay)
     return ""
 
 
