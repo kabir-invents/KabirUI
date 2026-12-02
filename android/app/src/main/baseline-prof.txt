@@ -1,6 +1,0 @@
-HSPLcom/kabirinvents/kabirlauncher/MainActivity;->**(**)**
-HSPLcom/kabirinvents/kabirlauncher/AppCatalog;->**(**)**
-HSPLcom/kabirinvents/kabirlauncher/LauncherKt;->**(**)**
-HSPLcom/kabirinvents/kabirlauncher/AppDrawerKt;->**(**)**
-HSPLcom/kabirinvents/kabirlauncher/LauncherSearchKt;->**(**)**
-HSPLcom/kabirinvents/kabirlauncher/LauncherAppTilesKt;->**(**)**
