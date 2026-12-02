@@ -282,6 +282,16 @@ internal fun LauncherFeedbackSection(versionName: String) {
         ) {
             Text(uiString(R.string.contact_email_feedback))
         }
+        OutlinedButton(
+            onClick = {
+                val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://github.com/kabir-invents/KabirUI/issues/new/choose"))
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                runCatching { context.startActivity(intent) }
+            },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("contact_github_issues"),
+        ) {
+            Text("Report on GitHub Issues")
+        }
     }
 
     activeKind?.let { kind ->
