@@ -23,7 +23,7 @@ class LegalConsentUiTest {
         val accepted = AtomicBoolean(false)
         compose.runOnUiThread {
             compose.activity.setContent {
-                LegalConsentScreen(compose.activity) { accepted.set(true) }
+                LegalConsentScreen(compose.activity, onAccept = { accepted.set(true) })
             }
         }
         compose.waitForIdle()
