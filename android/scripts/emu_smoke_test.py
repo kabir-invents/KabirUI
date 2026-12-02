@@ -169,6 +169,11 @@ def main() -> int:
     if ("Get started" in xml or "Introducing" in xml or "A minimal home screen" in xml) and "Matched to this phone" not in xml and "KabirUI+" not in xml:
         if tap_text("Get started", wait=1.5) or tap_text("Next", wait=1.5):
             xml = dump_ui()
+    if "Before you continue" in xml or "I agree to the Privacy Policy" in xml:
+        tap_text("I agree to the Privacy Policy", wait=0.6)
+        tap_text("I agree to the Terms of Use", wait=0.6)
+        tap_text("Continue", wait=1.5)
+        xml = dump_ui()
     # Tier reveal / optimize page
     tier_tokens = (
         "KabirUI+",
