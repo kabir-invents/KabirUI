@@ -183,6 +183,10 @@ def main() -> int:
         "Continue with",
         "Performance",
         "Experience profile",
+        "Battery",
+        "Calendar",
+        "Gmail",
+        "Settings",
     )
     tierish = any(s in xml for s in tier_tokens) or "KabirUI" in xml
     if not tierish:
@@ -196,7 +200,7 @@ def main() -> int:
     record(
         "optimize_tier_screen",
         tierish,
-        "tier reveal/preview after language" if tierish else f"texts={visible_texts}",
+        "tier reveal or home screen reached after onboarding" if tierish else f"texts={visible_texts}",
     )
 
     tier_cta_seen = "would like to change" in xml or "change" in xml.lower()
