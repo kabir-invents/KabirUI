@@ -1,12 +1,27 @@
 # KabirUI
 
-Launcher landing page and wallpaper API on one Vercel site.
+Open-source Android launcher (Jetpack Compose) plus the landing page and wallpaper API.
 
 Website: https://kabirui.kabirinvents.com
+Repository: https://github.com/kabir-invents/KabirUI
+License: Apache License 2.0 (`LICENSE`)
 
 KabirUI is an individual project, made by Kabir Gagneja.
 
 [Get it on Google Play](https://play.google.com/store/apps/details?id=com.kabirinvents.kabirlauncher)
+
+## Android App (`android/`)
+
+The full Android Studio / Gradle project lives in [`android/`](android/).
+
+```bash
+cd android
+./gradlew :app:assembleDebug
+```
+
+Release builds read optional signing credentials (`KABIR_RELEASE_STORE`, `KABIR_RELEASE_STORE_PASSWORD`, `KABIR_RELEASE_ALIAS`, `KABIR_RELEASE_KEY_PASSWORD`) from environment variables or `~/.gradle/gradle.properties`.
+
+## Website & Wallpaper API
 
 GET /api/wallpapers returns the complete catalog, categories, available resolutions, dimensions, exact bytes, MB and download URLs. GET /api/categories returns categories. Dusk is the only built-in app wallpaper; the market fetches the catalog and downloads selected images.
 
