@@ -11,7 +11,7 @@
     <a href="https://play.google.com/store/apps/details?id=com.kabirinvents.kabirlauncher"><strong>Get it on Google Play</strong></a> ·
     <a href="https://kabirui.kabirinvents.com"><strong>Website</strong></a> ·
     <a href="https://kabirinvents.com"><strong>KabirInvents</strong></a> ·
-    <a href="https://ko-fi.com/kabirinvents"><strong>Support on Ko-fi</strong></a>
+    <a href="https://ko-fi.com/Q6L6265ON7"><strong>Support on Ko-fi</strong></a>
   </p>
 
   <p>
@@ -19,6 +19,10 @@
     <img src="https://img.shields.io/badge/Built%20with-Jetpack%20Compose-0A0F0D?style=flat-square&logo=jetpackcompose&logoColor=BCDFF2" alt="Jetpack Compose" />
     <img src="https://img.shields.io/badge/License-Apache%202.0-0A0F0D?style=flat-square" alt="Apache 2.0 License" />
     <img src="https://img.shields.io/badge/Ads%20%26%20Trackers-None-0A0F0D?style=flat-square" alt="No Ads or Trackers" />
+  </p>
+
+  <p>
+    <a href="https://ko-fi.com/Q6L6265ON7"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="ko-fi" /></a>
   </p>
 </div>
 
@@ -105,6 +109,8 @@ Hosted on Vercel from `main` ([`vercel.json`](vercel.json)):
 ---
 
 ## Support & Links
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Q6L6265ON7)
 
 - **Website:** [kabirui.kabirinvents.com](https://kabirui.kabirinvents.com)
 - **More Projects:** [kabirinvents.com](https://kabirinvents.com)
