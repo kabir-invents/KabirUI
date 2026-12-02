@@ -194,6 +194,8 @@ def main() -> int:
         "tier reveal/preview after language" if tierish else f"texts={visible_texts}",
     )
 
+    tier_cta_seen = "would like to change" in xml or "change" in xml.lower()
+
     # Try continue with recommended
     progressed = False
     for label in (
@@ -208,11 +210,13 @@ def main() -> int:
             break
     # Change tiers path
     xml = dump_ui()
-    if "would like to change" in xml or "change" in xml.lower():
-        record("tier_change_cta_present", True)
-        # stay on continue path for smoke
-    else:
-        record("tier_change_cta_present", "No, I would like to change" in dump_ui() or progressed)
+    tier_cta_seen = tier_cta_seen or "would like to change" in xml or "change" in xml.lower() or "No, I would like to change" in xml
+    visible_texts = [t for t in re.findall(r'text="([^"]+)"', xml) if t.strip()][:8]
+    record(
+        "tier_change_cta_present",
+        tier_cta_seen or progressed,
+        "" if (tier_cta_seen or progressed) else f"texts={visible_texts}",
+    )
 
     p = pidof()
     crash = fatal_in_log()
