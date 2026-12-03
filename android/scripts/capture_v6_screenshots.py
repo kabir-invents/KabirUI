@@ -111,6 +111,7 @@ def main() -> int:
                 xml = dump_ui()
         if tap_if_present(
             xml,
+            "Set wallpaper",
             "Use this home mode",
             "Start setup",
             "Continue with KabirUI",
