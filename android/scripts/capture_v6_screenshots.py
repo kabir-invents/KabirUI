@@ -126,7 +126,16 @@ def ensure_3_widgets_and_8_apps() -> None:
     new_items = [
         {"id": "clock", "kind": "clock", "page": 0, "x": 0, "y": 0, "w": 4, "h": 2},
         {"id": "battery", "kind": "battery", "page": 0, "x": 0, "y": 2, "w": 2, "h": 1},
-        {"id": "weather", "kind": "weather", "page": 0, "x": 2, "y": 2, "w": 2, "h": 1},
+        {
+            "id": "weather",
+            "kind": "weather",
+            "page": 0,
+            "x": 2,
+            "y": 2,
+            "w": 2,
+            "h": 1,
+            "settingsJson": json.dumps({"place": "Singapore", "source": "manual"}),
+        },
     ]
     for idx, app_key in enumerate(home_apps):
         new_items.append({
@@ -142,13 +151,25 @@ def ensure_3_widgets_and_8_apps() -> None:
 
     if items_el is not None:
         items_el.text = json.dumps(new_items)
+    else:
+        el = ET.SubElement(root, "string", {"name": "items"})
+        el.text = json.dumps(new_items)
+
+    # Set weather_place and dismiss What's new banner
+    for k, v in [("weather_place", "Singapore"), ("weather_source", "manual")]:
+        found = next((c for c in root if c.attrib.get("name") == k), None)
+        if found is None:
+            found = ET.SubElement(root, "string", {"name": k})
+        found.text = v
 
     updated = ET.tostring(root, encoding="unicode")
-    with tempfile.NamedTemporaryFile("w", suffix=".xml", delete=False) as tf:
-        tf.write(updated)
-        tf_path = tf.name
-    adb("push", tf_path, "/data/local/tmp/launcher_prefs.xml", check=False)
-    adb("shell", "run-as", PKG, "cp", "/data/local/tmp/launcher_prefs.xml", "shared_prefs/launcher.xml", check=False)
+    subprocess.run(
+        [ADB, "shell", "run-as", PKG, "sh", "-c", "cat > shared_prefs/launcher.xml"],
+        input=updated,
+        text=True,
+        check=False,
+        timeout=30,
+    )
 
 
 def capture(out_path: Path) -> None:
@@ -218,13 +239,16 @@ def main() -> int:
     ensure_3_widgets_and_8_apps()
     set_time_0606()
     adb("shell", "am", "start", "-n", ACTIVITY)
-    time.sleep(2.5)
+    time.sleep(3.5)
 
     # Dismiss any top banner (What's new / Ko-fi)
-    xml = dump_ui()
-    if "What’s new" in xml or "What's new" in xml or "Support KabirUI" in xml:
-        adb("shell", "input", "tap", "955", "195", check=False)
-        time.sleep(0.8)
+    for _ in range(2):
+        xml = dump_ui()
+        if "What’s new" in xml or "What's new" in xml or "Support KabirUI" in xml:
+            adb("shell", "input", "tap", "965", "285", check=False)
+            time.sleep(0.8)
+        else:
+            break
 
     capture(out_dir / "launcher_real_home.png")
 
