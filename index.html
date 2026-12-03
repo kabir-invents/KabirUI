@@ -107,16 +107,19 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
     }
     .hero-sub {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(12, 12, 16, 0.68) 45%, rgba(8, 8, 12, 0.78) 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.22) !important;
-      -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
-      backdrop-filter: blur(22px) saturate(160%) !important;
-      box-shadow:
-        0 16px 40px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        inset 0 -8px 18px rgba(0, 0, 0, 0.35) !important;
-      color: #f4f4f6 !important;
-      max-width: 500px !important;
+      background: none !important;
+      border: none !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 0 24px !important;
+      margin: 0 auto 32px !important;
+      max-width: 620px !important;
+      text-align: center !important;
+      color: var(--secondary) !important;
+      font-size: 18px !important;
+      line-height: 1.6 !important;
     }
     .hero-explore {
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(12, 12, 16, 0.72) 100%) !important;
@@ -170,7 +173,6 @@
             <span class="letter chrome-digit" style="--i:18" aria-hidden="true">6</span>
           </span>
         </h1>
-        <p class="hero-sub">KabirUI 6 is now open source. Set up your wallpapers, widgets and layout with no ads or trackers.</p>
         <div class="hero-actions">
           <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.kabirinvents.kabirlauncher" target="_blank" rel="noopener">
             Get it on Google Play
@@ -190,6 +192,7 @@
     </section>
 
     <section class="preview-section" aria-label="A closer look at KabirUI">
+      <p class="hero-sub">KabirUI 6 is now open source. Set up your wallpapers, widgets and layout with no ads or trackers.</p>
       <div class="hero-stage">
         <img class="preview-side preview-left" src="assets/launcher_live_drawer.png" alt="KabirUI app drawer" width="1080" height="2340">
         <img class="preview-side preview-right" src="assets/launcher_live_search.png" alt="KabirUI Quick Search" width="1080" height="2340">
