@@ -37,12 +37,25 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
     showChargingIndicator: Boolean = true
 ) {
     val st = WidgetStyleCatalog.normalize("battery", style)
+    val cs = MaterialTheme.colorScheme
+    val isPaper = st in listOf(20, 31, 33)
+    val isPrimaryTone = st in listOf(3, 11, 22, 34, 46)
+    val isSecondaryTone = st in listOf(13, 42, 52, 56)
+    val isTonal = st in listOf(1, 6, 10, 21, 30, 39, 44, 54)
+    val dynamicColor: Color = when {
+        charging -> if (isPaper) Color(0xFF059669) else lerp(Color(0xFF34D399), cs.primary, 0.22f)
+        battery in 0..19 -> if (isPaper) Color(0xFFDC2626) else Color(0xFFF87171)
+        battery >= 95 -> if (isPaper) Color(0xFF0D9488) else Color(0xFF2DD4BF)
+        else -> if (isPaper) cs.primary else lerp(fillColor(), cs.primary, 0.60f)
+    }
+    val activeFill: () -> Color = { dynamicColor }
+
     if (st == 0) {
         PineGlassBatteryFace(
             battery = battery,
             charging = charging,
             level = level,
-            fillColor = fillColor,
+            fillColor = activeFill,
             reducedMotion = reducedMotion,
             preview = true,
             showPercentage = showPercentage,
@@ -52,8 +65,13 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
         )
         return
     }
-    // Battery tracks use dark surfaces so even the white and pale-green level colors remain visible.
-    val ink = if(st in listOf(2, 5, 8)) Color.White else inks[st]
+    val ink = when {
+        isPaper -> Color(0xFF1A1C20)
+        isPrimaryTone -> cs.onPrimaryContainer
+        isSecondaryTone -> if (st % 2 == 0) cs.onSecondaryContainer else cs.onTertiaryContainer
+        isTonal -> cs.onSurface
+        else -> Color(0xFFF3F6FA)
+    }
     val label = if(!showPercentage) "" else if(battery < 0) uiString(R.string.battery_trio_unavailable) else "$battery%"
     val state = when {
         battery < 0 -> uiString(R.string.battery_status_unknown)
@@ -63,13 +81,19 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
         else -> uiString(R.string.battery_2)
     }
     val activity = androidx.activity.compose.LocalActivity.current as? MainActivity
-    val accent = MaterialTheme.colorScheme.primary
+    val accent = dynamicColor
     val edge = activity?.visualQuality?.glassEdgeFactor ?: 1f
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val bounds = if(constraints.hasBoundedHeight) Modifier.fillMaxSize() else Modifier.fillMaxWidth().height(110.dp)
         val contentPad = if (maxWidth < 120.dp) 6.dp else 12.dp
-        val raw = if(st in listOf(2, 5, 8)) Color(0xFF292E2B) else backgrounds[st]
-        val surface = raw.copy(alpha = surfaceAlpha.coerceIn(.35f, 1f)).compositeOver(KabirDesign.pine.copy(alpha = .88f))
+        val raw = when {
+            isPaper -> lerp(Color(0xFFF4F0E8), cs.primaryContainer, 0.16f)
+            isPrimaryTone -> cs.primaryContainer
+            isSecondaryTone -> if (st % 2 == 0) cs.secondaryContainer else cs.tertiaryContainer
+            isTonal -> lerp(cs.surfaceVariant, cs.primaryContainer, 0.22f)
+            else -> lerp(Color(0xFF0E1116), cs.primaryContainer, 0.14f)
+        }
+        val surface = raw.copy(alpha = surfaceAlpha.coerceIn(.35f, .96f))
         val frameShape = if (st == 3) RoundedCornerShape(50.dp) else KabirDesign.shape(KabirDesign.Radii.tile)
         Surface(
             bounds.padding(3.dp),
@@ -78,13 +102,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
             contentColor = ink,
             border = BorderStroke(
                 1.dp,
-                Brush.linearGradient(
-                    listOf(
-                        Color.White.copy(alpha = .24f * edge),
-                        accent.copy(alpha = .10f * edge),
-                        Color.White.copy(alpha = .12f * edge)
-                    )
-                )
+                if (isPaper) Color.Black.copy(alpha = 0.08f) else accent.copy(alpha = 0.24f * edge)
             )
         ) {
             Box(Modifier.fillMaxSize().clip(frameShape)) {
@@ -92,9 +110,9 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                     Modifier.matchParentSize().background(
                         Brush.verticalGradient(
                             listOf(
-                                Color.White.copy(alpha = .10f * edge),
+                                Color.White.copy(alpha = if (isPaper) 0.12f else 0.07f * edge),
                                 Color.Transparent,
-                                KabirDesign.mint.copy(alpha = .04f * edge)
+                                accent.copy(alpha = 0.06f * edge)
                             )
                         )
                     )
@@ -103,11 +121,12 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                 val width = maxWidth; val height = maxHeight
                 val fs = LocalDensity.current.fontScale
                 val font = LocalKabirFont.current
-                val track = Color.White.copy(alpha = .13f)
+                val track = ink.copy(alpha = if (isPaper) 0.14f else 0.13f)
                 val isRing = st == 1 || st == 4 || st == 10 || st == 25 || st == 28 || st == 30 || st == 32 || st == 36 || st in listOf(40, 44, 47, 48, 51, 53, 55)
                 val ringSide = minOf(width, height)
                 val textSizeVal = when {
-                    isRing -> minOf(ringSide.value * .25f, 26f) / fs
+                    isRing -> minOf(ringSide.value * .23f, 24f) / fs
+                    st in listOf(21, 39) -> minOf(width.value * .16f, height.value * .28f, 24f) / fs
                     st in listOf(2, 3, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 24, 27, 29, 31) -> minOf(width.value / 3.4f, height.value * .34f, 30f) / fs
                     else -> minOf(width.value / 3.2f, height.value * .40f, 34f) / fs
                 }.coerceAtLeast(8f)
@@ -120,7 +139,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                         if(showPercentage || (charging && showChargingIndicator)) Row(verticalAlignment = Alignment.CenterVertically) {
                             if(showPercentage) Text(label, fontSize = textSize, lineHeight = (textSizeVal * 1.05f).sp, style = tightStyle, fontFamily = font, fontWeight = if(st == 7 || st == 8) FontWeight.Bold else FontWeight.Medium, maxLines = 1, softWrap = false)
-                            if(charging && showChargingIndicator) ChargingBolt(Modifier.padding(start = if(showPercentage) 3.dp else 0.dp).size(minOf(16.dp, height * .18f, width * .14f)), reducedMotion, fillColor())
+                            if(charging && showChargingIndicator) ChargingBolt(Modifier.padding(start = if(showPercentage) 3.dp else 0.dp).size(minOf(16.dp, height * .18f, width * .14f)), reducedMotion, activeFill())
                         }
                         if(showSubLabel && showStatus && height > 96.dp && width > 110.dp && (!isRing || ringSide > 100.dp)) {
                             Text(state, fontFamily = font, fontSize = (10f / fs).sp, lineHeight = (12f / fs).sp, color = ink.copy(alpha = .7f), maxLines = 1)
@@ -136,7 +155,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val filled = level().coerceIn(0f, 1f) * 12f - dot
                                 Canvas(Modifier.weight(1f).height(8.dp)) {
                                     drawCircle(track, size.minDimension / 2)
-                                    if(filled > 0f) drawCircle(fillColor(), size.minDimension / 2 * filled.coerceIn(0f, 1f))
+                                    if(filled > 0f) drawCircle(activeFill(), size.minDimension / 2 * filled.coerceIn(0f, 1f))
                                 }
                             }
                         }
@@ -149,7 +168,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val left = (size.width - w) / 2
                                 val top = (size.height - h) / 2
                                 drawRoundRect(track, Offset(left, top), Size(w, h), CornerRadius(8.dp.toPx()))
-                                drawRoundRect(fillColor(), Offset(left, top + h * (1 - level().coerceIn(0f, 1f))), Size(w, h * level().coerceIn(0f, 1f)), CornerRadius(8.dp.toPx()))
+                                drawRoundRect(activeFill(), Offset(left, top + h * (1 - level().coerceIn(0f, 1f))), Size(w, h * level().coerceIn(0f, 1f)), CornerRadius(8.dp.toPx()))
                                 drawRoundRect(ink.copy(alpha = .65f), Offset(size.width * .40f, top - 4.dp.toPx()), Size(size.width * .20f, 4.dp.toPx()), CornerRadius(3.dp.toPx()))
                             }
                         }
@@ -167,7 +186,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val start = 135f + segment * 270f / count
                                 drawArc(track, start, sweep, false, Offset(inset, inset), bounds, style = Stroke(strokePx, cap = StrokeCap.Round))
                                 val filled = (progress - segment).coerceIn(0f, 1f)
-                                if(filled > 0f) drawArc(fillColor(), start, sweep * filled, false, Offset(inset, inset), bounds,
+                                if(filled > 0f) drawArc(activeFill(), start, sweep * filled, false, Offset(inset, inset), bounds,
                                     style = Stroke(strokePx, cap = StrokeCap.Round))
                             }
                         }
@@ -182,7 +201,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                     val cell = row * 6 + column
                                     val filled = level().coerceIn(0f, 1f) * 12f - cell
                                     Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(2.dp)).background(track)) {
-                                        if(filled > 0f) Box(Modifier.fillMaxWidth(filled.coerceIn(0f, 1f)).fillMaxHeight().background(fillColor(), RoundedCornerShape(2.dp)))
+                                        if(filled > 0f) Box(Modifier.fillMaxWidth(filled.coerceIn(0f, 1f)).fillMaxHeight().background(activeFill(), RoundedCornerShape(2.dp)))
                                     }
                                 }
                             }
@@ -191,14 +210,14 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                     17 -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Canvas(Modifier.fillMaxSize()) {
                             val glowRadius = minOf(size.width, size.height) * .52f
-                            drawCircle(Brush.radialGradient(listOf(fillColor().copy(alpha = .10f), Color.Transparent), center, glowRadius), glowRadius, center)
+                            drawCircle(Brush.radialGradient(listOf(activeFill().copy(alpha = .10f), Color.Transparent), center, glowRadius), glowRadius, center)
                             val barHeight = 5.dp.toPx()
                             val left = size.width * .16f
                             val barWidth = size.width * .68f
                             val top = size.height * .79f
                             drawRoundRect(track, Offset(left, top), Size(barWidth, barHeight), CornerRadius(barHeight / 2))
                             val filledWidth = barWidth * level().coerceIn(0f, 1f)
-                            if(filledWidth > 0f) drawRoundRect(fillColor(), Offset(left, top), Size(filledWidth, barHeight), CornerRadius(barHeight / 2))
+                            if(filledWidth > 0f) drawRoundRect(activeFill(), Offset(left, top), Size(filledWidth, barHeight), CornerRadius(barHeight / 2))
                         }
                         Reading(Modifier.fillMaxSize().padding(bottom = 6.dp), showSubLabel = false)
                     }
@@ -209,7 +228,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                             val arcBounds = Size((size.width - 2 * inset).coerceAtLeast(4f), (size.height - 2 * inset).coerceAtLeast(4f))
                             val start = if(st == 4) 140f else -90f; val sweep = if(st == 4) 260f else 360f
                             drawArc(track, start, sweep, false, Offset(inset, inset), arcBounds, style = Stroke(strokePx, cap = StrokeCap.Round))
-                            drawArc(fillColor(), start, sweep * level(), false, Offset(inset, inset), arcBounds, style = Stroke(strokePx, cap = StrokeCap.Round))
+                            drawArc(activeFill(), start, sweep * level(), false, Offset(inset, inset), arcBounds, style = Stroke(strokePx, cap = StrokeCap.Round))
                         }
                         Reading(showSubLabel = ringSide > 108.dp)
                     }
@@ -225,7 +244,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val start = -90f + segment * 360f / count
                                 drawArc(track, start, sweep, false, Offset(inset, inset), arcBounds, style = Stroke(strokePx, cap = StrokeCap.Round))
                                 val filled = (progress - segment).coerceIn(0f, 1f)
-                                if (filled > 0f) drawArc(fillColor(), start, sweep * filled, false, Offset(inset, inset), arcBounds,
+                                if (filled > 0f) drawArc(activeFill(), start, sweep * filled, false, Offset(inset, inset), arcBounds,
                                     style = Stroke(strokePx, cap = StrokeCap.Round))
                             }
                         }
@@ -235,7 +254,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                         Canvas(Modifier.width(minOf(26.dp, width * .25f)).fillMaxHeight()) {
                             drawRoundRect(track, cornerRadius = CornerRadius(6.dp.toPx()))
                             val h = size.height * level()
-                            drawRoundRect(fillColor(), topLeft = Offset(0f, size.height - h), size = Size(size.width, h), cornerRadius = CornerRadius(6.dp.toPx()))
+                            drawRoundRect(activeFill(), topLeft = Offset(0f, size.height - h), size = Size(size.width, h), cornerRadius = CornerRadius(6.dp.toPx()))
                         }
                         Reading(Modifier.weight(1f))
                     }
@@ -247,13 +266,13 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 cubicTo(size.width * .3f, y - 9.dp.toPx(), size.width * .7f, y + 9.dp.toPx(), size.width, y)
                                 lineTo(size.width, size.height); lineTo(0f, size.height); close()
                             }
-                            drawPath(wave, fillColor().copy(alpha = .3f))
+                            drawPath(wave, activeFill().copy(alpha = .3f))
                         }
                         Reading()
                     }
                     8 -> Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                         Reading(showSubLabel = false)
-                        Canvas(Modifier.padding(top = 4.dp).size(7.dp)) { drawCircle(fillColor()) }
+                        Canvas(Modifier.padding(top = 4.dp).size(7.dp)) { drawCircle(activeFill()) }
                         if(showStatus && height > 56.dp) Text(when { battery == 100 && charging -> uiString(R.string.battery_status_full); battery < 15 -> uiString(R.string.battery_status_low); charging -> uiString(R.string.charging); else -> uiString(R.string.battery_status_ready) }, fontSize = (9f / fs).sp, lineHeight = (11f / fs).sp, letterSpacing = 0.sp, maxLines = 1)
                     }
                     11 -> Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
@@ -263,7 +282,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                             repeat(5) { segment ->
                                 val filled = (level().coerceIn(0f, 1f) * 5f - segment).coerceIn(0f, 1f)
                                 Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(5.dp)).background(track)) {
-                                    if (filled > 0f) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().fillMaxHeight(filled).background(fillColor(), RoundedCornerShape(5.dp)))
+                                    if (filled > 0f) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().fillMaxHeight(filled).background(activeFill(), RoundedCornerShape(5.dp)))
                                 }
                             }
                         }
@@ -275,7 +294,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                             drawRoundRect(track, cornerRadius = CornerRadius(size.height / 2))
                             val progressWidth = size.width * level().coerceIn(0f, 1f)
                             if (progressWidth > 0f) drawRoundRect(
-                                brush = Brush.horizontalGradient(listOf(fillColor().copy(alpha = .55f), fillColor())),
+                                brush = Brush.horizontalGradient(listOf(activeFill().copy(alpha = .55f), activeFill())),
                                 size = Size(progressWidth, size.height), cornerRadius = CornerRadius(size.height / 2)
                             )
                         }
@@ -290,8 +309,8 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val x = size.width * mark / 8f
                                 drawLine(ink.copy(alpha = .35f), Offset(x, y - 3.dp.toPx()), Offset(x, y + 3.dp.toPx()), 1.dp.toPx(), StrokeCap.Round)
                             }
-                            if(end > 0f) drawLine(fillColor(), Offset(0f, y), Offset(end, y), 3.dp.toPx(), StrokeCap.Round)
-                            drawCircle(fillColor(), 4.dp.toPx(), Offset(end.coerceInOrCenter(4.dp.toPx(), size.width - 4.dp.toPx()), y))
+                            if(end > 0f) drawLine(activeFill(), Offset(0f, y), Offset(end, y), 3.dp.toPx(), StrokeCap.Round)
+                            drawCircle(activeFill(), 4.dp.toPx(), Offset(end.coerceInOrCenter(4.dp.toPx(), size.width - 4.dp.toPx()), y))
                         }
                         if(showStatus && height > 58.dp) Text(state.lowercase(Locale.getDefault()).replaceFirstChar { it.titlecase(Locale.getDefault()) }, fontSize = (8f / fs).sp, letterSpacing = 0.sp,
                             color = ink.copy(alpha = .72f), maxLines = 1)
@@ -309,7 +328,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val start = -90f + segment * (sweep + gap)
                                 drawArc(track, start, sweep, false, Offset(inset, inset), arcBounds, style = Stroke(stroke, cap = StrokeCap.Round))
                                 val amount = (progress - segment).coerceIn(0f, 1f)
-                                if(amount > 0f) drawArc(fillColor(), start, sweep * amount, false, Offset(inset, inset), arcBounds,
+                                if(amount > 0f) drawArc(activeFill(), start, sweep * amount, false, Offset(inset, inset), arcBounds,
                                     style = Stroke(stroke, cap = StrokeCap.Round))
                             }
                         }
@@ -326,13 +345,13 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                             drawRoundRect(Color.White.copy(alpha = .22f), Offset(left, top), Size(shellWidth, shellHeight), radius,
                                 style = Stroke(2.dp.toPx()))
                             val fill = (shellWidth - 5.dp.toPx()) * level().coerceIn(0f, 1f)
-                            if(fill > 0f) drawRoundRect(fillColor(), Offset(left + 2.5.dp.toPx(), top + 2.5.dp.toPx()),
+                            if(fill > 0f) drawRoundRect(activeFill(), Offset(left + 2.5.dp.toPx(), top + 2.5.dp.toPx()),
                                 Size(fill, shellHeight - 5.dp.toPx()), CornerRadius((shellHeight - 5.dp.toPx()) * .25f))
                             drawRoundRect(ink.copy(alpha = .42f), Offset(left + shellWidth, top + shellHeight * .32f),
                                 Size(size.width * .07f, shellHeight * .36f), CornerRadius(shellHeight * .12f))
                         }
                         Reading(Modifier.align(Alignment.Center).padding(top = 5.dp), showSubLabel = false)
-                        if(showChargingIndicator && charging) ChargingBolt(Modifier.align(Alignment.TopEnd).padding(top = 7.dp, end = 7.dp).size(16.dp), reducedMotion, fillColor())
+                        if(showChargingIndicator && charging) ChargingBolt(Modifier.align(Alignment.TopEnd).padding(top = 7.dp, end = 7.dp).size(16.dp), reducedMotion, activeFill())
                     }
                     21 -> Row(Modifier.fillMaxSize().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -343,7 +362,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val barFraction = .34f + index * .12f
                                 val filled = (level().coerceIn(0f, 1f) * 6f - index).coerceIn(0f, 1f)
                                 Box(Modifier.weight(1f).fillMaxHeight(barFraction).clip(RoundedCornerShape(4.dp)).background(track)) {
-                                    if(filled > 0f) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().fillMaxHeight(filled).background(fillColor(), RoundedCornerShape(4.dp)))
+                                    if(filled > 0f) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().fillMaxHeight(filled).background(activeFill(), RoundedCornerShape(4.dp)))
                                 }
                             }
                         }
@@ -359,7 +378,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val amount = (progress - bead).coerceIn(0f, 1f)
                                 val center = Offset(bead * (diameter + gap) + diameter / 2, size.height / 2)
                                 drawCircle(track, diameter / 2, center)
-                                if(amount > 0f) drawCircle(fillColor(), diameter / 2 * amount, center)
+                                if(amount > 0f) drawCircle(activeFill(), diameter / 2 * amount, center)
                             }
                         }
                         if(showStatus && height > 60.dp) Text(if(charging) uiString(R.string.charging).uppercase(Locale.getDefault()) else uiFormat(R.string.battery_style_level_of_eight,"level" to (level().coerceIn(0f, 1f) * 8).toInt()), fontSize = (8f / fs).sp,
@@ -374,7 +393,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                             val origin = Offset(center.x - radius, centerY - radius)
                             drawArc(track, 200f, 140f, false, origin, bounds, style = Stroke(stroke, cap = StrokeCap.Round))
                             val sweep = level().coerceIn(0f, 1f) * 140f
-                            drawArc(fillColor(), 200f, sweep, false, origin, bounds, style = Stroke(stroke, cap = StrokeCap.Round))
+                            drawArc(activeFill(), 200f, sweep, false, origin, bounds, style = Stroke(stroke, cap = StrokeCap.Round))
                             repeat(7) { tick ->
                                 val angle = (200 + tick * 140.0 / 6) * PI / 180
                                 val inner = Offset(center.x + cos(angle).toFloat() * (radius - 3.dp.toPx()), centerY + sin(angle).toFloat() * (radius - 3.dp.toPx()))
@@ -394,7 +413,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val left = index * (cell + gap)
                                 drawRoundRect(track, Offset(left, 0f), Size(cell, size.height), CornerRadius(size.height / 2))
                                 val fraction = (level().coerceIn(0f, 1f) * count - index).coerceIn(0f, 1f)
-                                if (fraction > 0f) drawRoundRect(fillColor(), Offset(left, 0f), Size(cell * fraction, size.height), CornerRadius(size.height / 2))
+                                if (fraction > 0f) drawRoundRect(activeFill(), Offset(left, 0f), Size(cell * fraction, size.height), CornerRadius(size.height / 2))
                             }
                             val markerX = size.width * level().coerceIn(0f, 1f)
                             drawLine(ink.copy(alpha = .72f), Offset(markerX, -2.dp.toPx()), Offset(markerX, size.height + 2.dp.toPx()), 1.dp.toPx())
@@ -405,11 +424,11 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                             val outer = size.minDimension * .43f
                             val inner = size.minDimension * .31f
                             drawCircle(track, outer, style = Stroke(2.dp.toPx()))
-                            drawArc(fillColor(), -90f, 360f * level().coerceIn(0f, 1f), false,
+                            drawArc(activeFill(), -90f, 360f * level().coerceIn(0f, 1f), false,
                                 Offset(center.x - outer, center.y - outer), Size(outer * 2, outer * 2), style = Stroke(4.dp.toPx(), cap = StrokeCap.Round))
                             drawArc(ink.copy(alpha = .18f), 135f, 270f, false,
                                 Offset(center.x - inner, center.y - inner), Size(inner * 2, inner * 2), style = Stroke(2.dp.toPx(), cap = StrokeCap.Round))
-                            drawArc(fillColor().copy(alpha = .76f), 135f, 270f * level().coerceIn(0f, 1f), false,
+                            drawArc(activeFill().copy(alpha = .76f), 135f, 270f * level().coerceIn(0f, 1f), false,
                                 Offset(center.x - inner, center.y - inner), Size(inner * 2, inner * 2), style = Stroke(2.dp.toPx(), cap = StrokeCap.Round))
                         }
                         Reading(showSubLabel = ringSide > 110.dp)
@@ -423,7 +442,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val fraction = (level().coerceIn(0f, 1f) * 6f - cell).coerceIn(0f, 1f)
                                 Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(5.dp)).background(track)) {
                                     if (fraction > 0f) Box(Modifier.align(Alignment.CenterStart).fillMaxWidth(fraction).fillMaxHeight(.68f)
-                                        .clip(RoundedCornerShape(4.dp)).background(fillColor()))
+                                        .clip(RoundedCornerShape(4.dp)).background(activeFill()))
                                 }
                             }
                             Canvas(Modifier.width(5.dp).height(10.dp)) { drawRoundRect(ink.copy(alpha = .55f), cornerRadius = CornerRadius(2.dp.toPx())) }
@@ -442,27 +461,31 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val stepHeight = 9.dp + (step % 4) * 5.dp
                                 Box(Modifier.weight(1f).height(stepHeight).clip(RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp)).background(track)) {
                                     if (fraction > 0f) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().fillMaxHeight(fraction)
-                                        .background(fillColor(), RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp)))
+                                        .background(activeFill(), RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp)))
                                 }
                             }
                         }
                     }
                     28 -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Canvas(Modifier.size(ringSide)) {
-                            val radius = size.minDimension * .42f
-                            drawCircle(Brush.radialGradient(listOf(fillColor().copy(alpha = .09f), Color.Transparent), center, radius * 1.15f), radius * 1.15f)
+                            val radius = size.minDimension * .43f
+                            drawCircle(Brush.radialGradient(listOf(activeFill().copy(alpha = .09f), Color.Transparent), center, radius * 1.15f), radius * 1.15f)
                             drawCircle(track, radius, style = Stroke(2.dp.toPx()))
-                            drawArc(fillColor(), -90f, 360f * level().coerceIn(0f, 1f), false,
+                            drawArc(activeFill(), -90f, 360f * level().coerceIn(0f, 1f), false,
                                 Offset(center.x - radius, center.y - radius), Size(radius * 2, radius * 2), style = Stroke(4.dp.toPx(), cap = StrokeCap.Round))
-                            val y = center.y + radius * .34f
-                            val waveHeight = radius * .14f
-                            val wave = Path().apply {
-                                moveTo(center.x - radius * .55f, y)
-                                cubicTo(center.x - radius * .2f, y - waveHeight, center.x + radius * .2f, y + waveHeight, center.x + radius * .55f, y)
-                            }
-                            drawPath(wave, fillColor().copy(alpha = .56f), style = Stroke(1.5.dp.toPx(), cap = StrokeCap.Round))
                         }
-                        Reading(showSubLabel = false)
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                            Reading(showSubLabel = false)
+                            Canvas(Modifier.width(ringSide * .42f).height(10.dp).padding(top = 3.dp)) {
+                                val y = size.height / 2f
+                                val wh = size.height * .36f
+                                val wave = Path().apply {
+                                    moveTo(0f, y)
+                                    cubicTo(size.width * .3f, y - wh, size.width * .7f, y + wh, size.width, y)
+                                }
+                                drawPath(wave, activeFill().copy(alpha = .72f), style = Stroke(1.6.dp.toPx(), cap = StrokeCap.Round))
+                            }
+                        }
                     }
                     29 -> Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                         Reading(showSubLabel = false)
@@ -475,7 +498,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val barHeight = size.height * (.34f + .66f * index / (count - 1f))
                                 val top = size.height - barHeight
                                 drawRoundRect(track, Offset(index * (barWidth + gap), top), Size(barWidth, barHeight), CornerRadius(barWidth / 2))
-                                if (fraction > 0f) drawRoundRect(fillColor(), Offset(index * (barWidth + gap), top + barHeight * (1f - fraction)),
+                                if (fraction > 0f) drawRoundRect(activeFill(), Offset(index * (barWidth + gap), top + barHeight * (1f - fraction)),
                                     Size(barWidth, barHeight * fraction), CornerRadius(barWidth / 2))
                             }
                         }
@@ -489,14 +512,14 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                     Offset(center.x - ring, center.y - ring), Size(ring * 2, ring * 2), style = Stroke(1.5.dp.toPx(), cap = StrokeCap.Round))
                             }
                             val sweep = 130f * level().coerceIn(0f, 1f)
-                            drawArc(fillColor(), 205f, sweep, false, Offset(center.x - radius, center.y - radius), Size(radius * 2, radius * 2),
+                            drawArc(activeFill(), 205f, sweep, false, Offset(center.x - radius, center.y - radius), Size(radius * 2, radius * 2),
                                 style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
                             val angle = (205 + sweep) * PI / 180
                             val endpoint = Offset(center.x + cos(angle).toFloat() * radius, center.y + sin(angle).toFloat() * radius)
-                            drawCircle(fillColor(), 3.dp.toPx(), endpoint)
+                            drawCircle(activeFill(), 3.dp.toPx(), endpoint)
                         }
                         Reading(showSubLabel = ringSide > 110.dp)
-                        if (charging && showChargingIndicator) ChargingBolt(Modifier.align(Alignment.TopEnd).padding(8.dp).size(16.dp), reducedMotion, fillColor())
+                        if (charging && showChargingIndicator) ChargingBolt(Modifier.align(Alignment.TopEnd).padding(8.dp).size(16.dp), reducedMotion, activeFill())
                     }
                     31 -> Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                         if (showStatus && height > 60.dp) Text(uiString(R.string.battery_2).uppercase(Locale.getDefault()), fontSize = (8f / fs).sp,
@@ -506,8 +529,8 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                             val centerY = size.height / 2
                             drawLine(track, Offset(0f, centerY), Offset(size.width, centerY), 2.dp.toPx(), StrokeCap.Round)
                             val end = size.width * level().coerceIn(0f, 1f)
-                            drawLine(fillColor(), Offset(0f, centerY), Offset(end, centerY), 2.dp.toPx(), StrokeCap.Round)
-                            drawCircle(fillColor(), 3.dp.toPx(), Offset(end.coerceInOrCenter(3.dp.toPx(), size.width - 3.dp.toPx()), centerY))
+                            drawLine(activeFill(), Offset(0f, centerY), Offset(end, centerY), 2.dp.toPx(), StrokeCap.Round)
+                            drawCircle(activeFill(), 3.dp.toPx(), Offset(end.coerceInOrCenter(3.dp.toPx(), size.width - 3.dp.toPx()), centerY))
                         }
                         if (showStatus && height > 85.dp) Text(state.lowercase(Locale.getDefault()).replaceFirstChar { it.titlecase(Locale.getDefault()) }, fontSize = (8f / fs).sp,
                             letterSpacing = .7.sp, color = ink.copy(alpha = .65f), maxLines = 1, modifier = Modifier.padding(top = 5.dp))
@@ -523,7 +546,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val start = -90f + mark * 360f / count
                                 drawArc(track, start, 9f, false, Offset(inset, inset), bounds, style = Stroke(stroke, cap = StrokeCap.Round))
                                 val amount = (progress - mark).coerceIn(0f, 1f)
-                                if(amount > 0f) drawArc(fillColor(), start, 9f * amount, false, Offset(inset, inset), bounds,
+                                if(amount > 0f) drawArc(activeFill(), start, 9f * amount, false, Offset(inset, inset), bounds,
                                     style = Stroke(stroke, cap = StrokeCap.Round))
                             }
                         }
@@ -544,7 +567,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                             repeat(count) { segment ->
                                 val fromBottom = count - 1 - segment
                                 val amount = (level().coerceIn(0f, 1f) * count - fromBottom).coerceIn(0f, 1f)
-                                if(amount > 0f) drawRoundRect(fillColor(), Offset(left + 2.dp.toPx(), top + segment * (cellHeightEach + gap)),
+                                if(amount > 0f) drawRoundRect(activeFill(), Offset(left + 2.dp.toPx(), top + segment * (cellHeightEach + gap)),
                                     Size((cellWidth - 4.dp.toPx()) * amount, cellHeightEach), CornerRadius(2.dp.toPx()))
                             }
                         }
@@ -570,8 +593,8 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val y = baseline + sin(point * PI / 4).toFloat() * amplitude
                                 if(point == 0) active.moveTo(x, y) else active.lineTo(x, y)
                             }
-                            drawPath(active, fillColor(), style = Stroke(2.4.dp.toPx(), cap = StrokeCap.Round))
-                            drawCircle(fillColor(), 3.dp.toPx(), Offset((size.width * progress).coerceInOrCenter(3.dp.toPx(), size.width - 3.dp.toPx()), baseline))
+                            drawPath(active, activeFill(), style = Stroke(2.4.dp.toPx(), cap = StrokeCap.Round))
+                            drawCircle(activeFill(), 3.dp.toPx(), Offset((size.width * progress).coerceInOrCenter(3.dp.toPx(), size.width - 3.dp.toPx()), baseline))
                         }
                     }
                     35 -> Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
@@ -585,7 +608,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val center = Offset(bead * (diameter + gap) + diameter / 2, size.height / 2)
                                 val amount = (progress - bead).coerceIn(0f, 1f)
                                 drawCircle(track, diameter / 2, center)
-                                if(amount > 0f) drawCircle(fillColor(), diameter / 2 * amount, center)
+                                if(amount > 0f) drawCircle(activeFill(), diameter / 2 * amount, center)
                             }
                         }
                         if(showStatus && height > 62.dp) Text(state.lowercase(Locale.getDefault()).replaceFirstChar { it.titlecase(Locale.getDefault()) }, fontSize = (8f / fs).sp,
@@ -600,7 +623,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                             val inner = Size(innerRadius * 2, innerRadius * 2)
                             val innerInset = Offset(center.x - innerRadius, center.y - innerRadius)
                             drawArc(track, 135f, 270f, false, inset, outer, style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
-                            drawArc(fillColor(), 135f, 270f * level().coerceIn(0f, 1f), false, inset, outer,
+                            drawArc(activeFill(), 135f, 270f * level().coerceIn(0f, 1f), false, inset, outer,
                                 style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
                             drawArc(ink.copy(alpha = .13f), -90f, 360f, false, innerInset, inner, style = Stroke(1.2.dp.toPx()))
                         }
@@ -616,7 +639,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val amount = (level().coerceIn(0f, 1f) * 8f - fromBottom).coerceIn(0f, 1f)
                                 Box(Modifier.fillMaxWidth(if(segment % 2 == 0) .9f else .64f).weight(1f)
                                     .clip(RoundedCornerShape(3.dp)).background(track)) {
-                                    if(amount > 0f) Box(Modifier.fillMaxWidth().fillMaxHeight(amount).background(fillColor(), RoundedCornerShape(3.dp)))
+                                    if(amount > 0f) Box(Modifier.fillMaxWidth().fillMaxHeight(amount).background(activeFill(), RoundedCornerShape(3.dp)))
                                 }
                             }
                         }
@@ -630,7 +653,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                             drawRoundRect(track, Offset(0f, inset), Size(bodyWidth, shellHeight), CornerRadius(shellHeight / 2))
                             drawRoundRect(ink.copy(alpha = .34f), Offset(bodyWidth, size.height * .34f), Size(size.width - bodyWidth, size.height * .32f), CornerRadius(2.dp.toPx()))
                             val fillWidth = (bodyWidth - 2 * inset) * level().coerceIn(0f, 1f)
-                            if(fillWidth > 0f) drawRoundRect(Brush.horizontalGradient(listOf(fillColor().copy(alpha = .65f), fillColor())),
+                            if(fillWidth > 0f) drawRoundRect(Brush.horizontalGradient(listOf(activeFill().copy(alpha = .65f), activeFill())),
                                 Offset(inset, inset * 2), Size(fillWidth, shellHeight - inset * 2), CornerRadius(shellHeight / 2))
                         }
                         if(showStatus && height > 62.dp) Text(state, fontSize = (8f / fs).sp, color = ink.copy(alpha = .68f), maxLines = 1)
@@ -646,10 +669,10 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val centerY = size.height / 2
                                 drawLine(track, Offset(0f, centerY), Offset(size.width, centerY), 2.dp.toPx(), StrokeCap.Round)
                                 val end = size.width * level().coerceIn(0f, 1f)
-                                drawLine(fillColor(), Offset(0f, centerY), Offset(end, centerY), 2.5.dp.toPx(), StrokeCap.Round)
-                                drawCircle(fillColor(), 2.8.dp.toPx(), Offset(end.coerceInOrCenter(2.8.dp.toPx(), size.width - 2.8.dp.toPx()), centerY))
+                                drawLine(activeFill(), Offset(0f, centerY), Offset(end, centerY), 2.5.dp.toPx(), StrokeCap.Round)
+                                drawCircle(activeFill(), 2.8.dp.toPx(), Offset(end.coerceInOrCenter(2.8.dp.toPx(), size.width - 2.8.dp.toPx()), centerY))
                             }
-                            if(charging && showChargingIndicator) ChargingBolt(Modifier.size(12.dp).padding(top = 1.dp), reducedMotion, fillColor())
+                            if(charging && showChargingIndicator) ChargingBolt(Modifier.size(12.dp).padding(top = 1.dp), reducedMotion, activeFill())
                         }
                     }
                     40 -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -659,12 +682,12 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                             val topLeft = Offset(center.x - radius, center.y - radius)
                             drawArc(track, 135f, 270f, false, topLeft, bounds, style = Stroke(5.dp.toPx(), cap = StrokeCap.Round))
                             val sweep = 270f * level().coerceIn(0f, 1f)
-                            drawArc(Brush.sweepGradient(listOf(fillColor().copy(alpha = .2f), fillColor(), fillColor().copy(alpha = .8f))),
+                            drawArc(Brush.sweepGradient(listOf(activeFill().copy(alpha = .2f), activeFill(), activeFill().copy(alpha = .8f))),
                                 135f, sweep, false, topLeft, bounds, style = Stroke(5.dp.toPx(), cap = StrokeCap.Round))
                             val angle = (135 + sweep) * PI / 180
                             val end = Offset(center.x + cos(angle).toFloat() * radius, center.y + sin(angle).toFloat() * radius)
-                            drawCircle(fillColor().copy(alpha = .25f), 7.dp.toPx(), end)
-                            drawCircle(fillColor(), 3.5.dp.toPx(), end)
+                            drawCircle(activeFill().copy(alpha = .25f), 7.dp.toPx(), end)
+                            drawCircle(activeFill(), 3.5.dp.toPx(), end)
                         }
                         Reading(showSubLabel = ringSide > 104.dp)
                     }
@@ -679,7 +702,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val top = size.height - segmentHeight - segment * (segmentHeight + gap)
                                 drawRoundRect(track, Offset(size.width * .1f, top), Size(size.width * .8f, segmentHeight), CornerRadius(segmentHeight * .42f))
                                 val amount = (progress - segment).coerceIn(0f, 1f)
-                                if(amount > 0f) drawRoundRect(fillColor(), Offset(size.width * .1f, top + segmentHeight * (1f - amount)),
+                                if(amount > 0f) drawRoundRect(activeFill(), Offset(size.width * .1f, top + segmentHeight * (1f - amount)),
                                     Size(size.width * .8f, segmentHeight * amount), CornerRadius(segmentHeight * .42f))
                             }
                         }
@@ -693,8 +716,8 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 cubicTo(size.width * .28f, surfaceY - 10.dp.toPx(), size.width * .7f, surfaceY + 10.dp.toPx(), size.width, surfaceY)
                                 lineTo(size.width, size.height); lineTo(0f, size.height); close()
                             }
-                            drawPath(wave, fillColor().copy(alpha = .38f))
-                            drawLine(fillColor().copy(alpha = .76f), Offset(0f, surfaceY), Offset(size.width, surfaceY), 1.5.dp.toPx())
+                            drawPath(wave, activeFill().copy(alpha = .38f))
+                            drawLine(activeFill().copy(alpha = .76f), Offset(0f, surfaceY), Offset(size.width, surfaceY), 1.5.dp.toPx())
                         }
                         Reading()
                     }
@@ -712,7 +735,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val x = segment * (cell + gap)
                                 drawRoundRect(track, Offset(x, top), Size(cell, height), CornerRadius(1.dp.toPx()))
                                 val amount = (progress - segment).coerceIn(0f, 1f)
-                                if(amount > 0f) drawRoundRect(fillColor(), Offset(x, top + height * (1f - amount)), Size(cell, height * amount), CornerRadius(1.dp.toPx()))
+                                if(amount > 0f) drawRoundRect(activeFill(), Offset(x, top + height * (1f - amount)), Size(cell, height * amount), CornerRadius(1.dp.toPx()))
                             }
                         }
                     }
@@ -726,7 +749,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val point = Offset(center.x + cos(angle).toFloat() * radius, center.y + sin(angle).toFloat() * radius)
                                 val amount = (progress - dot).coerceIn(0f, 1f)
                                 drawCircle(track, 2.4.dp.toPx(), point)
-                                if(amount > 0f) drawCircle(fillColor(), (1.2f + 1.2f * amount) * 2.dp.toPx(), point)
+                                if(amount > 0f) drawCircle(activeFill(), (1.2f + 1.2f * amount) * 2.dp.toPx(), point)
                             }
                         }
                         Reading(showSubLabel = ringSide > 105.dp)
@@ -742,7 +765,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val top = size.height - cellHeight - segment * (cellHeight + gap)
                                 val amount = (progress - segment).coerceIn(0f, 1f)
                                 drawRoundRect(track, Offset(size.width * .12f, top), Size(size.width * .76f, cellHeight), CornerRadius(cellHeight / 2))
-                                if(amount > 0f) drawRoundRect(fillColor(), Offset(size.width * .12f, top), Size(size.width * .76f * amount, cellHeight), CornerRadius(cellHeight / 2))
+                                if(amount > 0f) drawRoundRect(activeFill(), Offset(size.width * .12f, top), Size(size.width * .76f * amount, cellHeight), CornerRadius(cellHeight / 2))
                             }
                         }
                         if(showStatus && height > 65.dp) Text(state, fontSize = (8f / fs).sp, color = ink.copy(alpha = .68f), maxLines = 1)
@@ -760,26 +783,26 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val x = if(rung % 2 == 0) 0f else size.width * .22f
                                 val width = size.width - x
                                 drawRoundRect(track, Offset(x, y), Size(width, cellHeight), CornerRadius(cellHeight / 2))
-                                if(amount > 0f) drawRoundRect(fillColor(), Offset(x, y), Size(width * amount, cellHeight), CornerRadius(cellHeight / 2))
+                                if(amount > 0f) drawRoundRect(activeFill(), Offset(x, y), Size(width * amount, cellHeight), CornerRadius(cellHeight / 2))
                             }
                         }
                         Reading(Modifier.weight(1f))
                     }
                     47 -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Canvas(Modifier.size(ringSide * .88f)) {
+                        Canvas(Modifier.size(ringSide * .94f)) {
                             repeat(3) { layer ->
-                                val radius = size.minDimension * (.42f - layer * .14f)
-                                val stroke = (3.5f - layer * .8f).dp.toPx()
+                                val radius = size.minDimension * (.45f - layer * .065f)
+                                val stroke = (3.dp - layer * .6.dp).toPx()
                                 val topLeft = Offset(center.x - radius, center.y - radius)
                                 val bounds = Size(radius * 2, radius * 2)
                                 drawArc(ink.copy(alpha = .1f), -90f, 300f, false, topLeft, bounds, style = Stroke(stroke, cap = StrokeCap.Round))
                                 val sweep = 300f * level().coerceIn(0f, 1f)
-                                drawArc(fillColor().copy(alpha = .68f - layer * .08f), -90f, sweep, false, topLeft, bounds,
+                                drawArc(activeFill().copy(alpha = .85f - layer * .15f), -90f, sweep, false, topLeft, bounds,
                                     style = Stroke(stroke, cap = StrokeCap.Round))
                             }
                         }
-                        Reading(showSubLabel = ringSide > 108.dp)
-                        if(charging && showChargingIndicator) ChargingBolt(Modifier.align(Alignment.TopEnd).padding(7.dp).size(14.dp), reducedMotion, fillColor())
+                        Reading(showSubLabel = ringSide > 120.dp)
+                        if(charging && showChargingIndicator) ChargingBolt(Modifier.align(Alignment.TopEnd).padding(7.dp).size(14.dp), reducedMotion, activeFill())
                     }
                     48 -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Canvas(Modifier.size(ringSide * .9f)) {
@@ -787,17 +810,17 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                             val stroke = (size.minDimension * .07f).coerceIn(3.dp.toPx(), 6.dp.toPx())
                             val bounds = Size(radius * 2, radius * 2)
                             val topLeft = Offset(center.x - radius, center.y - radius)
-                            drawArc(fillColor().copy(alpha = .1f), 135f, 270f, false, topLeft, bounds, style = Stroke(stroke, cap = StrokeCap.Round))
+                            drawArc(activeFill().copy(alpha = .1f), 135f, 270f, false, topLeft, bounds, style = Stroke(stroke, cap = StrokeCap.Round))
                             val sweep = 270f * level().coerceIn(0f, 1f)
-                            drawArc(Brush.sweepGradient(listOf(fillColor().copy(alpha = .42f), fillColor(), fillColor().copy(alpha = .58f))),
+                            drawArc(Brush.sweepGradient(listOf(activeFill().copy(alpha = .42f), activeFill(), activeFill().copy(alpha = .58f))),
                                 135f, sweep, false, topLeft, bounds, style = Stroke(stroke, cap = StrokeCap.Round))
                             val angle = (135 + sweep) * PI / 180
                             val point = Offset(center.x + cos(angle).toFloat() * radius, center.y + sin(angle).toFloat() * radius)
-                            drawCircle(fillColor().copy(alpha = .25f), stroke * 1.5f, point)
-                            drawCircle(fillColor(), stroke * .55f, point)
+                            drawCircle(activeFill().copy(alpha = .25f), stroke * 1.5f, point)
+                            drawCircle(activeFill(), stroke * .55f, point)
                         }
                         Reading(showSubLabel = ringSide > 108.dp)
-                        if(charging && showChargingIndicator) ChargingBolt(Modifier.align(Alignment.TopEnd).padding(6.dp).size(13.dp), reducedMotion, fillColor())
+                        if(charging && showChargingIndicator) ChargingBolt(Modifier.align(Alignment.TopEnd).padding(6.dp).size(13.dp), reducedMotion, activeFill())
                     }
                     49 -> Column(Modifier.fillMaxSize().padding(horizontal = 8.dp), verticalArrangement = Arrangement.Center,
                         horizontalAlignment = Alignment.CenterHorizontally) {
@@ -813,7 +836,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val x = segment * (cellWidth + gap)
                                 drawRoundRect(track, Offset(x, top), Size(cellWidth, segmentHeight), CornerRadius(cellWidth / 2))
                                 val amount = (progress - segment).coerceIn(0f, 1f)
-                                if(amount > 0f) drawRoundRect(fillColor(), Offset(x, top + segmentHeight * (1 - amount)),
+                                if(amount > 0f) drawRoundRect(activeFill(), Offset(x, top + segmentHeight * (1 - amount)),
                                     Size(cellWidth * amount, segmentHeight * amount), CornerRadius(cellWidth / 2))
                             }
                         }
@@ -832,28 +855,28 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 val width = size.width * if(segment % 2 == 0) .86f else .62f
                                 val left = (size.width - width) / 2
                                 drawRoundRect(track, Offset(left, y), Size(width, cellHeight), CornerRadius(cellHeight / 2))
-                                if(amount > 0f) drawRoundRect(fillColor(), Offset(left, y), Size(width * amount, cellHeight), CornerRadius(cellHeight / 2))
+                                if(amount > 0f) drawRoundRect(activeFill(), Offset(left, y), Size(width * amount, cellHeight), CornerRadius(cellHeight / 2))
                             }
                         }
                     }
                     51 -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Canvas(Modifier.size(ringSide * .88f)) {
-                            val radius = size.minDimension * .39f
+                        Canvas(Modifier.size(ringSide * .94f)) {
+                            val radius = size.minDimension * .44f
                             repeat(3) { layer ->
-                                val r = radius * (1f - layer * .22f)
+                                val r = radius * (1f - layer * .13f)
                                 val bounds = Size(r * 2, r * 2)
                                 val topLeft = Offset(center.x - r, center.y - r)
-                                val stroke = (2.8f - layer * .5f).dp.toPx()
+                                val stroke = (2.6f - layer * .4f).dp.toPx()
                                 drawArc(track, -90f, 300f, false, topLeft, bounds, style = Stroke(stroke, cap = StrokeCap.Round))
                                 val sweep = 300f * level().coerceIn(0f, 1f)
-                                drawArc(fillColor().copy(alpha = .88f - layer * .12f), -90f, sweep, false, topLeft, bounds,
+                                drawArc(activeFill().copy(alpha = .90f - layer * .16f), -90f, sweep, false, topLeft, bounds,
                                     style = Stroke(stroke, cap = StrokeCap.Round))
                             }
                             val angle = (-90 + 300 * level().coerceIn(0f, 1f)) * PI / 180
                             val r = radius
-                            drawCircle(fillColor(), 2.2.dp.toPx(), Offset(center.x + cos(angle).toFloat() * r, center.y + sin(angle).toFloat() * r))
+                            drawCircle(activeFill(), 2.5.dp.toPx(), Offset(center.x + cos(angle).toFloat() * r, center.y + sin(angle).toFloat() * r))
                         }
-                        Reading(showSubLabel = ringSide > 110.dp)
+                        Reading(showSubLabel = ringSide > 120.dp)
                     }
                     52 -> Box(Modifier.fillMaxSize().padding(8.dp).clip(RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
                         Canvas(Modifier.fillMaxSize()) {
@@ -864,47 +887,46 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 cubicTo(size.width * .25f, surfaceY - 5.dp.toPx(), size.width * .72f, surfaceY + 5.dp.toPx(), size.width, surfaceY)
                                 lineTo(size.width, size.height); lineTo(0f, size.height); close()
                             }
-                            drawPath(wave, fillColor().copy(alpha = .24f))
-                            drawLine(fillColor().copy(alpha = .72f), Offset(0f, surfaceY), Offset(size.width, surfaceY), 1.4.dp.toPx())
+                            drawPath(wave, activeFill().copy(alpha = .24f))
+                            drawLine(activeFill().copy(alpha = .72f), Offset(0f, surfaceY), Offset(size.width, surfaceY), 1.4.dp.toPx())
                         }
                         Reading()
-                        if(charging && showChargingIndicator) ChargingBolt(Modifier.align(Alignment.TopEnd).padding(5.dp).size(13.dp), reducedMotion, fillColor())
+                        if(charging && showChargingIndicator) ChargingBolt(Modifier.align(Alignment.TopEnd).padding(5.dp).size(13.dp), reducedMotion, activeFill())
                     }
                     53 -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Canvas(Modifier.size(ringSide * .9f)) {
-                            val radius = size.minDimension * .39f
+                        Canvas(Modifier.size(ringSide * .92f)) {
+                            val radius = size.minDimension * .43f
                             val bounds = Size(radius * 2, radius * 2)
                             val topLeft = Offset(center.x - radius, center.y - radius)
-                            drawArc(track, -90f, 360f, false, topLeft, bounds, style = Stroke(1.dp.toPx()))
+                            drawCircle(track, radius, style = Stroke(1.5.dp.toPx()))
                             val sweep = 330f * level().coerceIn(0f, 1f)
-                            drawArc(Brush.sweepGradient(listOf(fillColor().copy(alpha = .24f), fillColor(), fillColor().copy(alpha = .58f))),
-                                -90f, sweep, false, topLeft, bounds, style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round))
+                            drawArc(Brush.sweepGradient(listOf(activeFill().copy(alpha = .24f), activeFill(), activeFill().copy(alpha = .68f))),
+                                -90f, sweep, false, topLeft, bounds, style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
                             val angle = (-90 + sweep) * PI / 180
-                            val orbit = radius * .82f
-                            drawOval(fillColor().copy(alpha = .3f), Offset(center.x - orbit, center.y - orbit * .42f), Size(orbit * 2, orbit * .84f),
-                                style = Stroke(1.dp.toPx()))
-                            drawCircle(fillColor(), 2.2.dp.toPx(), Offset(center.x + cos(angle).toFloat() * orbit, center.y + sin(angle).toFloat() * orbit * .42f))
+                            drawCircle(activeFill(), 3.5.dp.toPx(), Offset(center.x + cos(angle).toFloat() * radius, center.y + sin(angle).toFloat() * radius))
                         }
-                        Reading(showSubLabel = ringSide > 110.dp)
+                        Reading(showSubLabel = ringSide > 116.dp)
                     }
-                    54 -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Canvas(Modifier.fillMaxSize().padding(horizontal = 8.dp, vertical = 7.dp)) {
-                            val columns = minOf(7, (size.width / 7.dp.toPx()).toInt().coerceAtLeast(3))
-                            val rows = minOf(5, (size.height / 7.dp.toPx()).toInt().coerceAtLeast(3))
+                    54 -> Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                        Reading(showSubLabel = false)
+                        Spacer(Modifier.height(8.dp))
+                        Canvas(Modifier.fillMaxWidth(.86f).height(26.dp)) {
+                            val columns = 10
+                            val rows = 2
                             val count = columns * rows
                             val progress = level().coerceIn(0f, 1f) * count
                             val spacingX = size.width / columns
                             val spacingY = size.height / rows
+                            val dotR = minOf(spacingX, spacingY) * .28f
                             repeat(count) { dot ->
-                                val column = dot % columns
+                                val col = dot % columns
                                 val row = dot / columns
-                                val point = Offset((column + .5f) * spacingX, (row + .5f) * spacingY)
-                                drawCircle(track, minOf(spacingX, spacingY) * .19f, point)
+                                val point = Offset((col + .5f) * spacingX, (row + .5f) * spacingY)
+                                drawCircle(track, dotR, point)
                                 val amount = (progress - dot).coerceIn(0f, 1f)
-                                if(amount > 0f) drawCircle(fillColor().copy(alpha = .5f + .5f * amount), minOf(spacingX, spacingY) * (.16f + .05f * amount), point)
+                                if (amount > 0f) drawCircle(activeFill().copy(alpha = .55f + .45f * amount), dotR, point)
                             }
                         }
-                        Reading(showSubLabel = false)
                     }
                     55 -> Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                         Canvas(Modifier.fillMaxWidth(.72f).height(minOf(28.dp, height * .28f))) {
@@ -913,7 +935,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                             val bounds = Size(radius * 2, radius * 2)
                             val topLeft = Offset(center.x - radius, centerY - radius)
                             drawArc(track, 180f, 180f, false, topLeft, bounds, style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
-                            drawArc(Brush.horizontalGradient(listOf(fillColor().copy(alpha = .4f), fillColor())), 180f,
+                            drawArc(Brush.horizontalGradient(listOf(activeFill().copy(alpha = .4f), activeFill())), 180f,
                                 180f * level().coerceIn(0f, 1f), false, topLeft, bounds, style = Stroke(3.5.dp.toPx(), cap = StrokeCap.Round))
                         }
                         Reading(showSubLabel = false)
@@ -928,9 +950,9 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                             val fraction = level().coerceIn(0f, 1f)
                             drawRoundRect(track, Offset(left, top), Size(bodyWidth, bodyHeight), CornerRadius(bodyWidth * .2f), style = Stroke(1.6.dp.toPx()))
                             val fillHeight = (bodyHeight - 4.dp.toPx()) * fraction
-                            drawRoundRect(fillColor(), Offset(left + 2.dp.toPx(), top + bodyHeight - 2.dp.toPx() - fillHeight),
+                            drawRoundRect(activeFill(), Offset(left + 2.dp.toPx(), top + bodyHeight - 2.dp.toPx() - fillHeight),
                                 Size(bodyWidth - 4.dp.toPx(), fillHeight), CornerRadius(bodyWidth * .16f))
-                            drawRoundRect(fillColor().copy(alpha = .56f), Offset(size.width * .36f, 0f), Size(size.width * .28f, 3.dp.toPx()), CornerRadius(2.dp.toPx()))
+                            drawRoundRect(activeFill().copy(alpha = .56f), Offset(size.width * .36f, 0f), Size(size.width * .28f, 3.dp.toPx()), CornerRadius(2.dp.toPx()))
                         }
                         Reading(Modifier.weight(1f))
                     }
@@ -949,9 +971,9 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 if(point == 0) path.moveTo(x, y) else path.lineTo(x, y)
                             }
                             drawLine(track, Offset(0f, size.height / 2), Offset(size.width, size.height / 2), 1.dp.toPx())
-                            if(progress > 0f) drawPath(path, fillColor(), style = Stroke(1.8.dp.toPx(), cap = StrokeCap.Round))
+                            if(progress > 0f) drawPath(path, activeFill(), style = Stroke(1.8.dp.toPx(), cap = StrokeCap.Round))
                             val endX = size.width * progress
-                            drawLine(fillColor().copy(alpha = .2f), Offset(0f, size.height / 2), Offset(endX, size.height / 2), size.height * .72f, StrokeCap.Round)
+                            drawLine(activeFill().copy(alpha = .2f), Offset(0f, size.height / 2), Offset(endX, size.height / 2), size.height * .72f, StrokeCap.Round)
                         }
                     }
                     else -> Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center) {
@@ -964,11 +986,11 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
                                 if(cell > 0) repeat(count) { n ->
                                     drawRoundRect(track, Offset(n * (cell + gap), 0f), Size(cell, size.height), CornerRadius(2.dp.toPx()))
                                     val fraction = (level() * count - n).coerceIn(0f, 1f)
-                                    if(fraction > 0) drawRoundRect(fillColor(), Offset(n * (cell + gap), 0f), Size(cell * fraction, size.height), CornerRadius(2.dp.toPx()))
+                                    if(fraction > 0) drawRoundRect(activeFill(), Offset(n * (cell + gap), 0f), Size(cell * fraction, size.height), CornerRadius(2.dp.toPx()))
                                 }
                             } else {
                                 drawRoundRect(track, cornerRadius = CornerRadius(size.height / 2))
-                                drawRoundRect(fillColor(), size = Size(size.width * level(), size.height), cornerRadius = CornerRadius(size.height / 2))
+                                drawRoundRect(activeFill(), size = Size(size.width * level(), size.height), cornerRadius = CornerRadius(size.height / 2))
                             }
                         }
                     }

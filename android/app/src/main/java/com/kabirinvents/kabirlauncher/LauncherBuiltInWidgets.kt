@@ -1,4 +1,4 @@
-﻿package com.kabirinvents.kabirlauncher
+package com.kabirinvents.kabirlauncher
 
 import android.appwidget.AppWidgetManager
 import android.content.Intent
@@ -472,15 +472,38 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
     reducedMotion: Boolean = false,
     modifier: Modifier = Modifier
 ) {
-    WidgetFrame(glass = true, glassAlpha = 0.56f) {
+    val cs = MaterialTheme.colorScheme
+    val skyTint = when {
+        reading == null -> cs.primary
+        reading.code == 0 -> Color(0xFFFBBF24)
+        reading.code in 1..3 -> Color(0xFF38BDF8)
+        reading.code in 45..48 -> Color(0xFF94A3B8)
+        reading.code >= 95 -> Color(0xFFA78BFA)
+        reading.code >= 51 -> Color(0xFF60A5FA)
+        else -> cs.primary
+    }
+    WidgetFrame(glass = true, glassAlpha = 0.54f) {
         val width = maxWidth
         val height = maxHeight
         val mode = weatherLayoutFor(width.value, height.value)
         val font = LocalKabirFont.current
         val place = settings.place
         val tightHeroStyle = LocalTextStyle.current.copy(
+            fontFeatureSettings = "tnum",
             platformStyle = androidx.compose.ui.text.PlatformTextStyle(includeFontPadding = false)
         )
+        Box(Modifier.fillMaxSize()) {
+            Canvas(Modifier.matchParentSize()) {
+                drawCircle(
+                    Brush.radialGradient(
+                        listOf(skyTint.copy(alpha = 0.22f), cs.primary.copy(alpha = 0.08f), Color.Transparent),
+                        center = Offset(size.width * 0.85f, size.height * 0.15f),
+                        radius = size.maxDimension * 0.85f
+                    ),
+                    radius = size.maxDimension * 0.85f,
+                    center = Offset(size.width * 0.85f, size.height * 0.15f)
+                )
+            }
         AnimatedContent(
             targetState = mode,
             modifier = modifier.fillMaxSize().animateContentSize(),
@@ -572,8 +595,8 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
                                     heroTempText,
                                     fontFamily = font,
                                     fontWeight = FontWeight.Bold,
-                                    fontSize = (height.value * 0.34f).coerceIn(17f, 30f).sp,
-                                    lineHeight = (height.value * 0.36f).coerceIn(19f, 32f).sp,
+                                    fontSize = (height.value * 0.34f).coerceIn(17f, 34f).sp,
+                                    lineHeight = (height.value * 0.36f).coerceIn(19f, 36f).sp,
                                     color = Color.White,
                                     style = tightHeroStyle,
                                     maxLines = 1,
@@ -582,13 +605,24 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
                                 WeatherSymbol(
                                     reading.code,
                                     weatherAccent(reading.code),
-                                    Modifier.padding(top = 2.dp).size(minOf(width * 0.26f, height * 0.30f, 32.dp))
+                                    Modifier.padding(top = 2.dp).size(minOf(width * 0.28f, height * 0.32f, 36.dp))
                                 )
                             }
                             Column(
                                 Modifier.fillMaxWidth(),
-                                verticalArrangement = Arrangement.spacedBy(1.dp)
+                                verticalArrangement = Arrangement.spacedBy(2.dp)
                             ) {
+                                if (height >= 96.dp) {
+                                    Text(
+                                        place.name,
+                                        fontFamily = font,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 12.sp,
+                                        color = skyTint,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
                                 Text(
                                     reading.condition,
                                     fontFamily = font,
@@ -602,7 +636,7 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
                                 )
                                 if (height >= 104.dp && hasRange) {
                                     Text(
-                                        "${highTemp}° / ${lowTemp}°",
+                                        "H:${highTemp}°  L:${lowTemp}°",
                                         fontFamily = font,
                                         fontSize = 10.sp,
                                         lineHeight = 12.sp,
@@ -749,70 +783,88 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
                                 Modifier.size(minOf(40.dp, height * 0.56f))
                             )
                         }
-                        layout == 2 -> Column(
+                        layout == 2 -> Row(
                             Modifier.fillMaxSize().semantics {
                                 contentDescription = "$heroA11y, ${uiFormat(R.string.weather_cloud_cover, "percent" to reading.cloudCover)}"
                             },
-                            verticalArrangement = Arrangement.SpaceBetween
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(14.dp)
                         ) {
-                            Row(
-                                Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.Top
-                            ) {
-                                Text(
-                                    heroTempText,
-                                    fontFamily = font,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 42.sp,
-                                    lineHeight = 44.sp,
-                                    color = Color.White,
-                                    style = tightHeroStyle,
-                                    maxLines = 1,
-                                    softWrap = false
-                                )
-                                WeatherSymbol(
-                                    reading.code,
-                                    weatherAccent(reading.code),
-                                    Modifier.padding(top = 2.dp).size(minOf(48.dp, height * 0.36f))
-                                )
-                            }
                             Column(
-                                Modifier.fillMaxWidth(),
-                                verticalArrangement = Arrangement.spacedBy(2.dp)
+                                Modifier.weight(1f).fillMaxHeight(),
+                                verticalArrangement = Arrangement.SpaceBetween
                             ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                     Text(
-                                        reading.condition,
+                                        heroTempText,
                                         fontFamily = font,
-                                        fontWeight = FontWeight.SemiBold,
-                                        fontSize = 15.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 42.sp,
+                                        lineHeight = 44.sp,
                                         color = Color.White,
+                                        style = tightHeroStyle,
                                         maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.weight(1f, fill = false)
+                                        softWrap = false
                                     )
-                                    if (stale) {
-                                        Text(
-                                            uiString(R.string.cached),
-                                            fontFamily = font,
-                                            fontSize = 9.sp,
-                                            color = Color.White.copy(alpha = 0.62f)
-                                        )
-                                    }
+                                    WeatherSymbol(
+                                        reading.code,
+                                        weatherAccent(reading.code),
+                                        Modifier.size(minOf(44.dp, height * 0.34f))
+                                    )
                                 }
-                                if (hasRange) {
+                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(
-                                        "H:${highTemp}°  L:${lowTemp}°",
+                                        place.name,
                                         fontFamily = font,
-                                        fontSize = 12.sp,
-                                        color = Color.White.copy(alpha = 0.80f),
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 14.sp,
+                                        color = skyTint,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
+                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        Text(
+                                            reading.condition,
+                                            fontFamily = font,
+                                            fontWeight = FontWeight.SemiBold,
+                                            fontSize = 12.sp,
+                                            color = Color.White,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            modifier = Modifier.weight(1f, fill = false)
+                                        )
+                                        if (hasRange) {
+                                            Text(
+                                                "H:${highTemp}° L:${lowTemp}°",
+                                                fontFamily = font,
+                                                fontSize = 11.sp,
+                                                color = Color.White.copy(alpha = 0.78f),
+                                                maxLines = 1
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                            if (settings.showHourlyForecast && reading.nextHours.isNotEmpty() && width >= 250.dp) {
+                                Surface(
+                                    modifier = Modifier.fillMaxHeight(),
+                                    shape = RoundedCornerShape(18.dp),
+                                    color = Color.White.copy(alpha = 0.06f),
+                                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.10f))
+                                ) {
+                                    Row(
+                                        Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        reading.nextHours.take(4).forEach { hour ->
+                                            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                                Text(reading.localHour(hour.timeMillis).orEmpty(), fontFamily = font, fontSize = 10.sp, color = Color.White.copy(alpha = 0.68f), maxLines = 1)
+                                                WeatherSymbol(hour.code, weatherAccent(hour.code), Modifier.size(20.dp))
+                                                Text("${convertTemp(hour.celsius)}°", fontFamily = font, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White, maxLines = 1)
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -945,6 +997,7 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
                     }
                 }
             }
+        }
         }
     }
 }

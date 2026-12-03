@@ -80,16 +80,77 @@ internal fun clockAlignment(index:Int)=when(index){0->Alignment.Start;2->Alignme
     }
 }
 
-@Composable internal fun WeatherSymbol(code:Int,color:Color,modifier:Modifier) {
+@Composable internal fun WeatherSymbol(code: Int, color: Color, modifier: Modifier) {
     Canvas(modifier) {
-        if(code==0) {
-            drawCircle(color,size.minDimension*.24f)
-            repeat(8){n->val angle=n*Math.PI/4;val dir=Offset(kotlin.math.cos(angle).toFloat(),kotlin.math.sin(angle).toFloat());drawLine(color,center+dir*size.minDimension*.36f,center+dir*size.minDimension*.47f,1.dp.toPx(),StrokeCap.Round)}
-        }else {
-            drawCircle(color,size.minDimension*.23f,Offset(size.width*.36f,size.height*.46f))
-            drawCircle(color,size.minDimension*.28f,Offset(size.width*.60f,size.height*.40f))
-            drawRoundRect(color,Offset(size.width*.14f,size.height*.42f),Size(size.width*.76f,size.height*.33f),CornerRadius(size.height*.16f))
-            if(code>=51)repeat(3){n->drawLine(color,Offset(size.width*(.25f+n*.24f),size.height*.82f),Offset(size.width*(.20f+n*.24f),size.height*.97f),1.dp.toPx(),StrokeCap.Round)}
+        val w = size.width
+        val h = size.height
+        val s = size.minDimension
+        val sunColor = Color(0xFFFBBF24)
+        val cloudColor = color
+        val rainColor = Color(0xFF60A5FA)
+        val snowColor = Color(0xFFBAE6FD)
+
+        fun drawSun(cx: Float, cy: Float, radius: Float, rays: Boolean) {
+            drawCircle(sunColor.copy(alpha = 0.22f), radius * 1.45f, Offset(cx, cy))
+            drawCircle(sunColor, radius, Offset(cx, cy))
+            if (rays) {
+                repeat(8) { n ->
+                    val a = n * Math.PI / 4
+                    val dir = Offset(kotlin.math.cos(a).toFloat(), kotlin.math.sin(a).toFloat())
+                    drawLine(sunColor, Offset(cx, cy) + dir * radius * 1.32f, Offset(cx, cy) + dir * radius * 1.72f, (s * 0.08f).coerceAtLeast(1.5f), StrokeCap.Round)
+                }
+            }
+        }
+
+        fun drawCloud(topY: Float, scale: Float = 1f) {
+            val cw = w * scale
+            val ch = h * scale
+            val ox = (w - cw) * 0.5f
+            val oy = topY
+            drawCircle(cloudColor, cw * 0.21f, Offset(ox + cw * 0.35f, oy + ch * 0.36f))
+            drawCircle(cloudColor, cw * 0.26f, Offset(ox + cw * 0.58f, oy + ch * 0.28f))
+            drawRoundRect(cloudColor, Offset(ox + cw * 0.14f, oy + ch * 0.32f), Size(cw * 0.74f, ch * 0.34f), CornerRadius(ch * 0.18f))
+        }
+
+        when {
+            code == 0 -> drawSun(center.x, center.y, s * 0.24f, rays = true)
+            code in 1..2 -> {
+                drawSun(w * 0.68f, h * 0.30f, s * 0.17f, rays = true)
+                drawCloud(h * 0.14f, scale = 0.92f)
+            }
+            code in 45..48 -> {
+                drawCloud(h * 0.04f, scale = 0.88f)
+                val sw = (s * 0.08f).coerceAtLeast(1.5f)
+                drawLine(cloudColor.copy(alpha = 0.65f), Offset(w * 0.20f, h * 0.76f), Offset(w * 0.80f, h * 0.76f), sw, StrokeCap.Round)
+                drawLine(cloudColor.copy(alpha = 0.45f), Offset(w * 0.28f, h * 0.90f), Offset(w * 0.72f, h * 0.90f), sw, StrokeCap.Round)
+            }
+            code in 71..77 || code in 85..86 -> {
+                drawCloud(h * 0.02f, scale = 0.88f)
+                repeat(3) { n ->
+                    drawCircle(snowColor, (s * 0.06f).coerceAtLeast(1.8f), Offset(w * (0.28f + n * 0.22f), h * (0.80f + (n % 2) * 0.09f)))
+                }
+            }
+            code >= 95 -> {
+                drawCloud(h * 0.02f, scale = 0.88f)
+                val bolt = Path().apply {
+                    moveTo(w * 0.52f, h * 0.62f)
+                    lineTo(w * 0.40f, h * 0.80f)
+                    lineTo(w * 0.50f, h * 0.80f)
+                    lineTo(w * 0.44f, h * 0.98f)
+                    lineTo(w * 0.62f, h * 0.75f)
+                    lineTo(w * 0.51f, h * 0.75f)
+                    close()
+                }
+                drawPath(bolt, sunColor)
+            }
+            code >= 51 -> {
+                drawCloud(h * 0.02f, scale = 0.88f)
+                val sw = (s * 0.075f).coerceAtLeast(1.5f)
+                repeat(3) { n ->
+                    drawLine(rainColor, Offset(w * (0.30f + n * 0.20f), h * 0.74f), Offset(w * (0.24f + n * 0.20f), h * 0.94f), sw, StrokeCap.Round)
+                }
+            }
+            else -> drawCloud(h * 0.12f, scale = 0.96f)
         }
     }
 }
