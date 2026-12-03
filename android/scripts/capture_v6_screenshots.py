@@ -100,6 +100,7 @@ def main() -> int:
             continue
         if tap_if_present(
             xml,
+            "Use this home mode",
             "Start setup",
             "Continue with KabirUI",
             "Get started",
