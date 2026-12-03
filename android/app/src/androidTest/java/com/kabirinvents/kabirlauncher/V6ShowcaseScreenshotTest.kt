@@ -37,6 +37,7 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -63,7 +64,9 @@ class V6ShowcaseScreenshotTest {
         val fixedDate = cal.time
 
         val wallpaperBmp: ImageBitmap? = runCatching {
-            BitmapFactory.decodeFile("/sdcard/Download/aurora.webp")?.asImageBitmap()
+            InstrumentationRegistry.getInstrumentation().context.assets.open("aurora.webp").use { stream ->
+                BitmapFactory.decodeStream(stream)?.asImageBitmap()
+            }
         }.getOrNull()
 
         val pm = activity.packageManager
