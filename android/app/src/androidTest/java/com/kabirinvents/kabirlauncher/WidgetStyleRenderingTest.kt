@@ -73,10 +73,8 @@ class WidgetStyleRenderingTest {
     @Test fun captureAll58ClockWidgetStyles() {
         val selectedStyle = mutableStateOf(0)
         val activity = compose.activity
-        val outDir = File(activity.getExternalFilesDir(null), "clock_styles").apply {
-            if (exists()) deleteRecursively()
-            mkdirs()
-        }
+        val resolver = activity.contentResolver
+        var savedCount = 0
 
         compose.runOnUiThread {
             activity.systemMotionDisabled = true
@@ -108,14 +106,20 @@ class WidgetStyleRenderingTest {
             compose.waitForIdle()
             val bitmap = compose.onNodeWithTag("widget_style_capture").captureToImage().asAndroidBitmap()
             val safeName = name.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')
-            File(outDir, "%02d_%s.png".format(style, safeName)).outputStream().use {
+            val fileName = "%02d_%s.png".format(style, safeName)
+            val values = android.content.ContentValues().apply {
+                put(android.provider.MediaStore.Downloads.DISPLAY_NAME, fileName)
+                put(android.provider.MediaStore.Downloads.MIME_TYPE, "image/png")
+                put(android.provider.MediaStore.Downloads.RELATIVE_PATH, "Download/clock_styles")
+            }
+            val uri = resolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                ?: error("Failed to insert MediaStore entry for $fileName")
+            resolver.openOutputStream(uri)!!.use {
                 bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
             }
+            savedCount++
         }
 
-        assertEquals(58, outDir.listFiles()?.size ?: 0)
-        val pfd = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation
-            .executeShellCommand("sh -c 'rm -rf /data/local/tmp/clock_styles && mkdir -p /data/local/tmp/clock_styles && cp -r ${outDir.absolutePath}/. /data/local/tmp/clock_styles/'")
-        android.os.ParcelFileDescriptor.AutoCloseInputStream(pfd).use { it.readBytes() }
+        assertEquals(58, savedCount)
     }
 }

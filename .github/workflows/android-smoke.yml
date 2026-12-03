@@ -59,7 +59,7 @@ jobs:
             bash ./android/gradlew -p android :app:installDebug
             python3 android/scripts/emu_smoke_test.py
             bash ./android/gradlew -p android :app:connectedDebugAndroidTest ${{ inputs.test_class != '' && format('-Pandroid.testInstrumentationRunnerArguments.class={0}', inputs.test_class) || '' }}
-            adb pull /data/local/tmp/clock_styles android/app/build/reports/clock_styles || true
+            adb pull /sdcard/Download/clock_styles android/app/build/reports/clock_styles || true
 
       - name: Upload Test Reports
         if: always()
