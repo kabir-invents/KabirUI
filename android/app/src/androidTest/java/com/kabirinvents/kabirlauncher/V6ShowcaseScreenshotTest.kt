@@ -18,6 +18,15 @@ class V6ShowcaseScreenshotTest {
 
     @Test
     fun captureHomeWithThreeWidgetsAndEightApps() {
+        composeRule.waitUntil(15_000) {
+            var ready = false
+            composeRule.activityRule.scenario.onActivity { a ->
+                ready = a.apps.isNotEmpty()
+            }
+            ready
+        }
+        Thread.sleep(2500)
+
         composeRule.activityRule.scenario.onActivity { a ->
             a.onboarded = true
             a.legalConsentAccepted = true
@@ -64,7 +73,7 @@ class V6ShowcaseScreenshotTest {
         }
 
         composeRule.waitForIdle()
-        Thread.sleep(1500)
+        Thread.sleep(2000)
 
         val shot = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
         val cropTop = 96.coerceAtMost(shot.height / 10)
