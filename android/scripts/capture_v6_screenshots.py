@@ -155,12 +155,31 @@ def ensure_3_widgets_and_8_apps() -> None:
         el = ET.SubElement(root, "string", {"name": "items"})
         el.text = json.dumps(new_items)
 
-    # Set weather_place and dismiss What's new banner
+    # Set weather_place and update home_modes_v1 snapshots too
     for k, v in [("weather_place", "Singapore"), ("weather_source", "manual")]:
         found = next((c for c in root if c.attrib.get("name") == k), None)
         if found is None:
             found = ET.SubElement(root, "string", {"name": k})
         found.text = v
+
+    modes_el = next((c for c in root if c.attrib.get("name") == "home_modes_v1"), None)
+    if modes_el is not None and modes_el.text:
+        try:
+            modes = json.loads(modes_el.text)
+            for m in modes:
+                if isinstance(m, dict) and isinstance(m.get("snapshot"), str):
+                    try:
+                        snap = json.loads(m["snapshot"])
+                        if isinstance(snap, dict) and not snap.get("private_mode"):
+                            snap["items"] = json.dumps(new_items) if isinstance(snap.get("items"), str) else new_items
+                            snap["weather_place"] = "Singapore"
+                            snap["weather_source"] = "manual"
+                            m["snapshot"] = json.dumps(snap)
+                    except Exception:
+                        pass
+            modes_el.text = json.dumps(modes)
+        except Exception:
+            pass
 
     updated = ET.tostring(root, encoding="unicode")
     subprocess.run(
