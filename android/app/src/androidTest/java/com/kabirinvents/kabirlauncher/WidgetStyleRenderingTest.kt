@@ -16,6 +16,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.graphics.asAndroidBitmap
+import java.io.File
 import java.util.Date
 
 @RunWith(AndroidJUnit4::class)
@@ -64,5 +68,51 @@ class WidgetStyleRenderingTest {
 
         assertEquals("Ten clock styles must be present", 58, WidgetStyleCatalog.clockNames.size)
         assertEquals("Ten battery styles must be present", 58, WidgetStyleCatalog.batteryNames.size)
+    }
+
+    @Test fun captureAll58ClockWidgetStyles() {
+        val selectedStyle = mutableStateOf(0)
+        val activity = compose.activity
+        val outDir = File(activity.getExternalFilesDir(null), "clock_styles").apply {
+            if (exists()) deleteRecursively()
+            mkdirs()
+        }
+
+        compose.runOnUiThread {
+            activity.systemMotionDisabled = true
+            activity.power = 0
+            activity.setContent {
+                val style = selectedStyle.value
+                FocusedTheme(activity) {
+                    key(style) {
+                        Box(
+                            Modifier
+                                .background(Color(0xFF0E1116))
+                                .padding(12.dp)
+                                .requiredSize(344.dp, 168.dp)
+                                .testTag("widget_style_capture")
+                        ) {
+                            ClockStyleFace(style, Date(1_792_000_000_000L), 76, configOverride = ClockConfig())
+                        }
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+
+        WidgetStyleCatalog.clockNames.forEachIndexed { style, name ->
+            compose.runOnUiThread { selectedStyle.value = style }
+            compose.waitUntil(15_000) {
+                compose.onAllNodesWithTag("widget_style_capture").fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.waitForIdle()
+            val bitmap = compose.onNodeWithTag("widget_style_capture").captureToImage().asAndroidBitmap()
+            val safeName = name.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')
+            File(outDir, "%02d_%s.png".format(style, safeName)).outputStream().use {
+                bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+            }
+        }
+
+        assertEquals(58, outDir.listFiles()?.size ?: 0)
     }
 }
