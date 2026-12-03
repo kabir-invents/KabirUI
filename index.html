@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
   <meta name="description" content="Customize your home screen with wallpapers, widgets and flexible layouts. No ads or trackers.">
-  <title>KabirUI 6 - Free Privacy-First Android Launcher (Staging)</title>
+  <title>KabirUI 6 - Free Privacy-First Android Launcher</title>
   <link rel="canonical" href="https://kabirui.kabirinvents.com/">
   <meta property="og:title" content="KabirUI 6 - Android Launcher">
   <meta property="og:description" content="Customize your home screen with wallpapers, widgets and flexible layouts. No ads or trackers.">
@@ -91,27 +91,20 @@
 }
   </script>
   <style>
-    .staging-badge {
+    .kofi-hero-slot {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid #ffffff24;
-      background: #ffffff0d;
-      color: var(--secondary);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
     }
-    .staging-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 0 8px #ffffffaa;
+    .kofi-hero-slot .btn-container {
+      line-height: 1;
+    }
+    .kofi-hero-slot a.kofi-button {
+      border-radius: 999px !important;
+      min-height: 48px !important;
+      padding: 0 20px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
     }
   </style>
 </head>
@@ -127,7 +120,6 @@
       <a class="brand" href="index.html">
         <img class="brand-icon" src="assets/kabirui-icon-chrome-k.png" alt="" width="512" height="512">
         <span>KabirUI</span>
-        <span class="version-pill">v6.0.0 · Staging</span>
       </a>
       <nav aria-label="Primary navigation">
         <a href="#features">Features</a>
@@ -147,9 +139,6 @@
       </div>
 
       <div class="hero-copy">
-        <div class="hero-meta">
-          <span class="staging-badge"><span class="staging-dot" aria-hidden="true"></span>Version 6.0.0 · Staging</span>
-        </div>
         <h1 id="hero-title" aria-label="Introducing KabirUI 6">
           <span class="hero-line hero-line-plain">
             <span class="letter" style="--i:0" aria-hidden="true">I</span><span class="letter" style="--i:1" aria-hidden="true">n</span><span class="letter" style="--i:2" aria-hidden="true">t</span><span class="letter" style="--i:3" aria-hidden="true">r</span><span class="letter" style="--i:4" aria-hidden="true">o</span><span class="letter" style="--i:5" aria-hidden="true">d</span><span class="letter" style="--i:6" aria-hidden="true">u</span><span class="letter" style="--i:7" aria-hidden="true">c</span><span class="letter" style="--i:8" aria-hidden="true">i</span><span class="letter" style="--i:9" aria-hidden="true">n</span><span class="letter" style="--i:10" aria-hidden="true">g</span>
@@ -169,7 +158,7 @@
             </svg>
           </a>
           <span class="hero-reassurance">Free. No ads. No trackers.</span>
-          <a class="hero-explore" href="https://ko-fi.com/kabirinvents" target="_blank" rel="noopener">Support on Ko-fi</a>
+          <span class="kofi-hero-slot"><script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'Q6L6265ON7');kofiwidget2.draw();</script></span>
           <a class="hero-explore" href="#features">
             Explore features
             <svg class="link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -241,7 +230,7 @@
     <section class="features-section" id="whats-new" aria-labelledby="whats-new-title">
       <div class="section-head">
         <h2 id="whats-new-title">In version 6.0.0</h2>
-        <p>Wallpaper-adaptive widgets, dynamic charging and weather, new clean typography, and a focused launcher experience—now in staging.</p>
+        <p>Wallpaper-adaptive widgets, dynamic charging and weather, new clean typography, and a focused launcher experience.</p>
       </div>
 
       <div class="ui-showcase-grid release-grid">
@@ -282,8 +271,8 @@
 
         <article class="ui-card-3d">
           <div class="ui-card-desc">
-            <h3>6.0.0 Staging Build</h3>
-            <p>KabirUI 6.0.0 is currently in staging while we polish the release before rolling it out to production on Google Play.</p>
+            <h3>Refined Drawer &amp; Quick Search</h3>
+            <p>Your installed apps stay front and centre in the app drawer, with cleaner Quick Search and Home Modes for focused layouts.</p>
           </div>
         </article>
       </div>
