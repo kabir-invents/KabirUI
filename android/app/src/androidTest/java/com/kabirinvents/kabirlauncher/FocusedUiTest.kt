@@ -435,7 +435,7 @@ class FocusedUiTest {
  @Test fun customizationControlsAreNativeSettings(){
   show{SettingsScreen(compose.activity,{},{},{},{})}
   compose.onNodeWithText("More settings").performScrollTo().performClick()
-  listOf("Motion","Home screen","App drawer","Icons","Quick search","Gestures","Accessibility","Performance","Font","Google News","Home Modes","Wallpapers","About & support").forEach{
+  listOf("Motion","Home screen","App drawer","Icons","Quick search","Gestures","Accessibility","Visual effects","Font","Google News","Home Modes","Wallpapers","About & support").forEach{
    compose.onAllNodesWithText(it, substring = false).onFirst().performScrollTo().assertExists()
   }
   compose.onNodeWithText("Adaptive Home").assertDoesNotExist()
