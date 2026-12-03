@@ -2,12 +2,14 @@
 """Capture live KabirUI 6.0.0 screenshots from a connected Android emulator/device."""
 from __future__ import annotations
 
+import json
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ADB = shutil.which("adb") or "adb"
@@ -66,6 +68,89 @@ def tap_if_present(xml: str, *labels: str) -> bool:
     return False
 
 
+def set_time_0606() -> None:
+    adb("root", check=False)
+    time.sleep(0.5)
+    adb("shell", "settings", "put", "global", "auto_time", "0", check=False)
+    adb("shell", "date", "120306062026.00", check=False)
+    adb("shell", "am", "broadcast", "-a", "android.intent.action.TIME_SET", check=False)
+
+
+def ensure_3_widgets_and_8_apps() -> None:
+    """Ensure Home page 0 has Clock (4x2), Battery (2x1), Weather (2x1), and 8 apps."""
+    raw = adb("shell", "run-as", PKG, "cat", "shared_prefs/launcher.xml", check=False)
+    if "<map>" not in raw:
+        return
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError:
+        return
+
+    # Find existing dock apps / all apps from items
+    items_el = None
+    dock_el = None
+    for child in root:
+        if child.attrib.get("name") == "items":
+            items_el = child
+        elif child.attrib.get("name") == "dock":
+            dock_el = child
+
+    existing_apps = []
+    if items_el is not None and items_el.text:
+        try:
+            for it in json.loads(items_el.text):
+                if it.get("kind") == "app" and it.get("key") and it["key"] not in existing_apps:
+                    existing_apps.append(it["key"])
+        except Exception:
+            pass
+
+    dock_apps = []
+    if dock_el is not None and dock_el.text:
+        try:
+            dock_apps = json.loads(dock_el.text)
+        except Exception:
+            pass
+
+    # Query launcher activities on device to fill 8 home apps distinct from dock if needed
+    pm_out = adb("shell", "cmd", "package", "query-activities", "--brief", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER", check=False)
+    candidates = []
+    for ln in pm_out.splitlines():
+        ln = ln.strip()
+        if "/" in ln and PKG not in ln and not ln.startswith("priority"):
+            pkg_cls = ln.split()[0]
+            if pkg_cls not in dock_apps and pkg_cls not in candidates:
+                candidates.append(pkg_cls)
+
+    home_apps = (existing_apps + [c for c in candidates if c not in existing_apps])[:8]
+
+    new_items = [
+        {"id": "clock", "kind": "clock", "page": 0, "x": 0, "y": 0, "w": 4, "h": 2},
+        {"id": "battery", "kind": "battery", "page": 0, "x": 0, "y": 2, "w": 2, "h": 1},
+        {"id": "weather", "kind": "weather", "page": 0, "x": 2, "y": 2, "w": 2, "h": 1},
+    ]
+    for idx, app_key in enumerate(home_apps):
+        new_items.append({
+            "id": f"home_app_{idx}",
+            "kind": "app",
+            "key": app_key,
+            "page": 0,
+            "x": idx % 4,
+            "y": 4 + (idx // 4),
+            "w": 1,
+            "h": 1,
+        })
+
+    if items_el is not None:
+        items_el.text = json.dumps(new_items)
+
+    updated = ET.tostring(root, encoding="unicode")
+    with tempfile.NamedTemporaryFile("w", suffix=".xml", delete=False) as tf:
+        tf.write(updated)
+        tf_path = tf.name
+    adb("push", tf_path, "/data/local/tmp/launcher_prefs.xml", check=False)
+    adb("shell", "run-as", PKG, "cp", "/data/local/tmp/launcher_prefs.xml", "shared_prefs/launcher.xml", check=False)
+
+
 def capture(out_path: Path) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     data = adb_bytes("exec-out", "screencap", "-p")
@@ -76,22 +161,14 @@ def capture(out_path: Path) -> None:
 def main() -> int:
     out_dir = Path(sys.argv[1] if len(sys.argv) > 1 else "android/app/build/reports/screenshots")
 
-    # Hide status bar and set system clock to 06:06
-    adb("root", check=False)
-    time.sleep(1.0)
-    adb("shell", "settings", "put", "global", "policy_control", "immersive.status=*", check=False)
-    adb("shell", "settings", "put", "global", "auto_time", "0", check=False)
-    adb("shell", "date", "120306062026.00", check=False)
-    adb("shell", "am", "broadcast", "-a", "android.intent.action.TIME_SET", check=False)
-
-    # Grant HOME role so KabirUI is recognized as default launcher
+    set_time_0606()
     adb("shell", "cmd", "role", "add-role-holder", "android.app.role.HOME", PKG, check=False)
     adb("shell", "am", "force-stop", PKG, check=False)
     time.sleep(0.5)
     adb("shell", "am", "start", "-n", ACTIVITY)
     time.sleep(2.5)
 
-    kept_aurora = False
+    picked_aurora = False
     for _ in range(70):
         xml = dump_ui()
         if not xml:
@@ -107,23 +184,20 @@ def main() -> int:
             tap_if_present(xml, "Choose myself")
             continue
         if "Pick your apps" in xml:
-            for app_name in ("Calendar", "Camera", "Chrome", "Clock", "Contacts", "Drive", "Files", "Gmail"):
-                tap_if_present(xml, app_name)
-                xml = dump_ui()
-            adb("shell", "input", "swipe", "540", "1600", "540", "650", "250")
-            time.sleep(0.8)
-            xml = dump_ui()
-            for app_name in ("Maps", "Messages", "Phone", "Photos"):
+            for app_name in ("Calendar", "Camera", "Chrome", "Clock"):
                 tap_if_present(xml, app_name)
                 xml = dump_ui()
             tap_if_present(xml, "Arrange apps")
             continue
-        if "Wallpaper Market" in xml and not kept_aurora:
-            if tap_if_present(xml, "Keep current"):
-                kept_aurora = True
+        if "Wallpaper Market" in xml and not picked_aurora:
+            if tap_if_present(xml, "Nature"):
+                xml = dump_ui()
+            if tap_if_present(xml, "Aurora"):
+                picked_aurora = True
                 continue
         if tap_if_present(
             xml,
+            "Set wallpaper",
             "Finish setup",
             "Use this home mode",
             "Start setup",
@@ -139,10 +213,16 @@ def main() -> int:
             continue
         break
 
-    time.sleep(1.5)
-    # Dismiss Ko-fi banner if visible on Home screen
+    # Enforce 3 widgets (Clock, Battery, Weather) + 8 apps on Home page 0 and 06:06 clock
+    adb("shell", "am", "force-stop", PKG, check=False)
+    ensure_3_widgets_and_8_apps()
+    set_time_0606()
+    adb("shell", "am", "start", "-n", ACTIVITY)
+    time.sleep(2.5)
+
+    # Dismiss any top banner (What's new / Ko-fi)
     xml = dump_ui()
-    if "Support KabirUI on Ko-fi" in xml:
+    if "What’s new" in xml or "What's new" in xml or "Support KabirUI" in xml:
         adb("shell", "input", "tap", "955", "195", check=False)
         time.sleep(0.8)
 
