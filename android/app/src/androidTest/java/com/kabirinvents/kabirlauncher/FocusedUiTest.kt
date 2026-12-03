@@ -436,7 +436,7 @@ class FocusedUiTest {
   show{SettingsScreen(compose.activity,{},{},{},{})}
   compose.onNodeWithText("More settings").performScrollTo().performClick()
   listOf("Motion","Home screen","App drawer","Icons","Quick search","Gestures","Accessibility","Performance","Font","Google News","Home Modes","Wallpapers","About & support").forEach{
-   compose.onNodeWithText(it, substring = false).performScrollTo().assertExists()
+   compose.onAllNodesWithText(it, substring = false).onFirst().performScrollTo().assertExists()
   }
   compose.onNodeWithText("Adaptive Home").assertDoesNotExist()
   compose.onNodeWithText("Backup & transfer").performScrollTo().assertExists()

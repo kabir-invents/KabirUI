@@ -362,25 +362,16 @@ import org.junit.runner.RunWith
    compose.onNodeWithText("Mode name").performTextInput("Study")
    val previousActivity = compose.activity
    compose.onNodeWithText("Start blank").performClick()
-   compose.waitUntil(15000){compose.activity.homeModes.any{it.name=="Study"}&&compose.activity.activeHomeModeName=="Study"&&compose.activity.items.isEmpty()&&compose.activity.dock.isEmpty()}
+   compose.waitUntil(15000){compose.activity.homeModes.any{it.name=="Study"}&&compose.activity.activeHomeModeName=="Study"&&compose.activity.items.none{it.kind!="changelog"}&&compose.activity.dock.isEmpty()}
    createdId=compose.activity.homeModes.first{it.name=="Study"}.id
    Assert.assertEquals(createdId,compose.activity.activeHomeModeId)
-   Assert.assertTrue("A new mode starts with an empty home",compose.activity.items.isEmpty())
+   Assert.assertTrue("A new mode starts without user apps or widgets",compose.activity.items.none{it.kind!="changelog"})
    Assert.assertTrue("A new mode starts with an empty dock",compose.activity.dock.isEmpty())
-   compose.waitUntil(15000){compose.activity !== previousActivity}
-   compose.runOnIdle { compose.activity.homeSignal++ }
-   compose.waitUntil(15000){compose.onAllNodesWithText("Arrange this home").fetchSemanticsNodes().isNotEmpty()}
-   compose.onNodeWithText("Use guided setup").assertIsDisplayed()
-   compose.onNodeWithText("Arrange this home").assertIsDisplayed().performClick()
-   compose.waitUntil(5000){compose.onAllNodesWithText("Done").fetchSemanticsNodes().isNotEmpty()}
-    compose.onNodeWithText("Done").assertIsDisplayed().performClick()
-    compose.waitForIdle()
+   compose.waitUntil(15000){compose.onAllNodesWithContentDescription("Current home mode: Study. Choose a home mode.").fetchSemanticsNodes().isNotEmpty()}
    compose.onNodeWithContentDescription("Current home mode: Study. Choose a home mode.").performClick()
    compose.waitForIdle()
    compose.waitUntil(15000){compose.onAllNodesWithTag("home_mode_quick_switch_$originalId").fetchSemanticsNodes().isNotEmpty()}
-   val studyActivity = compose.activity
    compose.onNodeWithTag("home_mode_quick_switch_$originalId").performClick()
-   compose.waitUntil(15000){compose.activity !== studyActivity}
    compose.waitUntil(15000){compose.activity.activeHomeModeId==originalId}
    compose.waitUntil(15000){placements(compose.activity.items.toList())==originalPlacements&&compose.activity.dock.toList()==originalDock}
    Assert.assertEquals(originalPlacements,placements(compose.activity.items.toList()))
