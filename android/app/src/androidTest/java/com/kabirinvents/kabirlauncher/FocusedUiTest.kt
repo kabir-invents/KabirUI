@@ -26,7 +26,7 @@ import java.util.Date
 class FocusedUiTest {
  @get:Rule val compose=createAndroidComposeRule<MainActivity>()
  @Before fun ready(){
-  compose.runOnUiThread{val a=compose.activity;a.power=0;a.systemMotionDisabled=true;a.legalConsentAccepted=true;a.defaultLauncherGatePending=false;a.getSharedPreferences("launcher",0).edit().putString("legal_consent_revision", LEGAL_CONSENT_REVISION).putBoolean("default_launcher_pending",false).apply();KabirUiFeatureModules.ids.forEach(a::installKabirUiModule);a.completeOnboarding()}
+  compose.runOnUiThread{val a=compose.activity;resetSettingsNavigationState(a);a.power=0;a.systemMotionDisabled=true;a.legalConsentAccepted=true;a.defaultLauncherGatePending=false;a.getSharedPreferences("launcher",0).edit().putString("legal_consent_revision", LEGAL_CONSENT_REVISION).putBoolean("default_launcher_pending",false).apply();KabirUiFeatureModules.ids.forEach(a::installKabirUiModule);a.completeOnboarding()}
   compose.waitUntil(20000){compose.activity.apps.isNotEmpty()}
  }
  private fun show(content:@Composable ()->Unit){compose.runOnUiThread{compose.activity.setContent(content=content)};compose.waitForIdle()}
@@ -128,7 +128,7 @@ class FocusedUiTest {
    compose.onNodeWithText("Compact").performScrollTo().performClick()
    Assert.assertEquals(DrawerViewMode.LIST,a.drawerConfig.viewMode)
    Assert.assertEquals(DrawerDensity.COMPACT,a.drawerConfig.density)
-   compose.onNodeWithText("Manage categories").performScrollTo().performClick()
+   show{DrawerCategoryManager(a,{})}
    val categoryList=compose.onNodeWithTag("drawer_category_manager_list")
    val createCategory=compose.onNodeWithText("Create category")
    for(attempt in 0..3){
@@ -459,10 +459,12 @@ class FocusedUiTest {
   compose.onNodeWithText("Start guided setup").performClick()
   compose.onNodeWithText("Choose what to show on your Today page").assertDoesNotExist()
   Assert.assertEquals("Home setup leaves Google News settings untouched",originalNewsTopic,compose.activity.todayNewsTopic)
-  if(compose.onAllNodesWithTag("setup_suggestions_scroll").fetchSemanticsNodes().isNotEmpty()){
-   compose.onNodeWithTag("setup_suggestions_scroll").performScrollToNode(hasText("Choose myself"))
-   compose.onNodeWithText("Choose myself").assertIsDisplayed().performClick()
+  if(compose.onAllNodesWithText("Choose myself").fetchSemanticsNodes().isNotEmpty()){
+   compose.onNodeWithText("Choose myself").performScrollTo().performClick()
+  }else if(compose.onAllNodesWithText("Next").fetchSemanticsNodes().isNotEmpty()){
+   compose.onNodeWithText("Next").performClick()
   }
+  compose.waitUntil(5000){compose.onAllNodesWithTag("setup_app_selection_list").fetchSemanticsNodes().isNotEmpty()}
   compose.onNodeWithTag("setup_app_selection_list").assertIsDisplayed()
   picture("setup-app-selection")
   Assert.assertEquals("Setup must not change saved icon settings before confirmation",original,compose.activity.iconConfig)

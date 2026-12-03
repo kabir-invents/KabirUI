@@ -73,6 +73,7 @@ class AppearanceCompletionUiTest {
         listOf(false,true).forEach { dark ->
             val app=a.apps.first{!it.key.startsWith(KabirUiFeatureModules.KEY_PREFIX)}
             show(dark,1f){AppManagePopup(a,app,Rect(20f,100f,80f,160f),null,{},{},{})}
+            compose.onNodeWithText("App options").performClick()
             compose.onNodeWithText("Change icon or name").performClick()
             compose.onNodeWithText("Display name").assertExists()
             compose.onNodeWithText("Add to dock").assertDoesNotExist()

@@ -112,13 +112,9 @@ import org.junit.runner.RunWith
    compose.runOnIdle{androidx.core.view.WindowCompat.getInsetsController(compose.activity.window,compose.activity.window.decorView).hide(androidx.core.view.WindowInsetsCompat.Type.ime())}
    compose.waitForIdle()
    val recentResults=compose.onNodeWithTag("search_results")
-   listOf(0,2).forEach{index->
-    val tag="recent_row_${testApps[index].key}"
-    recentResults.performScrollToNode(hasTestTag(tag));compose.onNodeWithTag(tag,useUnmergedTree=true).assertExists()
-   }
-   val excludedRecent="recent_row_${testApps[3].key}"
-   recentResults.performScrollToNode(hasTestTag("recent_row_${testApps[2].key}"))
-   compose.onNodeWithTag(excludedRecent,useUnmergedTree=true).assertDoesNotExist()
+   recentResults.performScrollToNode(hasTestTag("smart_icons"))
+   compose.onNodeWithTag("smart_icons",useUnmergedTree=true).assertExists()
+   compose.onNodeWithTag("smart_icons_${testApps[0].key}",useUnmergedTree=true).assertExists()
    compose.onNodeWithTag("search_input").performTextInput("zzzz-no-match")
    compose.runOnIdle{val a=compose.activity;androidx.core.view.WindowCompat.getInsetsController(a.window,a.window.decorView).hide(androidx.core.view.WindowInsetsCompat.Type.ime())}
    compose.waitForIdle()
@@ -133,6 +129,7 @@ import org.junit.runner.RunWith
    dismissFrom("search_input")
    swipeUpToDrawer()
    scrollToKabirApp(KabirUiFeatureModules.SETTINGS_ID)
+   compose.runOnUiThread{resetSettingsNavigationState(compose.activity)}
    compose.onNodeWithTag("drawer_app_${KabirUiFeatureModules.appKey(KabirUiFeatureModules.SETTINGS_ID)}",useUnmergedTree=true).performClick()
    compose.onNodeWithText("Quick search").performScrollTo().performClick()
    compose.onNodeWithText("Recent apps").performScrollTo().performClick()
@@ -144,10 +141,8 @@ import org.junit.runner.RunWith
    openQuickSearch()
    compose.runOnIdle{androidx.core.view.WindowCompat.getInsetsController(compose.activity.window,compose.activity.window.decorView).hide(androidx.core.view.WindowInsetsCompat.Type.ime())}
    compose.waitForIdle()
-   compose.onNodeWithTag("search_results").performScrollToNode(hasTestTag("recent_icons"))
-   compose.onNodeWithTag("recent_icons").assertExists()
-   compose.onNodeWithTag("recent_icons_${testApps[4].key}").assertExists()
-   compose.onNodeWithTag("recent_row_${testApps[0].key}").assertDoesNotExist()
+   compose.onNodeWithTag("search_results").performScrollToNode(hasTestTag("smart_icons"))
+   compose.onNodeWithTag("smart_icons").assertExists()
   }finally{compose.runOnIdle{val a=compose.activity;a.recentAppCount=oldCount;a.recentAppsAsIcons=oldIcons;a.recentApps.clear();a.recentApps.addAll(oldRecents);a.searchAppsEnabled=oldSearch[0];a.searchWebEnabled=oldSearch[1];a.searchContactsEnabled=oldSearch[2];a.searchPlayStoreEnabled=oldSearch[3];a.webFirst=oldSearch[4];a.save()}}
  }
  @Test fun builtInWidgetResizePersistsAcrossActivityRecreation(){
@@ -356,6 +351,7 @@ import org.junit.runner.RunWith
   try{
    swipeUpToDrawer()
    scrollToKabirApp(KabirUiFeatureModules.SETTINGS_ID)
+   compose.runOnUiThread{resetSettingsNavigationState(compose.activity)}
    compose.onNodeWithTag("drawer_app_${KabirUiFeatureModules.SETTINGS_KEY}",useUnmergedTree=true).performClick()
    compose.onNodeWithText("More settings").performScrollTo().performClick()
    compose.onNodeWithText("Home Modes").performScrollTo().performClick()

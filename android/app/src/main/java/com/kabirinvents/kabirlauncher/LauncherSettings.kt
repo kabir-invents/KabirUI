@@ -88,10 +88,10 @@ private object SettingsNavigationState {
   try {
    val prefs = context.getSharedPreferences("kabir_launcher_settings_state", android.content.Context.MODE_PRIVATE)
    val name = prefs.getString("last_page", null)
-   if (name != null) {
-    lastPage = SettingsPage.valueOf(name)
-   }
-  } catch (_: Exception) {}
+   lastPage = if (name != null) SettingsPage.valueOf(name) else SettingsPage.ROOT
+  } catch (_: Exception) {
+   lastPage = SettingsPage.ROOT
+  }
  }
 
  fun save(context: android.content.Context) {
@@ -100,6 +100,18 @@ private object SettingsNavigationState {
    prefs.edit().putString("last_page", lastPage.name).apply()
   } catch (_: Exception) {}
  }
+
+ fun reset(context: android.content.Context) {
+  lastPage = SettingsPage.ROOT
+  scrollPositions.clear()
+  try {
+   context.getSharedPreferences("kabir_launcher_settings_state", android.content.Context.MODE_PRIVATE).edit().clear().commit()
+  } catch (_: Exception) {}
+ }
+}
+
+internal fun resetSettingsNavigationState(context: android.content.Context) {
+ SettingsNavigationState.reset(context)
 }
 
 @Composable internal fun SettingsScreen(
