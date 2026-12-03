@@ -29,7 +29,7 @@ def adb(*args: str, check: bool = True) -> str:
 
 def dump_ui(retries: int = 4) -> str:
     remote = "/sdcard/kabir_ss_ui.xml"
-    for attempt in range(retries):
+    for _ in range(retries):
         adb("shell", "rm", "-f", remote, check=False)
         adb("shell", "uiautomator", "dump", remote, check=False)
         with tempfile.TemporaryDirectory() as td:
@@ -61,7 +61,7 @@ def tap_if_present(xml: str, *labels: str) -> bool:
         hit = find_node(xml, label)
         if hit:
             adb("shell", "input", "tap", str(hit[0]), str(hit[1]), check=False)
-            time.sleep(1.2)
+            time.sleep(1.1)
             return True
     return False
 
@@ -76,6 +76,14 @@ def capture(out_path: Path) -> None:
 def main() -> int:
     out_dir = Path(sys.argv[1] if len(sys.argv) > 1 else "android/app/build/reports/screenshots")
 
+    # Hide status bar and set system clock to 06:06
+    adb("root", check=False)
+    time.sleep(1.0)
+    adb("shell", "settings", "put", "global", "policy_control", "immersive.status=*", check=False)
+    adb("shell", "settings", "put", "global", "auto_time", "0", check=False)
+    adb("shell", "date", "120306062026.00", check=False)
+    adb("shell", "am", "broadcast", "-a", "android.intent.action.TIME_SET", check=False)
+
     # Grant HOME role so KabirUI is recognized as default launcher
     adb("shell", "cmd", "role", "add-role-holder", "android.app.role.HOME", PKG, check=False)
     adb("shell", "am", "force-stop", PKG, check=False)
@@ -83,9 +91,8 @@ def main() -> int:
     adb("shell", "am", "start", "-n", ACTIVITY)
     time.sleep(2.5)
 
-    # Walk through any remaining onboarding steps until Home screen is reached
-    picked_wallpaper = False
-    for _ in range(65):
+    kept_aurora = False
+    for _ in range(70):
         xml = dump_ui()
         if not xml:
             continue
@@ -100,19 +107,24 @@ def main() -> int:
             tap_if_present(xml, "Choose myself")
             continue
         if "Pick your apps" in xml:
-            for app_name in ("Calendar", "Camera", "Chrome", "Clock"):
+            for app_name in ("Calendar", "Camera", "Chrome", "Clock", "Contacts", "Drive", "Files", "Gmail"):
+                tap_if_present(xml, app_name)
+                xml = dump_ui()
+            adb("shell", "input", "swipe", "540", "1600", "540", "650", "250")
+            time.sleep(0.8)
+            xml = dump_ui()
+            for app_name in ("Maps", "Messages", "Phone", "Photos"):
                 tap_if_present(xml, app_name)
                 xml = dump_ui()
             tap_if_present(xml, "Arrange apps")
             continue
-        if "Wallpaper Market" in xml and not picked_wallpaper:
-            if tap_if_present(xml, "Ocean", "Midnight", "Dusk"):
-                picked_wallpaper = True
-                xml = dump_ui()
+        if "Wallpaper Market" in xml and not kept_aurora:
+            if tap_if_present(xml, "Keep current"):
+                kept_aurora = True
+                continue
         if tap_if_present(
             xml,
             "Finish setup",
-            "Set wallpaper",
             "Use this home mode",
             "Start setup",
             "Continue with KabirUI",
@@ -127,22 +139,29 @@ def main() -> int:
             continue
         break
 
-    time.sleep(2.0)
+    time.sleep(1.5)
+    # Dismiss Ko-fi banner if visible on Home screen
+    xml = dump_ui()
+    if "Support KabirUI on Ko-fi" in xml:
+        adb("shell", "input", "tap", "955", "195", check=False)
+        time.sleep(0.8)
+
     capture(out_dir / "launcher_real_home.png")
 
-    # Swipe up to open App Drawer
+    # Swipe up to open App Drawer and switch to Utilities tab
     adb("shell", "input", "swipe", "540", "1850", "540", "550", "250")
     time.sleep(1.5)
+    xml = dump_ui()
+    tap_if_present(xml, "Utilities")
+    time.sleep(1.0)
     capture(out_dir / "launcher_live_drawer.png")
 
     # Return to Home screen
     adb("shell", "input", "keyevent", "4")
     time.sleep(1.2)
 
-    # Open Quick Search (swipe down or tap Search bar)
-    xml = dump_ui()
-    if not tap_if_present(xml, "Search", "Apps, contacts"):
-        adb("shell", "input", "swipe", "540", "650", "540", "1450", "250")
+    # Open Quick Search
+    adb("shell", "input", "swipe", "540", "650", "540", "1450", "250")
     time.sleep(1.5)
     capture(out_dir / "launcher_live_search.png")
     return 0
