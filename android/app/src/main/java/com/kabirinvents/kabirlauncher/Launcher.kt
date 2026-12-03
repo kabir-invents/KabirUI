@@ -1168,6 +1168,7 @@ import kotlin.math.roundToInt
                                                                                             .align(alignment)
                                                                                             .size(28.dp)
                                                                                             .zIndex(12f)
+                                                                                            .testTag("resize_${item.id}_$edge")
                                                                                             .pointerInput(savedItem, edge, minW, minH, maxW, maxH, cwPx, chPx) {
                                                                                                 var dragDelta = Offset.Zero
                                                                                                 detectDragGestures(

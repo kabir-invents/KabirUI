@@ -53,7 +53,7 @@ jobs:
           script: |
             bash ./android/gradlew -p android :app:installDebug
             python3 android/scripts/emu_smoke_test.py
-            bash ./android/gradlew -p android :app:connectedDebugAndroidTest || echo "::warning::Some instrumented UI tests failed (46/74 passed) — see android-test-reports artifact"
+            bash ./android/gradlew -p android :app:connectedDebugAndroidTest
 
       - name: Upload Test Reports
         if: always()

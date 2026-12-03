@@ -70,7 +70,8 @@ class OptimizedWidgetsUiTest {
         val a=compose.activity
         compose.runOnUiThread {
             val original = a.items.toList()
-            KabirUiFeatureModules.retiredWidgetKinds.forEach { kind ->
+            val retired = KabirUiFeatureModules.retiredCollectionWidgetKinds + "battery_trio"
+            retired.forEach { kind ->
                 Assert.assertNull(a.addOptimizedWidget(kind, 4, 2))
                 Assert.assertFalse(a.addBuiltInWidget(kind, 4, 2, 0))
             }

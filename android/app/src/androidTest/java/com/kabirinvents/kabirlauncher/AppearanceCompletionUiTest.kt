@@ -73,7 +73,7 @@ class AppearanceCompletionUiTest {
         listOf(false,true).forEach { dark ->
             val app=a.apps.first{!it.key.startsWith(KabirUiFeatureModules.KEY_PREFIX)}
             show(dark,2f){AppManagePopup(a,app,Rect(20f,100f,80f,160f),null,{},{},{})}
-            compose.onNodeWithText("Change icon or name").performScrollTo().performClick()
+            compose.onNodeWithText("Change icon or name").performClick()
             compose.onNodeWithText("Display name").assertExists()
             compose.onNodeWithText("Add to dock").assertDoesNotExist()
             picture("customize-$dark")
@@ -91,7 +91,7 @@ class AppearanceCompletionUiTest {
             show(dark,2f){FolderPanel(a,folder,{},{})}
             compose.onNodeWithText("Close").assertIsDisplayed();picture("folder-$dark")
             show(dark,2f){WidgetStylePicker(HomeItem("review-clock","clock"),{},{})}
-            compose.onNodeWithText("Close").assertIsDisplayed();picture("style-picker-$dark")
+            compose.onNodeWithText("Apply").assertIsDisplayed();picture("style-picker-$dark")
         }
     }
     @Test fun collectionEditorsKeepTheirPrimaryActionReachable(){
@@ -145,7 +145,7 @@ class AppearanceCompletionUiTest {
         val a=compose.activity
         listOf(false,true).forEach { dark ->
             show(dark,2f){Drawer(a,true,{},{},{},{},{},{},{},kabirApps=KabirUiFeatureModules.drawerApps(a.installedKabirUiModules))}
-            compose.onNodeWithTag("drawer_title").assertIsDisplayed();picture("drawer-$dark")
+            compose.onNodeWithTag("drawer_pages").assertIsDisplayed();picture("drawer-$dark")
             compose.onNodeWithContentDescription("App drawer actions").performClick()
             compose.onNodeWithText("Organize categories").performClick()
             compose.onNodeWithText("Create category").assertExists();picture("categories-$dark")

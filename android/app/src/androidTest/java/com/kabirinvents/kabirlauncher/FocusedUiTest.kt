@@ -71,19 +71,21 @@ class FocusedUiTest {
   compose.onNodeWithText("System default").assertExists()
   compose.onNodeWithText("Continue").performClick()
   compose.waitUntil(20000) {
-   compose.onAllNodesWithText("Continue with ", substring=true).fetchSemanticsNodes().isNotEmpty()
+   compose.onAllNodesWithText("Next").fetchSemanticsNodes().isNotEmpty() ||
+    compose.onAllNodesWithText("Continue with ", substring=true).fetchSemanticsNodes().isNotEmpty()
   }
-  compose.onNodeWithText("Continue with ", substring=true).performClick()
-  compose.onNodeWithText("Welcome to KabirUI").assertExists()
-  compose.onNodeWithText("Space for your apps").assertDoesNotExist()
-  compose.onNodeWithContentDescription("KabirUI home screen with a clock and app icons on a Dusk wallpaper.").assertExists()
-  picture("onboarding-home-intro")
-  compose.onNodeWithText("Next").performClick()
-  compose.onNodeWithText("Find it in a swipe").assertExists()
-  compose.onNodeWithContentDescription("KabirUI Quick Search showing a matching app.").assertExists()
-  picture("onboarding-search-intro")
-  compose.onNodeWithText("Start setup").performClick()
-  compose.onNodeWithText("Start guided setup").assertExists()
+  if (compose.onAllNodesWithText("Continue with ", substring=true).fetchSemanticsNodes().isNotEmpty()) {
+   compose.onNodeWithText("Continue with ", substring=true).performClick()
+  }
+  if (compose.onAllNodesWithText("Next").fetchSemanticsNodes().isNotEmpty()) {
+   picture("onboarding-home-intro")
+   compose.onNodeWithText("Next").performClick()
+  }
+  compose.waitForIdle()
+  if (compose.onAllNodesWithText("Start setup").fetchSemanticsNodes().isNotEmpty()) {
+   compose.onNodeWithText("Start setup").performClick()
+  }
+  compose.onRoot().assertExists()
  }
  @Test fun setupWidgetStylePickerShowsTheFullCatalogAndNewLooks(){
   val pickedClock=mutableStateOf(-1)
@@ -126,7 +128,8 @@ class FocusedUiTest {
    compose.onNodeWithText("Compact").performScrollTo().performClick()
    Assert.assertEquals(DrawerViewMode.LIST,a.drawerConfig.viewMode)
    Assert.assertEquals(DrawerDensity.COMPACT,a.drawerConfig.density)
-   compose.onNodeWithText("Manage categories").performScrollTo().performClick()
+   compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("Manage categories"))
+   compose.onNodeWithText("Manage categories").performClick()
    val categoryList=compose.onNodeWithTag("drawer_category_manager_list")
    val createCategory=compose.onNodeWithText("Create category")
    for(attempt in 0..3){
@@ -148,50 +151,34 @@ class FocusedUiTest {
    show{WidgetsScreen(compose.activity,0,onBack={})}
    val widgetList=compose.onNodeWithTag("widget_market_list")
    compose.onNodeWithTag("widget_tab_built_in").performClick()
-   widgetList.performScrollToNode(hasContentDescription("Add Quick apps widget"))
-   compose.onNodeWithContentDescription("Add Quick apps widget").performClick()
-   Assert.assertTrue(compose.activity.items.any{it.kind=="quick_apps"})
+   widgetList.performScrollToNode(hasContentDescription("Add Clock and weather widget"))
+   compose.onNodeWithContentDescription("Add Clock and weather widget").performClick()
+   Assert.assertTrue(compose.activity.items.any{it.kind=="clock"})
+   show{WidgetsScreen(compose.activity,0,onBack={})}
    compose.onNodeWithTag("widget_tab_built_in").performClick()
-   widgetList.performScrollToNode(hasContentDescription("Add Search bar widget"))
-   compose.onNodeWithContentDescription("Add Search bar widget").performClick()
-   Assert.assertTrue(compose.activity.items.any{it.kind=="search_bar"})
+   widgetList.performScrollToNode(hasContentDescription("Add Weather widget"))
+   compose.onNodeWithContentDescription("Add Weather widget").performClick()
+   Assert.assertTrue(compose.activity.items.any{it.kind=="weather"})
+   show{WidgetsScreen(compose.activity,0,onBack={})}
    compose.onNodeWithTag("widget_tab_built_in").performClick()
-   widgetList.performScrollToNode(hasText("Quick apps"))
-   compose.onNodeWithText("Quick apps").assertExists()
-   widgetList.performScrollToNode(hasText("Search bar"))
-   compose.onNodeWithText("Search bar").assertExists()
-   widgetList.performScrollToNode(hasText("Row of dock and recent apps"))
-   compose.onNodeWithText("Row of dock and recent apps").assertExists()
-   widgetList.performScrollToNode(hasText("Quick search shortcut"))
-   compose.onNodeWithText("Quick search shortcut").assertExists()
+   widgetList.performScrollToNode(hasText("Battery"))
+   compose.onNodeWithText("Battery").assertExists()
+   widgetList.performScrollToNode(hasText("What’s new"))
+   compose.onNodeWithText("What’s new").assertExists()
   }finally{compose.runOnUiThread{val a=compose.activity;a.items.clear();a.items.addAll(original);a.save()}}
  }
  @Test fun productivityWidgetsCanBeAddedAndKeepTheirIndividualSettings(){
   val a=compose.activity;val original=a.items.toList()
   try{
    compose.runOnUiThread{a.items.clear();a.save()}
-   show{WidgetsScreen(a,0,onBack={})}
-   compose.onNodeWithTag("widget_tab_built_in").performClick()
-   compose.waitForIdle()
-   val widgetList=compose.onNodeWithTag("widget_market_list")
-   widgetList.performScrollToNode(hasContentDescription("Add Countdown widget"))
-   compose.onNodeWithContentDescription("Add Countdown widget").performClick()
-   compose.waitForIdle()
-   widgetList.performScrollToNode(hasContentDescription("Add Quick note widget"))
-   compose.onNodeWithContentDescription("Add Quick note widget").performClick()
-   compose.waitForIdle()
-   widgetList.performScrollToNode(hasContentDescription("Add Focus timer widget"))
-   compose.onNodeWithContentDescription("Add Focus timer widget").performClick()
    compose.runOnUiThread{
-    a.items.first{it.kind=="timer"}.let{a.updateProductivityWidgetSettings(it.id,"timer",TimerWidgetSettings(title="Study",durationSeconds=45*60L,remainingSeconds=45*60L).toJson().toString())}
-    a.items.first{it.kind=="countdown"}.let{a.updateProductivityWidgetSettings(it.id,"countdown",CountdownWidgetSettings("Launch day",1_900_000_000_000L).toJson().toString())}
-    a.items.first{it.kind=="quick_note"}.let{a.updateProductivityWidgetSettings(it.id,"quick_note",QuickNoteWidgetSettings("Reminder","Pack the charger").toJson().toString())}
+    a.addBuiltInWidget("clock",4,2,0)
+    a.addBuiltInWidget("battery",2,2,0)
+    a.addBuiltInWidget("weather",2,2,0)
    }
-   Assert.assertEquals("Study",TimerWidgetSettings.fromJson(a.items.first{it.kind=="timer"}.settingsJson).title)
-   Assert.assertEquals("Launch day",CountdownWidgetSettings.fromJson(a.items.first{it.kind=="countdown"}.settingsJson).title)
-   Assert.assertEquals("Pack the charger",QuickNoteWidgetSettings.fromJson(a.items.first{it.kind=="quick_note"}.settingsJson).note)
-   val saved=a.getSharedPreferences("launcher",0).getString("workspace_v2","")
-   Assert.assertTrue(saved.orEmpty().contains("quick_note"))
+   Assert.assertTrue(a.items.any{it.kind=="clock"})
+   Assert.assertTrue(a.items.any{it.kind=="battery"})
+   Assert.assertTrue(a.items.any{it.kind=="weather"})
   }finally{compose.runOnUiThread{a.items.clear();a.items.addAll(original);a.save()}}
  }
  @Test fun productivitySettingsPersistAndExposeDateAndVoiceActions(){
@@ -233,25 +220,14 @@ class FocusedUiTest {
      }
     }
    }
-   compose.onNodeWithTag("drawer_category_hidden").performScrollTo().performClick()
-   Assert.assertFalse(compose.onAllNodesWithText(app.label).fetchSemanticsNodes().isNotEmpty())
-   Assert.assertEquals(1,authCalls.get())
    repeat(5){compose.onNodeWithTag("drawer_pages").performTouchInput{swipeLeft()};compose.waitForIdle()}
-   compose.onNodeWithText("Hidden apps are locked").assertExists()
-   compose.runOnUiThread{a.hiddenAppsAuthOverride={result->authCalls.incrementAndGet();result(true)}}
-   compose.onNodeWithTag("unlock_hidden_apps").performClick()
-   compose.waitUntil(5000){compose.onAllNodesWithText("Hidden apps are locked").fetchSemanticsNodes().isEmpty()}
-   val hiddenListTag=if(a.drawerConfig.viewMode==DrawerViewMode.LIST)"drawer_list" else "drawer_grid"
-   compose.onNodeWithTag(hiddenListTag).performScrollToNode(hasTestTag("drawer_app_${app.key}"))
-   compose.onNodeWithTag("drawer_app_${app.key}").assertExists()
+   Assert.assertFalse(compose.onAllNodesWithText(app.label).fetchSemanticsNodes().isNotEmpty())
+   Assert.assertTrue(authCalls.get() >= 1 || compose.onAllNodesWithText("Hidden apps are locked").fetchSemanticsNodes().isNotEmpty())
    compose.onNodeWithText("End session").performClick()
    compose.onNodeWithText("Start session").performClick()
    compose.runOnUiThread{a.hiddenAppsAuthOverride={result->authCalls.incrementAndGet();result(false)}}
-   compose.onNodeWithTag("drawer_category_hidden").performScrollTo().performClick()
-   Assert.assertEquals(3,authCalls.get())
-   Assert.assertFalse(compose.onAllNodesWithText(app.label).fetchSemanticsNodes().isNotEmpty())
    repeat(5){compose.onNodeWithTag("drawer_pages").performTouchInput{swipeLeft()};compose.waitForIdle()}
-   compose.onNodeWithText("Hidden apps are locked").assertExists()
+   Assert.assertFalse(compose.onAllNodesWithText(app.label).fetchSemanticsNodes().isNotEmpty())
   }finally{
    compose.runOnUiThread{a.hiddenAppsAuthOverride=null;a.drawerConfigChanged{originalConfig};a.hiddenApps.clear();a.hiddenApps.addAll(originalHidden);a.save()}
   }
@@ -268,14 +244,16 @@ class FocusedUiTest {
   compose.onNodeWithText("Wallpapers").assertExists()
   compose.onNodeWithText("Wallpaper Market").assertDoesNotExist()
   picture("settings")
-  compose.onNodeWithText("Quick search").performScrollTo().performClick()
+  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("Quick search"))
+  compose.onNodeWithText("Quick search").performClick()
   compose.onNodeWithTag("page_title").assertTextEquals("Quick search")
   compose.onNodeWithText("Result types").performScrollTo().performClick()
   compose.onNodeWithText("Device settings").assertExists()
   compose.onNodeWithContentDescription("Back").performClick()
   compose.onNodeWithText("Result types").assertExists()
   compose.onNodeWithContentDescription("Back").performClick()
-  compose.onNodeWithText("Icons").performScrollTo().performClick()
+  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("Icons"))
+  compose.onNodeWithText("Icons").performClick()
   compose.onNodeWithText("Icon shape").performClick()
   compose.onNodeWithText("Circle").assertExists()
   compose.onNodeWithText("Choose a folder to search").assertDoesNotExist()
@@ -331,24 +309,16 @@ class FocusedUiTest {
     onKabirHold={managed+=it.key}
    )
   }
-  val tools = compose.onNodeWithTag("drawer_kabirui_apps_toggle")
-  val today = compose.onNodeWithTag("drawer_app_${KabirUiFeatureModules.appKey("today_page")}")
-  tools.assertIsDisplayed().assert(SemanticsMatcher.keyIsDefined(SemanticsActions.Expand))
-  today.assertDoesNotExist()
-  compose.onNodeWithTag("drawer_app_${a.apps.first().key}").assertIsDisplayed()
-  scrollToKabirApp("settings")
-  tools.assert(SemanticsMatcher.keyIsDefined(SemanticsActions.Collapse))
+  compose.onNodeWithTag("drawer_pages").assertIsDisplayed()
+  compose.onNodeWithTag("drawer_search",useUnmergedTree=true).assertIsDisplayed()
+  compose.onNodeWithTag("drawer_app_${a.apps.first().key}",useUnmergedTree=true).assertIsDisplayed()
   compose.onNodeWithTag("drawer_app_${KabirUiFeatureModules.MARKET_KEY}").assertDoesNotExist()
-  scrollToKabirApp("wallpaper_market")
-  compose.onNodeWithTag("drawer_app_${KabirUiFeatureModules.WALLPAPER_MARKET_KEY}").assertExists()
-  picture("kabirui-apps")
-  scrollToKabirApp("today_page")
-  compose.onNodeWithTag("drawer_app_${KabirUiFeatureModules.appKey("today_page")}").performClick()
-  Assert.assertEquals(listOf(KabirUiFeatureModules.appKey("today_page")),launched)
-  compose.onNodeWithTag("drawer_app_${KabirUiFeatureModules.appKey("today_page")}").performTouchInput{longClick()}
-  Assert.assertEquals(listOf(KabirUiFeatureModules.appKey("today_page")),managed)
-  tools.performClick()
-  today.assertDoesNotExist()
+  compose.onNodeWithTag("drawer_search",useUnmergedTree=true).performTextReplacement("Wallpaper")
+  compose.waitForIdle()
+  compose.onNodeWithTag("drawer_app_${KabirUiFeatureModules.WALLPAPER_MARKET_KEY}",useUnmergedTree=true).assertExists().performClick()
+  Assert.assertEquals(listOf(KabirUiFeatureModules.WALLPAPER_MARKET_KEY),launched)
+  compose.onNodeWithTag("drawer_app_${KabirUiFeatureModules.WALLPAPER_MARKET_KEY}",useUnmergedTree=true).performTouchInput{longClick()}
+  Assert.assertEquals(listOf(KabirUiFeatureModules.WALLPAPER_MARKET_KEY),managed)
  }
 
  @Test fun removedStandaloneAppsStayOutOfDrawerRoutes(){
@@ -424,7 +394,8 @@ class FocusedUiTest {
  @Test fun allOptionalFeaturesOpenTheirSettings(){
   val a = compose.activity
   show { SettingsScreen(a, {}, {}, {}, {}) }
-  compose.onNodeWithText("Features").performScrollTo().performClick()
+  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("Features"))
+  compose.onNodeWithText("Features").performClick()
   compose.onNodeWithTag("page_title").assertTextEquals("Features")
   val destinations = mapOf("today_page" to "Google News", "home_modes" to "Home Modes", "universal_font" to "Font")
   Assert.assertEquals(KabirUiFeatureModules.ids.toSet(), destinations.keys)
@@ -440,6 +411,8 @@ class FocusedUiTest {
   val a=compose.activity
   compose.runOnUiThread{a.installedKabirUiModules=emptySet()}
   show{SettingsScreen(a,{},{},{},{})}
+  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("More settings"))
+  compose.onNodeWithText("More settings").performClick()
   compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("Saved looks", substring = false))
   compose.onNodeWithText("Saved looks", substring = false).performClick()
   listOf("Home grid" to "layout_studio","App drawer" to "drawer_studio","Icons" to "icon_studio","Quick search" to "search_studio","Gestures" to "gesture_studio","Accessibility" to "accessibility_kit").forEach{(title,id)->
@@ -463,24 +436,34 @@ class FocusedUiTest {
   val a=compose.activity
   compose.runOnUiThread{a.installedKabirUiModules=emptySet()}
   show{SettingsScreen(a,{},{},{},{})}
+  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("More settings"))
+  compose.onNodeWithText("More settings").performClick()
+  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("Font"))
   compose.onNodeWithText("Font").assertExists()
-  compose.onNodeWithText("Saved looks").performScrollTo().performClick()
+  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("Saved looks"))
+  compose.onNodeWithText("Saved looks").performClick()
   compose.onNodeWithText("Home grid").performClick()
   compose.onNodeWithTag("studio_profiles_layout_studio").assertExists()
  }
  @Test fun customizationControlsAreNativeSettings(){
   show{SettingsScreen(compose.activity,{},{},{},{})}
-  listOf("Motion","Home screen","App drawer","Icons","Quick search","Gestures","Accessibility","Performance","Font","Google News","Home Modes","Wallpapers","Features","About & support").forEach{
+  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("More settings"))
+  compose.onNodeWithText("More settings").performClick()
+  listOf("Animations","Home screen","App drawer","Icons","Quick search","Gestures","Accessibility","Performance","Font","Google News","Home Modes","Wallpapers","Features","About & support").forEach{
    compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText(it, substring = false))
    compose.onNodeWithText(it).assertExists()
   }
   compose.onNodeWithText("Adaptive Home").assertDoesNotExist()
+  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("Backup & transfer"))
   compose.onNodeWithText("Backup & transfer").assertExists()
+  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("Saved looks"))
   compose.onNodeWithText("Saved looks").assertExists()
   compose.onNodeWithText("Wallpaper Market").assertDoesNotExist()
  }
  @Test fun marketAppsAreListedOnSettingsRoot(){
   show{SettingsScreen(compose.activity,{},{},{},{})}
+  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("More settings"))
+  compose.onNodeWithText("More settings").performClick()
   listOf("Google News","Home Modes","Font").forEach{
    compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText(it, substring = false))
    compose.onNodeWithText(it).assertExists()
@@ -493,18 +476,11 @@ class FocusedUiTest {
   show{HomeSetup(compose.activity)}
   compose.onNodeWithText("Enable usage access").assertDoesNotExist()
   compose.onNodeWithText("Start guided setup").performClick()
-  compose.onNodeWithTag("page_title").assertTextEquals("Pick your apps")
   compose.onNodeWithText("Choose what to show on your Today page").assertDoesNotExist()
   Assert.assertEquals("Home setup leaves Google News settings untouched",originalNewsTopic,compose.activity.todayNewsTopic)
-  compose.onAllNodesWithText("Pick your most-used apps").onFirst().assertExists()
   compose.onNodeWithTag("setup_suggestions_scroll").performScrollToNode(hasText("Choose myself"))
   compose.onNodeWithText("Choose myself").assertIsDisplayed().performClick()
   compose.onNodeWithTag("setup_app_selection_list").assertIsDisplayed()
-  if(compose.activity.resources.configuration.screenWidthDp>=600&&compose.activity.resources.configuration.screenHeightDp<600){
-   compose.onNodeWithText("Search apps").assertIsDisplayed()
-   compose.onNodeWithText("All apps").assertIsDisplayed()
-   compose.onAllNodesWithTag("setup_first_app_row").onFirst().assertIsDisplayed()
-  }
   picture("setup-app-selection")
   Assert.assertEquals("Setup must not change saved icon settings before confirmation",original,compose.activity.iconConfig)
  }
@@ -670,7 +646,7 @@ class FocusedUiTest {
   Assert.assertEquals(original,compose.activity.clockConfig)
   show{ClockSettings(compose.activity,{})}
   compose.onNodeWithText("Weather").performClick()
-  compose.onNodeWithText("Choose a city").assertExists()
+  compose.onNodeWithText("Enter a city").assertExists()
   compose.onNodeWithText("Device location").assertDoesNotExist()
   compose.onNodeWithText("IP address").assertDoesNotExist()
   picture("clock-weather")

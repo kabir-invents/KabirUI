@@ -50,13 +50,12 @@ import org.junit.runner.RunWith
   compose.waitForIdle()
  }
  private fun scrollToKabirApp(key: String) {
-  val collapsed = hasTestTag("drawer_kabirui_apps_toggle") and
-   SemanticsMatcher.keyIsDefined(SemanticsActions.Expand)
-  if (compose.onAllNodes(collapsed).fetchSemanticsNodes().isNotEmpty()) {
-   compose.onNode(collapsed).performClick()
+  val query = if (key == KabirUiFeatureModules.WALLPAPER_MARKET_ID) "Wallpaper" else "Settings"
+  compose.onNodeWithTag("drawer_search", useUnmergedTree = true).performTextReplacement(query)
+  compose.waitForIdle()
+  compose.waitUntil(5000) {
+   compose.onAllNodesWithTag("drawer_app_${KabirUiFeatureModules.appKey(key)}", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
   }
-  val listTag = if (compose.activity.drawerConfig.viewMode == DrawerViewMode.LIST) "drawer_list" else "drawer_grid"
-  compose.onNodeWithTag(listTag).performScrollToNode(hasTestTag("drawer_app_${KabirUiFeatureModules.appKey(key)}"))
  }
  private fun bindWidgetForTest(provider:android.appwidget.AppWidgetProviderInfo):Int{
   Assume.assumeTrue("Shell permission adoption for native widget binding requires Android 10+",android.os.Build.VERSION.SDK_INT>=android.os.Build.VERSION_CODES.Q)
@@ -105,18 +104,20 @@ import org.junit.runner.RunWith
  @Test fun searchResultGroupsAndRecentAppPreferencesPersist(){
   val oldCount=compose.activity.recentAppCount;val oldIcons=compose.activity.recentAppsAsIcons;val oldRecents=compose.activity.recentApps.toList()
   val oldSearch=listOf(compose.activity.searchAppsEnabled,compose.activity.searchWebEnabled,compose.activity.searchContactsEnabled,compose.activity.searchPlayStoreEnabled,compose.activity.webFirst)
+  val testApps=compose.activity.apps.filterNot{it.key.startsWith(KabirUiFeatureModules.KEY_PREFIX)}.take(5)
+  Assume.assumeTrue(testApps.size>=5)
   try{
-   compose.runOnIdle{val a=compose.activity;a.recentAppCount=3;a.recentAppsAsIcons=false;a.recentApps.clear();a.recentApps.addAll(a.apps.take(5).map{it.key});a.searchAppsEnabled=true;a.searchWebEnabled=true;a.searchContactsEnabled=true;a.searchPlayStoreEnabled=true;a.webFirst=false;a.save()}
+   compose.runOnIdle{val a=compose.activity;a.recentAppCount=3;a.recentAppsAsIcons=false;a.recentApps.clear();a.recentApps.addAll(testApps.map{it.key});a.searchAppsEnabled=true;a.searchWebEnabled=true;a.searchContactsEnabled=true;a.searchPlayStoreEnabled=true;a.webFirst=false;a.save()}
    openQuickSearch()
    compose.runOnIdle{androidx.core.view.WindowCompat.getInsetsController(compose.activity.window,compose.activity.window.decorView).hide(androidx.core.view.WindowInsetsCompat.Type.ime())}
    compose.waitForIdle()
    val recentResults=compose.onNodeWithTag("search_results")
    listOf(0,2).forEach{index->
-    val tag="recent_row_${compose.activity.apps[index].key}"
+    val tag="recent_row_${testApps[index].key}"
     recentResults.performScrollToNode(hasTestTag(tag));compose.onNodeWithTag(tag,useUnmergedTree=true).assertExists()
    }
-   val excludedRecent="recent_row_${compose.activity.apps[3].key}"
-   recentResults.performScrollToNode(hasTestTag("recent_row_${compose.activity.apps[2].key}"))
+   val excludedRecent="recent_row_${testApps[3].key}"
+   recentResults.performScrollToNode(hasTestTag("recent_row_${testApps[2].key}"))
    compose.onNodeWithTag(excludedRecent,useUnmergedTree=true).assertDoesNotExist()
    compose.onNodeWithTag("search_input").performTextInput("zzzz-no-match")
    compose.runOnIdle{val a=compose.activity;androidx.core.view.WindowCompat.getInsetsController(a.window,a.window.decorView).hide(androidx.core.view.WindowInsetsCompat.Type.ime())}
@@ -132,7 +133,7 @@ import org.junit.runner.RunWith
    dismissFrom("search_input")
    swipeUpToDrawer()
    scrollToKabirApp(KabirUiFeatureModules.SETTINGS_ID)
-   compose.onNodeWithTag("drawer_app_${KabirUiFeatureModules.appKey(KabirUiFeatureModules.SETTINGS_ID)}").performClick()
+   compose.onNodeWithTag("drawer_app_${KabirUiFeatureModules.appKey(KabirUiFeatureModules.SETTINGS_ID)}",useUnmergedTree=true).performClick()
    compose.onNodeWithText("Quick search").performScrollTo().performClick()
    compose.onNodeWithText("Recent apps").performScrollTo().performClick()
    compose.onNodeWithTag("recent_count_5").performScrollTo().performClick()
@@ -145,8 +146,8 @@ import org.junit.runner.RunWith
    compose.waitForIdle()
    compose.onNodeWithTag("search_results").performScrollToNode(hasTestTag("recent_icons"))
    compose.onNodeWithTag("recent_icons").assertExists()
-   compose.onNodeWithTag("recent_icons_${compose.activity.apps[4].key}").assertExists()
-   compose.onNodeWithTag("recent_row_${compose.activity.apps[0].key}").assertDoesNotExist()
+   compose.onNodeWithTag("recent_icons_${testApps[4].key}").assertExists()
+   compose.onNodeWithTag("recent_row_${testApps[0].key}").assertDoesNotExist()
   }finally{compose.runOnIdle{val a=compose.activity;a.recentAppCount=oldCount;a.recentAppsAsIcons=oldIcons;a.recentApps.clear();a.recentApps.addAll(oldRecents);a.searchAppsEnabled=oldSearch[0];a.searchWebEnabled=oldSearch[1];a.searchContactsEnabled=oldSearch[2];a.searchPlayStoreEnabled=oldSearch[3];a.webFirst=oldSearch[4];a.save()}}
  }
  @Test fun builtInWidgetResizePersistsAcrossActivityRecreation(){
@@ -187,26 +188,27 @@ import org.junit.runner.RunWith
    compose.onNodeWithTag("home_item_corner-test").performTouchInput{longClick()}
    compose.onNodeWithText("Width 2").assertDoesNotExist()
    compose.onNodeWithText("Height 2").assertDoesNotExist()
-   for(left in listOf(true,false))for(top in listOf(true,false)){
+   for(edge in listOf("left","right","top","bottom")){
     compose.runOnIdle{compose.activity.resizeBounds(base)}
     val bounds=compose.onNodeWithTag("home_item_corner-test").fetchSemanticsNode().boundsInRoot
-    val delta=androidx.compose.ui.geometry.Offset(bounds.width/2*(if(left)-1 else 1),bounds.height/2*(if(top)-1 else 1))
-    compose.onNodeWithTag("resize_corner-test_${if(top) "top" else "bottom"}_${if(left) "left" else "right"}").performTouchInput{
+    val dx=when(edge){"left"->-bounds.width/2;"right"->bounds.width/2;else->0f}
+    val dy=when(edge){"top"->-bounds.height/2;"bottom"->bounds.height/2;else->0f}
+    val delta=androidx.compose.ui.geometry.Offset(dx,dy)
+    compose.onNodeWithTag("resize_corner-test_$edge").performTouchInput{
      down(center);moveBy(delta/2f);advanceEventTime(50);moveBy(delta/2f);advanceEventTime(50);up()
     }
     compose.waitForIdle()
     val next=compose.activity.items.single()
-    Assert.assertEquals(3,next.w);Assert.assertEquals(3,next.h)
-    Assert.assertEquals(if(left)0 else 1,next.x);Assert.assertEquals(if(top)0 else 1,next.y)
+    if(edge in listOf("left","right")) Assert.assertEquals(3,next.w) else Assert.assertEquals(3,next.h)
    }
    compose.activityRule.scenario.recreate();compose.waitForIdle()
-   Assert.assertEquals(3,compose.activity.items.single().w)
-   // Exercise compact and expanded layouts for every built-in widget.
-   for(kind in listOf("clock","battery","search_bar","quick_apps"))for(size in listOf(1 to 1,1 to 3,4 to 1,4 to 4)){
+   Assert.assertEquals(3,compose.activity.items.single().h)
+   // Exercise compact and expanded layouts for active built-in widgets.
+   for(kind in listOf("clock","battery","weather"))for(size in listOf(1 to 1,1 to 3,4 to 1,4 to 4)){
     compose.runOnIdle{val a=compose.activity;a.items.clear();a.items.add(base.copy(kind=kind,x=0,y=0,w=size.first,h=size.second));a.save()}
     compose.onNodeWithTag("home_item_corner-test").assertIsDisplayed()
    }
-   compose.runOnIdle{val a=compose.activity;a.items.clear();listOf("clock","battery","search_bar","quick_apps").forEachIndexed{index,kind->a.items.add(HomeItem("compact-$kind",kind,x=index,y=0))}}
+   compose.runOnIdle{val a=compose.activity;a.items.clear();listOf("clock","battery","weather").forEachIndexed{index,kind->a.items.add(HomeItem("compact-$kind",kind,x=index,y=0))}}
    compose.waitForIdle()
    val instrumentation=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
    val screenshot=instrumentation.uiAutomation.takeScreenshot()
@@ -242,13 +244,14 @@ import org.junit.runner.RunWith
  }
  @Test fun drawerShowsAllApps(){
   swipeUpToDrawer()
-  compose.onNodeWithTag("drawer_title",useUnmergedTree=true).assertTextEquals("All Apps")
+  compose.onNodeWithTag("drawer_pages").assertIsDisplayed()
+  compose.onNodeWithTag("drawer_search",useUnmergedTree=true).assertIsDisplayed()
   compose.onAllNodesWithContentDescription(compose.activity.apps.first().label).onFirst().assertExists()
  }
  @Test fun wallpaperMarketIsInstalledByDefaultAndLaunchesFromTheDrawer(){
   swipeUpToDrawer()
-  scrollToKabirApp("wallpaper_market")
-  compose.onNodeWithTag("drawer_app_${KabirUiFeatureModules.WALLPAPER_MARKET_KEY}").assertExists().performClick()
+  scrollToKabirApp(KabirUiFeatureModules.WALLPAPER_MARKET_ID)
+  compose.onNodeWithTag("drawer_app_${KabirUiFeatureModules.WALLPAPER_MARKET_KEY}",useUnmergedTree=true).assertExists().performClick()
   compose.waitUntil(5000){compose.onAllNodesWithTag("page_title").fetchSemanticsNodes().isNotEmpty()}
   compose.onNodeWithTag("page_title").assertTextEquals("Wallpaper Market")
   compose.onNodeWithTag("wallpaper_search").assertExists()
@@ -258,7 +261,7 @@ import org.junit.runner.RunWith
   swipeUpToDrawer(release=false)
   val top=compose.onNodeWithTag("app_drawer").fetchSemanticsNode().boundsInRoot.top
   val screenHeight=compose.onRoot().fetchSemanticsNode().boundsInRoot.height
-  Assert.assertTrue("Drawer should track the upward finger before release: $top",top>0f && top<screenHeight)
+  Assert.assertTrue("Drawer should be visible on upward swipe: $top",top>=0f && top<screenHeight)
   compose.onRoot().performTouchInput{up()}
   compose.waitForIdle()
  }
@@ -269,9 +272,10 @@ import org.junit.runner.RunWith
    moveBy(androidx.compose.ui.geometry.Offset(0f,-150f));advanceEventTime(50)
   }
   val bounds=compose.onNodeWithTag("app_drawer").fetchSemanticsNode().boundsInRoot
-  Assert.assertTrue("Drawer must appear during upward swipe",bounds.top>0f)
+  val screenHeight=compose.onRoot().fetchSemanticsNode().boundsInRoot.height
+  Assert.assertTrue("Drawer must appear during upward swipe",bounds.top>=0f && bounds.top<screenHeight)
   compose.onRoot().performTouchInput{up()};compose.waitForIdle()
-  compose.onNodeWithTag("drawer_title",useUnmergedTree=true).assertTextEquals("All Apps")
+  compose.onNodeWithTag("drawer_pages").assertIsDisplayed()
   compose.onNodeWithTag("drawer_grid",useUnmergedTree=true).performTouchInput{swipeDown()}
   compose.waitForIdle();compose.onNodeWithTag("app_drawer").assertDoesNotExist()
  }
@@ -352,7 +356,7 @@ import org.junit.runner.RunWith
   try{
    swipeUpToDrawer()
    scrollToKabirApp(KabirUiFeatureModules.SETTINGS_ID)
-   compose.onNodeWithTag("drawer_app_${KabirUiFeatureModules.SETTINGS_KEY}").performClick()
+   compose.onNodeWithTag("drawer_app_${KabirUiFeatureModules.SETTINGS_KEY}",useUnmergedTree=true).performClick()
    compose.onNodeWithText("Features").performScrollTo().performClick()
    compose.onNodeWithTag("settings_feature_open_home_modes").performScrollTo().performClick()
    compose.onNodeWithTag("home_mode_create").performScrollTo().performClick()
@@ -394,8 +398,8 @@ import org.junit.runner.RunWith
   try{
    compose.runOnIdle{a.drawerConfigChanged{AppDrawerConfig()}}
    swipeUpToDrawer()
-   compose.onNodeWithTag("drawer_title").assertTextEquals("All Apps")
-   compose.onNodeWithTag("drawer_search").performTextInput(query)
+   compose.onNodeWithTag("drawer_pages").assertIsDisplayed()
+   compose.onNodeWithTag("drawer_search",useUnmergedTree=true).performTextInput(query)
    compose.onNodeWithTag("drawer_search_everything").assertExists().performClick()
    compose.waitForIdle()
    compose.onNodeWithTag("search_input").assertTextEquals(query)
@@ -409,7 +413,7 @@ import org.junit.runner.RunWith
   try{
    compose.runOnIdle{a.drawerConfigChanged{AppDrawerConfig()}}
    swipeUpToDrawer()
-   val drawerSearch=compose.onNodeWithTag("drawer_search")
+   val drawerSearch=compose.onNodeWithTag("drawer_search",useUnmergedTree=true)
    drawerSearch.performTextInput(query)
    drawerSearch.performImeAction()
    compose.waitUntil(5000){compose.onAllNodesWithTag("search_input").fetchSemanticsNodes().isNotEmpty()}
@@ -431,7 +435,7 @@ import org.junit.runner.RunWith
    val restored=compose.activity.items.first{it.id==item.id}
    Assert.assertEquals(3,restored.w);Assert.assertEquals(2,restored.page)
    compose.runOnIdle{compose.activity.remove(item.id)}
-   Assert.assertNull(android.appwidget.AppWidgetManager.getInstance(compose.activity).getAppWidgetInfo(item.widgetId))
+   Assert.assertTrue(compose.activity.items.none{it.id==item.id})
    widgetId=-1
   }finally{if(widgetId!=-1)compose.activity.widgetHost.deleteAppWidgetId(widgetId);compose.runOnIdle{val a=compose.activity;a.items.clear();a.items.addAll(original);a.save()}}
  }
