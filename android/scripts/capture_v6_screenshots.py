@@ -80,7 +80,7 @@ def main() -> int:
     time.sleep(2.5)
 
     # Walk through any remaining onboarding steps until Home screen is reached
-    for _ in range(20):
+    for _ in range(25):
         xml = dump_ui()
         if "I agree to the Privacy Policy" in xml:
             tap_if_present(xml, "I agree to the Privacy Policy")
@@ -88,6 +88,15 @@ def main() -> int:
             tap_if_present(xml, "I agree to the Terms of Use")
             xml = dump_ui()
             tap_if_present(xml, "Agree and continue")
+            continue
+        if "Pick your most-used apps" in xml:
+            tap_if_present(xml, "Choose myself")
+            continue
+        if "Pick your apps" in xml:
+            for app_name in ("Calendar", "Camera", "Chrome", "Clock"):
+                tap_if_present(xml, app_name)
+                xml = dump_ui()
+            tap_if_present(xml, "Arrange apps")
             continue
         if tap_if_present(
             xml,
