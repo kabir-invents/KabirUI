@@ -85,7 +85,7 @@ def main() -> int:
 
     # Walk through any remaining onboarding steps until Home screen is reached
     picked_wallpaper = False
-    for _ in range(40):
+    for _ in range(65):
         xml = dump_ui()
         if not xml:
             continue
@@ -111,6 +111,7 @@ def main() -> int:
                 xml = dump_ui()
         if tap_if_present(
             xml,
+            "Finish setup",
             "Set wallpaper",
             "Use this home mode",
             "Start setup",
