@@ -122,4 +122,90 @@ class WidgetStyleRenderingTest {
 
         assertEquals(58, savedCount)
     }
+
+    @Test fun captureBatteryAndWeatherWidgets() {
+        val selectedBattery = mutableStateOf(0)
+        val selectedWeatherSize = mutableStateOf<Pair<Int, Int>?>(null)
+        val activity = compose.activity
+        val resolver = activity.contentResolver
+        val sampleReading = setupPreviewWeatherReading()
+        val sampleSettings = WeatherWidgetSettings(place = WeatherPlace("Cupertino", 37.323, -122.032), fahrenheit = false)
+        var savedCount = 0
+
+        compose.runOnUiThread {
+            activity.systemMotionDisabled = true
+            activity.power = 0
+            activity.setContent {
+                val wSize = selectedWeatherSize.value
+                val bStyle = selectedBattery.value
+                FocusedTheme(activity) {
+                    if (wSize != null) {
+                        val wDp = (wSize.first * 80 + (wSize.first - 1) * 8).dp
+                        val hDp = (wSize.second * 80 + (wSize.second - 1) * 8).dp
+                        key(wSize.first, wSize.second) {
+                            Box(
+                                Modifier
+                                    .background(Color(0xFF0E1116))
+                                    .padding(12.dp)
+                                    .requiredSize(wDp, hDp)
+                                    .testTag("bw_capture")
+                            ) {
+                                WeatherWidget(sampleReading, sampleSettings, reducedMotion = true)
+                            }
+                        }
+                    } else {
+                        key(bStyle) {
+                            Box(
+                                Modifier
+                                    .background(Color(0xFF0E1116))
+                                    .padding(12.dp)
+                                    .requiredSize(168.dp, 168.dp)
+                                    .testTag("bw_capture")
+                            ) {
+                                BatteryStyleFace(bStyle, 76, true, { .76f }, { Color(0xFFB6DAFF) })
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+
+        WidgetStyleCatalog.batteryNames.forEachIndexed { style, name ->
+            compose.runOnUiThread { selectedWeatherSize.value = null; selectedBattery.value = style }
+            compose.waitUntil(15_000) { compose.onAllNodesWithTag("bw_capture").fetchSemanticsNodes().isNotEmpty() }
+            compose.waitForIdle()
+            val bitmap = compose.onNodeWithTag("bw_capture").captureToImage().asAndroidBitmap()
+            val safeName = name.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')
+            val fileName = "battery_%02d_%s.png".format(style, safeName)
+            val values = android.content.ContentValues().apply {
+                put(android.provider.MediaStore.Downloads.DISPLAY_NAME, fileName)
+                put(android.provider.MediaStore.Downloads.MIME_TYPE, "image/png")
+                put(android.provider.MediaStore.Downloads.RELATIVE_PATH, "Download/battery_weather")
+            }
+            val uri = resolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                ?: error("Failed to insert $fileName")
+            resolver.openOutputStream(uri)!!.use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+            savedCount++
+        }
+
+        listOf(2 to 1, 2 to 2, 4 to 2, 4 to 4).forEach { (w, h) ->
+            compose.runOnUiThread { selectedWeatherSize.value = w to h }
+            compose.waitUntil(15_000) { compose.onAllNodesWithTag("bw_capture").fetchSemanticsNodes().isNotEmpty() }
+            compose.waitForIdle()
+            val bitmap = compose.onNodeWithTag("bw_capture").captureToImage().asAndroidBitmap()
+            val fileName = "weather_${w}x${h}.png"
+            val values = android.content.ContentValues().apply {
+                put(android.provider.MediaStore.Downloads.DISPLAY_NAME, fileName)
+                put(android.provider.MediaStore.Downloads.MIME_TYPE, "image/png")
+                put(android.provider.MediaStore.Downloads.RELATIVE_PATH, "Download/battery_weather")
+            }
+            val uri = resolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                ?: error("Failed to insert $fileName")
+            resolver.openOutputStream(uri)!!.use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+            savedCount++
+        }
+
+        assertEquals(62, savedCount)
+    }
 }
