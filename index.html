@@ -1,641 +1,519 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#060709" />
-  <meta name="description" content="KabirUI 6 — A free, privacy-first Android launcher built with Jetpack Compose. 58 clock & 58 battery widgets, dynamic weather, Home Modes, and zero ads or trackers." />
-  <title>KabirUI 6 — Free Privacy-First Android Launcher</title>
-  <link rel="canonical" href="https://kabirui.kabirinvents.com/" />
-  <meta property="og:title" content="KabirUI 6 — Free Privacy-First Android Launcher" />
-  <meta property="og:description" content="Wallpaper-adaptive widgets, Home Modes, instant search, and 11 built-in fonts. Zero ads. Zero trackers." />
-  <meta property="og:image" content="https://kabirui.kabirinvents.com/assets/og-image.png" />
-  <meta property="og:image:width" content="1376" />
-  <meta property="og:image:height" content="768" />
-  <meta property="og:site_name" content="KabirUI" />
-  <meta property="og:url" content="https://kabirui.kabirinvents.com/" />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="KabirUI 6 — Android Launcher" />
-  <meta name="twitter:description" content="Wallpaper-adaptive widgets, Home Modes, instant search, and zero trackers." />
-  <meta name="twitter:image" content="https://kabirui.kabirinvents.com/assets/og-image.png" />
-  <link rel="icon" href="assets/favicon.ico" />
-  <link rel="apple-touch-icon" href="assets/favicon-180.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-pixel@5.3.1/index.css" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Customize your home screen with wallpapers, widgets and flexible layouts. No ads or trackers.">
+  <title>KabirUI 6 - Free Privacy-First Android Launcher (Staging)</title>
+  <link rel="canonical" href="https://kabirui.kabirinvents.com/">
+  <meta property="og:title" content="KabirUI 6 - Android Launcher">
+  <meta property="og:description" content="Customize your home screen with wallpapers, widgets and flexible layouts. No ads or trackers.">
+  <meta property="og:image" content="https://kabirui.kabirinvents.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KabirUI 6, a free privacy-first Android launcher">
+  <meta property="og:site_name" content="KabirUI">
+  <meta property="og:url" content="https://kabirui.kabirinvents.com/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KabirUI 6 - Android Launcher">
+  <meta name="twitter:description" content="Customize your home screen with wallpapers, widgets and flexible layouts. No ads or trackers.">
+  <meta name="twitter:image" content="https://kabirui.kabirinvents.com/assets/og-image.png">
+
+  <link rel="preload" as="image" href="assets/kabirui-icon-chrome-k.png">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="apple-touch-icon" href="assets/favicon-180.png">
+  <link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-pixel@5.3.1/index.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/Chrome-B5V8uXTZ.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "KabirUI",
+  "applicationCategory": "PersonalizationApplication",
+  "operatingSystem": "Android",
+  "softwareVersion": "6.0.0",
+  "author": {
+    "@type": "Person",
+    "name": "Kabir Gagneja"
+  },
+  "url": "https://kabirui.kabirinvents.com/",
+  "downloadUrl": "https://play.google.com/store/apps/details?id=com.kabirinvents.kabirlauncher",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.kabirinvents.kabirlauncher",
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
+  },
+  "description": "Customize your home screen with wallpapers, widgets and flexible layouts. No ads or trackers."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is KabirUI free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, it is free on Google Play."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does KabirUI track me or show ads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No ads and no telemetry trackers. Local search stays on your phone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does web search send my query anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, web suggestions are on by default and send your query to Google. You can turn them off in Settings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What Android version do I need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Android 7.0 or newer."
+      }
+    }
+  ]
+}
+  </script>
   <style>
-    :root {
-      --bg: #060709;
-      --surface: #0d1016;
-      --surface-2: #131822;
-      --border: rgba(255, 255, 255, 0.09);
-      --ink: #f4f6fa;
-      --muted: #98a2b3;
-      --accent: #34d399;
-      --accent-soft: rgba(52, 211, 153, 0.14);
-      --accent-ink: #052e20;
-      --sky: #38bdf8;
-      --glow: rgba(52, 211, 153, 0.18);
-    }
-    [data-theme="sky"] {
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --accent-ink: #082f49;
-      --glow: rgba(56, 189, 248, 0.20);
-    }
-    [data-theme="copper"] {
-      --accent: #fbbf24;
-      --accent-soft: rgba(251, 191, 36, 0.15);
-      --accent-ink: #451a03;
-      --glow: rgba(251, 191, 36, 0.18);
-    }
-    [data-theme="violet"] {
-      --accent: #c084fc;
-      --accent-soft: rgba(192, 132, 252, 0.15);
-      --accent-ink: #3b0764;
-      --glow: rgba(192, 132, 252, 0.20);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    a { color: inherit; text-decoration: none; }
-    .pixel { font-family: "Geist Pixel", "JetBrains Mono", monospace; }
-    .mono { font-family: "JetBrains Mono", monospace; }
-    .ambient {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(60% 45% at 80% 10%, var(--glow), transparent 65%),
-        radial-gradient(45% 40% at 15% 85%, rgba(56, 189, 248, 0.08), transparent 70%);
-      transition: background 0.35s ease;
-      z-index: 0;
-    }
-    .wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 0;
-      gap: 16px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: -0.02em;
-    }
-    .brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 500;
-    }
-    .nav-links a:hover { color: var(--ink); }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 20px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--ink);
-      cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
-    }
-    .btn:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.22); }
-    .btn-primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: transparent;
-    }
-    .btn-primary:hover { filter: brightness(1.06); }
-    .hero {
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 44px;
-      align-items: center;
-      padding: 36px 0 72px;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      margin-bottom: 18px;
-    }
-    .dot-live {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-    }
-    h1 {
-      margin: 0 0 16px;
-      font-size: clamp(38px, 5vw, 58px);
-      line-height: 1.04;
-      letter-spacing: -0.035em;
-      font-weight: 800;
-    }
-    .hero p {
-      margin: 0 0 26px;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.6;
-      max-width: 540px;
-    }
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-    .palette-bar {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .swatch {
+    .staging-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .swatch.active { border-color: var(--accent); background: var(--accent-soft); }
-    .swatch i {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-    /* Interactive Phone / Widget Playground */
-    .stage {
-      background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 20px;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
-    }
-    .stage-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .stage-label { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .tab {
-      padding: 5px 10px;
-      border-radius: 999px;
+      border: 1px solid #ffffff24;
+      background: #ffffff0d;
+      color: var(--secondary);
+      font-family: "JetBrains Mono", monospace;
       font-size: 11px;
       font-weight: 600;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .tab.active { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
-    .widget-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .w-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 16px;
-      position: relative;
-      overflow: hidden;
-    }
-    .w-clock {
-      grid-column: span 2;
-      min-height: 132px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      background: radial-gradient(80% 100% at 90% 0%, var(--accent-soft), transparent 65%), var(--surface);
-    }
-    .clock-big {
-      font-size: 52px;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-    }
-    .clock-sub { color: var(--muted); font-size: 13px; margin-top: 6px; }
-    .cal-pill {
-      padding: 12px 16px;
-      border-radius: 16px;
-      background: var(--accent);
-      color: var(--accent-ink);
-      text-align: center;
-      font-weight: 800;
-      min-width: 68px;
-    }
-    .cal-pill small { display: block; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
-    .w-battery {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 126px;
-    }
-    .bat-top { display: flex; justify-content: space-between; align-items: center; }
-    .bat-pct { font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .charge-btn {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--accent-soft);
-      color: var(--accent);
-      cursor: pointer;
-    }
-    .bat-bar {
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 4px;
-      margin-top: 10px;
-    }
-    .bat-bar span {
-      height: 16px;
-      border-radius: 4px;
-      background: rgba(255,255,255,0.10);
-    }
-    .bat-bar span.on { background: var(--accent); }
-    .w-weather {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 126px;
-      background: radial-gradient(80% 80% at 95% 5%, rgba(56, 189, 248, 0.20), transparent 65%), var(--surface);
-    }
-    .weather-top { display: flex; justify-content: space-between; align-items: flex-start; }
-    .weather-temp { font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .weather-city { font-size: 12px; font-weight: 700; color: var(--sky); }
-    .weather-cond { font-size: 12px; color: var(--muted); }
-    .dot-matrix {
-      display: grid;
-      grid-template-columns: repeat(23, 1fr);
-      gap: 3px;
-      width: 100%;
-      max-width: 310px;
-    }
-    .dm-cell { aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,0.09); }
-    .dm-cell.on { background: var(--accent); box-shadow: 0 0 8px var(--glow); }
-    .flip-wrap { display: flex; gap: 10px; width: 100%; }
-    .flip-box {
-      flex: 1;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 10px;
-      text-align: center;
-      font-size: 42px;
-      font-weight: 800;
-      position: relative;
-      font-variant-numeric: tabular-nums;
-    }
-    .flip-box::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; top: 50%;
-      height: 1px;
-      background: rgba(0,0,0,0.45);
-    }
-    /* Bento Features */
-    .section { padding: 48px 0; }
-    .section-head { margin-bottom: 28px; }
-    .section-head h2 { margin: 0 0 8px; font-size: clamp(26px, 3.2vw, 36px); letter-spacing: -0.025em; }
-    .section-head p { margin: 0; color: var(--muted); font-size: 15px; }
-    .bento {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    .bento-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .bento-card.wide { grid-column: span 2; }
-    .bento-tag {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--accent);
     }
-    .bento-card h3 { margin: 0; font-size: 19px; letter-spacing: -0.015em; }
-    .bento-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
-    .font-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-    .font-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.03);
-      font-size: 13px;
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0 42px;
-      margin-top: 32px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .footer-links a:hover { color: var(--ink); }
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; padding-top: 20px; }
-      .bento { grid-template-columns: 1fr; }
-      .bento-card.wide { grid-column: span 1; }
-      .nav-links { display: none; }
+    .staging-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 8px #ffffffaa;
     }
   </style>
 </head>
-<body data-theme="emerald">
-  <div class="ambient" aria-hidden="true"></div>
-  <div class="wrap">
-    <nav>
-      <a class="brand" href="/">
-        <img src="assets/kabirui-icon-chrome-k.png" alt="KabirUI" />
-        <span>KabirUI <span class="pixel" style="color:var(--accent)">6</span></span>
-      </a>
-      <div class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#fonts">Typography</a>
-        <a href="https://github.com/kabir-invents/KabirUI/tree/staging" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://ko-fi.com/Q6L6265ON7" target="_blank" rel="noopener">Support</a>
-      </div>
-      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.kabirinvents.kabirlauncher" target="_blank" rel="noopener">Get KabirUI</a>
-    </nav>
+<body class="landing-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <section class="hero">
-      <div>
-        <div class="badge"><span class="dot-live"></span> KabirUI 6.0.0 · Staging Preview</div>
-        <h1>Your home screen, adapted to your wallpaper.</h1>
-        <p>A free, privacy-first Android launcher built with Jetpack Compose. 58 clock widgets, 58 battery widgets, dynamic weather, Home Modes, and instant search—with zero ads and zero trackers.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.kabirinvents.kabirlauncher" target="_blank" rel="noopener">Get it on Google Play</a>
-          <a class="btn" href="https://github.com/kabir-invents/KabirUI/tree/staging" target="_blank" rel="noopener">Explore 6.0.0 on GitHub</a>
-        </div>
-        <div class="palette-bar">
-          <span>Try wallpaper theme:</span>
-          <button class="swatch active" data-set-theme="emerald"><i style="background:#34d399"></i>Pine</button>
-          <button class="swatch" data-set-theme="sky"><i style="background:#38bdf8"></i>Sky</button>
-          <button class="swatch" data-set-theme="copper"><i style="background:#fbbf24"></i>Copper</button>
-          <button class="swatch" data-set-theme="violet"><i style="background:#c084fc"></i>Dusk</button>
-        </div>
-      </div>
-
-      <div class="stage">
-        <div class="stage-top">
-          <span class="stage-label">Live Widget Preview</span>
-          <div class="tabs">
-            <button class="tab active" data-clock-mode="calendar">Calendar Split</button>
-            <button class="tab" data-clock-mode="matrix">Dot Matrix</button>
-            <button class="tab" data-clock-mode="flip">Flip Tiles</button>
-          </div>
-        </div>
-        <div class="widget-grid">
-          <div class="w-card w-clock" id="clock-preview"></div>
-          <div class="w-card w-battery">
-            <div class="bat-top">
-              <span class="bat-pct" id="bat-pct">76%</span>
-              <button class="charge-btn" id="charge-toggle">⚡ Charging</button>
-            </div>
-            <div>
-              <div style="font-size:12px;color:var(--muted)" id="bat-status">Dynamic emerald glow</div>
-              <div class="bat-bar" id="bat-bar"></div>
-            </div>
-          </div>
-          <div class="w-card w-weather">
-            <div class="weather-top">
-              <div>
-                <div class="weather-temp">22°</div>
-                <div class="weather-city">Cupertino</div>
-              </div>
-              <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
-                <circle cx="24" cy="11" r="6" fill="#FBBF24"/>
-                <circle cx="14" cy="20" r="6.5" fill="#E2E8F0"/>
-                <circle cx="21" cy="18" r="7.5" fill="#E2E8F0"/>
-                <rect x="8" y="18" width="20" height="9" rx="4.5" fill="#E2E8F0"/>
-              </svg>
-            </div>
-            <div class="weather-cond">Partly cloudy · H:24° L:20°</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="features">
-      <div class="section-head">
-        <h2>Built for speed, clarity, and your wallpaper.</h2>
-        <p>Every surface, widget, and drawer interaction in KabirUI 6 is tuned for Jetpack Compose.</p>
-      </div>
-      <div class="bento">
-        <div class="bento-card wide">
-          <span class="bento-tag">116 Built-in Widget Styles</span>
-          <h3>58 Clock &amp; 58 Battery Widgets</h3>
-          <p>From Nothing-style 5×7 dot-matrix LEDs and mechanical split-flaps to Swiss analog dials and editorial serif—every widget adapts to your wallpaper via Material You and shifts dynamically when charging or low on battery.</p>
-        </div>
-        <div class="bento-card">
-          <span class="bento-tag">Live Conditions</span>
-          <h3>Dynamic Weather</h3>
-          <p>Multi-tone weather icons, condition-aware sky glow, and adaptive 2×1, 2×2, 4×2, and 4×4 forecast layouts.</p>
-        </div>
-        <div class="bento-card">
-          <span class="bento-tag">Work · Study · Private</span>
-          <h3>Home Modes</h3>
-          <p>Create separate home screens with independent layouts, docks, and wallpapers—and switch modes in one tap.</p>
-        </div>
-        <div class="bento-card">
-          <span class="bento-tag">On-Device</span>
-          <h3>Instant Quick Search</h3>
-          <p>Search apps, shortcuts, device settings, contacts, local files, and quick math in milliseconds without leaving home.</p>
-        </div>
-        <div class="bento-card">
-          <span class="bento-tag">Apache 2.0</span>
-          <h3>Zero Ads. Zero Trackers.</h3>
-          <p>No telemetry, no ad SDKs, no account required. Export and restore full ZIP backups anytime.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="fonts">
-      <div class="bento-card">
-        <span class="bento-tag">11 Built-in Typefaces</span>
-        <h3>System-wide typography, including Inter &amp; Geist</h3>
-        <p>Pick one typeface across the entire launcher, widgets, and app drawer—or mix clock widget fonts independently.</p>
-        <div class="font-pills">
-          <span class="font-pill" style="font-family:'Inter',sans-serif;font-weight:600">Inter (SF Pro style)</span>
-          <span class="font-pill">Geist Sans</span>
-          <span class="font-pill mono">Geist Mono</span>
-          <span class="font-pill pixel">Geist Pixel</span>
-          <span class="font-pill" style="font-family:'Space Grotesk',sans-serif;font-weight:600">Space Grotesk</span>
-          <span class="font-pill">Plus Jakarta Sans</span>
-          <span class="font-pill">Google Sans</span>
-          <span class="font-pill" style="font-family:Georgia,serif">Serif</span>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <div>KabirUI 6.0.0 (Staging) · Built by <a href="https://kabirinvents.com" target="_blank" rel="noopener" style="color:var(--ink)">KabirInvents</a></div>
-      <div class="footer-links">
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="delete.html">Delete Data</a>
-        <a href="https://github.com/kabir-invents/KabirUI/tree/staging" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://ko-fi.com/Q6L6265ON7" target="_blank" rel="noopener">Ko-fi</a>
-      </div>
-    </footer>
+  <div class="kofi-banner">
+    Support me on these projects via <a href="https://ko-fi.com/kabirinvents" target="_blank" rel="noopener noreferrer">Ko-fi</a>
   </div>
 
-  <script>
-    const DOT_MAP = {
-      "0":[14,17,19,21,25,17,14],"1":[4,12,4,4,4,4,14],"2":[14,17,1,6,8,16,31],
-      "3":[30,1,1,14,1,1,30],"4":[2,6,10,18,31,2,2],"5":[31,16,30,1,1,17,14],
-      "6":[14,16,30,17,17,17,14],"7":[31,1,2,4,8,8,8],"8":[14,17,17,14,17,17,14],
-      "9":[14,17,17,15,1,1,14],":":[0,4,4,0,4,4,0]
-    };
-    let clockMode = "calendar";
-    let charging = true;
+  <header>
+    <div class="nav-island">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/kabirui-icon-chrome-k.png" alt="" width="512" height="512">
+        <span>KabirUI</span>
+        <span class="version-pill">v6.0.0 · Staging</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#whats-new">What's new</a>
+        <a href="#support">Support</a>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.kabirinvents.kabirlauncher" target="_blank" rel="noopener">Google Play</a>
+      </nav>
+    </div>
+  </header>
 
-    function getTimeParts() {
-      const now = new Date();
-      const h = String(now.getHours() % 12 || 12).padStart(2, "0");
-      const m = String(now.getMinutes()).padStart(2, "0");
-      const day = now.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
-      const mon = now.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
-      const num = now.getDate();
-      const fullDate = now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-      return { h, m, day, mon, num, fullDate };
-    }
+  <main id="main-content">
+    <section class="hero-section" id="launch" aria-labelledby="hero-title">
+      <div class="hero-arcs" aria-hidden="true">
+        <div style="position:absolute;inset:0;overflow:hidden;background:#000000;width:100%;height:100%">
+          <canvas id="hero-pixel-arc" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+        </div>
+      </div>
 
-    function renderClock() {
-      const el = document.getElementById("clock-preview");
-      const { h, m, mon, num, fullDate } = getTimeParts();
-      if (clockMode === "calendar") {
-        el.innerHTML = `
-          <div>
-            <div class="clock-big">${Number(h)}:${m}</div>
-            <div class="clock-sub">${fullDate} · Cupertino 22°</div>
+      <div class="hero-copy">
+        <div class="hero-meta">
+          <span class="staging-badge"><span class="staging-dot" aria-hidden="true"></span>Version 6.0.0 · Staging</span>
+        </div>
+        <h1 id="hero-title" aria-label="Introducing KabirUI 6">
+          <span class="hero-line hero-line-plain">
+            <span class="letter" style="--i:0" aria-hidden="true">I</span><span class="letter" style="--i:1" aria-hidden="true">n</span><span class="letter" style="--i:2" aria-hidden="true">t</span><span class="letter" style="--i:3" aria-hidden="true">r</span><span class="letter" style="--i:4" aria-hidden="true">o</span><span class="letter" style="--i:5" aria-hidden="true">d</span><span class="letter" style="--i:6" aria-hidden="true">u</span><span class="letter" style="--i:7" aria-hidden="true">c</span><span class="letter" style="--i:8" aria-hidden="true">i</span><span class="letter" style="--i:9" aria-hidden="true">n</span><span class="letter" style="--i:10" aria-hidden="true">g</span>
+          </span>
+          <br>
+          <span class="hero-line hero-name">
+            <img src="assets/kabirui-icon-chrome-k.png" alt="" aria-hidden="true" class="letter hero-logo-letter" style="--i:11"><span class="letter" style="--i:12" aria-hidden="true">a</span><span class="letter" style="--i:13" aria-hidden="true">b</span><span class="letter" style="--i:14" aria-hidden="true">i</span><span class="letter" style="--i:15" aria-hidden="true">r</span><span class="letter" style="--i:16" aria-hidden="true">U</span><span class="letter" style="--i:17" aria-hidden="true">I</span>
+            <span class="letter chrome-digit" style="--i:18" aria-hidden="true">6</span>
+          </span>
+        </h1>
+        <p class="hero-sub">Set up your wallpapers, widgets and layout with KabirUI. No ads or trackers.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.kabirinvents.kabirlauncher" target="_blank" rel="noopener">
+            Get it on Google Play
+            <svg class="link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10"></path>
+            </svg>
+          </a>
+          <span class="hero-reassurance">Free. No ads. No trackers.</span>
+          <a class="hero-explore" href="https://ko-fi.com/kabirinvents" target="_blank" rel="noopener">Support on Ko-fi</a>
+          <a class="hero-explore" href="#features">
+            Explore features
+            <svg class="link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14m-6-6 6 6 6-6"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section" aria-label="A closer look at KabirUI">
+      <div class="hero-stage">
+        <img class="preview-side preview-left" src="assets/launcher_live_drawer.png" alt="KabirUI app drawer" width="1080" height="2340">
+        <img class="preview-side preview-right" src="assets/launcher_live_search.png" alt="KabirUI Quick Search" width="1080" height="2340">
+        <div class="phone-3d-wrapper">
+          <div class="phone-chassis">
+            <div class="phone-screen">
+              <img src="assets/launcher_real_home.png" alt="KabirUI home screen with clock and battery widgets" width="1080" height="2340">
+            </div>
           </div>
-          <div class="cal-pill"><small>${mon}</small>${num}</div>`;
-      } else if (clockMode === "flip") {
-        el.innerHTML = `
-          <div class="flip-wrap">
-            <div class="flip-box">${h}</div>
-            <div class="flip-box">${m}</div>
-          </div>`;
-      } else {
-        const chars = `${h}:${m}`.split("");
-        let cells = "";
-        for (let r = 0; r < 7; r++) {
-          chars.forEach((ch, ci) => {
-            const cols = ch === ":" ? 1 : 5;
-            const mask = DOT_MAP[ch][r];
-            for (let c = 0; c < cols; c++) {
-              const on = ch === ":" ? ((mask >> 2) & 1) : ((mask >> (4 - c)) & 1);
-              cells += `<span class="dm-cell ${on ? "on" : ""}"></span>`;
-            }
-            if (ci < chars.length - 1) cells += `<span class="dm-cell"></span>`;
-          });
+        </div>
+      </div>
+      <p class="preview-caption">
+        <span>58 clock faces</span>
+        <span>58 battery designs</span>
+        <span>Dynamic weather</span>
+      </p>
+    </section>
+
+    <p class="home-screen-line">Your Android home screen</p>
+
+    <section class="features-section" id="features">
+      <div class="section-head">
+        <h2>Features</h2>
+        <p>Choose your wallpapers, widgets and layout. Search locally on your phone.</p>
+      </div>
+
+      <section class="feature-block ui-card-3d">
+        <div class="ui-card-phone">
+          <img src="assets/launcher_real_home.png" loading="lazy" alt="KabirUI Home Screen with Clock and Battery Widgets" width="1080" height="2340">
+        </div>
+        <div class="ui-card-desc">
+          <h3 id="wallpapers">Home &amp; widgets</h3>
+          <p>Choose from 58 wallpaper-adaptive clock faces, 58 battery designs with dynamic charging colours, and multi-tone weather widgets that match your home screen.</p>
+        </div>
+      </section>
+
+      <section class="feature-block ui-card-3d">
+        <div class="ui-card-phone">
+          <img src="assets/launcher_live_drawer.png" loading="lazy" alt="KabirUI app drawer" width="1080" height="2340">
+        </div>
+        <div class="ui-card-desc">
+          <h3>Flexible layouts</h3>
+          <p>Set up your home screen with a layout that works for you, including Home Modes and 11 built-in fonts like Inter, Plus Jakarta Sans, Space Grotesk, and Geist Pixel.</p>
+        </div>
+      </section>
+
+      <section class="feature-block ui-card-3d">
+        <div class="ui-card-phone">
+          <img src="assets/launcher_live_search.png" loading="lazy" alt="KabirUI Quick Search" width="1080" height="2340">
+        </div>
+        <div class="ui-card-desc">
+          <h3>Search</h3>
+          <p>Find apps, settings, and files. Call or message someone using Android’s contact picker without giving KabirUI access to your contacts. Local search stays on your phone. Web suggestions send your query to Google. They are on by default, and you can turn them off in Settings.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="features-section" id="whats-new" aria-labelledby="whats-new-title">
+      <div class="section-head">
+        <h2 id="whats-new-title">In version 6.0.0</h2>
+        <p>Wallpaper-adaptive widgets, dynamic charging and weather, new clean typography, and a focused launcher experience—now in staging.</p>
+      </div>
+
+      <div class="ui-showcase-grid release-grid">
+        <article class="ui-card-3d">
+          <div class="ui-card-desc">
+            <h3>Wallpaper-adaptive 58 Clocks</h3>
+            <p>Every clock face—from dot-matrix LED and split-flap tiles to analog dials and editorial serif—adapts to your wallpaper's Material You colour palette.</p>
+          </div>
+        </article>
+
+        <article class="ui-card-3d">
+          <div class="ui-card-desc">
+            <h3>Dynamic Battery &amp; Charging</h3>
+            <p>All 58 battery styles react to live charge levels and charging states with dynamic colours, paired with wallpaper-matched surfaces.</p>
+          </div>
+        </article>
+
+        <article class="ui-card-3d">
+          <div class="ui-card-desc">
+            <h3>Multi-tone Dynamic Weather</h3>
+            <p>Weather widgets render crisp multi-tone symbols and live conditions that blend naturally with your home screen at every widget size.</p>
+          </div>
+        </article>
+
+        <article class="ui-card-3d">
+          <div class="ui-card-desc">
+            <h3>New Fonts: Inter, Geist &amp; More</h3>
+            <p>Added Inter, Plus Jakarta Sans, Space Grotesk, and Geist Pixel alongside existing typefaces for crisp, SF-inspired typography.</p>
+          </div>
+        </article>
+
+        <article class="ui-card-3d">
+          <div class="ui-card-desc">
+            <h3>Streamlined Built-in Widgets</h3>
+            <p>Focused the widget suite by permanently retiring legacy Music, Timer, Countdown, and Quick Note widgets for a cleaner, faster home screen.</p>
+          </div>
+        </article>
+
+        <article class="ui-card-3d">
+          <div class="ui-card-desc">
+            <h3>6.0.0 Staging Build</h3>
+            <p>KabirUI 6.0.0 is currently in staging while we polish the release before rolling it out to production on Google Play.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="features-section" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">Questions</h2>
+      </div>
+
+      <div class="ui-showcase-grid release-grid">
+        <article class="ui-card-3d">
+          <div class="ui-card-desc">
+            <h3>Is KabirUI free?</h3>
+            <p>Yes, it is free on Google Play.</p>
+          </div>
+        </article>
+
+        <article class="ui-card-3d">
+          <div class="ui-card-desc">
+            <h3>Does KabirUI track me or show ads?</h3>
+            <p>No ads and no telemetry trackers. Local search stays on your phone.</p>
+          </div>
+        </article>
+
+        <article class="ui-card-3d">
+          <div class="ui-card-desc">
+            <h3>Does web search send my query anywhere?</h3>
+            <p>Yes, web suggestions are on by default and send your query to Google. You can turn them off in Settings.</p>
+          </div>
+        </article>
+
+        <article class="ui-card-3d">
+          <div class="ui-card-desc">
+            <h3>What Android version do I need?</h3>
+            <p>Android 7.0 or newer.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="support-section" id="support">
+      <div class="support-copy">
+        <h2>Support</h2>
+        <p>KabirUI is made by Kabir Gagneja, an individual developer. It has no ads or trackers. You can support its development on Ko-fi.</p>
+        <div class="support-links">
+          <a class="btn-glass" href="https://instagram.com/kabir_invents" target="_blank" rel="noopener noreferrer">
+            <span>Follow @kabir_invents</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="support-card" aria-labelledby="support-card-title">
+        <div class="support-card-brand">
+          <img src="https://kabirinvents.com/avatar.jpg" alt="Kabir Gagneja" width="512" height="512">
+        </div>
+        <h3 id="support-card-title">Contribute</h3>
+        <p>Donations are optional. Ko-fi handles them on its own website.</p>
+        <a class="btn-primary support-card-button" href="https://ko-fi.com/kabirinvents" target="_blank" rel="noopener noreferrer">
+          <span>Open Kabir Invents on Ko-fi</span>
+          <svg class="link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M7 7h10v10"></path>
+          </svg>
+        </a>
+        <span class="support-card-note">Opens Ko-fi in a new tab</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <img class="footer-lockup" src="assets/primary-lockup.png" alt="KabirUI" width="2400" height="800">
+    <span>© 2026 Kabir Invents · KabirUI</span>
+    <div>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="delete.html">Delete your data</a>
+      <a href="terms.html">Terms of use</a>
+      <a href="https://kabirinvents.com" target="_blank" rel="noopener noreferrer">kabirinvents.com</a>
+      <a href="https://github.com/kabir-invents/KabirUI" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:kabirinvents@kabirinvents.com">kabirinvents@kabirinvents.com</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var canvas = document.getElementById('hero-pixel-arc');
+      if (!canvas) return;
+      var gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false });
+      if (!gl) return;
+
+      var vsSource = 'attribute vec2 a_pos; void main(){ gl_Position = vec4(a_pos, 0.0, 1.0); }';
+      var fsSource = [
+        '#ifdef GL_FRAGMENT_PRECISION_HIGH',
+        'precision highp float;',
+        '#else',
+        'precision mediump float;',
+        '#endif',
+        'uniform vec2 uRes;',
+        'uniform float uTime, uDpr, uCell, uFill, uHover, uReach;',
+        'uniform vec2 uPtr;',
+        'uniform float uCenter, uDrop, uThick, uFall;',
+        'uniform vec3 uBg, uBase, uAccent, uHigh;',
+        'void main(){',
+        '  float cs = max(uCell, 2.0);',
+        '  vec2 ci = floor(gl_FragCoord.xy / cs);',
+        '  vec2 cc = (ci + 0.5) * cs;',
+        '  float x = cc.x / uDpr;',
+        '  float y = (uRes.y - cc.y) / uDpr;',
+        '  float w = uRes.x / uDpr;',
+        '  float h = uRes.y / uDpr;',
+        '  float nx = (x / w) * 2.0 - 1.0;',
+        '  float curveY = h * uCenter + pow(abs(nx), 1.8) * (h * uDrop);',
+        '  float i = max(0.0, 1.0 - abs(y - curveY) / max(h * uThick, 1.0));',
+        '  float probe = (1.0 - smoothstep(0.0, 1.0, distance(vec2(x, y), uPtr) / max(uReach, 1.0))) * uHover;',
+        '  i = clamp(i + probe * 0.45, 0.0, 1.2);',
+        '  vec3 col = uBg;',
+        '  if (i > 0.01) {',
+        '    float wave1 = sin(nx * 4.0 - uTime * 1.5) * 0.1;',
+        '    float wave2 = cos(y * 0.01 + uTime) * 0.1;',
+        '    i = clamp(i + wave1 + wave2, 0.0, 1.0);',
+        '    i *= max(0.0, 1.0 - pow(abs(nx), uFall));',
+        '    if (i > 0.02) {',
+        '      float side = cs * uFill;',
+        '      vec2 d = abs(gl_FragCoord.xy - cc);',
+        '      float cov = 1.0 - smoothstep(side * 0.5 - 1.0, side * 0.5 + 1.0, max(d.x, d.y));',
+        '      float core = i * i * i;',
+        '      float mid = pow(i, 1.5);',
+        '      vec3 ink = uBase * i * 0.35 + uAccent * mid * 0.95 + uHigh * core * 0.35;',
+        '      col = mix(uBg, clamp(ink, 0.0, 1.0), cov * i);',
+        '    }',
+        '  }',
+        '  gl_FragColor = vec4(col, 1.0);',
+        '}'
+      ].join('\n');
+
+      function compile(type, src) {
+        var s = gl.createShader(type);
+        if (!s) return null;
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+          gl.deleteShader(s);
+          return null;
         }
-        el.innerHTML = `<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:8px"><div class="dot-matrix">${cells}</div><div class="mono" style="font-size:11px;color:var(--muted);letter-spacing:0.12em">${fullDate.toUpperCase()}</div></div>`;
+        return s;
       }
-    }
 
-    function renderBattery() {
-      const bar = document.getElementById("bat-bar");
-      const btn = document.getElementById("charge-toggle");
-      const status = document.getElementById("bat-status");
-      btn.textContent = charging ? "⚡ Charging" : "On battery";
-      status.textContent = charging ? "Dynamic emerald glow" : "Wallpaper accent fill";
-      bar.innerHTML = Array.from({ length: 10 }, (_, i) => `<span class="${i < 8 ? "on" : ""}"></span>`).join("");
-    }
+      var vs = compile(gl.VERTEX_SHADER, vsSource);
+      var fs = compile(gl.FRAGMENT_SHADER, fsSource);
+      if (!vs || !fs) return;
+      var prog = gl.createProgram();
+      if (!prog) return;
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
 
-    document.querySelectorAll("[data-set-theme]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.body.setAttribute("data-theme", btn.dataset.setTheme);
-        document.querySelectorAll("[data-set-theme]").forEach(b => b.classList.toggle("active", b === btn));
-      });
-    });
-    document.querySelectorAll("[data-clock-mode]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        clockMode = btn.dataset.clockMode;
-        document.querySelectorAll("[data-clock-mode]").forEach(b => b.classList.toggle("active", b === btn));
-        renderClock();
-      });
-    });
-    document.getElementById("charge-toggle").addEventListener("click", () => {
-      charging = !charging;
-      renderBattery();
-    });
+      gl.useProgram(prog);
+      var buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      var posLoc = gl.getAttribLocation(prog, 'a_pos');
+      gl.enableVertexAttribArray(posLoc);
+      gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
 
-    renderClock();
-    renderBattery();
-    setInterval(renderClock, 15000);
+      var locs = {};
+      function loc(name) {
+        if (!(name in locs)) locs[name] = gl.getUniformLocation(prog, name);
+        return locs[name];
+      }
+
+      var ptr = { tx: -1, ty: -1, x: -1, y: -1 };
+      var last = performance.now();
+      var elapsed = 0;
+
+      function onMove(e) {
+        var r = canvas.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) return;
+        ptr.tx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        ptr.ty = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+      }
+      function onLeave() { ptr.tx = -1; ptr.ty = -1; }
+      canvas.addEventListener('pointermove', onMove);
+      canvas.addEventListener('pointerenter', onMove);
+      canvas.addEventListener('pointerleave', onLeave);
+
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function frame(now) {
+        var dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        if (!reduce) elapsed = (elapsed + dt * 2.4) % 6283;
+        var k = 1 - Math.exp(-dt * 9);
+        ptr.x += (ptr.tx - ptr.x) * k;
+        ptr.y += (ptr.ty - ptr.y) * k;
+
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var cw = canvas.clientWidth || 1200;
+        var ch = canvas.clientHeight || 800;
+        var w = Math.max(1, Math.round(cw * dpr));
+        var h = Math.max(1, Math.round(ch * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        gl.viewport(0, 0, w, h);
+
+        var cellCss = Math.min(w, h) / dpr / 89;
+        gl.uniform2f(loc('uRes'), w, h);
+        gl.uniform1f(loc('uTime'), elapsed);
+        gl.uniform1f(loc('uDpr'), dpr);
+        gl.uniform1f(loc('uCell'), Math.max(2, cellCss * dpr));
+        gl.uniform1f(loc('uFill'), 0.69);
+        gl.uniform1f(loc('uCenter'), 0.80);
+        gl.uniform1f(loc('uDrop'), 0.0);
+        gl.uniform1f(loc('uThick'), 0.44);
+        gl.uniform1f(loc('uFall'), 6.0);
+        gl.uniform1f(loc('uHover'), 0.46);
+        gl.uniform1f(loc('uReach'), Math.min(w, h) / dpr * 0.28);
+        gl.uniform2f(loc('uPtr'), ptr.x * (w / dpr), ptr.y * (h / dpr));
+        gl.uniform3f(loc('uBg'), 0, 0, 0);
+        gl.uniform3f(loc('uBase'), 0.631, 0.631, 0.667);
+        gl.uniform3f(loc('uAccent'), 1, 1, 1);
+        gl.uniform3f(loc('uHigh'), 1, 1, 1);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+        if (!reduce) requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    })();
   </script>
 </body>
 </html>
