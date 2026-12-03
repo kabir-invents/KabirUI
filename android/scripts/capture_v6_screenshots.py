@@ -84,8 +84,11 @@ def main() -> int:
     time.sleep(2.5)
 
     # Walk through any remaining onboarding steps until Home screen is reached
-    for _ in range(25):
+    picked_wallpaper = False
+    for _ in range(40):
         xml = dump_ui()
+        if not xml:
+            continue
         if "I agree to the Privacy Policy" in xml:
             tap_if_present(xml, "I agree to the Privacy Policy")
             xml = dump_ui()
@@ -102,6 +105,10 @@ def main() -> int:
                 xml = dump_ui()
             tap_if_present(xml, "Arrange apps")
             continue
+        if "Wallpaper Market" in xml and not picked_wallpaper:
+            if tap_if_present(xml, "Ocean", "Midnight", "Dusk"):
+                picked_wallpaper = True
+                xml = dump_ui()
         if tap_if_present(
             xml,
             "Use this home mode",
