@@ -369,14 +369,10 @@ import org.junit.runner.RunWith
    Assert.assertTrue("A new mode starts with an empty dock",compose.activity.dock.isEmpty())
    compose.waitUntil(15000){compose.onAllNodesWithContentDescription("Current home mode: Study. Choose a home mode.").fetchSemanticsNodes().isNotEmpty()}
    compose.waitForIdle()
-   compose.onNodeWithContentDescription("Current home mode: Study. Choose a home mode.").performClick()
+   compose.onNodeWithContentDescription("Current home mode: Study. Choose a home mode.").performSemanticsAction(SemanticsActions.OnClick)
    compose.waitForIdle()
-   if(compose.onAllNodesWithTag("home_mode_quick_switch_$originalId",useUnmergedTree=true).fetchSemanticsNodes().isEmpty()){
-    compose.onNodeWithContentDescription("Current home mode: Study. Choose a home mode.").performClick()
-    compose.waitForIdle()
-   }
    compose.waitUntil(15000){compose.onAllNodesWithTag("home_mode_quick_switch_$originalId",useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()}
-   compose.onNodeWithTag("home_mode_quick_switch_$originalId",useUnmergedTree=true).performClick()
+   compose.onNodeWithTag("home_mode_quick_switch_$originalId",useUnmergedTree=true).performSemanticsAction(SemanticsActions.OnClick)
    compose.waitUntil(15000){compose.activity.activeHomeModeId==originalId}
    compose.waitUntil(15000){placements(compose.activity.items.toList())==originalPlacements&&compose.activity.dock.toList()==originalDock}
    Assert.assertEquals(originalPlacements,placements(compose.activity.items.toList()))
