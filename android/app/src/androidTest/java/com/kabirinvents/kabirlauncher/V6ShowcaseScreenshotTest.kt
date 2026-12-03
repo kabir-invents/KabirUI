@@ -1,6 +1,7 @@
 package com.kabirinvents.kabirlauncher
 
 import android.graphics.Bitmap
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -18,14 +19,13 @@ class V6ShowcaseScreenshotTest {
 
     @Test
     fun captureHomeWithThreeWidgetsAndEightApps() {
-        composeRule.waitUntil(15_000) {
+        composeRule.waitUntil(20_000) {
             var ready = false
             composeRule.activityRule.scenario.onActivity { a ->
                 ready = a.apps.isNotEmpty()
             }
             ready
         }
-        Thread.sleep(2500)
 
         composeRule.activityRule.scenario.onActivity { a ->
             a.onboarded = true
@@ -72,8 +72,11 @@ class V6ShowcaseScreenshotTest {
             a.save()
         }
 
+        composeRule.waitUntil(20_000) {
+            composeRule.onAllNodes(hasText("100%", substring = true)).fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.waitForIdle()
-        Thread.sleep(2000)
+        Thread.sleep(1500)
 
         val shot = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
         val cropTop = 96.coerceAtMost(shot.height / 10)
