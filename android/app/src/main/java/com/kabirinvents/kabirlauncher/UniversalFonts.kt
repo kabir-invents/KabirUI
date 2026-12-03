@@ -11,7 +11,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 
 internal const val KABIR_DEFAULT_FONT_INDEX=4
-internal val kabirFontNames=listOf("Google Sans","Sans serif","Serif","Monospace","Geist Sans","Geist Mono","System font")
+internal val kabirFontNames=listOf("Google Sans","Sans serif","Serif","Monospace","Geist Sans","Geist Mono","System font","Inter","Plus Jakarta Sans","Space Grotesk","Geist Pixel")
 private const val KABIR_BRAND_VERSION = "KabirUI 6"
 private val KabirBrandPixelFont = FontFamily(Font(R.font.geist_pixel_square))
 
@@ -39,7 +39,11 @@ internal fun kabirFont(index:Int):FontFamily=when(index.coerceIn(0,kabirFontName
     3->FontFamily.Monospace
     4->FontFamily(Font(R.font.geist_sans_variable))
     5->FontFamily(Font(R.font.geist_mono_variable))
-    else->FontFamily.Default
+    6->FontFamily.Default
+    7->FontFamily(Font(R.font.inter_variable))
+    8->FontFamily(Font(R.font.plus_jakarta_sans_variable))
+    9->FontFamily(Font(R.font.space_grotesk_variable))
+    else->KabirBrandPixelFont
 }
 internal val LocalKabirFont=staticCompositionLocalOf{FontFamily(Font(R.font.geist_sans_variable))}
 

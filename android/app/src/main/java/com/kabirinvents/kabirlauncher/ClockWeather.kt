@@ -57,10 +57,14 @@ internal fun clockTextFitSizeSp(availableWidthDp: Float, timeText: String, fontS
     }
 }
 
-internal val clockTypefaceNames = listOf("Follow KabirUI", "Sans serif", "Serif", "Monospace", "Cursive", "Geist Sans", "Geist Mono")
+internal val clockTypefaceNames = listOf("Follow KabirUI", "Sans serif", "Serif", "Monospace", "Cursive", "Geist Sans", "Geist Mono", "Inter", "Plus Jakarta Sans", "Space Grotesk", "Geist Pixel")
 
 private val ClockGeistSans = FontFamily(Font(R.font.geist_sans_variable))
 private val ClockGeistMono = FontFamily(Font(R.font.geist_mono_variable))
+private val ClockInter = FontFamily(Font(R.font.inter_variable))
+private val ClockPlusJakartaSans = FontFamily(Font(R.font.plus_jakarta_sans_variable))
+private val ClockSpaceGrotesk = FontFamily(Font(R.font.space_grotesk_variable))
+private val ClockGeistPixel = FontFamily(Font(R.font.geist_pixel_square))
 
 @Composable internal fun clockTypeface(config: ClockConfig): FontFamily = when (config.typeface.coerceIn(0, clockTypefaceNames.lastIndex)) {
     1 -> FontFamily.SansSerif
@@ -69,6 +73,10 @@ private val ClockGeistMono = FontFamily(Font(R.font.geist_mono_variable))
     4 -> FontFamily.Cursive
     5 -> ClockGeistSans
     6 -> ClockGeistMono
+    7 -> ClockInter
+    8 -> ClockPlusJakartaSans
+    9 -> ClockSpaceGrotesk
+    10 -> ClockGeistPixel
     else -> LocalKabirFont.current
 }
 @Immutable data class WeatherWidgetSettings(
