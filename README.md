@@ -1,7 +1,11 @@
-<div align="center">
-  <img src="assets/og-image.png" alt="KabirUI — Free Privacy-First Android Launcher" width="100%" />
+> [!WARNING]
+> **Staging Branch — KabirUI 6.0.0 (In Development)**  
+> You are viewing the **`staging`** branch, which holds the upcoming **KabirUI 6.0.0** Android launcher (`android/`). For the live Play Store release (**5.2.0**) and production website, see [`main`](https://github.com/kabir-invents/KabirUI/tree/main). All contributor Pull Requests should target **`staging`**.
 
-  <h1>KabirUI</h1>
+<div align="center">
+  <img src="assets/og-image.png" alt="KabirUI 6.0.0 — Free Privacy-First Android Launcher" width="100%" />
+
+  <h1>KabirUI 6.0.0 (Staging)</h1>
   <p>
     <strong>A free, privacy-first Android launcher built with Jetpack Compose.</strong><br />
     No ads. No trackers. Just your home screen.
@@ -11,20 +15,24 @@
     <a href="https://play.google.com/store/apps/details?id=com.kabirinvents.kabirlauncher"><strong>Get it on Google Play</strong></a> ·
     <a href="https://kabirui.kabirinvents.com"><strong>Website</strong></a> ·
     <a href="https://kabirinvents.com"><strong>KabirInvents</strong></a> ·
-    <a href="https://ko-fi.com/kabirinvents"><strong>Support on Ko-fi</strong></a>
+    <a href="https://ko-fi.com/Q6L6265ON7"><strong>Support on Ko-fi</strong></a>
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Platform-Android-0A0F0D?style=flat-square&logo=android&logoColor=D5E8BE" alt="Android" />
+    <img src="https://img.shields.io/badge/Version-6.0.0%20(Staging)-0A0F0D?style=flat-square&logo=android&logoColor=D5E8BE" alt="KabirUI 6.0.0 Staging" />
     <img src="https://img.shields.io/badge/Built%20with-Jetpack%20Compose-0A0F0D?style=flat-square&logo=jetpackcompose&logoColor=BCDFF2" alt="Jetpack Compose" />
     <img src="https://img.shields.io/badge/License-Apache%202.0-0A0F0D?style=flat-square" alt="Apache 2.0 License" />
     <img src="https://img.shields.io/badge/Ads%20%26%20Trackers-None-0A0F0D?style=flat-square" alt="No Ads or Trackers" />
+  </p>
+
+  <p>
+    <a href="https://ko-fi.com/Q6L6265ON7"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="ko-fi" /></a>
   </p>
 </div>
 
 ---
 
-**KabirUI** is an individual open-source project by **Kabir Gagneja** ([kabirinvents.com](https://kabirinvents.com)). This repository hosts both the **Android launcher** (`android/`, currently on `staging` for `6.0.0`) and the **landing page + wallpaper & update API** (`kabirui.kabirinvents.com`, deployed from `main`).
+**KabirUI 6.0.0** is an individual open-source Android launcher by **Kabir Gagneja** ([kabirinvents.com](https://kabirinvents.com)). This `staging` branch hosts the **KabirUI 6.0.0** Android project (`android/`) and pre-release updates before they ship to `main`.
 
 ## Highlights
 
