@@ -54,7 +54,7 @@ jobs:
             bash ./android/gradlew -p android :app:installDebug
             python3 android/scripts/emu_smoke_test.py
             bash ./android/gradlew -p android :app:connectedDebugAndroidTest
-            adb pull /sdcard/Android/data/com.kabirinvents.kabirlauncher/files/clock_styles android/app/build/reports/clock_styles || true
+            mkdir -p android/app/build/reports/clock_styles && adb exec-out "run-as com.kabirinvents.kabirlauncher tar -C files/clock_styles -cf - ." | tar -C android/app/build/reports/clock_styles -xf - || true
 
       - name: Upload Test Reports
         if: always()

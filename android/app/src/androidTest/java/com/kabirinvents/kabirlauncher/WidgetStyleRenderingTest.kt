@@ -73,7 +73,7 @@ class WidgetStyleRenderingTest {
     @Test fun captureAll58ClockWidgetStyles() {
         val selectedStyle = mutableStateOf(0)
         val activity = compose.activity
-        val outDir = File(activity.getExternalFilesDir(null), "clock_styles").apply {
+        val outDir = File(activity.filesDir, "clock_styles").apply {
             if (exists()) deleteRecursively()
             mkdirs()
         }
