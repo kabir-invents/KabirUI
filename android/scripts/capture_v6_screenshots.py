@@ -27,15 +27,19 @@ def adb(*args: str, check: bool = True) -> str:
     return p.stdout
 
 
-def dump_ui() -> str:
+def dump_ui(retries: int = 4) -> str:
     remote = "/sdcard/kabir_ss_ui.xml"
-    adb("shell", "rm", "-f", remote, check=False)
-    adb("shell", "uiautomator", "dump", remote, check=False)
-    with tempfile.TemporaryDirectory() as td:
-        local = Path(td) / "ui.xml"
-        adb("pull", remote, str(local), check=False)
-        if local.exists():
-            return local.read_text(encoding="utf-8", errors="ignore")
+    for attempt in range(retries):
+        adb("shell", "rm", "-f", remote, check=False)
+        adb("shell", "uiautomator", "dump", remote, check=False)
+        with tempfile.TemporaryDirectory() as td:
+            local = Path(td) / "ui.xml"
+            adb("pull", remote, str(local), check=False)
+            if local.exists():
+                content = local.read_text(encoding="utf-8", errors="ignore")
+                if "<node" in content:
+                    return content
+        time.sleep(1.0)
     return ""
 
 
