@@ -80,7 +80,7 @@ def main() -> int:
     time.sleep(2.5)
 
     # Walk through any remaining onboarding steps until Home screen is reached
-    for _ in range(10):
+    for _ in range(20):
         xml = dump_ui()
         if "I agree to the Privacy Policy" in xml:
             tap_if_present(xml, "I agree to the Privacy Policy")
@@ -91,6 +91,7 @@ def main() -> int:
             continue
         if tap_if_present(
             xml,
+            "Start setup",
             "Continue with KabirUI",
             "Get started",
             "Continue",
