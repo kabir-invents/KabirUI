@@ -1,0 +1,1 @@
+import{d as e,f as t,h as n,m as r,p as i}from"./Chrome-BHA68BV7.js";import{t as a}from"./Legal-DDBvoMEF.js";var o=n(r(),1),s=i(),c=e();(0,s.createRoot)(document.getElementById(`root`)).render((0,c.jsx)(o.StrictMode,{children:(0,c.jsx)(a,{page:`terms`})})),t();
