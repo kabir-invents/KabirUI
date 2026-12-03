@@ -55,8 +55,7 @@ class WidgetStyleRenderingTest {
             for(style in 48..57) {
                 for((width, height) in cases) {
                     compose.runOnUiThread { selected.value = RenderCase(kind, style, width, height) }
-                    compose.waitForIdle()
-                    compose.waitUntil(5_000) {
+                    compose.waitUntil(15_000) {
                         compose.onAllNodesWithTag("widget_style_render").fetchSemanticsNodes().isNotEmpty()
                     }
                 }

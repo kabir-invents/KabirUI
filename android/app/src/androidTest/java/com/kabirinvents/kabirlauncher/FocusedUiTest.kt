@@ -244,10 +244,10 @@ class FocusedUiTest {
   picture("settings")
   compose.onNodeWithText("Quick search").performScrollTo().performClick()
   compose.onNodeWithTag("page_title").assertTextEquals("Quick search")
-  compose.onNodeWithText("Result types").performScrollTo().performClick()
+  compose.onNodeWithText("What to search").performScrollTo().performClick()
   compose.onNodeWithText("Device settings").assertExists()
   compose.onNodeWithContentDescription("Back").performClick()
-  compose.onNodeWithText("Result types").assertExists()
+  compose.onNodeWithText("What to search").assertExists()
   compose.onNodeWithContentDescription("Back").performClick()
   compose.onNodeWithText("Icons").performScrollTo().performClick()
   compose.onNodeWithText("Icon shape").performClick()
@@ -435,7 +435,7 @@ class FocusedUiTest {
  @Test fun customizationControlsAreNativeSettings(){
   show{SettingsScreen(compose.activity,{},{},{},{})}
   compose.onNodeWithText("More settings").performScrollTo().performClick()
-  listOf("Animations","Home screen","App drawer","Icons","Quick search","Gestures","Accessibility","Performance","Font","Google News","Home Modes","Wallpapers","About & support").forEach{
+  listOf("Motion","Home screen","App drawer","Icons","Quick search","Gestures","Accessibility","Performance","Font","Google News","Home Modes","Wallpapers","About & support").forEach{
    compose.onNodeWithText(it, substring = false).performScrollTo().assertExists()
   }
   compose.onNodeWithText("Adaptive Home").assertDoesNotExist()
@@ -460,7 +460,7 @@ class FocusedUiTest {
   compose.onNodeWithText("Choose what to show on your Today page").assertDoesNotExist()
   Assert.assertEquals("Home setup leaves Google News settings untouched",originalNewsTopic,compose.activity.todayNewsTopic)
   if(compose.onAllNodesWithText("Choose myself").fetchSemanticsNodes().isNotEmpty()){
-   compose.onNodeWithText("Choose myself").performScrollTo().performClick()
+   compose.onNodeWithText("Choose myself").performClick()
   }else if(compose.onAllNodesWithText("Next").fetchSemanticsNodes().isNotEmpty()){
    compose.onNodeWithText("Next").performClick()
   }

@@ -356,9 +356,12 @@ import org.junit.runner.RunWith
    compose.onNodeWithText("More settings").performScrollTo().performClick()
    compose.onNodeWithText("Home Modes").performScrollTo().performClick()
    compose.onNodeWithTag("home_mode_create").performScrollTo().performClick()
-   compose.onNodeWithTag("home_mode_name").performTextInput("Study")
+   compose.waitUntil(5000){compose.onAllNodesWithTag("home_mode_create_new").fetchSemanticsNodes().isNotEmpty()}
+   compose.onNodeWithTag("home_mode_create_new").performClick()
+   compose.waitUntil(5000){compose.onAllNodesWithText("Mode name").fetchSemanticsNodes().isNotEmpty()}
+   compose.onNodeWithText("Mode name").performTextInput("Study")
    val previousActivity = compose.activity
-   compose.onNodeWithTag("home_mode_create_confirm").performClick()
+   compose.onNodeWithText("Start blank").performClick()
    compose.waitUntil(15000){compose.activity.homeModes.any{it.name=="Study"}&&compose.activity.activeHomeModeName=="Study"&&compose.activity.items.isEmpty()&&compose.activity.dock.isEmpty()}
    createdId=compose.activity.homeModes.first{it.name=="Study"}.id
    Assert.assertEquals(createdId,compose.activity.activeHomeModeId)
