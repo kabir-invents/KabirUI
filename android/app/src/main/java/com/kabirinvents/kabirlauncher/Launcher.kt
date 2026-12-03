@@ -182,7 +182,7 @@ import kotlin.math.roundToInt
         var widgetMenuAnchor by remember { mutableStateOf(Rect.Zero) }
         var widgetSettingsId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
         val configurableBuiltInWidgets = remember {
-            setOf("clock", "battery", "weather", "music", "timer", "countdown", "quick_note")
+            setOf("clock", "battery", "weather")
         }
         fun openWidgetSettings(id: String) {
             widgetMenuId = null
@@ -883,9 +883,9 @@ import kotlin.math.roundToInt
                                                                 liveGridPreview=null
                                                                 activeDragId=null
                                                                 lastHoveredCell=null
-                                                                if(!cancel && drag.getDistance()<viewConfiguration.touchSlop && pageSlideTarget==null && item.kind in (listOf("clock","battery","weather","music","timer","countdown","quick_note","changelog","widget"))){
+                                                                if(!cancel && drag.getDistance()<viewConfiguration.touchSlop && pageSlideTarget==null && item.kind in (listOf("clock","battery","weather","changelog","widget"))){
                                                                     var opened=false
-                                                                    if(item.kind in (listOf("clock","battery","weather","music","timer","countdown","quick_note"))) {widgetSettingsId=item.id;screen=LauncherDestination.WIDGET_SETTINGS;editing=false;selected=null;opened=true}
+                                                                    if(item.kind in (listOf("clock","battery","weather"))) {widgetSettingsId=item.id;screen=LauncherDestination.WIDGET_SETTINGS;editing=false;selected=null;opened=true}
                                                                     else if(item.kind=="changelog"){changelogReturnScreen=LauncherDestination.HOME;screen=LauncherDestination.CHANGELOG;editing=false;selected=null;opened=true}
                                                                     else {editing=false;selected=null;opened=a.editWidget(item.widgetId)}
                                                                     drag=Offset.Zero;dragging=false;edge=0;dragEdge=0;dragSourcePage=null
@@ -1011,10 +1011,6 @@ import kotlin.math.roundToInt
                                                                             surfaceAlpha = settings.surfaceAlpha)
                                                                     }
                                                                     "weather" -> {val settings=a.weatherWidgetSettings(item);WeatherWidget(a.widgetWeather[item.id],settings.copy(place=if(settings.source=="auto")a.deviceWeatherPlace?:settings.place else settings.place), a.widgetWeatherError[item.id]?:false,a.reducedMotion,Modifier.fillMaxSize().clickable { if(editing)selected=item.id else a.openWeatherApp() })}
-                                                                    "music" -> MusicWidget(a,item,modifier=Modifier.fillMaxSize())
-                                                                    "timer" -> TimerWidget(TimerWidgetSettings.fromJson(item.settingsJson),{a.updateProductivityWidgetSettings(item.id,"timer",it.toJson().toString())},{widgetSettingsId=item.id;screen=LauncherDestination.WIDGET_SETTINGS},Modifier.fillMaxSize())
-                                                                    "countdown" -> CountdownWidget(CountdownWidgetSettings.fromJson(item.settingsJson),{widgetSettingsId=item.id;screen=LauncherDestination.WIDGET_SETTINGS},Modifier.fillMaxSize())
-                                                                    "quick_note" -> QuickNoteWidget(QuickNoteWidgetSettings.fromJson(item.settingsJson),{a.updateProductivityWidgetSettings(item.id,"quick_note",it.toJson().toString())},{widgetSettingsId=item.id;screen=LauncherDestination.WIDGET_SETTINGS},{a.message(uiString(R.string.voice_input_is_unavailable_here_you_can_still_type_your_note))},Modifier.fillMaxSize())
                                                                     "changelog" -> WhatsNewWidget(a.changelogVersionName,Modifier.fillMaxSize()){changelogReturnScreen=LauncherDestination.HOME;screen=LauncherDestination.CHANGELOG}
                                                                     "search_bar" -> Box(Modifier.fillMaxSize().clickable { if (editing) selected = item.id else settleSearch(true) }) { SearchWidget() }
                                                                     "quick_apps" -> Box(Modifier.fillMaxSize().clickable { if (editing) selected = item.id }) { QuickAppsWidget(a) }
@@ -1625,12 +1621,7 @@ import kotlin.math.roundToInt
                                             LaunchedEffect(widgetSettingsId){widgetSettingsId=null;screen=LauncherDestination.HOME}
                                         }else{
                                             val back={widgetSettingsId=null;screen=LauncherDestination.HOME}
-                                            when(widget.kind){
-                                                "timer"->TimerWidgetSettingsPage(a,widget,back)
-                                                "countdown"->CountdownWidgetSettingsPage(a,widget,back)
-                                                "quick_note"->QuickNoteWidgetSettingsPage(a,widget,back)
-                                                else->BuiltInWidgetSettings(a,widget,onBack=back,onClockOptions={screen=LauncherDestination.CLOCK_SETTINGS},clockSettings=if(widget.kind=="clock")a.clockWidgetSettings(widget)else null)
-                                            }
+                                            BuiltInWidgetSettings(a,widget,onBack=back,onClockOptions={screen=LauncherDestination.CLOCK_SETTINGS},clockSettings=if(widget.kind=="clock")a.clockWidgetSettings(widget)else null)
                                         }
                                     }
                                     androidx.compose.animation.AnimatedVisibility(visible = screen == LauncherDestination.FEATURE_APP, enter = overlayEnter, exit = overlayExit) {

@@ -111,12 +111,7 @@ class AppearanceCompletionUiTest {
         listOf(false,true).forEach { dark ->
             (optimizedWidgetTemplates.map{it.kind}.filter{it!="quick_apps"}+"clock").forEach { kind ->
                 val widget=HomeItem("review-$kind",kind,w=4,h=2)
-                show(dark,2f){when(kind){
-                    "timer","focus_sessions"->TimerWidgetSettingsPage(a,widget,{})
-                    "countdown"->CountdownWidgetSettingsPage(a,widget,{})
-                    "quick_note"->QuickNoteWidgetSettingsPage(a,widget,{})
-                    else->BuiltInWidgetSettings(a,widget,{},{})
-                }}
+                show(dark,2f){BuiltInWidgetSettings(a,widget,{},{})}
                 compose.onNodeWithTag("page_title").assertIsDisplayed()
                 picture("widget-editor-$kind-$dark")
             }

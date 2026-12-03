@@ -22,12 +22,8 @@ import kotlinx.coroutines.launch
 
 internal data class OptimizedWidgetTemplate(val kind:String,val title:String,val description:String,val group:String)
 internal val optimizedWidgetTemplates=listOf(
-    OptimizedWidgetTemplate("music","Music","Artwork and controls for your active player","Devices"),
     OptimizedWidgetTemplate("weather","Weather","Conditions and forecast for your chosen city","Devices"),
     OptimizedWidgetTemplate("battery","Phone battery","Live charge and charging status","Devices"),
-    OptimizedWidgetTemplate("timer","Focus timer","A timer you can start from home","Everyday"),
-    OptimizedWidgetTemplate("countdown","Countdown","One date to look forward to","Everyday"),
-    OptimizedWidgetTemplate("quick_note","Quick note","Write or dictate a note","Everyday"),
     OptimizedWidgetTemplate("quick_apps","App shortcuts","Your dock and recent apps","Everyday"),
 )
 
@@ -82,10 +78,6 @@ internal fun optimizedWidgetSize(kind:String,shape:String,columns:Int,rows:Int):
                         }
                     }
                     Text(uiString(R.string.example_preview_2),fontSize=11.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)
-                    if(selected=="music"&&!MusicPlaybackRepository.notificationAccessGranted(a)){
-                        Text(uiString(R.string.allow_notification_access_to_see_and_control_your_music_you),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)
-                        TextButton(onClick={a.open(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))},modifier=Modifier.testTag("optimized_music_access")){Text(uiString(R.string.set_up_music_access))}
-                    }
                     OutlinedTextField(query,{query=it},modifier=Modifier.fillMaxWidth().testTag("optimized_widget_search"),singleLine=true,placeholder={Text(uiString(R.string.find_a_widget))},shape=RoundedCornerShape(16.dp))
                     LazyRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){items(listOf("All","Devices","Everyday")){label->FilterChip(group==label,{group=label},label={Text(uiText(label))})}}
                 }
@@ -105,10 +97,6 @@ internal fun optimizedWidgetSize(kind:String,shape:String,columns:Int,rows:Int):
 
 @Composable internal fun OptimizedWidgetPreview(a:MainActivity,kind:String){
     when(kind){
-        "music"->MusicWidget(a,preview=true)
-        "timer"->TimerWidget(TimerWidgetSettings(),{}, {},interactive=false)
-        "countdown"->CountdownWidget(CountdownWidgetSettings(),{},interactive=false)
-        "quick_note"->QuickNoteWidget(QuickNoteWidgetSettings(),{}, {},{},interactive=false)
         "weather"->WeatherWidget(null,WeatherWidgetSettings(),reducedMotion=a.reducedMotion)
         "battery"->BatteryWidget(a.reducedMotion,preview=true)
         "quick_apps"->QuickAppsWidget(a)

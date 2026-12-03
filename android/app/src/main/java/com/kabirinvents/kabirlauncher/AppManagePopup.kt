@@ -187,7 +187,6 @@ import kotlin.math.roundToInt
   "clock"->uiString(R.string.clock)
   "battery"->uiString(R.string.battery_3)
   "weather"->uiString(R.string.weather_2)
-  "music"->uiString(R.string.music).lowercase()
   else->optimizedWidgetTemplates.firstOrNull{it.kind==widget.kind}?.title?.let{uiText(it).lowercase()}?:uiString(R.string.app).lowercase()
  }
  Popup(popupPositionProvider=position,onDismissRequest={close()},properties=PopupProperties(focusable=true,dismissOnBackPress=true,dismissOnClickOutside=true)){
@@ -198,7 +197,7 @@ import kotlin.math.roundToInt
     Column(Modifier.heightIn(max=(androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp-64).coerceAtLeast(48).dp).verticalScroll(rememberScrollState()).padding(vertical=6.dp)){
      Text(uiFormat(R.string.manage_named_widget_title,"name" to widgetName),modifier=Modifier.padding(horizontal=14.dp,vertical=8.dp),style=MaterialTheme.typography.titleSmall)
      HorizontalDivider(color=Color.White.copy(alpha=.08f))
-     if(widget.kind in (listOf("clock","battery","weather","music","timer","countdown","quick_note")))AppManageAction(uiString(R.string.widget_options),onClick={close(onSettings)})
+     if(widget.kind in listOf("clock","battery","weather"))AppManageAction(uiString(R.string.widget_options),onClick={close(onSettings)})
      else if(widget.kind=="widget")AppManageAction(uiString(R.string.app_widget_options),onClick={close(onSettings)})
      AppManageAction(uiString(R.string.move_or_resize),onClick={close(onResize)})
      AppManageAction(uiString(R.string.remove_widget),onClick={close(onRemove)})

@@ -23,8 +23,8 @@ class OptimizedWidgetsTest {
             }
         }
         assertEquals(2 to 2,optimizedWidgetSize("battery","square",4,6))
-        assertEquals(4 to 2,optimizedWidgetSize("music","wide",4,6))
-        assertEquals(2 to 1,optimizedWidgetSize("music","compact",4,6))
+        assertEquals(4 to 2,optimizedWidgetSize("weather","wide",4,6))
+        assertEquals(2 to 1,optimizedWidgetSize("weather","compact",4,6))
     }
     @Test fun accessoryChargeExpiresInsteadOfShowingAnOldReadingAsLive(){
         assertEquals(77,freshAccessoryCharge(77,1000,2000))

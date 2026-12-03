@@ -180,31 +180,6 @@ class FocusedUiTest {
    Assert.assertTrue(a.items.any{it.kind=="weather"})
   }finally{compose.runOnUiThread{a.items.clear();a.items.addAll(original);a.save()}}
  }
- @Test fun productivitySettingsPersistAndExposeDateAndVoiceActions(){
-  val a=compose.activity;val original=a.items.toList()
-  try{
-   compose.runOnUiThread{
-    a.items.clear()
-    a.items.add(HomeItem("timer-settings","timer",w=2,h=2,settingsJson=TimerWidgetSettings().toJson().toString()))
-    a.items.add(HomeItem("countdown-settings","countdown",w=2,h=2,settingsJson=CountdownWidgetSettings().toJson().toString()))
-    a.items.add(HomeItem("note-settings","quick_note",w=4,h=2,settingsJson=QuickNoteWidgetSettings().toJson().toString()))
-    a.save()
-   }
-   val timer=a.items.first{it.kind=="timer"}
-   show{TimerWidgetSettingsPage(a,timer,onBack={})}
-   compose.onNodeWithTag("timer_widget_title").performTextClearance()
-   compose.onNodeWithTag("timer_widget_title").performTextInput("Study")
-   Assert.assertEquals("Study",TimerWidgetSettings.fromJson(a.items.first{it.kind=="timer"}.settingsJson).title)
-   val countdown=a.items.first{it.kind=="countdown"}
-   show{CountdownWidgetSettingsPage(a,countdown,onBack={})}
-   compose.onNodeWithText("Choose date and time").assertExists()
-   val note=a.items.first{it.kind=="quick_note"}
-   show{QuickNoteWidgetSettingsPage(a,note,onBack={})}
-   compose.onNodeWithTag("quick_note_widget_body").performTextInput("Remember the meeting")
-   compose.onNodeWithText("Dictate note",substring=true).assertExists()
-   Assert.assertEquals("Remember the meeting",QuickNoteWidgetSettings.fromJson(a.items.first{it.kind=="quick_note"}.settingsJson).note)
-  }finally{compose.runOnUiThread{a.items.clear();a.items.addAll(original);a.save()}}
- }
  @Test fun hiddenAppProtectionKeepsViewConcealedOnFailureAndResetsEachSession(){
   val a=compose.activity;val originalConfig=a.drawerConfig;val originalHidden=a.hiddenApps.toList();val app=a.apps.first{!it.key.startsWith(KabirUiFeatureModules.KEY_PREFIX)};val authCalls=java.util.concurrent.atomic.AtomicInteger()
   try{
