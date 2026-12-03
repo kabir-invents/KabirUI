@@ -73,7 +73,7 @@ class WidgetStyleRenderingTest {
     @Test fun captureAll58ClockWidgetStyles() {
         val selectedStyle = mutableStateOf(0)
         val activity = compose.activity
-        val outDir = File(activity.filesDir, "clock_styles").apply {
+        val outDir = File(activity.getExternalFilesDir(null), "clock_styles").apply {
             if (exists()) deleteRecursively()
             mkdirs()
         }
@@ -114,5 +114,8 @@ class WidgetStyleRenderingTest {
         }
 
         assertEquals(58, outDir.listFiles()?.size ?: 0)
+        val pfd = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation
+            .executeShellCommand("sh -c 'rm -rf /data/local/tmp/clock_styles && mkdir -p /data/local/tmp/clock_styles && cp -r ${outDir.absolutePath}/. /data/local/tmp/clock_styles/'")
+        android.os.ParcelFileDescriptor.AutoCloseInputStream(pfd).use { it.readBytes() }
     }
 }

@@ -12,6 +12,11 @@ on:
           - "34"
           - "35"
           - "36"
+      test_class:
+        description: "Optional instrumented test class/method filter"
+        required: false
+        default: ""
+        type: string
 
 jobs:
   emulator-smoke-test:
@@ -53,8 +58,8 @@ jobs:
           script: |
             bash ./android/gradlew -p android :app:installDebug
             python3 android/scripts/emu_smoke_test.py
-            bash ./android/gradlew -p android :app:connectedDebugAndroidTest
-            mkdir -p android/app/build/reports/clock_styles && adb exec-out "run-as com.kabirinvents.kabirlauncher tar -C files/clock_styles -cf - ." | tar -C android/app/build/reports/clock_styles -xf - || true
+            bash ./android/gradlew -p android :app:connectedDebugAndroidTest ${{ inputs.test_class != '' && format('-Pandroid.testInstrumentationRunnerArguments.class={0}', inputs.test_class) || '' }}
+            adb pull /data/local/tmp/clock_styles android/app/build/reports/clock_styles || true
 
       - name: Upload Test Reports
         if: always()
