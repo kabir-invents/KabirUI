@@ -104,7 +104,7 @@ import org.junit.runner.RunWith
  @Test fun searchResultGroupsAndRecentAppPreferencesPersist(){
   val oldCount=compose.activity.recentAppCount;val oldIcons=compose.activity.recentAppsAsIcons;val oldRecents=compose.activity.recentApps.toList()
   val oldSearch=listOf(compose.activity.searchAppsEnabled,compose.activity.searchWebEnabled,compose.activity.searchContactsEnabled,compose.activity.searchPlayStoreEnabled,compose.activity.webFirst)
-  val testApps=compose.activity.apps.filterNot{it.key.startsWith(KabirUiFeatureModules.KEY_PREFIX)}.take(5)
+  val testApps=compose.activity.apps.filter{!it.key.startsWith(KabirUiFeatureModules.KEY_PREFIX)&&it.key !in compose.activity.hiddenApps}.take(5)
   Assume.assumeTrue(testApps.size>=5)
   try{
    compose.runOnIdle{val a=compose.activity;a.recentAppCount=3;a.recentAppsAsIcons=false;a.recentApps.clear();a.recentApps.addAll(testApps.map{it.key});a.searchAppsEnabled=true;a.searchWebEnabled=true;a.searchContactsEnabled=true;a.searchPlayStoreEnabled=true;a.webFirst=false;a.save()}
@@ -276,7 +276,7 @@ import org.junit.runner.RunWith
   Assert.assertTrue("Drawer must appear during upward swipe",bounds.top>=0f && bounds.top<screenHeight)
   compose.onRoot().performTouchInput{up()};compose.waitForIdle()
   compose.onNodeWithTag("drawer_pages").assertIsDisplayed()
-  compose.onNodeWithTag("drawer_grid",useUnmergedTree=true).performTouchInput{swipeDown()}
+  compose.onAllNodesWithTag("drawer_grid",useUnmergedTree=true).onFirst().performTouchInput{swipeDown()}
   compose.waitForIdle();compose.onNodeWithTag("app_drawer").assertDoesNotExist()
  }
  @Test fun dockIconsHaveVisibleSize(){
@@ -357,8 +357,8 @@ import org.junit.runner.RunWith
    swipeUpToDrawer()
    scrollToKabirApp(KabirUiFeatureModules.SETTINGS_ID)
    compose.onNodeWithTag("drawer_app_${KabirUiFeatureModules.SETTINGS_KEY}",useUnmergedTree=true).performClick()
-   compose.onNodeWithText("Features").performScrollTo().performClick()
-   compose.onNodeWithTag("settings_feature_open_home_modes").performScrollTo().performClick()
+   compose.onNodeWithText("More settings").performScrollTo().performClick()
+   compose.onNodeWithText("Home Modes").performScrollTo().performClick()
    compose.onNodeWithTag("home_mode_create").performScrollTo().performClick()
    compose.onNodeWithTag("home_mode_name").performTextInput("Study")
    val previousActivity = compose.activity

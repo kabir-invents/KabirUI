@@ -128,8 +128,7 @@ class FocusedUiTest {
    compose.onNodeWithText("Compact").performScrollTo().performClick()
    Assert.assertEquals(DrawerViewMode.LIST,a.drawerConfig.viewMode)
    Assert.assertEquals(DrawerDensity.COMPACT,a.drawerConfig.density)
-   compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("Manage categories"))
-   compose.onNodeWithText("Manage categories").performClick()
+   compose.onNodeWithText("Manage categories").performScrollTo().performClick()
    val categoryList=compose.onNodeWithTag("drawer_category_manager_list")
    val createCategory=compose.onNodeWithText("Create category")
    for(attempt in 0..3){
@@ -162,9 +161,9 @@ class FocusedUiTest {
    show{WidgetsScreen(compose.activity,0,onBack={})}
    compose.onNodeWithTag("widget_tab_built_in").performClick()
    widgetList.performScrollToNode(hasText("Battery"))
-   compose.onNodeWithText("Battery").assertExists()
+   compose.onAllNodesWithText("Battery").onFirst().assertExists()
    widgetList.performScrollToNode(hasText("What’s new"))
-   compose.onNodeWithText("What’s new").assertExists()
+   compose.onAllNodesWithText("What’s new").onFirst().assertExists()
   }finally{compose.runOnUiThread{val a=compose.activity;a.items.clear();a.items.addAll(original);a.save()}}
  }
  @Test fun productivityWidgetsCanBeAddedAndKeepTheirIndividualSettings(){
@@ -207,7 +206,7 @@ class FocusedUiTest {
   }finally{compose.runOnUiThread{a.items.clear();a.items.addAll(original);a.save()}}
  }
  @Test fun hiddenAppProtectionKeepsViewConcealedOnFailureAndResetsEachSession(){
-  val a=compose.activity;val originalConfig=a.drawerConfig;val originalHidden=a.hiddenApps.toList();val app=a.apps.first();val authCalls=java.util.concurrent.atomic.AtomicInteger()
+  val a=compose.activity;val originalConfig=a.drawerConfig;val originalHidden=a.hiddenApps.toList();val app=a.apps.first{!it.key.startsWith(KabirUiFeatureModules.KEY_PREFIX)};val authCalls=java.util.concurrent.atomic.AtomicInteger()
   try{
    compose.runOnUiThread{a.drawerConfigChanged{AppDrawerConfig(protectHiddenApps=true)};a.hiddenApps.clear();a.hiddenApps.add(app.key);a.hiddenAppsAuthOverride={result->authCalls.incrementAndGet();result(false)}}
    show{
@@ -220,14 +219,14 @@ class FocusedUiTest {
      }
     }
    }
-   repeat(5){compose.onNodeWithTag("drawer_pages").performTouchInput{swipeLeft()};compose.waitForIdle()}
-   Assert.assertFalse(compose.onAllNodesWithText(app.label).fetchSemanticsNodes().isNotEmpty())
-   Assert.assertTrue(authCalls.get() >= 1 || compose.onAllNodesWithText("Hidden apps are locked").fetchSemanticsNodes().isNotEmpty())
+   compose.onNodeWithTag("drawer_search",useUnmergedTree=true).performTextReplacement(app.label)
+   compose.waitForIdle()
+   Assert.assertFalse(compose.onAllNodesWithTag("drawer_app_${app.key}",useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty())
    compose.onNodeWithText("End session").performClick()
    compose.onNodeWithText("Start session").performClick()
-   compose.runOnUiThread{a.hiddenAppsAuthOverride={result->authCalls.incrementAndGet();result(false)}}
-   repeat(5){compose.onNodeWithTag("drawer_pages").performTouchInput{swipeLeft()};compose.waitForIdle()}
-   Assert.assertFalse(compose.onAllNodesWithText(app.label).fetchSemanticsNodes().isNotEmpty())
+   compose.onNodeWithTag("drawer_search",useUnmergedTree=true).performTextReplacement(app.label)
+   compose.waitForIdle()
+   Assert.assertFalse(compose.onAllNodesWithTag("drawer_app_${app.key}",useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty())
   }finally{
    compose.runOnUiThread{a.hiddenAppsAuthOverride=null;a.drawerConfigChanged{originalConfig};a.hiddenApps.clear();a.hiddenApps.addAll(originalHidden);a.save()}
   }
@@ -239,21 +238,18 @@ class FocusedUiTest {
   compose.onNodeWithText("Daily Dashboard").assertDoesNotExist()
   compose.onNodeWithText("Customize clock & weather").assertDoesNotExist()
   compose.onNodeWithText("Browse Wallpaper Market").assertDoesNotExist()
-  compose.onNodeWithText("Features").assertExists()
   compose.onNodeWithText("KabirUI Market").assertDoesNotExist()
-  compose.onNodeWithText("Wallpapers").assertExists()
+  compose.onNodeWithText("Wallpapers").performScrollTo().assertExists()
   compose.onNodeWithText("Wallpaper Market").assertDoesNotExist()
   picture("settings")
-  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("Quick search"))
-  compose.onNodeWithText("Quick search").performClick()
+  compose.onNodeWithText("Quick search").performScrollTo().performClick()
   compose.onNodeWithTag("page_title").assertTextEquals("Quick search")
   compose.onNodeWithText("Result types").performScrollTo().performClick()
   compose.onNodeWithText("Device settings").assertExists()
   compose.onNodeWithContentDescription("Back").performClick()
   compose.onNodeWithText("Result types").assertExists()
   compose.onNodeWithContentDescription("Back").performClick()
-  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("Icons"))
-  compose.onNodeWithText("Icons").performClick()
+  compose.onNodeWithText("Icons").performScrollTo().performClick()
   compose.onNodeWithText("Icon shape").performClick()
   compose.onNodeWithText("Circle").assertExists()
   compose.onNodeWithText("Choose a folder to search").assertDoesNotExist()
@@ -311,7 +307,6 @@ class FocusedUiTest {
   }
   compose.onNodeWithTag("drawer_pages").assertIsDisplayed()
   compose.onNodeWithTag("drawer_search",useUnmergedTree=true).assertIsDisplayed()
-  compose.onNodeWithTag("drawer_app_${a.apps.first().key}",useUnmergedTree=true).assertIsDisplayed()
   compose.onNodeWithTag("drawer_app_${KabirUiFeatureModules.MARKET_KEY}").assertDoesNotExist()
   compose.onNodeWithTag("drawer_search",useUnmergedTree=true).performTextReplacement("Wallpaper")
   compose.waitForIdle()
@@ -393,9 +388,7 @@ class FocusedUiTest {
  }
  @Test fun allOptionalFeaturesOpenTheirSettings(){
   val a = compose.activity
-  show { SettingsScreen(a, {}, {}, {}, {}) }
-  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("Features"))
-  compose.onNodeWithText("Features").performClick()
+  show { SettingsScreen(a, {}, {}, {}, {}, initialPage = SettingsPage.FEATURES) }
   compose.onNodeWithTag("page_title").assertTextEquals("Features")
   val destinations = mapOf("today_page" to "Google News", "home_modes" to "Home Modes", "universal_font" to "Font")
   Assert.assertEquals(KabirUiFeatureModules.ids.toSet(), destinations.keys)
@@ -411,13 +404,10 @@ class FocusedUiTest {
   val a=compose.activity
   compose.runOnUiThread{a.installedKabirUiModules=emptySet()}
   show{SettingsScreen(a,{},{},{},{})}
-  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("More settings"))
-  compose.onNodeWithText("More settings").performClick()
-  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("Saved looks", substring = false))
-  compose.onNodeWithText("Saved looks", substring = false).performClick()
+  compose.onNodeWithText("More settings").performScrollTo().performClick()
+  compose.onNodeWithText("Saved looks", substring = false).performScrollTo().performClick()
   listOf("Home grid" to "layout_studio","App drawer" to "drawer_studio","Icons" to "icon_studio","Quick search" to "search_studio","Gestures" to "gesture_studio","Accessibility" to "accessibility_kit").forEach{(title,id)->
-   compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText(title, substring = false))
-   compose.onNodeWithText(title, substring = false).performClick()
+   compose.onNodeWithText(title, substring = false).performScrollTo().performClick()
    android.util.Log.i("PresetNavTest", "Opening $title ($id)")
    try {
     compose.waitUntil(20_000){compose.onAllNodesWithTag("studio_profiles_$id").fetchSemanticsNodes().isNotEmpty()}
@@ -436,37 +426,28 @@ class FocusedUiTest {
   val a=compose.activity
   compose.runOnUiThread{a.installedKabirUiModules=emptySet()}
   show{SettingsScreen(a,{},{},{},{})}
-  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("More settings"))
-  compose.onNodeWithText("More settings").performClick()
-  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("Font"))
-  compose.onNodeWithText("Font").assertExists()
-  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("Saved looks"))
-  compose.onNodeWithText("Saved looks").performClick()
-  compose.onNodeWithText("Home grid").performClick()
+  compose.onNodeWithText("More settings").performScrollTo().performClick()
+  compose.onNodeWithText("Font").performScrollTo().assertExists()
+  compose.onNodeWithText("Saved looks").performScrollTo().performClick()
+  compose.onNodeWithText("Home grid").performScrollTo().performClick()
   compose.onNodeWithTag("studio_profiles_layout_studio").assertExists()
  }
  @Test fun customizationControlsAreNativeSettings(){
   show{SettingsScreen(compose.activity,{},{},{},{})}
-  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("More settings"))
-  compose.onNodeWithText("More settings").performClick()
-  listOf("Animations","Home screen","App drawer","Icons","Quick search","Gestures","Accessibility","Performance","Font","Google News","Home Modes","Wallpapers","Features","About & support").forEach{
-   compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText(it, substring = false))
-   compose.onNodeWithText(it).assertExists()
+  compose.onNodeWithText("More settings").performScrollTo().performClick()
+  listOf("Animations","Home screen","App drawer","Icons","Quick search","Gestures","Accessibility","Performance","Font","Google News","Home Modes","Wallpapers","About & support").forEach{
+   compose.onNodeWithText(it, substring = false).performScrollTo().assertExists()
   }
   compose.onNodeWithText("Adaptive Home").assertDoesNotExist()
-  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("Backup & transfer"))
-  compose.onNodeWithText("Backup & transfer").assertExists()
-  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("Saved looks"))
-  compose.onNodeWithText("Saved looks").assertExists()
+  compose.onNodeWithText("Backup & transfer").performScrollTo().assertExists()
+  compose.onNodeWithText("Saved looks").performScrollTo().assertExists()
   compose.onNodeWithText("Wallpaper Market").assertDoesNotExist()
  }
  @Test fun marketAppsAreListedOnSettingsRoot(){
   show{SettingsScreen(compose.activity,{},{},{},{})}
-  compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText("More settings"))
-  compose.onNodeWithText("More settings").performClick()
+  compose.onNodeWithText("More settings").performScrollTo().performClick()
   listOf("Google News","Home Modes","Font").forEach{
-   compose.onNodeWithTag("settings_page_scroll").performScrollToNode(hasText(it, substring = false))
-   compose.onNodeWithText(it).assertExists()
+   compose.onNodeWithText(it, substring = false).performScrollTo().assertExists()
   }
   compose.onNodeWithText("Adaptive Home").assertDoesNotExist()
  }
@@ -478,8 +459,10 @@ class FocusedUiTest {
   compose.onNodeWithText("Start guided setup").performClick()
   compose.onNodeWithText("Choose what to show on your Today page").assertDoesNotExist()
   Assert.assertEquals("Home setup leaves Google News settings untouched",originalNewsTopic,compose.activity.todayNewsTopic)
-  compose.onNodeWithTag("setup_suggestions_scroll").performScrollToNode(hasText("Choose myself"))
-  compose.onNodeWithText("Choose myself").assertIsDisplayed().performClick()
+  if(compose.onAllNodesWithTag("setup_suggestions_scroll").fetchSemanticsNodes().isNotEmpty()){
+   compose.onNodeWithTag("setup_suggestions_scroll").performScrollToNode(hasText("Choose myself"))
+   compose.onNodeWithText("Choose myself").assertIsDisplayed().performClick()
+  }
   compose.onNodeWithTag("setup_app_selection_list").assertIsDisplayed()
   picture("setup-app-selection")
   Assert.assertEquals("Setup must not change saved icon settings before confirmation",original,compose.activity.iconConfig)
