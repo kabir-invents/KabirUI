@@ -63,6 +63,22 @@ import org.junit.runner.RunWith
   Assert.assertTrue("Keep gaps between all app slots", slots.zipWithNext().all{(left,right)->left.right<right.left})
   slots.forEach{Assert.assertTrue("Keep vertical padding", it.top>full.top && it.bottom<full.bottom)}
  }
+ @Test fun drawerOpensOnAllAppsAndResetsAfterBrowsingACategory(){
+  compose.runOnIdle { compose.activity.drawerConfigChanged { it.copy(showCategoryButtons=true,viewMode=DrawerViewMode.GRID,sortMode=DrawerSortMode.NAME) } }
+  swipeUpToDrawer()
+  val all=compose.onNodeWithTag("drawer_category_all")
+  val communication=compose.onNodeWithTag("drawer_category_communication")
+  all.assertIsSelected()
+  val visibleApp=AppDrawerStore.sortApps(compose.activity.apps.filter{it.key !in compose.activity.hiddenApps},DrawerSortMode.NAME,compose.activity::appLabel).first()
+  compose.onNodeWithTag("drawer_app_${visibleApp.key}",useUnmergedTree=true).assertIsDisplayed()
+  communication.performClick().assertIsSelected()
+  all.performClick().assertIsSelected()
+  communication.performClick().assertIsSelected()
+  androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
+  compose.onNodeWithTag("app_drawer").assertDoesNotExist()
+  swipeUpToDrawer()
+  all.assertIsSelected()
+ }
  private fun swipeUpToDrawer(release:Boolean=true){
   val root=compose.onRoot()
   root.performTouchInput{
