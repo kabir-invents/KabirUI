@@ -45,6 +45,50 @@ class WidgetStyleRenderingTest {
         compose.onNodeWithTag("battery_compact_charging", useUnmergedTree = true).assertDoesNotExist()
     }
 
+    @Test fun setupOffersPineGlassAndClassicBarAndSelectsEachIndependently() {
+        val activity = compose.activity
+        val selected = mutableStateOf(0)
+        val classic = WidgetStyleCatalog.CLASSIC_BATTERY_STYLE
+        compose.runOnUiThread {
+            activity.setContent {
+                FocusedTheme(activity) {
+                    StyleGallery(false, selected.value, Date()) { selected.value = it }
+                }
+            }
+        }
+        compose.onNodeWithTag("setup_widget_battery_style_0").assertIsDisplayed()
+        compose.onNodeWithTag("setup_widget_battery_style_$classic").assertIsDisplayed().performClick()
+        compose.runOnIdle { assertEquals(classic, selected.value) }
+        compose.onNodeWithTag("setup_widget_battery_style_0").performClick()
+        compose.runOnIdle { assertEquals(0, selected.value) }
+        compose.onNodeWithTag("setup_widget_battery_style_1").assertDoesNotExist()
+    }
+
+    @Test fun classicBarUsesSeparateRenderPathAndHonorsChargingVisibility() {
+        val activity = compose.activity
+        val charging = mutableStateOf(true)
+        val showBolt = mutableStateOf(true)
+        compose.runOnUiThread {
+            activity.setContent {
+                FocusedTheme(activity) {
+                    Box(Modifier.requiredSize(132.dp, 75.dp)) {
+                        BatteryStyleFace(
+                            WidgetStyleCatalog.CLASSIC_BATTERY_STYLE, 92, charging.value,
+                            { .92f }, { Color.Green }, showChargingIndicator = showBolt.value
+                        )
+                    }
+                }
+            }
+        }
+        compose.onNodeWithTag("battery_classic_bar").assertIsDisplayed()
+        compose.onNodeWithText("92%", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithTag("battery_classic_charging", useUnmergedTree = true).assertExists()
+        compose.runOnIdle { showBolt.value = false }
+        compose.onNodeWithTag("battery_classic_charging", useUnmergedTree = true).assertDoesNotExist()
+        compose.runOnIdle { showBolt.value = true; charging.value = false }
+        compose.onNodeWithTag("battery_classic_charging", useUnmergedTree = true).assertDoesNotExist()
+    }
+
     private data class RenderCase(val kind: String, val style: Int, val widthCells: Int, val heightCells: Int)
 
     @Test fun everyNewClockAndBatteryStyleRendersFromOneByOneThroughFourByFour() {
@@ -86,7 +130,7 @@ class WidgetStyleRenderingTest {
         }
 
         assertEquals("Ten clock styles must be present", 58, WidgetStyleCatalog.clockNames.size)
-        assertEquals("Ten battery styles must be present", 58, WidgetStyleCatalog.batteryNames.size)
+        assertEquals("Legacy battery styles plus Classic bar must be present", 59, WidgetStyleCatalog.batteryNames.size)
     }
 
     @Test fun captureAll58ClockWidgetStyles() {
@@ -225,6 +269,6 @@ class WidgetStyleRenderingTest {
             savedCount++
         }
 
-        assertEquals(62, savedCount)
+        assertEquals(63, savedCount)
     }
 }
