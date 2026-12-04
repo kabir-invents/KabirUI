@@ -18,10 +18,13 @@ import androidx.compose.ui.unit.*
 import androidx.compose.ui.platform.LocalContext
 import org.json.JSONObject
 
-@Immutable data class IconConfig(val scale:Float=1.08f,val textScale:Float=1.05f,val shape:Int=5) {
+@Immutable data class IconConfig(val scale:Float=1.08f,val textScale:Float=1.05f,val shape:Int=DEFAULT_SHAPE) {
  fun toJson()=JSONObject().put("scale",scale).put("textScale",textScale).put("shape",shape)
- // Default shape 5 = continuous squircle (One UI / modern OS icon mask).
- companion object{fun fromJson(j:JSONObject)=IconConfig(j.optDouble("scale",1.08).toFloat().coerceIn(.8f,1.3f),j.optDouble("textScale",1.05).toFloat().coerceIn(.8f,1.4f),j.optInt("shape",5).coerceIn(0,5))}
+ companion object {
+  // Saved numeric shape IDs are stable. Only configurations without a shape use this default.
+  const val DEFAULT_SHAPE = 2
+  fun fromJson(j:JSONObject)=IconConfig(j.optDouble("scale",1.08).toFloat().coerceIn(.8f,1.3f),j.optDouble("textScale",1.05).toFloat().coerceIn(.8f,1.4f),j.optInt("shape",DEFAULT_SHAPE).coerceIn(0,5))
+ }
 }
 @Immutable data class BadgeConfig(val enabled:Boolean=true,val counts:Boolean=false,val color:Int=0,val size:Float=1f,val position:Int=0) {
  fun toJson()=JSONObject().put("enabled",enabled).put("counts",counts).put("color",color).put("size",size).put("position",position)
@@ -48,14 +51,14 @@ class LauncherNotificationService:NotificationListenerService(){
 }
 internal fun launcherIconShape(shape:Int):Shape=when(shape){
  1->CircleShape
- 2->RoundedCornerShape(34) // Soft squircle
+ IconConfig.DEFAULT_SHAPE->RoundedCornerShape(34) // Squircle
  3->GenericShape{size,_->
   val w=size.width;val h=size.height
   moveTo(w*.5f,0f);cubicTo(w*.86f,0f,w,h*.15f,w,h*.5f);lineTo(w,h)
   lineTo(w*.5f,h);cubicTo(w*.15f,h,0f,h*.86f,0f,h*.5f);cubicTo(0f,h*.15f,w*.15f,0f,w*.5f,0f);close()
  }
  4->RoundedCornerShape(22)
- 5->continuousSquircleShape() // Continuous corners — modern launcher default
+ 5->continuousSquircleShape() // Optional continuous corners
  else->RectangleShape
 }
 

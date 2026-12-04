@@ -147,7 +147,7 @@ private fun studioPresets(id: String): List<StudioPreset> = when (id) {
     )
     "icon_studio" -> listOf(
         preset("Soft circle", "Round icons, comfortable labels, and badges.", JSONObject().put("shape", 1).put("scale", 1.02).put("textScale", 1.0).put("labels", true).put("badgeEnabled", true).put("badgeCounts", false)),
-        preset("Continuous (default)", "KabirUI’s default continuous corners with slightly larger icons.", JSONObject().put("shape", 5).put("scale", 1.08).put("textScale", 1.0).put("labels", true).put("badgeEnabled", true).put("badgeCounts", false)),
+        preset("Continuous", "Smooth continuous corners with slightly larger icons.", JSONObject().put("shape", 5).put("scale", 1.08).put("textScale", 1.0).put("labels", true).put("badgeEnabled", true).put("badgeCounts", false)),
         preset("Soft squircle", "A soft-square silhouette with rounded corners.", JSONObject().put("shape", 2).put("scale", 1.12).put("textScale", 1.0).put("labels", true).put("badgeEnabled", true).put("badgeCounts", false)),
         preset("Minimal", "Smaller icons, no labels, and quiet badge dots.", JSONObject().put("shape", 4).put("scale", .94).put("textScale", .9).put("labels", false).put("badgeEnabled", true).put("badgeCounts", false)),
         preset("Bold labels", "Larger icons and more readable app names.", JSONObject().put("shape", 3).put("scale", 1.18).put("textScale", 1.2).put("labels", true).put("badgeEnabled", true).put("badgeCounts", true))
