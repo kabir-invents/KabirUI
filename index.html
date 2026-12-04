@@ -339,6 +339,101 @@
       }
       .release-grid { overflow: clip; overflow-clip-margin: 12px; }
     }
+
+    .drawer-chapter {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: clamp(28px,8vw,120px);
+      width: min(1030px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 28px clamp(18px,5vw,74px) 54px;
+    }
+    .drawer-chapter::before {
+      content: ""; position: absolute; inset: -20% -16%;
+      z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse at center, #b9d4f750, #77899c18 34%, transparent 65%);
+      opacity: .7;
+    }
+    .drawer-copy { position: relative; }
+    .drawer-kicker { color: #bec9d8; font-size: .71rem; letter-spacing: .23em; font-weight: 650; }
+    .drawer-copy h2 { font-size: clamp(2.4rem,6vw,5.4rem); line-height: .93; margin: 14px 0 20px; letter-spacing: -.075em; color: #f8faff; }
+    .drawer-copy p:last-child { color: #c7cbd2; max-width: 31ch; font-size: clamp(1rem,2vw,1.2rem); line-height: 1.6; }
+    .drawer-window { position: relative; width: clamp(184px,25vw,310px); aspect-ratio: 1080 / 2340; }
+    .drawer-surface {
+      position: absolute; inset: 0; z-index: 4; display: block; width: 100%; height: 100%;
+      border-radius: clamp(17px,2.5vw,30px); box-shadow: 0 0 0 1px #e3edff5e, 0 25px 60px #0009;
+      transform-origin: top left;
+    }
+    .drawer-spotlight { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .preview-section.drawer-motion .drawer-chapter::before { opacity: var(--drawer-settled,.7); }
+      .drawer-motion .drawer-surface {
+        transform: translate3d(var(--drawer-x,0px), var(--drawer-y,0px), 0) scale(var(--drawer-sx,1),var(--drawer-sy,1));
+        opacity: var(--drawer-visible,1);
+      }
+      .drawer-motion .drawer-copy { opacity: var(--drawer-copy,1); transform: translateY(var(--drawer-copy-y,0px)); }
+      .drawer-motion .drawer-spotlight {
+        display: block; position: absolute; top: 0; left: 0; z-index: -1;
+        width: min(940px,147vw); aspect-ratio: 1.6; pointer-events: none;
+        background: radial-gradient(ellipse at center, #dbeaff66, #8bacd135 24%, transparent 65%);
+        transform: translate3d(calc(var(--spot-x,0px) - 50%),calc(var(--spot-y,0px) - 50%),0);
+        opacity: var(--spot-strength,0);
+      }
+    }
+    .version-visual {
+      --split: 50%;
+      max-width: 810px; margin: 0 auto clamp(36px,6vw,76px);
+      padding: clamp(16px,4vw,34px);
+      border: 1px solid #ffffff25; border-radius: 24px;
+      background: radial-gradient(ellipse at 55% 5%,#262a34 0%,transparent 70%), #0a0a0b;
+    }
+    .version-visual-head { display: flex; justify-content: space-between; gap: 8px; color: #d2d6df; font-size: clamp(.72rem,2.4vw,.9rem); font-weight: 650; letter-spacing: .055em; }
+    .version-visual-head span:last-child { color: #fff; }
+    .version-wipe {
+      position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px;
+      width: min(100%, 420px); margin: 20px auto 0;
+    }
+    .version-shot { display: block; width: 100%; height: 100%; min-width: 0; aspect-ratio: 1080 / 2340; object-fit: cover; object-position: center top; border-radius: 20px; }
+    .version-wipe.is-ready {
+      display: block; width: min(100%, 276px); aspect-ratio: 1080 / 2340;
+      border-radius: 21px; box-shadow: 0 0 0 1px #ffffff35,0 20px 46px #0009;
+    }
+    .is-ready .version-shot { position: absolute; inset: 0; }
+    .is-ready .version-shot-old { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+    .version-divider {
+      position: absolute; inset-block: 0; left: var(--split); transform: translateX(-50%);
+      width: 2px; background: #fff; box-shadow: 0 0 8px #fff8; pointer-events: none;
+    }
+    .version-divider span {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      display: grid; place-items: center; width: 44px; height: 44px;
+      border-radius: 50%; color: #111; font-size: 22px; background: #f3f6fc; box-shadow: 0 3px 16px #000b;
+    }
+    .version-wipe:focus-within .version-divider span { outline: 3px solid #9ccaff; outline-offset: 3px; }
+    .version-range {
+      position: absolute; left: -22px; top: calc(50% - 28px); width: calc(100% + 44px); height: 56px;
+      margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; appearance: none;
+    }
+    .version-range::-webkit-slider-thumb { appearance: none; width: 44px; height: 44px; }
+    .version-range::-moz-range-thumb { width: 44px; height: 44px; border: 0; }
+    .version-visual figcaption { text-align: center; margin-top: 24px; font-size: .86rem; color: #c5cad3; }
+    @media (max-width: 640px) {
+      .drawer-chapter { width: calc(100% - 32px); grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 26px; padding: 22px 8px 40px; }
+      .drawer-copy { grid-row: 2; }
+      .drawer-copy p:last-child { margin-inline: auto; }
+      .drawer-window { width: min(57vw,240px); }
+      .version-wipe.is-ready { width: min(100% - 20px,245px); }
+    }
+
+    .version-divider[hidden], .version-range[hidden] { display: none; }
+    .is-ready .version-shot-old { z-index: 1; }
+    .version-divider { z-index: 2; }
+    .version-range { z-index: 3; }
+    @media (prefers-reduced-motion: no-preference) {
+      .drawer-motion .preview-left { opacity: calc(var(--showcase-wing-opacity,1) * var(--drawer-wing,1)); }
+    }
   </style>
 </head>
 <body class="landing-page">
@@ -457,6 +552,18 @@
           </div>
         </div>
       </div>
+
+      <i class="drawer-spotlight" aria-hidden="true"></i>
+      <section class="drawer-chapter" aria-labelledby="drawer-chapter-title">
+        <div class="drawer-copy">
+          <p class="drawer-kicker">THE APP DRAWER</p>
+          <h2 id="drawer-chapter-title">One swipe.<br>All your apps.</h2>
+          <p>Swipe up from Home to see your apps, then search to find the one you want.</p>
+        </div>
+        <div class="drawer-window">
+          <img class="drawer-surface" src="assets/launcher_live_drawer.png" alt="KabirUI 6 app drawer with its app grid and search bar" width="1080" height="2340" decoding="async">
+        </div>
+      </section>
     </section>
 
     <section class="version-compare" id="compare-versions" aria-labelledby="compare-versions-title">
@@ -464,6 +571,17 @@
         <h2 id="compare-versions-title">5.2.0 vs 6.0.0</h2>
         <p>5.2.0 shipped with rough edges. In 6.0.0, we focused on fixes and making the launcher more reliable.</p>
       </div>
+
+      <figure class="version-visual" id="home-compare">
+        <div class="version-visual-head"><span>KABIRUI 5 · BEFORE</span><span>KABIRUI 6 · AFTER</span></div>
+        <div class="version-wipe">
+          <img class="version-shot version-shot-old" src="assets/home-preview.webp" alt="Archived home screen from the KabirUI 5 website" width="1080" height="2340" decoding="async" loading="lazy">
+          <img class="version-shot version-shot-new" src="assets/launcher_real_home.png" alt="KabirUI 6 home screen with an aurora wallpaper and clock and battery widgets" width="1080" height="2340" decoding="async" loading="lazy">
+          <div class="version-divider" aria-hidden="true" hidden><span>↔</span></div>
+          <input class="version-range" type="range" min="0" max="100" value="50" aria-label="Reveal the earlier KabirUI home screen" aria-describedby="version-compare-help" hidden>
+        </div>
+        <figcaption id="version-compare-help">Home screen comparison</figcaption>
+      </figure>
       <div class="compare-frame">
         <table class="compare-table" aria-labelledby="compare-versions-title">
           <thead>
@@ -689,6 +807,10 @@
       if (!stage || !phone || !preview || !progress) return;
 
       const scenes = new Map([[stage, { kind: 'showcase' }]]);
+      const sourceScreen = phone.querySelector('.phone-screen');
+      const drawerFrame = preview.querySelector('.drawer-window');
+      if (sourceScreen && drawerFrame) scenes.set(preview, { kind: 'drawer' });
+
       document.querySelectorAll('.feature-block').forEach((target, i) => {
         const image = target.querySelector('.ui-card-phone');
         const copy = target.querySelector('.ui-card-desc');
@@ -719,10 +841,11 @@
         const frames = [...active].map(target => {
           const scene = scenes.get(target);
           return { scene, top: target.getBoundingClientRect().top,
+            geometry: scene.kind === 'drawer' ? { from: sourceScreen.getBoundingClientRect(), to: drawerFrame.getBoundingClientRect(), outer: preview.getBoundingClientRect() } : null,
             rowTops: scene.kind === 'release' ? scene.cards.map(el => el.offsetTop - grid.offsetTop) : null };
         });
         set(progress, '--page-progress', max > 0 ? clamp(y / max) : 0);
-        for (const {scene, top, rowTops} of frames) {
+        for (const {scene, top, rowTops, geometry} of frames) {
           if (scene.kind === 'showcase') {
             const p = ease((h * 1.02 - top) / (h * 1.08));
             const depth = 1 - p;
@@ -741,6 +864,31 @@
             set(preview, '--aurora-lift', depth * (mobile ? 50 : 110), 'px');
             set(preview, '--aurora-scale', .88 + .18 * p);
             set(preview, '--aurora-opacity', .55 + .45 * p);
+
+          } else if (scene.kind === 'drawer') {
+            const { from, to, outer } = geometry;
+            const start = h * (mobile ? .32 : .18);
+            const travel = Math.max(h * (mobile ? .32 : .55), to.top - from.top + start - h * (mobile ? .18 : .23));
+            const t = clamp((start - from.top) / travel);
+            const sweep = ease(t);
+            const width = from.width + (to.width - from.width) * sweep;
+            const height = from.height + (to.height - from.height) * sweep;
+            const x = (from.left - to.left) * (1 - sweep);
+            const y = (from.top - to.top) * (1 - t);
+            set(preview, '--drawer-x', x, 'px');
+            set(preview, '--drawer-y', y, 'px');
+            set(preview, '--drawer-sx', width / Math.max(1, to.width));
+            set(preview, '--drawer-sy', height / Math.max(1, to.height));
+            set(preview, '--drawer-visible', ease(t * 12));
+            set(preview, '--drawer-wing', 1 - ease(t * 5));
+            set(preview, '--drawer-settled', .7 * sweep);
+            const caption = ease((t - .26) / .55);
+            set(preview, '--drawer-copy', .18 + .82 * caption);
+            set(preview, '--drawer-copy-y', (1 - caption) * 34, 'px');
+            set(preview, '--spot-x', to.left + x + width / 2 - outer.left, 'px');
+            set(preview, '--spot-y', to.top + y + height / 2 - outer.top, 'px');
+            set(preview, '--spot-strength', Math.sin(Math.PI * t) * .94);
+            preview.classList.add('drawer-motion');
           } else if (scene.kind === 'feature') {
             const depth = 1 - ease((h * 1.02 - top) / (h * .7));
             set(scene.image, '--feature-lift', depth * (mobile ? 58 : 104), 'px');
@@ -782,6 +930,24 @@
       addEventListener('resize', schedule, { passive: true });
       motion.addEventListener('change', schedule);
       schedule();
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const slider = document.querySelector('.version-range');
+      if (!slider) return;
+      const wipe = slider.closest('.version-wipe');
+      const update = () => {
+        wipe.style.setProperty('--split', slider.value + '%');
+        slider.setAttribute('aria-valuetext', slider.value + '% earlier home screen');
+      };
+      slider.addEventListener('input', update);
+      update();
+      wipe.classList.add('is-ready');
+      slider.hidden = false;
+      wipe.querySelector('.version-divider').hidden = false;
+      document.querySelector('#version-compare-help').textContent = 'Drag the divider, or use the arrow keys, to compare home screens.';
     })();
   </script>
 </body>
