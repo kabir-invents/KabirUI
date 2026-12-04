@@ -142,11 +142,11 @@ private fun IntroPanel(
 private fun ScreenshotPanel(photo: IntroPhoto, modifier: Modifier = Modifier) {
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
         val shape = RoundedCornerShape(23.dp)
-        val imageWidth = minOf(maxWidth, maxHeight * (1080f / 2304f), 260.dp)
+        val imageWidth = minOf(maxWidth, maxHeight * (771f / 1669f), 260.dp)
         Image(
             painter = painterResource(photo.image),
             contentDescription = uiString(photo.title),
-            modifier = Modifier.width(imageWidth).aspectRatio(1080f / 2304f).clip(shape)
+            modifier = Modifier.width(imageWidth).aspectRatio(771f / 1669f).clip(shape)
                 .border(BorderStroke(1.dp, Color.White.copy(alpha = .32f)), shape),
             contentScale = ContentScale.Fit
         )

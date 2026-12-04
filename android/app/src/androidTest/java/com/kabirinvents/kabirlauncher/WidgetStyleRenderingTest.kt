@@ -26,6 +26,25 @@ import java.util.Date
 class WidgetStyleRenderingTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
+    @Test fun pineGlassShortWidgetShowsPercentageAndChargingBolt() {
+        val charging = mutableStateOf(true)
+        val activity = compose.activity
+        compose.runOnUiThread {
+            activity.setContent {
+                FocusedTheme(activity) {
+                    Box(Modifier.requiredSize(132.dp, 75.dp)) {
+                        PineGlassBatteryFace(92, charging.value, { .92f }, { Color.Green }, reducedMotion = true)
+                    }
+                }
+            }
+        }
+        compose.onNodeWithTag("battery_compact_bar").assertIsDisplayed()
+        compose.onNodeWithText("92%", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithTag("battery_compact_charging", useUnmergedTree = true).assertExists()
+        compose.runOnIdle { charging.value = false }
+        compose.onNodeWithTag("battery_compact_charging", useUnmergedTree = true).assertDoesNotExist()
+    }
+
     private data class RenderCase(val kind: String, val style: Int, val widthCells: Int, val heightCells: Int)
 
     @Test fun everyNewClockAndBatteryStyleRendersFromOneByOneThroughFourByFour() {

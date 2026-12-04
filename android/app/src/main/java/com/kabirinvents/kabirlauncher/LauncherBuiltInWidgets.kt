@@ -296,6 +296,7 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
         val fontScale = LocalDensity.current.fontScale
         val layout = when {
             width >= 190.dp && height >= 100.dp -> 2
+            width >= 96.dp && height >= 36.dp && height <= 88.dp && width >= height * 1.5f -> 3
             width >= 112.dp && height >= 48.dp -> 1
             else -> 0
         }
@@ -327,6 +328,37 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
             }
         ) { mode ->
             when (mode) {
+                3 -> Column(
+                    Modifier.fillMaxSize()
+                        .semantics { contentDescription = a11yDescription }
+                        .testTag("battery_compact_bar"),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    if (showPercentage || (charging && showChargingIndicator)) {
+                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                            if (showPercentage) {
+                                AnimatedBatteryPercent(
+                                    battery = battery,
+                                    fontSize = (minOf(height.value * .49f, 27f) / fontScale).sp,
+                                    reducedMotion = reducedMotion,
+                                    preview = preview,
+                                    textAlign = TextAlign.Center
+                                )
+                            }
+                            if (charging && showChargingIndicator) {
+                                ChargingBolt(
+                                    Modifier.align(Alignment.CenterEnd).size(minOf(15.dp, height * .34f))
+                                        .testTag("battery_compact_charging"),
+                                    reducedMotion,
+                                    fillColor()
+                                )
+                            }
+                        }
+                        Spacer(Modifier.height(minOf(4.dp, height * .09f)))
+                    }
+                    BatteryTrack(level(), fillColor(), Modifier.fillMaxWidth().height(4.dp))
+                }
                 0 -> Box(
                     Modifier.fillMaxSize().semantics { contentDescription = a11yDescription },
                     contentAlignment = Alignment.Center
