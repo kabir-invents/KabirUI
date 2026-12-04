@@ -637,6 +637,38 @@ class MainActivity: AppCompatActivity() {
  }
  internal fun currentWallpaperStudioSettings() = WallpaperStudioSettings.fromJson(prefs.getString("wallpaper_studio",null))
  fun save(){val workspaceJson=LauncherWorkspaceStore.encodeWorkspace(items);val dockJson=LauncherWorkspaceStore.encodeDock(dock);val custom=JSONArray();appCustomizations.forEach{(key,value)->custom.put(JSONObject().put("key",key).put("label",value.label).put("showLabel",value.showLabel).put("iconUri",value.iconUri).put("shape",value.shape).put("scale",value.scale))};prefs.edit().putString("icon_config",iconConfig.toJson().toString()).putString("badge_config",badgeConfig.toJson().toString()).putBoolean("dynamic_theme",dynamicTheme).putString("icon_pack",iconPack).putString("app_customizations",custom.toString()).putString("file_roots",JSONArray(fileRoots.toList()).toString()).putString("clock_config",clockConfig.toJson().toString()).putString("weather_place",weatherPlace?.toJson()?.toString()).putString("weather_source",weatherSource).putString("manual_weather_place",manualWeatherPlace?.toJson()?.toString()).putInt("wallpaper_style",wallpaperStyle).putInt("wallpaper_resolution",wallpaperResolution).putString(LauncherWorkspaceStore.WORKSPACE_PREF_KEY,workspaceJson).putString(LauncherWorkspaceStore.DOCK_PREF_KEY,dockJson).putInt("dock_slots",dockSlots).putInt("home_page_count",homePageCount).putString("hidden_v2",JSONArray(hiddenApps.toList()).toString()).putString("locked_apps_v1",JSONArray(lockedApps.toList()).toString()).putString("recent_apps",JSONArray(recentApps.toList()).toString()).putInt("recent_app_count",recentAppCount).putBoolean("recent_apps_as_icons",recentAppsAsIcons).putBoolean("smart_app_suggestions",smartSuggestions).putBoolean("search_web_enabled",searchWebEnabled).putBoolean("search_apps_enabled",searchAppsEnabled).putBoolean("search_contacts_enabled",searchContactsEnabled).putBoolean("search_settings_enabled",searchSettingsEnabled).putBoolean("search_files_enabled",searchFilesEnabled).putBoolean("search_play_store_enabled",searchPlayStoreEnabled).putBoolean("search_web_first",webFirst).putBoolean("search_frosted",searchFrosted).putString("double_tap_action",doubleTapAction).putString("swipe_down_action",swipeDownAction).putString("swipe_up_action",swipeUpAction).putFloat("accessibility_text_scale",accessibilityTextScale).putInt("universal_font",universalFontIndex).putBoolean("large_touch_targets",largeTouchTargets).putBoolean("high_contrast",highContrast).putInt("palette",palette).putBoolean("labels",labels).putBoolean("edit_tray_labels",editTrayLabels).putBoolean("round",round).putInt("columns",columns).putInt("rows",rows).putBoolean("free_placement_enabled",freePlacementEnabled).putBoolean("locked",locked).putInt("power",power).putBoolean("onboard_v2",onboarded).apply();homeModeRepository.saveActiveSnapshot()}
+ private fun persistHomeWorkspace(
+  layout: AppWorkspaceLayout,
+  pageCount: Int,
+  gridColumns: Int = columns,
+  gridRows: Int = rows,
+  gridDockSlots: Int = dockSlots,
+ ): Boolean {
+  val updates = mapOf(
+   LauncherWorkspaceStore.WORKSPACE_PREF_KEY to LauncherWorkspaceStore.encodeWorkspace(layout.items),
+   LauncherWorkspaceStore.DOCK_PREF_KEY to LauncherWorkspaceStore.encodeDock(layout.dock),
+   "home_page_count" to pageCount,
+   "columns" to gridColumns,
+   "rows" to gridRows,
+   "dock_slots" to gridDockSlots,
+   "initialized_v2" to true,
+  )
+  val previous = prefs.all.filterKeys(updates::containsKey)
+  fun editor(values: Map<String, *>) = prefs.edit().apply {
+   updates.keys.forEach { key ->
+    when (val value = values[key]) {
+     is String -> putString(key, value)
+     is Int -> putInt(key, value)
+     is Boolean -> putBoolean(key, value)
+     else -> remove(key)
+    }
+   }
+  }
+  if (editor(updates).commit()) return true
+  editor(previous).apply()
+  return false
+ }
+
  internal var studioPageRequest by mutableStateOf<Int?>(null)
 
  internal fun applyHomeStudioDraft(draft: HomeStudioDraft): Int? {
@@ -661,13 +693,7 @@ class MainActivity: AppCompatActivity() {
    }
    item.copy(page = page, settingsJson = settings)
   }
-  val nextWorkspace = LauncherWorkspaceStore.encodeWorkspace(items + additions)
-  if (!prefs.edit().putString(LauncherWorkspaceStore.WORKSPACE_PREF_KEY, nextWorkspace)
-       .putInt("home_page_count", page + 1).putBoolean("initialized_v2", true).commit()) {
-   prefs.edit().putString(LauncherWorkspaceStore.WORKSPACE_PREF_KEY, LauncherWorkspaceStore.encodeWorkspace(items))
-    .putInt("home_page_count", page).apply()
-   return null
-  }
+  if (!persistHomeWorkspace(AppWorkspaceLayout(items + additions, dock.toList()), page + 1)) return null
   items.addAll(additions)
   homePageCount = page + 1
   save()
@@ -946,11 +972,7 @@ class MainActivity: AppCompatActivity() {
    validKeys=apps.map{it.key}.toSet(),
    includeChangelog=true
   )
-  check(prefs.edit()
-   .putString(LauncherWorkspaceStore.WORKSPACE_PREF_KEY, LauncherWorkspaceStore.encodeWorkspace(workspace.items))
-   .putString(LauncherWorkspaceStore.DOCK_PREF_KEY, LauncherWorkspaceStore.encodeDock(workspace.dock))
-   .putInt("home_page_count", 3).putInt("columns", cols).putInt("rows", rws).putInt("dock_slots", dockCount)
-   .putBoolean("initialized_v2", true).commit()) { "Unable to persist the guided home workspace" }
+  check(persistHomeWorkspace(workspace, 3, cols, rws, dockCount)) { "Unable to persist the guided home workspace" }
   clearHomeEditHistory()
   if(!preservePreviousModeWidgets)items.filter{it.kind=="widget"}.forEach{widgetHost.deleteAppWidgetId(it.widgetId)}
   items.clear();items.addAll(workspace.items);dock.clear();dock.addAll(workspace.dock)

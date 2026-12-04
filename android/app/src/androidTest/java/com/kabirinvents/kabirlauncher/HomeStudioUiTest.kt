@@ -20,6 +20,7 @@ class HomeStudioUiTest {
         compose.waitUntil(20_000) { a.apps.any { !it.key.startsWith(KabirUiFeatureModules.KEY_PREFIX) } }
         compose.runOnUiThread {
             a.systemMotionDisabled = true
+            a.locked = false
             a.completeOnboarding()
             a.getSharedPreferences("home_studio_draft", 0).edit().remove(a.activeHomeModeId).commit()
             a.setContent { SettingsScreen(a, { a.setContent { Launcher(a) } }, {}, {}, {}, initialPage = SettingsPage.HOME) }
@@ -59,7 +60,14 @@ class HomeStudioUiTest {
         compose.onNodeWithTag("finish_home_item_${appItem.id}").assertExists()
         compose.runOnIdle { assertEquals(original, a.captureHomeEdit()) }
         compose.onNodeWithTag("studio_review_continue").performClick()
-        compose.runOnIdle { assertEquals(original, a.captureHomeEdit()) }
+        compose.runOnIdle { assertEquals(original, a.captureHomeEdit()); a.locked = true }
+        compose.onNodeWithTag("studio_apply").performClick()
+        compose.onNodeWithText("Couldn’t add the page.", substring = true).assertIsDisplayed()
+        compose.runOnIdle {
+            assertEquals(original, a.captureHomeEdit())
+            assertNotNull(a.getSharedPreferences("home_studio_draft", 0).getString(a.activeHomeModeId, null))
+            a.locked = false
+        }
         compose.onNodeWithTag("studio_apply").performClick()
         compose.onNodeWithTag("studio_continue").assertIsDisplayed()
         picture("04-saved")

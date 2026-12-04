@@ -38,7 +38,8 @@ internal fun HomeStudioScreen(a: MainActivity, onBack: () -> Unit, onDone: () ->
     val prefs = remember(a) { a.getSharedPreferences("home_studio_draft", 0) }
     val modeId = a.activeHomeModeId
     val recovered = remember(modeId) { HomeStudioDraft.decode(prefs.getString(modeId, null)) }
-    var draft by remember(modeId) { mutableStateOf(recovered) }
+    var sessionDraft by rememberSaveable(modeId) { mutableStateOf(recovered?.encode()) }
+    val draft = remember(sessionDraft) { HomeStudioDraft.decode(sessionDraft) }
     var composing by remember(modeId) { mutableStateOf(false) }
     var editing by rememberSaveable(modeId) { mutableStateOf(false) }
     var configuring by rememberSaveable(modeId) { mutableStateOf(recovered == null) }
@@ -73,9 +74,16 @@ internal fun HomeStudioScreen(a: MainActivity, onBack: () -> Unit, onDone: () ->
     val arranging by remember { derivedStateOf { progress.value < .5f } }
     val installed = a.apps.filterNot { it.key.startsWith(KabirUiFeatureModules.KEY_PREFIX) }
 
-    fun rememberDraft(next: HomeStudioDraft) {
-        draft = next
-        prefs.edit().putString(modeId, next.encode()).apply()
+    fun rememberDraft(next: HomeStudioDraft): Boolean {
+        val encoded = next.encode()
+        val saved = prefs.edit()
+        if (!saved.putString(modeId, encoded).commit()) {
+            saved.putString(modeId, sessionDraft).apply()
+            error = "Couldn’t save your draft. Please try again."
+            return false
+        }
+        sessionDraft = encoded
+        return true
     }
     fun done() {
         appliedPage?.let { a.studioPageRequest = it }
@@ -131,7 +139,7 @@ internal fun HomeStudioScreen(a: MainActivity, onBack: () -> Unit, onDone: () ->
                                     keyboard?.hide()
                                     error = null
                                     progress.snapTo(if (motion) 0f else 1f)
-                                    rememberDraft(next)
+                                    if (!rememberDraft(next)) return@launch
                                     configuring = false
                                     editing = false
                                     confirmingApply = false
@@ -172,7 +180,7 @@ internal fun HomeStudioScreen(a: MainActivity, onBack: () -> Unit, onDone: () ->
                                     Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                                         var shown by remember { mutableStateOf(!motion) }
                                         LaunchedEffect(Unit) { shown = true }
-                                        AnimatedVisibility(shown, enter = if (motion) scaleIn(initialScale = .7f) + fadeIn()
+                                        androidx.compose.animation.AnimatedVisibility(shown, enter = if (motion) scaleIn(initialScale = .7f) + fadeIn()
                                             else androidx.compose.animation.EnterTransition.None) {
                                             AppIcon(app, a.round, Modifier.size(32.dp))
                                         }
@@ -241,12 +249,14 @@ internal fun HomeStudioScreen(a: MainActivity, onBack: () -> Unit, onDone: () ->
                                     PineGlassButton(onClick = {
                                         val next = target?.let { renderedDraft.editItem(it, edit) }
                                         if (next == null) error = "Choose an item and enter move or remove. At least one item must remain."
-                                        else { keyboard?.hide(); rememberDraft(next); edit = ""; error = null; target = null }
+                                        else if (rememberDraft(next)) { keyboard?.hide(); edit = ""; error = null; target = null }
                                     }, enabled = selected != null && edit.isNotBlank(), modifier = Modifier.weight(1f).testTag("studio_send_edit")) { Text("Edit item") }
                                     PineGlassSecondaryButton(onClick = {
-                                        renderedDraft.previous?.let { rememberDraft(renderedDraft.copy(items = it, previous = null)) }
-                                        target = null
-                                        error = null
+                                        val previous = renderedDraft.previous
+                                        if (previous != null && rememberDraft(renderedDraft.copy(items = previous, previous = null))) {
+                                            target = null
+                                            error = null
+                                        }
                                     }, enabled = renderedDraft.previous != null, modifier = Modifier.weight(1f).testTag("studio_undo")) { Text("Undo") }
                                 }
                             }

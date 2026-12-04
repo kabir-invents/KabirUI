@@ -18,4 +18,4 @@ Home Studio in the QA APK uses a deterministic local fixture. It recognizes “b
 }
 ```
 
-The request omits tools and accepts layout suggestions as data only. This fixture uses no installed-app inventory, wallpaper images, filesystem access, app mutation, or hosted MCP. The future integration needs an explicit account/plan state, user-facing usage controls, scope and eligibility checks, and disconnect support before live use. [OSS plan usage overview](https://developers.openai.com/siwc/token-sharing-open-source) · [Preview limitations](https://developers.openai.com/siwc/token-sharing-open-source/limitations)
+The request omits tools and accepts layout suggestions as data only. This fixture uses no installed-app inventory, wallpaper images, filesystem access, app mutation, or hosted MCP. The future integration needs an explicit account/plan state, user-facing usage controls, scope and eligibility checks, and disconnect support before live use. [OSS plan usage overview](https://developers.openai.com/siwc/token-sharing-open-source) · [Preview limitations](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations)

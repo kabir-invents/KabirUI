@@ -72,6 +72,10 @@ internal fun FinishHomePreview(
     val motion = !a.reducedMotion && a.power != 0
     val scale by animateFloatAsState(if (immersive) 1f else .94f, if (motion) tween(550) else snap(), label = "Home preview framing")
     val now = remember { Date() }
+    val battery = remember(a) {
+        a.getSystemService(android.os.BatteryManager::class.java)
+            ?.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY)?.coerceIn(0, 100) ?: 0
+    }
     val installed = a.apps
     val apps = remember(installed) { installed.associateBy { it.key } }
     BoxWithConstraints(
@@ -120,7 +124,7 @@ internal fun FinishHomePreview(
                                 )
                             }
                         }
-                        "clock" -> ClockStyleFace(item.style, now, 54)
+                        "clock" -> ClockStyleFace(item.style, now, battery)
                         "battery" -> BatteryWidget(reducedMotion = true, style = item.style)
                         "weather" -> WeatherWidget(a.weather, a.weatherWidgetSettings(item), reducedMotion = true)
                         "search_bar" -> Text(uiString(R.string.search_apps_and_more), color = Color.White)
