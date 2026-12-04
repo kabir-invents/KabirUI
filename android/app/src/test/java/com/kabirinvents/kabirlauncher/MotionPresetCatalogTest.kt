@@ -50,6 +50,40 @@ class MotionPresetCatalogTest {
         assertEquals(.5f, MotionPresetCatalog.tunedIntensity("balanced", 500, false, 3f), .001f)
     }
 
+    @Test fun drawerAndSearchHonorBothTuningSliders() {
+        for (type in MotionOverlay.entries) {
+            val short = MotionPresetCatalog.overlay(type, "balanced", 500, false, .5f, .25f)
+            val normal = MotionPresetCatalog.overlay(type, "balanced", 500, false, 1f, 1f)
+            val long = MotionPresetCatalog.overlay(type, "balanced", 500, false, 1.5f, 1.5f)
+            assertTrue(short.settleDuration(0f, 1f) < normal.settleDuration(0f, 1f))
+            assertTrue(normal.settleDuration(0f, 1f) < long.settleDuration(0f, 1f))
+            assertEquals(long.settleDuration(1f, 0f), long.settleDuration(0f, 1f))
+            assertTrue(long.settleDuration(.7f, 1f) < long.settleDuration(0f, 1f))
+            assertTrue(short.offset(.25f, 100f) < normal.offset(.25f, 100f))
+            assertTrue(normal.offset(.25f, 100f) < long.offset(.25f, 100f))
+            assertTrue(normal.scale(.25f) > long.scale(.25f))
+            assertEquals(0f, long.offset(1f, 100f), .001f)
+            assertEquals(1f, long.scale(1f), .001f)
+        }
+    }
+
+    @Test fun overlayTravelRespectsReducedMotionAndPerformanceCeiling() {
+        for (type in MotionOverlay.entries) {
+            for (motion in listOf(
+                MotionPresetCatalog.overlay(type, "quiet", 1000, false, 1.5f, 1.5f),
+                MotionPresetCatalog.overlay(type, "bold", 1000, true, 1.5f, 1.5f),
+                MotionPresetCatalog.overlay(type, "bold", 1, false, 1.5f, 1.5f)
+            )) {
+                assertEquals(0, motion.settleDuration(0f, 1f))
+                assertEquals(0f, motion.offset(0f, 100f), .001f)
+                assertEquals(1f, motion.scale(0f), .001f)
+            }
+            val motion = MotionPresetCatalog.overlay(type, "bold", 500, false, 1.5f, 1.5f)
+            assertEquals(50f, motion.offset(0f, 100f), .001f)
+        }
+    }
+
+
     @Test fun tuningCannotOverrideQuietModeOrSystemReducedMotion() {
         assertEquals(0, MotionPresetCatalog.tunedDuration(300, "quiet", 1000, false, 1.5f))
         assertEquals(0f, MotionPresetCatalog.tunedIntensity("quiet", 1000, false, 1.5f), .001f)

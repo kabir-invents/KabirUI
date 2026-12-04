@@ -260,6 +260,8 @@ import kotlin.math.roundToInt
                 }
         }
 
+        val drawerMotion = a.overlayMotion(MotionOverlay.DRAWER)
+        val searchMotion = a.overlayMotion(MotionOverlay.SEARCH)
         // Gesture progress is updated synchronously so overlays follow each input event.
         var searchProgress by remember { mutableFloatStateOf(if(screen == LauncherDestination.SEARCH) 1f else 0f) }
         var searchSettle by remember { mutableStateOf<Job?>(null) }
@@ -269,8 +271,10 @@ import kotlin.math.roundToInt
             if (open != (searchProgress > .5f)) performLauncherHaptic(launcherHaptic, a, HapticFeedbackType.TextHandleMove)
             screen = if (open) LauncherDestination.SEARCH else LauncherDestination.HOME
             searchSettle = scope.launch {
-                if (a.reducedMotion) searchProgress = if (open) 1f else 0f
-                else animate(searchProgress, if (open) 1f else 0f, animationSpec = spring(dampingRatio = .86f, stiffness = 1150f)) { value, _ -> searchProgress = value }
+                val target = if (open) 1f else 0f
+                val duration = searchMotion.settleDuration(searchProgress, target)
+                if (duration == 0) searchProgress = target
+                else animate(searchProgress, target, animationSpec = tween(duration, easing = FastOutSlowInEasing)) { value, _ -> searchProgress = value }
             }
         }
         var drawerProgress by remember { mutableFloatStateOf(if(screen == LauncherDestination.DRAWER) 1f else 0f) }
@@ -280,8 +284,10 @@ import kotlin.math.roundToInt
             if (open != (drawerProgress > .5f)) performLauncherHaptic(launcherHaptic, a, HapticFeedbackType.TextHandleMove)
             screen = if (open) LauncherDestination.DRAWER else LauncherDestination.HOME
             drawerSettle = scope.launch {
-                if (a.reducedMotion) drawerProgress = if (open) 1f else 0f
-                else animate(drawerProgress, if (open) 1f else 0f, animationSpec = spring(dampingRatio = .86f, stiffness = 1150f)) { value, _ -> drawerProgress = value }
+                val target = if (open) 1f else 0f
+                val duration = drawerMotion.settleDuration(drawerProgress, target)
+                if (duration == 0) drawerProgress = target
+                else animate(drawerProgress, target, animationSpec = tween(duration, easing = FastOutSlowInEasing)) { value, _ -> drawerProgress = value }
             }
         }
         val dockIconScale = a.iconConfig.scale.coerceIn(.8f, 1.3f)
@@ -669,10 +675,10 @@ import kotlin.math.roundToInt
                                             .graphicsLayer {
                                                 val p = drawerProgress
                                                 alpha = (1f - p * 1.4f).coerceIn(0f, 1f)
-                                                val s = 1f - p * 0.08f
+                                                val s = 1f - drawerMotion.offset(1f - p, .08f)
                                                 scaleX = s
                                                 scaleY = s
-                                                translationY = -p * screenHeightPx * 0.14f
+                                                translationY = -drawerMotion.offset(1f - p, screenHeightPx * .14f)
                                             }
                                             .systemBarsPadding()
                                     ) {
@@ -1490,7 +1496,7 @@ import kotlin.math.roundToInt
 
                                     // OVERLAYS (AnimatedVisibility)
                                     run {
-                                        val dismissConnection = remember(screenHeightPx) {
+                                        val dismissConnection = remember(screenHeightPx, drawerMotion) {
                                             object : NestedScrollConnection {
                                                 override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
                                                     if (source == NestedScrollSource.UserInput && drawerProgress < 1f) {
@@ -1518,9 +1524,9 @@ import kotlin.math.roundToInt
                                             }
                                         }
                                         Box(Modifier.fillMaxSize().graphicsLayer {
-                                            translationY = if (!drawerVisible) screenHeightPx * 2f else (1f - drawerProgress) * screenHeightPx * 0.22f
+                                            translationY = if (!drawerVisible) screenHeightPx * 2f else drawerMotion.offset(drawerProgress, screenHeightPx * .22f)
                                             alpha = drawerProgress.coerceIn(0f, 1f)
-                                            val s = 0.94f + 0.06f * drawerProgress
+                                            val s = drawerMotion.scale(drawerProgress)
                                             scaleX = s
                                             scaleY = s
                                         }.then(if (drawerVisible) Modifier.testTag("app_drawer") else Modifier.clearAndSetSemantics { })
@@ -1541,8 +1547,8 @@ import kotlin.math.roundToInt
                                                 onDrag = { amount -> searchProgress = (searchProgress + amount / (screenHeightPx * .28f)).coerceIn(0f, 1f) },
                                                 onEnd = { velocity -> settleSearch(if(kotlin.math.abs(velocity) > 600f) velocity > 0f else searchProgress > .9f) }) else Modifier)
                                             .graphicsLayer {
-                                                translationY = (1f - searchProgress) * 20.dp.toPx()
-                                                scaleX = .88f + .12f * searchProgress; scaleY = scaleX
+                                                translationY = searchMotion.offset(searchProgress, 20.dp.toPx())
+                                                scaleX = searchMotion.scale(searchProgress); scaleY = scaleX
                                                 transformOrigin = TransformOrigin(.5f,.22f)
                                                 alpha = searchProgress
                                             }
