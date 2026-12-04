@@ -133,8 +133,9 @@ internal fun WidgetStyleGrid(
 ) {
     val clock = kind == "clock"
     val names = if (clock) clockNames else batteryNames
-    var group by rememberSaveable(kind) { mutableStateOf("Featured") }
-    val styles = remember(kind, group) { WidgetStyleCatalog.stylesInGroup(kind, group) }
+    val groups = remember(kind) { WidgetStyleCatalog.groups(kind) }
+    var group by rememberSaveable(kind) { mutableStateOf(groups.first()) }
+    val styles = remember(kind, group, groups) { WidgetStyleCatalog.stylesInGroup(kind, group.takeIf { it in groups } ?: groups.first()) }
     val currentStyle = selected.coerceIn(names.indices)
     val previewTime = remember {
         Calendar.getInstance().apply {
@@ -152,7 +153,7 @@ internal fun WidgetStyleGrid(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         if (header != null) item(key = "preview", span = { GridItemSpan(maxLineSpan) }) { header() }
-        item(key = "categories", span = { GridItemSpan(maxLineSpan) }) {
+        if (groups.size > 1) item(key = "categories", span = { GridItemSpan(maxLineSpan) }) {
             WidgetStyleCategories(kind, group, onSelect = { group = it })
         }
         items(styles, key = { it }) { index ->

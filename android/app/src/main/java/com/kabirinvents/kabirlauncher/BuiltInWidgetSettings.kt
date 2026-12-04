@@ -102,6 +102,7 @@ internal fun BuiltInWidgetSettings(
     var batterySettings by remember(widget.id, widget.settingsJson) { mutableStateOf(a.batteryWidgetSettings(widget)) }
     val names = if (clock) clockNames else batteryNames
     val style = widget.style.coerceIn(names.indices)
+    val canChangeStyle = WidgetStyleCatalog.stylesInGroup(widget.kind, "All").any { it != style }
 
     fun updateBattery(next: BatteryWidgetSettings) {
         batterySettings = next
@@ -139,7 +140,7 @@ internal fun BuiltInWidgetSettings(
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 preview()
-                SettingsSectionCard(uiString(R.string.style)) {
+                if (clock || canChangeStyle) SettingsSectionCard(uiString(R.string.style)) {
                     if (clock) {
                         NavigationCard(
                             uiString(R.string.clock_settings),
@@ -147,7 +148,7 @@ internal fun BuiltInWidgetSettings(
                             onClockOptions
                         )
                     }
-                    NavigationCard(uiString(R.string.style), uiText(names[style])) { browsingStyles = true }
+                    if (canChangeStyle) NavigationCard(uiString(R.string.style), uiText(names[style])) { browsingStyles = true }
                 }
                 if (!clock) {
                     BatteryDisplayOptions(batterySettings, ::updateBattery)

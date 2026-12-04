@@ -87,26 +87,14 @@ class FocusedUiTest {
   }
   compose.onRoot().assertExists()
  }
- @Test fun setupWidgetStylePickerShowsTheFullCatalogAndNewLooks(){
-  val pickedClock=mutableStateOf(-1)
-  show{FocusedTheme(compose.activity){StyleGallery(true,0,Date()){pickedClock.value=it}}}
-  compose.onNodeWithText("Start with Featured · browse All if you want every face").assertExists()
-  picture("setup-widget-gallery-clock")
-  compose.onNodeWithTag("setup_widget_clock_group_all").assertExists()
-  compose.onNodeWithTag("setup_widget_clock_group_new").performClick()
-  picture("setup-widget-gallery-clock-new")
-  compose.onNodeWithTag("setup_widget_clock_style_48").assertExists()
-  compose.onNodeWithTag("setup_widget_clock_styles").performScrollToNode(hasTestTag("setup_widget_clock_style_57"))
-  compose.onNodeWithTag("setup_widget_clock_style_57").performClick()
-  Assert.assertEquals(57,pickedClock.value)
-
-  show{FocusedTheme(compose.activity){StyleGallery(false,0,Date()){}}}
-  compose.onNodeWithText("Start with Featured · browse All if you want every face").assertExists()
-  compose.onNodeWithTag("setup_widget_battery_group_new").performClick()
-  picture("setup-widget-gallery-battery-new")
-  compose.onNodeWithTag("setup_widget_battery_style_48").assertExists()
-  compose.onNodeWithTag("setup_widget_battery_styles").performScrollToNode(hasTestTag("setup_widget_battery_style_57"))
-  compose.onNodeWithTag("setup_widget_battery_style_57").assertExists()
+ @Test fun setupOffersOnlyClearFaceAndPineGlass(){
+  for ((kind, clock) in listOf("clock" to true,"battery" to false)) {
+   show{FocusedTheme(compose.activity){StyleGallery(clock,0,Date()){}}}
+   compose.onNodeWithTag("setup_widget_${kind}_style_0").assertExists()
+   compose.onNodeWithTag("setup_widget_${kind}_style_1").assertDoesNotExist()
+   compose.onNodeWithTag("setup_widget_${kind}_group_all").assertDoesNotExist()
+   picture("setup-widget-default-$kind")
+  }
  }
  @Test fun setupSizePickerOffersCommonShapesThroughFourByFour(){
   val selected=mutableStateOf(2 to 1)

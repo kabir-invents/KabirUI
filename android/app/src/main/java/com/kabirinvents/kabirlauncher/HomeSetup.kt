@@ -549,24 +549,27 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
 @Composable internal fun StyleGallery(clock:Boolean,selected:Int,now:Date,pick:(Int)->Unit){
  val kind=if(clock)"clock" else "battery"
  val names=if(clock)clockNames else batteryNames
- var selectedGroup by remember(kind){mutableStateOf("Featured")}
+ val groups=remember(kind){WidgetStyleCatalog.groups(kind)}
+ var selectedGroup by remember(kind){mutableStateOf(groups.first())}
  val styleIds=remember(kind,selectedGroup){WidgetStyleCatalog.stylesInGroup(kind,selectedGroup)}
  Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
-  Text(uiString(R.string.choose_a_style),fontSize=14.sp,fontWeight=FontWeight.Medium)
-  Text(uiString(R.string.start_with_featured_browse_all_if_you_want_every_face),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)
-  WidgetStyleCategories(
-   kind = kind,
-   selected = selectedGroup,
-   onSelect = { selectedGroup = it },
-   chipModifier = { group -> Modifier.testTag("setup_widget_${kind}_group_${group.lowercase().replace(' ', '_')}") },
-   label = { group ->
-    when (group) {
-     "All" -> uiFormat(R.string.setup_all_count, "count" to names.size)
-     "New" -> uiFormat(R.string.setup_new_count, "count" to WidgetStyleCatalog.stylesInGroup(kind, group).size)
-     else -> uiText(group)
+  if(groups.size>1) {
+   Text(uiString(R.string.choose_a_style),fontSize=14.sp,fontWeight=FontWeight.Medium)
+   Text(uiString(R.string.start_with_featured_browse_all_if_you_want_every_face),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)
+   WidgetStyleCategories(
+    kind = kind,
+    selected = selectedGroup,
+    onSelect = { selectedGroup = it },
+    chipModifier = { group -> Modifier.testTag("setup_widget_${kind}_group_${group.lowercase().replace(' ', '_')}") },
+    label = { group ->
+     when (group) {
+      "All" -> uiFormat(R.string.setup_all_count, "count" to WidgetStyleCatalog.stylesInGroup(kind, group).size)
+      "New" -> uiFormat(R.string.setup_new_count, "count" to WidgetStyleCatalog.stylesInGroup(kind, group).size)
+      else -> uiText(group)
+     }
     }
-   }
-  )
+   )
+  }
   LazyRow(horizontalArrangement=Arrangement.spacedBy(10.dp),contentPadding=PaddingValues(end=4.dp),modifier=Modifier.testTag("setup_widget_${kind}_styles")){
    items(styleIds.size,key={styleIds[it]}){index->
     val style=styleIds[index]

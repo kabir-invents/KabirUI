@@ -44,16 +44,16 @@ class WidgetStyleCatalogTest {
         assertTrue(WidgetStyleCatalog.batteryNames.distinct().size == WidgetStyleCatalog.batteryNames.size)
     }
 
-    @Test fun everyStyleAppearsInExactlyOneDiscoveryGroup() {
+    @Test fun sixLaunchOffersOnlyTheTwoDefaultsWithoutDroppingSavedStyles() {
         for (kind in listOf("clock", "battery")) {
-            val grouped = WidgetStyleCatalog.discoveryGroups(kind).flatMap { WidgetStyleCatalog.stylesInGroup(kind, it) }
-            assertEquals((0..57).toList(), grouped.sorted())
-            assertEquals(grouped.size, grouped.distinct().size)
-            assertEquals((0..57).toList(), WidgetStyleCatalog.stylesInGroup(kind, "All"))
-            assertEquals((48..57).toList(), WidgetStyleCatalog.stylesInGroup(kind, "New"))
-            assertEquals(listOf("Featured", "All", "New"), WidgetStyleCatalog.groups(kind).take(3))
-            assertTrue("Kabir set" !in WidgetStyleCatalog.groups(kind))
+            assertEquals(listOf("All"), WidgetStyleCatalog.groups(kind))
+            assertEquals(listOf(0), WidgetStyleCatalog.stylesInGroup(kind, "All"))
+            assertTrue(WidgetStyleCatalog.stylesInGroup(kind, "New").isEmpty())
+            assertEquals(57, WidgetStyleCatalog.savedStyleLimit(kind))
+            for (style in 0..57) assertEquals(style, WidgetStyleCatalog.normalize(kind, style))
         }
+        assertEquals("Clear face", WidgetStyleCatalog.clockNames.first())
+        assertEquals("Pine glass", WidgetStyleCatalog.batteryNames.first())
     }
 
     @Test fun tenNewClockAndBatteryStylesAppendWithoutReorderingSavedIds() {

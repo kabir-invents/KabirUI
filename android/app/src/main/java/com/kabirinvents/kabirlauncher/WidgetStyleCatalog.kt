@@ -144,12 +144,22 @@ internal object WidgetStyleCatalog {
     private val clockFeatured = listOf(0, 1, 2, 8, 12, 17, 23, 28, 39, 45, 48, 54)
     private val batteryFeatured = listOf(0, 1, 3, 5, 8, 14, 23, 31, 39, 48, 52, 56)
 
+    // Only these IDs are available for new 6.0 layouts. Legacy IDs still render and restore.
+    private val releasedClockStyles = setOf(0)
+    private val releasedBatteryStyles = setOf(0)
+
+    private fun releasedStyles(kind: String): Set<Int> = when (kind) {
+        "clock" -> releasedClockStyles
+        "battery" -> releasedBatteryStyles
+        else -> emptySet()
+    }
+
     private val curatedGroups = setOf("Featured", "All", "New")
 
-    fun groups(kind: String): List<String> = when (kind) {
-        "clock" -> listOf("Featured", "All", "New") + clockGroups.keys
-        "battery" -> listOf("Featured", "All", "New") + batteryGroups.keys
-        else -> listOf("All")
+    fun groups(kind: String): List<String> {
+        if (releasedStyles(kind).size <= 1) return listOf("All")
+        val groups = if (kind == "clock") clockGroups.keys else batteryGroups.keys
+        return (listOf("Featured", "All", "New") + groups).filter { stylesInGroup(kind, it).isNotEmpty() }
     }
 
     fun stylesInGroup(kind: String, group: String): List<Int> {
@@ -158,11 +168,15 @@ internal object WidgetStyleCatalog {
             "battery" -> batteryNames
             else -> return emptyList()
         }
-        if (group == "Featured") return (if (kind == "clock") clockFeatured else batteryFeatured).filter { it in names.indices }
-        if (group == "All") return names.indices.toList()
-        if (group == "New") return (48..57).filter { it in names.indices }
+        val released = releasedStyles(kind)
         val groups = if (kind == "clock") clockGroups else batteryGroups
-        return groups[group].orEmpty().filter { it in names.indices }
+        val candidates = when (group) {
+            "Featured" -> if (kind == "clock") clockFeatured else batteryFeatured
+            "All" -> names.indices.toList()
+            "New" -> 48..57
+            else -> groups[group].orEmpty()
+        }
+        return candidates.filter { it in names.indices && it in released }
     }
 
     fun discoveryGroups(kind: String): List<String> =
