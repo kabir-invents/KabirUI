@@ -30,7 +30,7 @@ import java.util.*
 private data class SetupAndroidWidget(val component:String,val name:String,val appName:String,val info:android.appwidget.AppWidgetProviderInfo)
 
 internal enum class SetupPage(val title:String,val description:String="") {
- LANGUAGE("Language"), WELCOME("Welcome"), LEGAL("Legal"), HOME_FEATURE("Home"), PHILOSOPHY("Apps"), SEARCH_INTRO("Quick search"), SHOWCASE("Widgets"), HOME_MODES_INTRO("Home Modes"),
+ LANGUAGE("Language"), WELCOME("Welcome"), WHATS_NEW("Release notes"), LEGAL("Legal"), HOME_FEATURE("Home"), PHILOSOPHY("Apps"), SEARCH_INTRO("Quick search"), SHOWCASE("Widgets"), HOME_MODES_INTRO("Home Modes"),
  // Retained only so Android can restore saved setup state from versions that showed the tuning page.
  OPTIMIZE("Performance"), SEARCH_APPEARANCE("Quick search"),
  CHOICE("Set up home screen","Pick your apps, widgets, and wallpaper."),
@@ -44,7 +44,7 @@ internal enum class SetupPage(val title:String,val description:String="") {
  ICONS("Icon style"), CLOCK_OPTIONS("Clock settings"), WALLPAPER("Wallpapers"), REVIEW("Review setup","Check your setup before finishing.")
 }
 internal val SetupPage.isIntroduction:Boolean
- get()=this in setOf(SetupPage.LANGUAGE,SetupPage.WELCOME,SetupPage.LEGAL,SetupPage.HOME_FEATURE,SetupPage.PHILOSOPHY,SetupPage.SEARCH_INTRO,SetupPage.SHOWCASE,SetupPage.HOME_MODES_INTRO,SetupPage.OPTIMIZE,SetupPage.SEARCH_APPEARANCE)
+ get()=this in setOf(SetupPage.LANGUAGE,SetupPage.WELCOME,SetupPage.WHATS_NEW,SetupPage.LEGAL,SetupPage.HOME_FEATURE,SetupPage.PHILOSOPHY,SetupPage.SEARCH_INTRO,SetupPage.SHOWCASE,SetupPage.HOME_MODES_INTRO,SetupPage.OPTIMIZE,SetupPage.SEARCH_APPEARANCE)
 internal fun restoreSetupPage(saved:Any?):SetupPage{
  val name=when(saved){is SetupPage->saved.name;is String->saved;else->""}
  return when(name){
@@ -176,16 +176,12 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
   if(page==SetupPage.HOME_FEATURE){
    FocusedTheme(a){
     androidx.activity.compose.BackHandler{back()}
-    LiveLauncherOsPreview(
-     a=a,
-     onSkip={go(SetupPage.SUGGEST)},
-     onStartSetup={go(SetupPage.SUGGEST)}
-    )
+    PhotoLauncherIntro(a,onStartSetup={go(SetupPage.SUGGEST)})
    }
    return
   }
  fun next(){when(page){
-   SetupPage.LANGUAGE->go(SetupPage.WELCOME);SetupPage.OPTIMIZE->go(SetupPage.WELCOME);SetupPage.WELCOME->go(if(a.legalConsentAccepted)SetupPage.HOME_FEATURE else SetupPage.LEGAL);SetupPage.LEGAL->go(SetupPage.HOME_FEATURE);SetupPage.HOME_FEATURE->go(SetupPage.SUGGEST);SetupPage.PHILOSOPHY->go(SetupPage.SUGGEST);SetupPage.SEARCH_INTRO->go(SetupPage.SUGGEST);SetupPage.SHOWCASE,SetupPage.HOME_MODES_INTRO,SetupPage.SEARCH_APPEARANCE->go(SetupPage.SUGGEST)
+   SetupPage.LANGUAGE->go(SetupPage.WELCOME);SetupPage.OPTIMIZE->go(SetupPage.WELCOME);SetupPage.WELCOME->go(SetupPage.WHATS_NEW);SetupPage.WHATS_NEW->go(if(a.legalConsentAccepted)SetupPage.HOME_FEATURE else SetupPage.LEGAL);SetupPage.LEGAL->go(SetupPage.HOME_FEATURE);SetupPage.HOME_FEATURE->go(SetupPage.SUGGEST);SetupPage.PHILOSOPHY->go(SetupPage.SUGGEST);SetupPage.SEARCH_INTRO->go(SetupPage.SUGGEST);SetupPage.SHOWCASE,SetupPage.HOME_MODES_INTRO,SetupPage.SEARCH_APPEARANCE->go(SetupPage.SUGGEST)
   SetupPage.SUGGEST->go(SetupPage.APPS)
   SetupPage.APPS->{chosen.removeAll{key->apps.none{it.key==key}};val valid=chosen.toSet();for(i in slots.indices)if(slots[i] !in valid)slots[i]=null;while(slots.size<maxOf(8,chosen.size))slots.add(null);slot=slots.indexOfFirst{it==null}.coerceAtLeast(0);go(if(chosen.all{it in slots})SetupPage.WALLPAPER else SetupPage.PLACE)}
   SetupPage.CLOCK->go(SetupPage.BATTERY);SetupPage.BATTERY->go(SetupPage.WEATHER);SetupPage.WEATHER->go(if(clock)SetupPage.CLOCK_OPTIONS else if(weather)SetupPage.PLACE_CITY else SetupPage.EXTRAS);SetupPage.PLACE_CITY->go(SetupPage.EXTRAS);SetupPage.EXTRAS->go(SetupPage.ICONS);SetupPage.REVIEW->finish();else->Unit
@@ -217,6 +213,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
   val setupFooter:(@Composable ()->Unit)?=when {
    page in listOf(SetupPage.CHOICE,SetupPage.PLACE,SetupPage.OPTIMIZE,SetupPage.LEGAL) || compactAppSelection -> null
    page==SetupPage.WELCOME -> {{PremiumButton(nextLabel,{skipAfterLegal=false;next()})}}
+   page==SetupPage.WHATS_NEW -> {{PremiumButton(uiString(R.string.intro_see_photos),{next()})}}
    else -> {{PremiumButton(when(page){SetupPage.LANGUAGE->continueLabel;SetupPage.SEARCH_INTRO->uiString(R.string.setup_start_guided);SetupPage.SHOWCASE,SetupPage.HOME_MODES_INTRO,SetupPage.SEARCH_APPEARANCE->startSetupLabel;SetupPage.APPS->arrangeAppsLabel;SetupPage.REVIEW->if(applying)applyingSetupLabel else finishSetupLabel;else->nextLabel},{next()},enabled=!applying && !placing && (page!=SetupPage.APPS || chosen.isNotEmpty()))}}
   }
   FocusedTheme(a){Box(Modifier.fillMaxSize()){CompositionLocalProvider(LocalPreviewClock provides clockConfig){FocusedPage(setupTitle,setupDescription,onBack={back()},footer=setupFooter){
@@ -270,6 +267,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
    )
    SetupPage.OPTIMIZE->ExperienceTierSetup(a,onContinue={next()})
    SetupPage.WELCOME->WelcomeScreen(a, logoMod, titleMod, stageMod)
+   SetupPage.WHATS_NEW->WhatsNewInSix()
    SetupPage.LEGAL->LegalConsentScreen(
     activity = a,
     onAccept = {
@@ -284,7 +282,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
     },
     embedded = true
    )
-   SetupPage.HOME_FEATURE->LiveLauncherOsPreview(a,onSkip={go(SetupPage.SUGGEST)},onStartSetup={go(SetupPage.SUGGEST)})
+   SetupPage.HOME_FEATURE->Unit // Rendered by the full-screen path above.
    SetupPage.PHILOSOPHY->PhilosophyScreen(a, titleMod, stageMod)
    SetupPage.SEARCH_INTRO->SearchIntroScreen(a, titleMod, stageMod)
    SetupPage.SHOWCASE,SetupPage.HOME_MODES_INTRO->HomeFeatureScreen(a, titleMod, stageMod)

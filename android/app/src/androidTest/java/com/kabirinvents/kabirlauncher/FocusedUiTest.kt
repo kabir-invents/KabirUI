@@ -68,26 +68,50 @@ class FocusedUiTest {
    picture("onboarding-search-real")
   }finally{compose.runOnUiThread{a.items.clear();a.items.addAll(oldItems);a.dock.clear();a.dock.addAll(oldDock);a.onboarded=wasOnboarded;a.searchWebEnabled=searchOptions[0];a.searchContactsEnabled=searchOptions[1];a.searchFilesEnabled=searchOptions[2];a.searchPlayStoreEnabled=searchOptions[3]}}
  }
- @Test fun onboardingShowsTwoRealFeaturePreviewsThenStartsSetup(){
+ private fun openIntroGallery(){
   show{HomeSetup(compose.activity,showIntro=true)}
   compose.onNodeWithText("System default").assertExists()
   compose.onNodeWithText("Continue").performClick()
-  compose.waitUntil(20000) {
-   compose.onAllNodesWithText("Next").fetchSemanticsNodes().isNotEmpty() ||
-    compose.onAllNodesWithText("Continue with ", substring=true).fetchSemanticsNodes().isNotEmpty()
-  }
   if (compose.onAllNodesWithText("Continue with ", substring=true).fetchSemanticsNodes().isNotEmpty()) {
    compose.onNodeWithText("Continue with ", substring=true).performClick()
   }
-  if (compose.onAllNodesWithText("Next").fetchSemanticsNodes().isNotEmpty()) {
-   picture("onboarding-home-intro")
-   compose.onNodeWithText("Next").performClick()
-  }
-  compose.waitForIdle()
-  if (compose.onAllNodesWithText("Start setup").fetchSemanticsNodes().isNotEmpty()) {
-   compose.onNodeWithText("Start setup").performClick()
-  }
-  compose.onRoot().assertExists()
+  compose.onNodeWithContentDescription("Introducing KabirUI 6").assertIsDisplayed()
+  picture("onboarding-aurora")
+  compose.onNodeWithText("Next").performClick()
+  compose.onNodeWithTag("intro_whats_new").assertIsDisplayed()
+  compose.onNodeWithText("5.2.0").assertIsDisplayed()
+  compose.onNodeWithText("6.0.0").assertIsDisplayed()
+  compose.onNodeWithText("Built-in tools").performScrollTo().assertIsDisplayed()
+  picture("onboarding-comparison")
+  compose.onNodeWithText("See photos").performClick()
+  compose.onNodeWithTag("intro_photo_home").assertIsDisplayed()
+ }
+ @Test fun onboardingShowsPhotosThenPracticesBothGestures(){
+  openIntroGallery()
+  picture("onboarding-photo")
+  compose.onNodeWithText("Next photo").performClick()
+  compose.onNodeWithTag("intro_photo_drawer").assertIsDisplayed()
+  compose.onNodeWithText("Next photo").performClick()
+  compose.onNodeWithTag("intro_photo_search").assertIsDisplayed()
+  compose.onNodeWithText("Try gestures").performClick()
+  compose.onNodeWithText("Swipe up for apps").assertIsDisplayed()
+  compose.onNodeWithTag("intro_practice_home").performTouchInput { swipeUp() }
+  compose.onNodeWithText("Drawer opened").assertIsDisplayed()
+  compose.onNodeWithText("Back to demo home").performClick()
+  compose.onNodeWithText("Pull down to search").assertIsDisplayed()
+  compose.onNodeWithTag("intro_practice_home").performTouchInput { swipeDown() }
+  compose.onNodeWithTag("intro_sample_query").assertIsDisplayed().performTextInput("Clock")
+  compose.onNodeWithTag("intro_result_Clock").assertIsDisplayed()
+  compose.onNodeWithTag("intro_result_Calendar").assertDoesNotExist()
+  compose.onNodeWithTag("intro_sample_query").performTextReplacement("zzzz")
+  compose.onNodeWithText("No sample apps match.").assertIsDisplayed()
+ }
+ @Test fun onboardingCanSkipPhotosAndPracticeWithoutSkippingSetup(){
+  openIntroGallery()
+  compose.onNodeWithText("Start setup").performClick()
+  compose.onNodeWithTag("intro_photo_gallery").assertDoesNotExist()
+  compose.onNodeWithText("Choose myself").assertExists().performClick()
+  compose.onNodeWithTag("setup_app_selection_list").assertIsDisplayed()
  }
  @Test fun clearFaceShowsAndHidesClockDetails(){
   val off=ClockConfig(showDate=false,showWeather=false,showCondition=false,showLocation=false,showBattery=false)
