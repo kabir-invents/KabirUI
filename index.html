@@ -91,21 +91,6 @@
 }
   </script>
   <style>
-    .kofi-hero-slot {
-      display: inline-flex;
-      align-items: center;
-    }
-    .kofi-hero-slot .btn-container {
-      line-height: 1;
-    }
-    .kofi-hero-slot a.kofi-button {
-      border-radius: 999px !important;
-      min-height: 48px !important;
-      padding: 0 20px !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
-    }
     .hero-sub {
       background: none !important;
       border: none !important;
@@ -114,7 +99,7 @@
       box-shadow: none !important;
       border-radius: 0 !important;
       padding: 0 24px !important;
-      margin: 0 auto 32px !important;
+      margin: 14px auto 22px !important;
       max-width: 620px !important;
       text-align: center !important;
       color: var(--secondary) !important;
@@ -175,10 +160,6 @@
 <body class="landing-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <div class="kofi-banner">
-    Support me on these projects via <a href="https://ko-fi.com/kabirinvents" target="_blank" rel="noopener noreferrer">Ko-fi</a>
-  </div>
-
   <header>
     <div class="nav-island">
       <a class="brand" href="index.html">
@@ -213,6 +194,7 @@
             <span class="letter chrome-digit" style="--i:18" aria-hidden="true">6</span>
           </span>
         </h1>
+        <p class="hero-sub">A free, open-source Android launcher</p>
         <div class="hero-actions">
           <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.kabirinvents.kabirlauncher" target="_blank" rel="noopener">
             Get it on Google Play
@@ -220,12 +202,11 @@
               <path d="M7 17 17 7M7 7h10v10"></path>
             </svg>
           </a>
-          <span class="kofi-hero-slot"><script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'Q6L6265ON7');kofiwidget2.draw();</script></span>
-          <a class="hero-explore" href="https://github.com/kabir-invents/KabirUI" target="_blank" rel="noopener noreferrer">
+          <a class="hero-explore" href="https://github.com/kabir-invents/KabirUI/tree/staging/android" target="_blank" rel="noopener noreferrer">
             <svg class="link-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"></path>
             </svg>
-            Star on GitHub
+            View source
           </a>
           <a class="hero-explore" href="#features">
             Explore features
@@ -238,7 +219,6 @@
     </section>
 
     <section class="preview-section" aria-label="A closer look at KabirUI">
-      <p class="hero-sub">KabirUI 6 is now open source. Set up your wallpapers, widgets and layout with no ads or trackers.</p>
       <div class="hero-stage">
         <img class="preview-side preview-left" src="assets/launcher_live_drawer.png" alt="KabirUI app drawer" width="1080" height="2340">
         <img class="preview-side preview-right" src="assets/launcher_live_search.png" alt="KabirUI Quick Search" width="1080" height="2340">
