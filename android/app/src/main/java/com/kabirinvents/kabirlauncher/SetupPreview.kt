@@ -171,29 +171,26 @@ internal fun setupPreviewWeatherReading():WeatherReading{
     a.items.filter{it.kind=="app"}.take(5).forEach{item->a.apps.firstOrNull{it.key==item.key}?.let{app->AppIcon(app,a.round,Modifier.size(42.dp))}}
    }
    Spacer(Modifier.height(32.dp))
-   Surface(
-    modifier=Modifier.fillMaxWidth().heightIn(min=50.dp).clip(RoundedCornerShape(999.dp)).clickable(onClick={finishCelebration()}).testTag("all_set_continue"),
-    shape=RoundedCornerShape(999.dp),
-    color=Color.White,
-    contentColor=Color.Black
+   PineGlassButton(
+    onClick={finishCelebration()},
+    modifier=Modifier.fillMaxWidth().testTag("all_set_continue"),
+    shape=CircleShape,
+    minSize=50.dp,
+    contentPadding=PaddingValues(horizontal=18.dp,vertical=14.dp),
    ){
-    Box(Modifier.fillMaxWidth().padding(vertical=14.dp),contentAlignment=Alignment.Center){
-     Text(uiString(R.string.s_continue),fontSize=15.sp,fontWeight=FontWeight.SemiBold,color=Color.Black)
-    }
+    Text(uiString(R.string.s_continue),fontSize=15.sp,fontWeight=FontWeight.SemiBold)
    }
    Spacer(Modifier.height(12.dp))
-   Surface(
-    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).clip(RoundedCornerShape(999.dp)).clickable(onClick={a.openKofi()}).testTag("all_set_kofi"),
-    shape=RoundedCornerShape(999.dp),
-    color=Color.Black,
-    contentColor=Color.White,
-    border=BorderStroke(1.dp,Color.White.copy(alpha=.28f))
+   PineGlassButton(
+    onClick={a.openKofi()},
+    modifier=Modifier.fillMaxWidth().testTag("all_set_kofi"),
+    variant=PineGlassButtonVariant.Secondary,
+    shape=CircleShape,
+    contentPadding=PaddingValues(horizontal=18.dp,vertical=13.dp),
    ){
-    Row(Modifier.fillMaxWidth().padding(vertical=13.dp,horizontal=18.dp),horizontalArrangement=Arrangement.Center,verticalAlignment=Alignment.CenterVertically){
-     HeartGlyph(color=Color.White,size=16.dp)
-     Spacer(Modifier.width(8.dp))
-     Text(uiString(R.string.kofi_support_title),fontSize=14.sp,fontWeight=FontWeight.Medium,color=Color.White)
-    }
+    HeartGlyph(color=LocalContentColor.current,size=16.dp)
+    Spacer(Modifier.width(8.dp))
+    Text(uiString(R.string.kofi_support_title),fontSize=14.sp,fontWeight=FontWeight.Medium)
    }
   }
  }

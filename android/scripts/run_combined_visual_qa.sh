@@ -7,7 +7,7 @@ adb install -r "$base/outputs/apk/debug/app-debug.apk"
 adb install -r -t "$base/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
 pkg=com.kabirinvents.kabirlauncher
 status=0
-for method in qaCaptureLiveLauncher qaCaptureSettingsAndTools qaCaptureOnboarding qaCapturePineGlassStates; do
+for method in qaCaptureLiveLauncher qaCaptureSettingsAndTools qaCaptureOnboarding qaCapturePineGlassStates qaCapturePineGlassDestinations; do
   timeout 245s adb shell am instrument -w -e class "$pkg.FocusedUiTest#$method" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$out/$method.txt" || status=1
   grep -q 'OK (1 test)' "$out/$method.txt" || status=1
 done

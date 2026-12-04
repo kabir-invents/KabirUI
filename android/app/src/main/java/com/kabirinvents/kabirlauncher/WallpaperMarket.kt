@@ -215,7 +215,7 @@ internal fun WallpaperMarketContent(
                         if (onPickPhoto != null && selected == PersonalWallpaper.STYLE &&
                             PersonalWallpaper.hasPendingOrSaved(a, a.activeHomeModeId)
                         ) {
-                            TextButton(onClick = {
+                            PineGlassSecondaryButton(onClick = {
                                 onPreviewChange()
                                 studioSettings = a.currentWallpaperStudioSettings()
                                 studioError = null
@@ -230,7 +230,7 @@ internal fun WallpaperMarketContent(
                         if (catalogLoading) LinearProgressIndicator(Modifier.fillMaxWidth().padding(bottom = 4.dp))
                         catalogError?.let { message ->
                             Text(uiText(message), color = MaterialTheme.colorScheme.error)
-                            TextButton(onClick = { refresh++ }) { Text(uiString(R.string.retry)) }
+                            PineGlassSecondaryButton(onClick = { refresh++ }) { Text(uiString(R.string.retry)) }
                         }
                     }
                     val wallpaperGrid: @Composable (Modifier) -> Unit = { gridModifier ->
@@ -543,7 +543,7 @@ private fun WallpaperStudioEditor(
                 Text(uiString(R.string.framing), fontSize = 14.sp, fontWeight = FontWeight.Medium)
                 Text(uiString(R.string.reset_the_crop_and_brightness), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            TextButton(onClick = { onSettings(WallpaperStudioSettings()) }, modifier = Modifier.testTag("wallpaper_studio_reset")) { Text(uiString(R.string.reset)) }
+            PineGlassSecondaryButton(onClick = { onSettings(WallpaperStudioSettings()) }, modifier = Modifier.testTag("wallpaper_studio_reset")) { Text(uiString(R.string.reset)) }
         }
       }
     }

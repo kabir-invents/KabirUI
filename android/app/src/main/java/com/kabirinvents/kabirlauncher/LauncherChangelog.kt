@@ -147,12 +147,11 @@ internal fun WhatsNewBanner(versionName: String, summary:String, onOpen: () -> U
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                     colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = whatsNewReadForeground)
                 ) { Text(uiString(R.string.read)) }
-                Box(
-                    Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button, onClick = onDismiss)
-                        .semantics { contentDescription = uiString(R.string.dismiss_release_notes) }
+                PineGlassIconButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.semantics { contentDescription = uiString(R.string.dismiss_release_notes) }
                         .testTag("whats_new_dismiss"),
-                    contentAlignment = Alignment.Center
-                ) { CloseGlyph(color = KabirDesign.secondary, size = 14.dp) }
+                ) { CloseGlyph(color = androidx.compose.material3.LocalContentColor.current, size = 14.dp) }
             }
         }
     }
@@ -200,36 +199,19 @@ internal fun KofiHomeBanner(onOpen: () -> Unit, onDismiss: () -> Unit) {
                     modifier = Modifier.padding(top = 2.dp)
                 )
             }
-            Surface(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(999.dp))
-                    .heightIn(min = 48.dp)
-                    .clickable(role = Role.Button, onClick = onOpen)
-                    .testTag("kofi_home_open"),
+            PineGlassButton(
+                onClick = onOpen,
+                modifier = Modifier.testTag("kofi_home_open"),
                 shape = RoundedCornerShape(999.dp),
-                color = Color.White,
-                contentColor = Color.Black
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
             ) {
-                Box(Modifier.padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
-                    Text(
-                        uiString(R.string.settings_about_open),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = Color.Black,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
+                Text(uiString(R.string.settings_about_open), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             }
-            Box(
-                Modifier
-                    .size(48.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .clickable(role = Role.Button, onClick = onDismiss)
-                    .semantics { contentDescription = uiString(R.string.kofi_dismiss) }
+            PineGlassIconButton(
+                onClick = onDismiss,
+                modifier = Modifier.semantics { contentDescription = uiString(R.string.kofi_dismiss) }
                     .testTag("kofi_home_dismiss"),
-                contentAlignment = Alignment.Center
-            ) { CloseGlyph(color = Color.White.copy(alpha = 0.72f), size = 14.dp) }
+            ) { CloseGlyph(color = androidx.compose.material3.LocalContentColor.current, size = 14.dp) }
         }
     }
 }

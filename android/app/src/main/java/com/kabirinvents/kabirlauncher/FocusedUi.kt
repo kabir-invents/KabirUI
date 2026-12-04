@@ -89,7 +89,6 @@ internal fun performLauncherHaptic(
 
 /** A single header, bounded content area, and an optional sticky action. */
 @Composable internal fun FocusedPage(title:String, subtitle:String="", onBack:()->Unit, embedded:Boolean=false, footer:(@Composable ()->Unit)?=null, compactTitle:Boolean=false, subtitleAnnotated:AnnotatedString?=null, backdrop:(@Composable BoxScope.()->Unit)?=null, content:@Composable ColumnScope.()->Unit) {
- val a=androidx.activity.compose.LocalActivity.current as? MainActivity
  val configuration=LocalConfiguration.current
  val compactHeight=configuration.screenHeightDp<=420
  val compactHeader=compactHeight||compactTitle
@@ -654,31 +653,24 @@ private fun EditActionGlyph(icon: EditActionIcon) {
    HomeEditTrayAction(uiString(R.string.apps),onClick=apps,showLabel=showLabels,modifier=Modifier.weight(1f)){ HomeEditIconApps() }
    HomeEditTrayAction(uiString(R.string.layout),onClick=layout,showLabel=showLabels,modifier=Modifier.weight(1f)){ HomeEditIconGrid() }
    HomeEditTrayAction(uiString(R.string.settings),onClick=settings,showLabel=showLabels,modifier=Modifier.weight(1f)){ HomeEditIconSettings() }
-   HomeEditTrayAction(uiString(R.string.done),onClick=done,primary=true,showLabel=showLabels,modifier=Modifier.weight(1f)){ HomeEditIconDone() }
+   HomeEditTrayAction(uiString(R.string.done),onClick=done,primary=true,showLabel=showLabels,modifier=Modifier.weight(1f)){ HomeEditIconDone(LocalContentColor.current) }
   }
  }
 }
 
 @Composable private fun HomeEditTrayAction(label:String,onClick:()->Unit,primary:Boolean=false,showLabel:Boolean=true,modifier:Modifier=Modifier,icon:@Composable ()->Unit){
  val tag = if (label == uiString(R.string.done)) Modifier.testTag("edit_home_done") else Modifier
- Column(
-  modifier
-   .widthIn(min=0.dp)
-   .then(tag)
-   .clip(KabirDesign.shape(KabirDesign.Radii.md))
-   .clickable(role=Role.Button,onClick=onClick)
-   .padding(horizontal=2.dp,vertical=4.dp)
-   .semantics{contentDescription=label},
-  horizontalAlignment=Alignment.CenterHorizontally
+ PineGlassButton(
+  onClick=onClick,
+  modifier=modifier.then(tag).semantics{contentDescription=label},
+  variant=if(primary)PineGlassButtonVariant.Primary else PineGlassButtonVariant.Icon,
+  contentPadding=PaddingValues(horizontal=2.dp,vertical=6.dp),
  ){
-  Box(
-   Modifier.size(if(showLabel)46.dp else 48.dp).clip(KabirDesign.shape(KabirDesign.Radii.iconWell)).background(
-    if (primary) MaterialTheme.colorScheme.primary.copy(alpha = .88f) else Color.White.copy(alpha=.12f)
-   ),
-   contentAlignment=Alignment.Center
-  ){ icon() }
-  if (showLabel) {
-   Text(label,fontSize=9.sp,fontWeight=FontWeight.Medium,color=Color.White.copy(alpha=.92f),modifier=Modifier.fillMaxWidth().padding(top=6.dp),maxLines=1,overflow=TextOverflow.Ellipsis,textAlign=TextAlign.Center)
+  Column(horizontalAlignment=Alignment.CenterHorizontally){
+   icon()
+   if(showLabel){
+    Text(label,fontSize=9.sp,fontWeight=FontWeight.Medium,modifier=Modifier.fillMaxWidth().padding(top=6.dp),maxLines=1,overflow=TextOverflow.Ellipsis,textAlign=TextAlign.Center)
+   }
   }
  }
 }

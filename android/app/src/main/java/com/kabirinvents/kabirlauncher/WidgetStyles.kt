@@ -106,7 +106,7 @@ internal fun WidgetStylePicker(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    TextButton(onClick = onClose) {
+                    PineGlassSecondaryButton(onClick = onClose) {
                         Text(uiString(R.string.cancel))
                     }
                     PremiumButton(

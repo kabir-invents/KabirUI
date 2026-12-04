@@ -106,11 +106,12 @@ class FocusedUiTest {
  @Test fun qaCaptureSettingsAndTools(){
   val a=compose.activity
   fun shot(name:String){compose.waitForIdle();Thread.sleep(130);picture("qa-$name")}
+  val missing=mutableListOf<SettingsPage>()
   SettingsPage.entries.filter{it!=SettingsPage.IMPORT}.forEach{page->
    try {
     show{SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={},initialPage=page)}
     shot("settings-"+page.name.lowercase())
-   }catch(e:Throwable){android.util.Log.w("KabirQa","Missing settings "+page.name,e)}
+   }catch(e:Exception){missing+=page;android.util.Log.w("KabirQa","Missing settings "+page.name,e)}
   }
   show{WallpaperHub(a,onBack={})}
   compose.waitUntil(timeoutMillis=5_000){
@@ -121,6 +122,7 @@ class FocusedUiTest {
   show{ClockSettings(a,onBack={})};shot("clock-controls")
   show{ChangeLogScreen(a,onBack={})};shot("changelog")
   show{WidgetsScreen(a,0,onBack={})};shot("widget-picker")
+  check(missing.isEmpty()){ "Settings captures missing: "+missing.joinToString() }
  }
  @Test fun qaCapturePineGlassStates(){
   val a=compose.activity
@@ -182,6 +184,26 @@ class FocusedUiTest {
   compose.onNodeWithText("Restore a backup").performScrollTo().performClick()
   compose.onNodeWithText("Choose backup").assertIsDisplayed()
   picture("qa-glass-backup-dialog")
+ }
+ @Test fun qaCapturePineGlassDestinations(){
+  val a=compose.activity
+  fun shot(name:String){compose.waitForIdle();picture("qa-glass-"+name)}
+  val iconSections=listOf("Icon shape","Icon size","App labels","Icon pack","Notification badges")
+  for(section in iconSections){
+   show{SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={},initialPage=SettingsPage.ICONS)}
+   compose.onNodeWithText(section).performScrollTo().performClick()
+   compose.onNodeWithTag("settings_icons_apply").assertIsDisplayed()
+   shot("icons-"+section.lowercase().replace(' ','-'))
+  }
+  show{FocusedTheme(a){FolderEditor(a,folder=null,page=0,onClose={})}}
+  compose.onNodeWithText("Save").assertIsDisplayed().assertIsNotEnabled()
+  shot("folder-editor")
+  show{FocusedTheme(a){HomeLayoutEditor(a,minimumPageCount=1,onDismiss={},onApply={_,_,_,_,_,_->true})}}
+  compose.onNodeWithTag("home_layout_apply").performScrollTo().assertIsDisplayed()
+  shot("home-layout-editor")
+  show{FocusedTheme(a){FocusedPage("Weather city",onBack={}){WeatherLocationEditor(a,source="manual")}}}
+  compose.onNodeWithText("Search cities").assertExists()
+  shot("weather-editor")
  }
  @Test fun qaCaptureOnboarding(){
   val a=compose.activity

@@ -173,16 +173,11 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
        fontWeight=FontWeight.SemiBold,
        modifier=Modifier.weight(1f).testTag("page_title")
       )
-      Box(
-       Modifier
-        .size(36.dp)
-        .clip(KabirDesign.shape(KabirDesign.Radii.sm))
-        .background(MaterialTheme.colorScheme.onSurface.copy(alpha=0.08f))
-        .clickable(role=Role.Button,onClick=onBack)
-        .semantics{contentDescription=uiString(R.string.close)},
-       contentAlignment=Alignment.Center
+      PineGlassIconButton(
+       onClick=onBack,
+       modifier=Modifier.semantics{contentDescription=uiString(R.string.close)},
       ){
-       CloseGlyph(color=MaterialTheme.colorScheme.onSurfaceVariant,size=14.dp)
+       CloseGlyph(color=LocalContentColor.current,size=14.dp)
       }
      }
      OutlinedTextField(
