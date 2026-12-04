@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -28,7 +27,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.graphics.Color
@@ -101,26 +99,19 @@ internal fun LegalConsentScreen(activity: MainActivity, onAccept: () -> Unit, em
                         color = IntroSecondaryGrey
                     )
                 }
-                Surface(
+                PineGlassButton(
                     onClick = onAccept,
                     enabled = privacyAccepted && termsAccepted,
-                    modifier = Modifier.fillMaxWidth().padding(top = 14.dp).heightIn(min = 52.dp),
-                    shape = RoundedCornerShape(16.dp),
-                    color = Color(0xFF0A0A0A),
-                    border = BorderStroke(
-                        1.dp,
-                        Color.White.copy(alpha = if (privacyAccepted && termsAccepted) 0.85f else 0.18f)
-                    )
+                    modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
+                    minSize = 52.dp,
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 18.dp, vertical = 15.dp),
                 ) {
-                    Box(Modifier.fillMaxWidth().padding(vertical = 15.dp), contentAlignment = Alignment.Center) {
-                        Text(
-                            uiString(R.string.agree_and_continue),
-                            fontFamily = IntroGeistSans,
-                            fontWeight = FontWeight.Medium,
-                            fontSize = 15.sp,
-                            color = Color.White.copy(alpha = if (privacyAccepted && termsAccepted) 1f else 0.35f)
-                        )
-                    }
+                    Text(
+                        uiString(R.string.agree_and_continue),
+                        fontFamily = IntroGeistSans,
+                        fontWeight = FontWeight.Medium,
+                        fontSize = 15.sp,
+                    )
                 }
             }
             }

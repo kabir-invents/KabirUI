@@ -53,6 +53,11 @@ class FocusedUiTest {
    .getOrElse{InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?:throw it}
   savePicture(name,bitmap)
  }
+ private fun pictureDialog(name:String,content:SemanticsMatcher){
+  val dialog=compose.onNode(isRoot() and hasAnyDescendant(content),useUnmergedTree=true)
+  val bitmap=dialog.captureToImage().asAndroidBitmap()
+  try{savePicture(name,bitmap)}finally{bitmap.recycle()}
+ }
  private fun captureSettledQaHome(name:String){
   // Wait for the actual startup overlay to exit. A particular wallpaper
   // pixel may be dark even after the launcher is fully interactive.
@@ -113,7 +118,9 @@ class FocusedUiTest {
  @Test fun qaCapturePineGlassStates(){
   val a=compose.activity
   val density=a.resources.displayMetrics.density
-  val wallpaper=LauncherWallpapers.bitmap(a,0,1080,2400).asImageBitmap()
+  val wallpaper=InstrumentationRegistry.getInstrumentation().context.assets.open("aurora.webp").use {
+   checkNotNull(android.graphics.BitmapFactory.decodeStream(it)).asImageBitmap()
+  }
   var fontScale by mutableFloatStateOf(.85f)
   var aurora by mutableStateOf(false)
   var activated by mutableIntStateOf(0)
@@ -172,30 +179,30 @@ class FocusedUiTest {
   show{SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={},initialPage=SettingsPage.BACKUP)}
   compose.onNodeWithText("Restore a backup").performScrollTo().performClick()
   compose.onNodeWithText("Choose backup").assertIsDisplayed()
-  picture("qa-glass-backup-dialog")
+  pictureDialog("qa-glass-backup-dialog",hasText("Choose backup"))
  }
  @Test fun qaCapturePineGlassDestinations(){
   val a=compose.activity
   fun shot(name:String){compose.waitForIdle();picture("qa-glass-"+name)}
   val iconSections=listOf("Icon shape","Icon size","App labels","Icon pack","Notification badges")
   for(section in iconSections){
-   show{SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={},initialPage=SettingsPage.ICONS)}
+   show{key(section){SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={},initialPage=SettingsPage.ICONS)}}
    compose.onNodeWithText(section).performScrollTo().performClick()
    compose.onNodeWithTag("settings_icons_apply").assertIsDisplayed()
    shot("icons-"+section.lowercase().replace(' ','-'))
   }
   for(page in ClockPage.entries.filter{it!=ClockPage.ROOT}){
-   show{ClockSettings(a,onBack={})}
+   show{key(page){ClockSettings(a,onBack={})}}
    compose.onNodeWithText(page.title).performScrollTo().performClick()
    compose.onNodeWithTag("page_title").assertTextEquals(page.title)
    shot("clock-"+page.name.lowercase())
   }
   show{FocusedTheme(a){FolderEditor(a,folder=null,page=0,onClose={})}}
   compose.onNodeWithText("Save").assertIsDisplayed().assertIsNotEnabled()
-  shot("folder-editor")
+  pictureDialog("qa-glass-folder-editor",hasText("Save"))
   show{FocusedTheme(a){HomeLayoutEditor(a,minimumPageCount=1,onDismiss={},onApply={_,_,_,_,_,_->true})}}
   compose.onNodeWithTag("home_layout_apply").performScrollTo().assertIsDisplayed()
-  shot("home-layout-editor")
+  pictureDialog("qa-glass-home-layout-editor",hasTestTag("home_layout_apply"))
   show{FocusedTheme(a){FocusedPage("Weather city",onBack={}){WeatherLocationEditor(a,source="manual")}}}
   compose.onNodeWithText("Search cities").assertExists()
   shot("weather-editor")
@@ -222,7 +229,7 @@ class FocusedUiTest {
   click(comparisonAction);shot("intro-06-legal")
   val legal=compose.onAllNodesWithText("I agree to the Privacy Policy",substring=true).fetchSemanticsNodes()
   if(legal.isNotEmpty()){
-   click("I agree to the Privacy Policy");click("I agree to the Terms of Use");click("Agree and continue")
+   click("I agree to the Privacy Policy");click("I agree to the Terms of Use");shot("intro-06-legal-enabled");click("Agree and continue")
   }
   compose.onNodeWithTag("intro_photo_home").assertIsDisplayed()
   shot("intro-07-photo-home");click("Next photo");shot("intro-08-photo-drawer")

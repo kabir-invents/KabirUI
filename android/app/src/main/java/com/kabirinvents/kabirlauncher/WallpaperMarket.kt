@@ -602,7 +602,7 @@ private fun WallpaperSourceAction(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    TextButton(
+    PineGlassSecondaryButton(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier.semantics { this.selected = selected },
