@@ -159,10 +159,10 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
    a.wallpaperResolution=resolution
    if(wallpaper!=-1 || creatingMode)a.wallpaperStyle=wallpaper
    if(wallpaper!=PersonalWallpaper.STYLE)a.pendingWallpaperPhotoFile(a.activeHomeModeId).delete()
-   a.setupCelebrationWidgets=selectedWidgets.toList();a.setupCelebration=true
    val hasWeatherCity = (weatherSource == "auto" && a.deviceWeatherPlace != null) || weatherPlace != null
    phase="build home layout";a.applyGuidedHome(slots.toList(),if(clock)clockStyle else null,if(battery)batteryStyle else null,searchBar,quickApps,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,preservePreviousModeWidgets=creatingMode,showWeather=weather && hasWeatherCity,weatherWidth=weatherWidth,weatherHeight=weatherHeight,gridColumns=gridColumns,gridRows=gridRows,gridDockSlots=gridDockSlots,chosenPresetName=if(creatingMode) null else chosenPresetName)
    a.save()
+   a.setupCelebrationWidgets=selectedWidgets.toList();a.setupCelebration=true
    onComplete()
   }catch(e:CancellationException){throw e}catch(e:Exception){android.util.Log.e("HomeSetup","Failed during $phase (wallpaperApplied=$wallpaperApplied)",e);applyError=when{wallpaperApplied->uiText("Your wallpaper was applied, but home setup did not finish. Your choices are saved; tap Finish to retry.");wallpaper==-1->uiText("Home setup did not finish. Your choices are saved; tap Finish to retry.");else->uiString(R.string.setup_wallpaper_apply_error)};applying=false}finally{
    draftMode?.let { if (a.activeHomeModeId != it.id) a.homeModeRepository.delete(it.id) }
@@ -173,6 +173,50 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
  if(page==SetupPage.ICONS){editorStates.SaveableStateProvider("icons"){IconSettingsScreen(a,onBack={back()},preview={preview()},onContinue={go(SetupPage.WALLPAPER)},config=icons,badges=badges,pack=pack,labels=labels,onConfig={iconJson=it.toJson().toString()},onBadges={badgeJson=it.toJson().toString()},onPack={pack=it},onLabels={labels=it})};return}
  if(page==SetupPage.CLOCK_OPTIONS){editorStates.SaveableStateProvider("clock"){ClockSettings(a,onBack={back()},onContinue={go(if(weather || clockConfig.showWeather)SetupPage.PLACE_CITY else SetupPage.EXTRAS)},config=clockConfig,onConfigChange={clockJson=it.toJson().toString()},source=weatherSource,place=weatherPlace)};return}
   if(page==SetupPage.WALLPAPER){WallpaperMarketContent(a,wallpaper,{wallpaper=it},{id,res->wallpaper=id;resolution=wallpaperResolutions.indexOf(res).coerceAtLeast(0)},onBack={back()},onPickPhoto={a.chooseWallpaperPhoto()},resolution=resolution,onResolution={resolution=it},footer={PremiumButton(uiString(R.string.s_continue),{go(SetupPage.REVIEW)})});return}
+  if (page == SetupPage.REVIEW) {
+   val slotKeys = slots.toList()
+   val validKeys = apps.map { it.key }.toSet()
+   val hasWeatherCity = (weatherSource == "auto" && a.deviceWeatherPlace != null) || weatherPlace != null
+   val reviewLayout = remember(slotKeys, wallpaper, validKeys, clock, clockStyle, battery, batteryStyle,
+    searchBar, quickApps, clockWidth, clockHeight, batteryWidth, batteryHeight, weather,
+    weatherWidth, weatherHeight, gridColumns, gridRows, gridDockSlots, clockConfig, weatherSource, weatherPlace, hasWeatherCity) {
+    HomeModePresets.buildWorkspace(
+     slotKeys, gridColumns, gridRows, gridDockSlots, if (clock) clockStyle else null,
+     if (battery) batteryStyle else null, searchBar, quickApps, clockWidth, clockHeight,
+     batteryWidth, batteryHeight, weather && hasWeatherCity, weatherWidth, weatherHeight,
+     clockConfig, weatherSource, weatherPlace, validKeys,
+    )
+   }
+   val reviewWallpaper = rememberFinishWallpaper(a, wallpaper)
+   FocusedTheme(a) {
+    Box(Modifier.fillMaxSize().testTag("finish_setup_review")) {
+     CompositionLocalProvider(LocalPreviewIcons provides icons, LocalPreviewClock provides clockConfig,
+      LocalPreviewPack provides pack, LocalPreviewLabels provides labels, LocalPreviewBadges provides badges) {
+      FinishHomePreview(a, reviewLayout.items, reviewLayout.dock, gridColumns, gridRows, reviewWallpaper,
+       modifier = Modifier.systemBarsPadding())
+     }
+     PineGlassSecondaryButton(onClick = ::back, enabled = !applying,
+      modifier = Modifier.align(Alignment.TopStart).statusBarsPadding().padding(12.dp)) { Text("Back") }
+     Surface(
+      modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().widthIn(max = 620.dp)
+       .fillMaxWidth().padding(12.dp),
+      shape = RoundedCornerShape(24.dp), color = Color(0xF412211A), contentColor = Color.White,
+     ) {
+      Column(Modifier.padding(13.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+       Text("Review setup", style = MaterialTheme.typography.titleLarge)
+       if (a.onboarded && !creatingMode) Text(uiString(R.string.this_will_replace_your_current_home_screen_layout),
+        style = MaterialTheme.typography.bodySmall)
+       if (selectedWidgets.isNotEmpty()) Text("Android widgets may need approval after setup.", style = MaterialTheme.typography.bodySmall)
+       applyError?.let { Text(it, color = Color(0xFFFFB4AB)) }
+       PineGlassButton(onClick = ::finish, enabled = !applying && reviewWallpaper.settled,
+        modifier = Modifier.fillMaxWidth().testTag("finish_setup_apply")) { Text(uiString(R.string.finish_setup)) }
+      }
+     }
+     if (applying) ApplyingHomeOverlay()
+    }
+   }
+   return
+  }
   if(page==SetupPage.HOME_FEATURE){
    FocusedTheme(a){
     androidx.activity.compose.BackHandler{back()}
@@ -498,23 +542,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
        Text(uiFormat(R.string.setup_widgets_selected_count,"count" to selectedWidgets.size),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)
 
    }
-   SetupPage.REVIEW->Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical=8.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
-    preview()
-    Text(
-     chosenPresetName?.let {
-      uiFormat(R.string.setup_mode_review_summary, "name" to it, "cols" to gridColumns, "rows" to gridRows, "count" to slots.count { it != null })
-     } ?: uiFormat(R.string.setup_grid_review_summary, "cols" to gridColumns, "rows" to gridRows, "count" to slots.count { it != null }),
-     fontSize=15.sp,fontWeight=FontWeight.Medium,modifier=Modifier.padding(vertical=8.dp)
-    )
-    Text(if(clock)uiFormat(R.string.setup_clock_style_name,"name" to uiText(clockNames[clockStyle])) else uiString(R.string.setup_no_clock),fontSize=14.sp)
-    Text(if(battery)uiFormat(R.string.setup_battery_style_name,"name" to uiText(batteryNames[batteryStyle])) else uiString(R.string.setup_no_battery_widget),fontSize=14.sp,modifier=Modifier.padding(top=8.dp))
-    Text(if(weather)uiFormat(R.string.setup_weather_widget_size,"width" to weatherWidth,"height" to weatherHeight) else uiString(R.string.setup_no_weather_widget),fontSize=14.sp,modifier=Modifier.padding(top=8.dp))
-    Text(if(wallpaper==-1)uiString(R.string.setup_keep_current_wallpaper) else uiFormat(R.string.setup_wallpaper_name,"name" to LauncherWallpapers.name(wallpaper)),fontSize=14.sp,modifier=Modifier.padding(top=8.dp))
-    if(selectedWidgets.isNotEmpty())Text(uiFormat(R.string.setup_app_widgets_selected_count,"count" to selectedWidgets.size).let{if(selectedWidgets.size==1)it.replace("1 app widgets ","1 app widget ") else it},fontSize=14.sp,modifier=Modifier.padding(top=8.dp))
-    Text(uiFormat(R.string.setup_whats_new_page,"version" to KabirUIChangelog.displayVersion(a.changelogVersionName)),fontSize=14.sp,modifier=Modifier.padding(top=8.dp))
-    if(a.onboarded)Text(uiString(R.string.this_will_replace_your_current_home_screen_layout),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(top=16.dp))
-    applyError?.let{Text(uiText(it),color=MaterialTheme.colorScheme.error,modifier=Modifier.padding(top=12.dp))}
-   }
+
    else->Unit
     }
    }

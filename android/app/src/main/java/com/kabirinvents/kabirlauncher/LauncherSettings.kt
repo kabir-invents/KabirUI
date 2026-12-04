@@ -134,6 +134,11 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
   SettingsNavigationState.save(a)
   if(page==SettingsPage.IMPORT)page=SettingsPage.BACKUP
  }
+ var homeStudio by rememberSaveable { mutableStateOf(false) }
+ if (homeStudio) {
+  HomeStudioScreen(a, onBack = { homeStudio = false }, onDone = back)
+  return
+ }
  var nativeStyle by rememberSaveable {mutableStateOf<String?>(null)}
  var openedFromFeatures by rememberSaveable { mutableStateOf(false) }
  var confirmBackupRestore by rememberSaveable{mutableStateOf(false)}
@@ -346,6 +351,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
      NavigationCard(stringResource(R.string.settings_preset_motion), stringResource(R.string.settings_preset_motion_sub), icon = SettingsNavIcon.MOTION) { page = SettingsPage.MOTION }
     }
     SettingsPage.HOME->{
+                    NavigationCard("Home Studio", "Build a reversible home draft with a local mock.", icon = SettingsNavIcon.LAYOUT) { homeStudio = true }
                     NavigationCard(stringResource(R.string.settings_preset_home), stringResource(R.string.settings_preset_home_sub), icon = SettingsNavIcon.LAYOUT) { nativeStyle = "layout_studio" }
                     SettingToggle(uiString(R.string.wallpaper_colors), "Match colors to your wallpaper", a.dynamicTheme) { a.dynamicTheme = it; a.save() }
                     Text(uiString(R.string.accent_color), style = MaterialTheme.typography.bodyLarge)
