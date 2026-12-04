@@ -38,7 +38,6 @@ internal data class KabirFeatureEntry(
 internal object KabirUiFeatureCatalog {
     private val defaults = listOf(
         KabirFeatureEntry("today_page", "Google News", "Headlines beside home", "A left-of-home Google News feed with topic chips. Tap any story to open it in your browser."),
-        KabirFeatureEntry("home_modes", "Home Modes", "Multiple home layouts and schedules", "Save separate layouts, docks, and wallpapers for work, study, or downtime. Switch manually or set a weekly schedule."),
         KabirFeatureEntry("universal_font", "Universal Font", "Custom font across KabirUI", "Apply one font across KabirUI screens, built-in widgets, and app labels."),
     )
     /** Definitions used by the built-in feature settings and profile studios. */
@@ -69,11 +68,11 @@ internal object KabirUiFeatureModules {
     const val SETTINGS_KEY = "${KEY_PREFIX}settings"
     /** Always-present drawer shortcuts. */
     val coreAppIds = listOf(SETTINGS_ID, WALLPAPER_MARKET_ID)
-    val optionalFeatureIds = listOf("today_page", "home_modes", "universal_font")
+    val optionalFeatureIds = listOf("today_page", "universal_font")
     val nativeSettingsIds = setOf("layout_studio", "drawer_studio", "icon_studio", "search_studio", "gesture_studio", "accessibility_kit", "motion_studio")
     val retiredCollectionWidgetKinds = setOf("habit_tracker", "shopping_list", "daily_checkin", "countdown_board", "focus_sessions", "text_snippets", "quick_notes", "link_board", "app_stacks")
     val retiredWidgetKinds = retiredCollectionWidgetKinds + setOf("battery_trio", "quick_apps", "search_bar", "timer", "countdown", "quick_note", "music")
-    val retiredAppIds = nativeSettingsIds + retiredWidgetKinds + setOf(MARKET_ID, "automation_studio", "widget_studio", "power_pulse", "launcher_setup", "backup_vault", "optimized_widgets", "kabir_connect", "app_pairs", "adaptive_home", "charging_screen_saver", "browser")
+    val retiredAppIds = nativeSettingsIds + retiredWidgetKinds + setOf(MARKET_ID, "automation_studio", "widget_studio", "power_pulse", "launcher_setup", "backup_vault", "optimized_widgets", "kabir_connect", "app_pairs", "adaptive_home", "charging_screen_saver", "browser", "home_modes")
     val drawerShortcutIds = emptyList<String>()
     val ids = optionalFeatureIds + drawerShortcutIds
     val nativeIds = drawerShortcutIds.toSet() + nativeSettingsIds
@@ -116,7 +115,7 @@ internal object KabirUiFeatureModules {
     }.getOrNull() ?: url.take(24)
     fun featureFor(id: String): KabirFeatureEntry? = KabirUiFeatureCatalog.appEntries().firstOrNull { it.id == id }
     /** Put the distinctive, everyday features first and leave the general collection tools after them. */
-    val featuredDrawerIds = listOf("today_page", "home_modes", "universal_font")
+    val featuredDrawerIds = listOf("today_page", "universal_font")
     val everydayDrawerIds = emptyList<String>()
     fun drawerApps(installed: Set<String>): List<DeviceApp> {
         val entries = KabirUiFeatureCatalog.appEntries().filter { it.id in installed }.associateBy { it.id }
@@ -131,7 +130,6 @@ internal object KabirUiFeatureModules {
 
     fun settingsPageFor(id: String): SettingsPage? = when (id) {
         "today_page" -> SettingsPage.TODAY
-        "home_modes" -> SettingsPage.HOME_MODES
         "universal_font" -> SettingsPage.UNIVERSAL_FONT
         "layout_studio" -> SettingsPage.HOME
         "drawer_studio" -> SettingsPage.APP_DRAWER
@@ -154,7 +152,6 @@ internal object KabirUiFeatureModules {
 
     fun introSummary(id: String): String = uiText(when (id) {
         "today_page" -> "Swipe right from home for Google News headlines. Pick a topic and open stories in your browser."
-        "home_modes" -> "Create separate home layouts, docks, and wallpapers, and switch manually or on a weekly schedule."
         "universal_font" -> "Use one font across KabirUI screens, built-in widgets, and app labels."
         "layout_studio" -> "Choose a home layout, tune the details, and save, copy, export, or import named styles."
         "drawer_studio" -> "Build app-library layouts from grid, list, density, and sorting styles. Save and transfer setups."
@@ -169,7 +166,6 @@ internal object KabirUiFeatureModules {
 
     fun optInDetails(id: String): String = uiText(when (id) {
         "today_page" -> "Enables the Google News page to the left of home. Choose a default topic anytime from this feature."
-        "home_modes" -> "Enables separate home profiles you can switch or schedule. Drawer stays shared."
         "universal_font" -> "Opens Universal Font for this feature. Your selected font stays unchanged until you pick another."
         "layout_studio", "drawer_studio", "icon_studio", "search_studio", "gesture_studio", "accessibility_kit", "motion_studio" ->
             "Built into Settings under Look. Open it to apply presets or save profiles on this phone."
@@ -179,7 +175,6 @@ internal object KabirUiFeatureModules {
 
     fun permissionDetails(id: String): String = uiText(when (id) {
         "today_page" -> "No permissions needed. Stories load from Google News over the internet."
-        "home_modes" -> "No extra permissions needed."
         "universal_font" -> "No permissions needed. Fonts are built into KabirUI."
         "automation_studio" -> "No permission prompts for event triggers. App, headphone, unlock, screen, Wi-Fi, battery, and power changes are checked while KabirUI is running. Time routines can run in the background. Wi-Fi names are never read."
         else -> "Permissions are only requested when you use a feature that needs them."
@@ -187,7 +182,6 @@ internal object KabirUiFeatureModules {
 
     fun dataSummary(id: String): String = uiText(when (id) {
         "today_page" -> "Your default Google News topic preference."
-        "home_modes" -> "Extra Home Modes and their schedules. Your current screen stays as Everyday mode."
         "universal_font" -> "Your selected font stays active for KabirUI."
         "motion_studio" -> "Your selected motion preset and tuning stay active in Settings."
         "automation_studio" -> "Your routines stay saved and continue to run."

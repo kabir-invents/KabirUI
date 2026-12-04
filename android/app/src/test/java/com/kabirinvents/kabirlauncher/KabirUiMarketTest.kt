@@ -6,6 +6,17 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class KabirUiMarketTest {
+    @Test fun homeModesAreRetiredWithoutRemovingOtherShortcuts() {
+        val retiredKey = "kabirui://home_modes"
+        assertTrue(NativeSettingsMigration.isRetiredShortcut(retiredKey))
+        assertFalse(KabirUiFeatureModules.isVirtualAppKey(retiredKey))
+        assertNull(KabirUiFeatureModules.featureFor("home_modes"))
+        assertNull(KabirUiFeatureModules.settingsPageFor("home_modes"))
+        assertEquals(setOf("today_page"), KabirUiFeatureModules.decode("""["home_modes","today_page"]"""))
+        assertEquals("""["com.example/.Main","kabirui://settings"]""",
+            NativeSettingsMigration.cleanKeys("""["com.example/.Main","kabirui://home_modes","kabirui://settings"]"""))
+    }
+
     @Test fun upgradeRequiresFreshOptInButKeepsUnknownOrUninstalledSettingsOutOfDrawer() {
         assertTrue(KabirUiFeatureModules.decode(null).isEmpty())
         assertTrue(KabirUiFeatureModules.decode("broken").isEmpty())
@@ -18,7 +29,7 @@ class KabirUiMarketTest {
 
     @Test fun appDrawerAlwaysKeepsCoreAppsAndShowsEachInstalledKabirUiAppOnce() {
         val apps = KabirUiFeatureModules.drawerApps(setOf("today_page", "kabirwatch", "home_modes", "universal_font", "optimized_widgets", "kabir_connect", "app_pairs", "not_a_module"))
-        assertEquals(listOf("today_page", "home_modes", "universal_font", "settings", "wallpaper_market"), apps.mapNotNull { KabirUiFeatureModules.idForAppKey(it.key) })
+        assertEquals(listOf("today_page", "universal_font", "settings", "wallpaper_market"), apps.mapNotNull { KabirUiFeatureModules.idForAppKey(it.key) })
         assertTrue(KabirUiFeatureModules.isVirtualAppKey(apps.first().key))
         assertTrue(KabirUiFeatureModules.isVirtualAppKey(KabirUiFeatureModules.SETTINGS_KEY))
         assertTrue(KabirUiFeatureModules.isVirtualAppKey(KabirUiFeatureModules.WALLPAPER_MARKET_KEY))
@@ -43,7 +54,7 @@ class KabirUiMarketTest {
     }
 
     @Test fun onlyTheThreeOptionalFeaturesCanBeEnabled() {
-        assertEquals(setOf("today_page", "home_modes", "universal_font"), KabirUiFeatureModules.ids.toSet())
+        assertEquals(setOf("today_page", "universal_font"), KabirUiFeatureModules.ids.toSet())
         val listed = KabirUiFeatureModules.ids
         assertTrue(listed.none { it in KabirUiFeatureModules.retiredAppIds })
         assertTrue(kabirProfileStudioIds.all { it in KabirUiFeatureModules.nativeIds })
@@ -53,7 +64,7 @@ class KabirUiMarketTest {
     @Test fun removedWidgetStudioIsNotRestoredFromOldInstallPreferences() {
         assertFalse("Widget Studio is no longer an installable app", "widget_studio" in KabirUiFeatureModules.ids)
         assertNull(KabirUiFeatureModules.featureFor("widget_studio"))
-        assertEquals(setOf("home_modes"), KabirUiFeatureModules.decode("[\"widget_studio\",\"home_modes\"]"))
+        assertEquals(setOf("today_page"), KabirUiFeatureModules.decode("[\"widget_studio\",\"today_page\"]"))
         assertEquals(emptySet<String>(), KabirUiFeatureModules.install(emptySet(), "widget_studio"))
         assertFalse(KabirUiFeatureModules.drawerApps(setOf("widget_studio")).any { it.label == "Widget Studio" })
     }
@@ -62,7 +73,7 @@ class KabirUiMarketTest {
         listOf("optimized_widgets", "kabir_connect").forEach { id ->
             assertFalse("$id is no longer installable", id in KabirUiFeatureModules.ids)
             assertNull(KabirUiFeatureModules.featureFor(id))
-            assertEquals(setOf("home_modes"), KabirUiFeatureModules.decode("[\"$id\",\"home_modes\"]"))
+            assertEquals(setOf("today_page"), KabirUiFeatureModules.decode("[\"$id\",\"today_page\"]"))
             assertFalse(KabirUiFeatureModules.drawerApps(setOf(id)).any { it.label.contains("Optimized Widgets") || it.label == "Kabir Connect" })
             assertTrue(NativeSettingsMigration.isRetiredShortcut(KabirUiFeatureModules.appKey(id)))
         }
@@ -83,7 +94,7 @@ class KabirUiMarketTest {
     @Test fun customizationSettingsAreAlwaysAvailableWithoutInstallingApps() {
         assertTrue("Core settings remain available", rootSettingsEntryIsVisible(null, emptySet()))
 
-        listOf("today_page", "home_modes", "universal_font", "layout_studio", "motion_studio").forEach { id ->
+        listOf("today_page", "universal_font", "layout_studio", "motion_studio").forEach { id ->
             assertTrue("$id must be a Settings root entry", rootSettingsEntryIsVisible(id, emptySet()))
             assertTrue("$id stays visible after install too", rootSettingsEntryIsVisible(id, setOf(id)))
         }
@@ -196,16 +207,15 @@ class KabirUiMarketTest {
         val installed = setOf("today_page", "kabirwatch", "home_modes", "universal_font")
         assertEquals(listOf("Wallpaper Market"), KabirUiFeatureModules.searchableApps(installed, "market").map { it.label })
         assertEquals("KabirUI Settings", KabirUiFeatureModules.searchableApps(installed, "settings").single().label)
-        assertEquals("Home Modes",KabirUiFeatureModules.searchableApps(installed, "home modes").single().label)
+        assertTrue(KabirUiFeatureModules.searchableApps(installed, "home modes").isEmpty())
         assertTrue(KabirUiFeatureModules.searchableApps(installed, "KABIRUI watch").isEmpty())
         assertEquals(KabirUiFeatureModules.drawerApps(installed).map { it.key }, KabirUiFeatureModules.searchableApps(installed, "KabirUI").map { it.key })
         assertTrue(KabirUiFeatureModules.searchableApps(emptySet(), "Home Modes").isEmpty())
         assertTrue(KabirUiFeatureModules.searchableApps(installed, "KabirWatch").isEmpty())
     }
 
-    @Test fun moduleUninstallWarningsExplainTheDataAndEverydayModeFallback() {
+    @Test fun moduleUninstallWarningsExplainTheData() {
         assertTrue(KabirUiFeatureModules.dataSummary("today_page").contains("topic"))
-        assertTrue(KabirUiFeatureModules.dataSummary("home_modes").contains("Everyday"))
         assertTrue(KabirUiFeatureModules.dataSummary("universal_font").contains("font"))
     }
 

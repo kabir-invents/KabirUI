@@ -301,8 +301,7 @@ class MainActivity: AppCompatActivity() {
  private val clockReceiver=object:BroadcastReceiver(){override fun onReceive(c:Context?,i:Intent?){accessVersion++;AppCatalog.load(this@MainActivity,true)}}
  private val receiver=object:BroadcastReceiver(){override fun onReceive(c:Context?,i:Intent?){sanitizeWorkspace();AppCatalog.load(this@MainActivity,true)}}
  private val homeModeReceiver=object:BroadcastReceiver(){override fun onReceive(c:Context?,i:Intent?){pendingScheduledModeId=homeModeRepository.pendingScheduledModeId()}}
-  private val smartHomeTriggerMonitor by lazy { SmartHomeTriggerMonitor(this) }
- @Suppress("DEPRECATION")
+  @Suppress("DEPRECATION")
  private fun setLegacyNavigationBarColor(){window.navigationBarColor=android.graphics.Color.BLACK}
  override fun onCreate(state:Bundle?){
   super.onCreate(state)
@@ -435,7 +434,7 @@ class MainActivity: AppCompatActivity() {
    .remove("standby_battery_style")
    .remove("standby_live_battery")
    .apply()
-  if(!isKabirUiModuleInstalled("home_modes")){homeModeRepository.clearPendingSchedule();pendingScheduledModeId=null}
+  homeModeRepository.clearPendingSchedule();pendingScheduledModeId=null
   drawerConfig=AppDrawerStore.decode(prefs.getString(AppDrawerStore.PREF_KEY,null))
   runCatching {val h=JSONArray(prefs.getString("hidden_v2","[]"));repeat(h.length()){hiddenApps.add(h.getString(it))}}
   // Repair the empty preferences left by versions that saved before restoring.
@@ -449,7 +448,7 @@ class MainActivity: AppCompatActivity() {
   androidx.core.content.ContextCompat.registerReceiver(this,receiver,IntentFilter().apply{addAction(Intent.ACTION_PACKAGE_ADDED);addAction(Intent.ACTION_PACKAGE_REMOVED);addAction(Intent.ACTION_PACKAGE_CHANGED);addDataScheme("package")},androidx.core.content.ContextCompat.RECEIVER_EXPORTED)
   androidx.core.content.ContextCompat.registerReceiver(this,clockReceiver,IntentFilter().apply{addAction(Intent.ACTION_DATE_CHANGED);addAction(Intent.ACTION_TIME_CHANGED);addAction(Intent.ACTION_TIMEZONE_CHANGED)},androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
   androidx.core.content.ContextCompat.registerReceiver(this,homeModeReceiver,IntentFilter(HomeModeRepository.ACTION_PENDING_MODE),androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
-  if(isKabirUiModuleInstalled("home_modes"))HomeModeScheduler.reschedule(this)else HomeModeScheduler.cancel(this)
+  HomeModeScheduler.cancel(this);SmartHomeTriggerScheduler.sync(this)
   restoreCachedLauncherRelease()
    AppCatalog.load(this);setContent{if(!onboarded || legalConsentAccepted)Launcher(this)else LegalConsentScreen(this,::acceptLegalConsent)}
  }
@@ -589,10 +588,7 @@ class MainActivity: AppCompatActivity() {
      runCatching { ProcessBuilder("su", "-c", "echo -900 > /proc/$pid/oom_score_adj; renice -n -10 -p $pid").start().waitFor() }
     }
     val nextModules = KabirUiFeatureModules.decode(prefs.getString(KabirUiFeatureModules.PREF_KEY, null))
-    val homeModesInstalled = "home_modes" in KabirUiFeatureModules.nativeIds || "home_modes" in nextModules
-    if (homeModesInstalled) HomeModeScheduler.checkDueAndReschedule(this@MainActivity)
-    else HomeModeScheduler.cancel(this@MainActivity)
-    val nextPendingModeId = homeModeRepository.pendingScheduledModeId()
+    val nextPendingModeId: String? = null
     val nextSystemMotionDisabled = runCatching {
      android.provider.Settings.Global.getFloat(
       contentResolver,
@@ -629,8 +625,8 @@ class MainActivity: AppCompatActivity() {
    }
   }
  }
-  override fun onStart(){super.onStart();widgetHost.startListening();if(isKabirUiModuleInstalled("home_modes"))smartHomeTriggerMonitor.start()}
-  override fun onStop(){smartHomeTriggerMonitor.stop();widgetHost.stopListening();super.onStop()}
+  override fun onStart(){super.onStart();widgetHost.startListening();}
+  override fun onStop(){widgetHost.stopListening();super.onStop()}
  override fun onDestroy(){unregisterReceiver(receiver);unregisterReceiver(clockReceiver);unregisterReceiver(homeModeReceiver);super.onDestroy()}
  override fun onNewIntent(intent:Intent){super.onNewIntent(intent);setIntent(intent);homeSignal++}
  override fun onSaveInstanceState(outState:Bundle){outState.putInt("pending_widget_id",pending);outState.putInt("pendingPage",pendingPage);outState.putString("pending_import_widget",pendingImportedWidgetId);outState.putString("pending_import_widget_mode",pendingImportedWidgetMode);outState.putStringArrayList("widget_queue",ArrayList(widgetQueue));outState.putString("pending_icon_key",pendingIconKey);outState.putString("pending_wallpaper_photo_mode",pendingWallpaperPhotoModeId);pendingWallpaperSaveImage?.let{outState.putInt("pending_download_id",it.first);outState.putInt("pending_download_resolution",wallpaperResolutions.indexOf(it.second).coerceAtLeast(0))};super.onSaveInstanceState(outState)}
@@ -700,12 +696,10 @@ class MainActivity: AppCompatActivity() {
   if(id !in KabirUiFeatureModules.ids)return
   installedKabirUiModules=KabirUiFeatureModules.install(installedKabirUiModules,id)
   prefs.edit().putString(KabirUiFeatureModules.PREF_KEY,KabirUiFeatureModules.encode(installedKabirUiModules)).apply()
-   if(id=="home_modes"){HomeModeScheduler.reschedule(this);SmartHomeTriggerScheduler.sync(this)}
  }
 
  internal suspend fun uninstallKabirUiModule(id:String){
   if(id !in installedKabirUiModules || KabirUiFeatureModules.isAlwaysIncluded(id))return
-  if(id=="home_modes")save()
   installedKabirUiModules=KabirUiFeatureModules.uninstall(installedKabirUiModules,id)
   prefs.edit().putString(KabirUiFeatureModules.PREF_KEY,KabirUiFeatureModules.encode(installedKabirUiModules)).apply()
   when(id){
@@ -717,12 +711,6 @@ class MainActivity: AppCompatActivity() {
      .remove("today_modules").remove("today_tasks").remove("today_rss_url")
      .remove("today_photo_uri").remove("today_title").remove("today_density")
      .apply()
-   }
-   "home_modes"->{
-     // Keep saved modes and schedules intact. Turning the feature back on can resume them.
-     homeModeRepository.pauseScheduling()
-      SmartHomeTriggerScheduler.sync(this)
-    pendingScheduledModeId=null;homeModeRevision++
    }
   }
   val appKey=KabirUiFeatureModules.appKey(id)
@@ -792,7 +780,7 @@ class MainActivity: AppCompatActivity() {
     HomeModeScheduler.reschedule(this@MainActivity)
     pendingScheduledModeId=homeModeRepository.pendingScheduledModeId()
     homeModeRevision++
-    backupStatus=if(summary.appWidgetPlacementsSkipped>0)"Backup restored. Add ${summary.appWidgetPlacementsSkipped} app widget placements again on this device." else "Backup restored. Your home modes and settings are ready."
+    backupStatus=if(summary.appWidgetPlacementsSkipped>0)"Backup restored. Add ${summary.appWidgetPlacementsSkipped} app widget placements again on this device." else uiString(R.string.backup_restored_launcher_data)
     message(backupStatus!!)
     recreate()
    }
@@ -925,10 +913,6 @@ class MainActivity: AppCompatActivity() {
   if(!preservePreviousModeWidgets)items.filter{it.kind=="widget"}.forEach{widgetHost.deleteAppWidgetId(it.widgetId)}
   items.clear();items.addAll(workspace.items);dock.clear();dock.addAll(workspace.dock)
   columns=cols;rows=rws;homePageCount=3;dockSlots=dockCount;locked=false;requireDefaultHome();onboarded=true;prefs.edit().putBoolean("initialized_v2",true).apply();save()
-  if(!preservePreviousModeWidgets && !chosenPresetName.isNullOrBlank()){
-   homeModeRepository.seedStarterModesIfSingle(apps,::appLabel,chosenPresetName,slots.filterNotNull())
-   homeModeRevision++
-  }
  }
  fun queueSetupWidgets(components:List<String>){widgetQueue.addAll(components.distinct());startNextSetupWidget()}
  private fun startNextSetupWidget(){if(pending!=-1)return;while(widgetQueue.isNotEmpty()){val component=widgetQueue.removeFirst();val provider=manager.installedProviders.find{it.provider.flattenToString()==component};if(provider!=null){addWidget(provider,0);return}}}

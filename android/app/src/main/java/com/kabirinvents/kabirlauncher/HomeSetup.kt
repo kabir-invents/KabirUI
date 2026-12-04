@@ -34,9 +34,9 @@ internal enum class SetupPage(val title:String,val description:String="") {
  // Retained only so Android can restore saved setup state from versions that showed the tuning page.
  OPTIMIZE("Performance"), SEARCH_APPEARANCE("Quick search"),
  CHOICE("Set up home screen","Pick your apps, widgets, and wallpaper."),
- SUGGEST("Set up your home screen.","Pick your apps, choose a home, done."),
+ SUGGEST("Set up your home screen.","Pick your apps, choose a layout, done."),
  APPS("Pick your apps","Choose up to 14 apps. You can change this anytime."),
- PLACE("Choose a home","Pick a home, or build your own from apps, widgets, and wallpaper."), PLACE_CITY("Weather city","Set the city for your weather forecast."),
+ PLACE("Choose a layout","Pick a layout or build your own with apps, widgets, and wallpaper."), PLACE_CITY("Weather city","Set the city for your weather forecast."),
  CLOCK("Clock widget","Pick a clock style, or turn it off."),
  BATTERY("Battery widget","Pick a battery style, or turn it off."),
  WEATHER("Weather widget","Pick a weather size, or turn it off."),
@@ -200,8 +200,8 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
    compactAppSelection || page==SetupPage.LANGUAGE || page==SetupPage.OPTIMIZE -> ""
    page==SetupPage.WEATHER -> uiString(R.string.setup_weather_description)
    page==SetupPage.PLACE && showPlacementOptions -> uiString(R.string.pick_from_five_preset_layouts)
-   page==SetupPage.PLACE && !showPlacementOptions -> uiString(R.string.pick_spots_for_your_apps_or_use_a_preset_layout)
-   page==SetupPage.SUGGEST -> uiString(R.string.pick_spots_for_your_apps_or_use_a_preset_layout)
+   page==SetupPage.PLACE && !showPlacementOptions -> uiString(R.string.setup_pick_apps_or_layout)
+   page==SetupPage.SUGGEST -> uiString(R.string.setup_pick_apps_or_layout)
    else -> uiText(page.description)
   }
   val continueLabel=stringResource(R.string.language_continue)
@@ -396,7 +396,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
        ){
         Row(Modifier.fillMaxWidth().padding(14.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
          Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(3.dp)){
-          Text(uiString(R.string.build_your_own_home_mode),fontSize=15.sp,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurface)
+          Text(uiString(R.string.setup_custom_home_layout),fontSize=15.sp,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurface)
           Text(uiString(R.string.build_your_own_home_mode_desc),fontSize=12.sp,lineHeight=16.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)
          }
          Surface(shape=RoundedCornerShape(12.dp),color=MaterialTheme.colorScheme.primary){
@@ -407,7 +407,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
       }else Column(Modifier.fillMaxSize()){
        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
         Text(uiFormat(R.string.setup_placement_progress,"current" to (slots.count{it!=null}+if(placing)0 else 1),"total" to chosen.size,"spot" to if(slot<gridDockSlots)uiFormat(R.string.setup_dock_spot,"number" to slot+1) else uiFormat(R.string.setup_home_spot,"number" to slot-gridDockSlots+1)),fontSize=13.sp,color=MaterialTheme.colorScheme.primary,modifier=Modifier.weight(1f))
-        TextButton(onClick={showPlacementOptions=true},enabled=!placing){Text(uiString(R.string.optional_choose_a_home),fontSize=12.sp)}
+        TextButton(onClick={showPlacementOptions=true},enabled=!placing){Text(uiString(R.string.setup_optional_choose_layout),fontSize=12.sp)}
        }
        Row(Modifier.fillMaxWidth().padding(top=4.dp,bottom=4.dp),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically){
         Text(uiString(R.string.grid),fontSize=12.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)
@@ -686,7 +686,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
      color=Color(0xFF151515),
      border=BorderStroke(1.dp,Color.White.copy(alpha=0.28f))
     ){
-     Text(uiString(R.string.use_this_layout),fontSize=12.5.sp,fontWeight=FontWeight.SemiBold,color=Color.White,modifier=Modifier.padding(horizontal=12.dp,vertical=8.dp))
+     Text(uiString(R.string.setup_use_layout),fontSize=12.5.sp,fontWeight=FontWeight.SemiBold,color=Color.White,modifier=Modifier.padding(horizontal=12.dp,vertical=8.dp))
     }
    }
   }

@@ -2440,4 +2440,12 @@
     <string name="intro_did_you_like_copy">Let\'s set up your apps, widgets, and wallpaper next.</string>
     <string name="intro_did_you_like_yes">Yes, let\'s set it up</string>
     <string name="intro_did_you_like_no">Skip to setup</string>
+    <string name="setup_custom_home_layout">Build your own home layout</string>
+    <string name="setup_use_layout">Use this layout</string>
+    <string name="drawer_layout_and_categories_description">Choose how apps are shown and organized.</string>
+    <string name="backup_launcher_data">Save your home layout, wallpapers, custom icons, drawer categories, and settings to a backup file.</string>
+    <string name="backup_replace_launcher_data">This replaces your home layout and settings with the backup file. You will need to re-add Android widgets and permissions.</string>
+    <string name="backup_restored_launcher_data">Backup restored. Your home layout and settings are ready.</string>
+    <string name="setup_optional_choose_layout">Optional: Choose a layout</string>
+    <string name="setup_pick_apps_or_layout">Pick spots for your apps or choose a preset layout.</string>
 </resources>

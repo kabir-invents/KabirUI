@@ -365,47 +365,27 @@ import org.junit.runner.RunWith
   }
  }
  @Test fun placementAndAppearancePersist(){var id="";compose.runOnIdle{val a=compose.activity;a.addApp(a.apps.first(),1);val item=a.items.last();id=item.id;a.move(id,2,2,2);a.round=false;a.save()};repeat(2){compose.activityRule.scenario.recreate();compose.waitForIdle();Assert.assertEquals(2,compose.activity.items.first{it.id==id}.page);Assert.assertEquals(2,compose.activity.items.first{it.id==id}.x);Assert.assertFalse(compose.activity.round)}}
- @Test fun homeModesCreateEmptySetupAndSwitchWithoutChangingEveryday(){
-  val originalId=compose.activity.activeHomeModeId
-  val originalItems=compose.activity.items.toList()
-  val originalDock=compose.activity.dock.toList()
-  fun placements(items:List<HomeItem>)=items.map{"${it.id}|${it.kind}|${it.key}|${it.widgetId}|${it.page}|${it.x}|${it.y}|${it.w}|${it.h}|${it.style}|${it.freeX}|${it.freeY}"}
-  val originalPlacements=placements(originalItems)
-  var createdId=""
-  try{
-   swipeUpToDrawer()
-   scrollToKabirApp(KabirUiFeatureModules.SETTINGS_ID)
-   compose.runOnUiThread{resetSettingsNavigationState(compose.activity)}
-   compose.onNodeWithTag("drawer_app_${KabirUiFeatureModules.SETTINGS_KEY}",useUnmergedTree=true).performClick()
-   compose.onNodeWithText("More settings").performScrollTo().performClick()
-   compose.onNodeWithText("Home Modes").performScrollTo().performClick()
-   compose.onNodeWithTag("home_mode_create").performScrollTo().performClick()
-   compose.waitUntil(5000){compose.onAllNodesWithTag("home_mode_create_new").fetchSemanticsNodes().isNotEmpty()}
-   compose.onNodeWithTag("home_mode_create_new").performClick()
-   compose.waitUntil(5000){compose.onAllNodesWithText("Mode name").fetchSemanticsNodes().isNotEmpty()}
-   compose.onNodeWithText("Mode name").performTextInput("Study")
-   val previousActivity = compose.activity
-   compose.onNodeWithText("Start blank").performClick()
-   compose.waitUntil(15000){compose.activity.homeModes.any{it.name=="Study"}&&compose.activity.activeHomeModeName=="Study"&&compose.activity.items.none{it.kind!="changelog"}&&compose.activity.dock.isEmpty()}
-   createdId=compose.activity.homeModes.first{it.name=="Study"}.id
-   Assert.assertEquals(createdId,compose.activity.activeHomeModeId)
-   Assert.assertTrue("A new mode starts without user apps or widgets",compose.activity.items.none{it.kind!="changelog"})
-   Assert.assertTrue("A new mode starts with an empty dock",compose.activity.dock.isEmpty())
-   compose.waitUntil(15000){compose.onAllNodesWithContentDescription("Current home mode: Study. Choose a home mode.").fetchSemanticsNodes().isNotEmpty()}
-   compose.waitForIdle()
-   compose.onNodeWithContentDescription("Current home mode: Study. Choose a home mode.").performSemanticsAction(SemanticsActions.OnClick)
-   compose.waitForIdle()
-   compose.waitUntil(15000){compose.onAllNodesWithTag("home_mode_quick_switch_$originalId",useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()}
-   compose.onNodeWithTag("home_mode_quick_switch_$originalId",useUnmergedTree=true).performSemanticsAction(SemanticsActions.OnClick)
-   compose.waitUntil(15000){compose.activity.activeHomeModeId==originalId}
-   compose.waitUntil(15000){placements(compose.activity.items.toList())==originalPlacements&&compose.activity.dock.toList()==originalDock}
-   Assert.assertEquals(originalPlacements,placements(compose.activity.items.toList()))
-   Assert.assertEquals(originalDock,compose.activity.dock.toList())
-  }finally{
-   val cleanupId=createdId.ifBlank{compose.activity.homeModes.firstOrNull{it.name=="Study"}?.id.orEmpty()}
-   if(cleanupId.isNotBlank()&&compose.activity.homeModes.any{it.id==cleanupId})compose.activity.deleteHomeMode(cleanupId)
+ @Test fun retiredHomeModesKeepTheCurrentLayoutOnUpgrade(){
+  val a=compose.activity
+  val current=a.activeHomeModeId
+  val workspace=a.items.toList()
+  val dock=a.dock.toList()
+  compose.runOnIdle{
+   val p=a.getSharedPreferences("launcher",0)
+   p.edit().putString(KabirUiFeatureModules.PREF_KEY,"[\"home_modes\",\"today_page\"]").commit()
+   NativeSettingsMigration.apply(a)
+   Assert.assertEquals(setOf("today_page"),KabirUiFeatureModules.decode(p.getString(KabirUiFeatureModules.PREF_KEY,null)))
   }
+  compose.activityRule.scenario.recreate()
+  compose.waitForIdle()
+  Assert.assertEquals(current,compose.activity.activeHomeModeId)
+  Assert.assertEquals(workspace,compose.activity.items.toList())
+  Assert.assertEquals(dock,compose.activity.dock.toList())
+  Assert.assertNull(KabirUiFeatureModules.settingsPageFor("home_modes"))
+  Assert.assertTrue(NativeSettingsMigration.isRetiredShortcut("kabirui://home_modes"))
+  Assert.assertFalse(KabirUiFeatureModules.drawerApps(setOf("home_modes")).any{it.key=="kabirui://home_modes"})
  }
+
  @Test fun drawerStartsOnAllAndHandsAppSearchIntoUniversalSearch(){
   val a=compose.activity;val original=a.drawerConfig
   val app=a.apps.first()
