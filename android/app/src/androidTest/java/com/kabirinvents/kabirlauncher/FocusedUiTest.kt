@@ -41,7 +41,38 @@ class FocusedUiTest {
   val listTag = if (compose.activity.drawerConfig.viewMode == DrawerViewMode.LIST) "drawer_list" else "drawer_grid"
   compose.onNodeWithTag(listTag).performScrollToNode(hasTestTag("drawer_app_${KabirUiFeatureModules.appKey(key)}"))
  }
- private fun picture(name:String){val bitmap=runCatching{compose.onRoot().captureToImage().asAndroidBitmap()}.getOrElse{InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?:throw it};val file=File(compose.activity.getExternalFilesDir(null),"redesign-$name.png");file.outputStream().use{bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it)}}
+ private fun savePicture(name:String, bitmap:android.graphics.Bitmap){
+  val file=File(compose.activity.getExternalFilesDir(null),"redesign-$name.png")
+  file.outputStream().use{check(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))}
+ }
+ private fun picture(name:String){
+  val bitmap=runCatching{compose.onRoot().captureToImage().asAndroidBitmap()}
+   .getOrElse{InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?:throw it}
+  savePicture(name,bitmap)
+ }
+ private fun captureSettledQaHome(name:String){
+  // The dock is composed behind the opaque boot overlay. Its semantics alone
+  // cannot verify what a viewer sees. In this fixture, the bundled wallpaper
+  // must be visible at both unobstructed side margins before we save the frame.
+  compose.onNodeWithTag("home_dock_slot_3",useUnmergedTree=true).assertIsDisplayed()
+  val ui=InstrumentationRegistry.getInstrumentation().uiAutomation
+  var settled:android.graphics.Bitmap?=null
+  compose.waitUntil(timeoutMillis=15_000){
+   val frame=ui.takeScreenshot()
+   if(frame!=null){
+    val y=(frame.height*.78f).toInt()
+    fun hasBackdrop(x:Float):Boolean {
+     val pixel=frame.getPixel((frame.width*x).toInt(),y)
+     return android.graphics.Color.blue(pixel)>48
+    }
+    if(hasBackdrop(.02f)&&hasBackdrop(.98f)) settled=frame
+    else frame.recycle()
+   }
+   settled!=null
+  }
+  val frame=checkNotNull(settled)
+  try { savePicture(name,frame) } finally { frame.recycle() }
+ }
  @Test fun captureRealLauncherHomeAndQuickSearchPreviews(){
   val a=compose.activity
   val apps=a.apps.filter{it.key !in a.hiddenApps}.take(16)
@@ -86,7 +117,8 @@ class FocusedUiTest {
  }
  @Test fun qaCaptureOnboarding(){
   val a=compose.activity
-  show{HomeSetup(a,showIntro=true,onComplete={})}
+  val finished=mutableStateOf(false)
+  show{HomeSetup(a,showIntro=true,onComplete={finished.value=true})}
   fun shot(name:String){compose.waitForIdle();picture("qa-"+name)}
   fun click(name:String)=compose.onNodeWithText(name).performClick()
   shot("intro-01-language")
@@ -99,7 +131,10 @@ class FocusedUiTest {
   click("Next");shot("intro-04-whats-new")
   compose.onNodeWithText("Built-in tools").performScrollTo();shot("intro-05-comparison")
   compose.runOnIdle{a.legalConsentAccepted=false}
-  click("See photos");shot("intro-06-legal")
+  // Both the previous benchmark build and the revised comparison CTA are
+  // supported so the same harness can be applied to either QA branch.
+  val comparisonAction=if(compose.onAllNodesWithText("See photos").fetchSemanticsNodes().isNotEmpty()) "See photos" else "Continue"
+  click(comparisonAction);shot("intro-06-legal")
   val legal=compose.onAllNodesWithText("I agree to the Privacy Policy",substring=true).fetchSemanticsNodes()
   if(legal.isNotEmpty()){
    click("I agree to the Privacy Policy");click("I agree to the Terms of Use");click("Agree and continue")
@@ -126,9 +161,23 @@ class FocusedUiTest {
    val vals=titles.fetchSemanticsNodes().flatMap{it.config[androidx.compose.ui.semantics.SemanticsProperties.Text]}.map{it.text}
    val name=vals.firstOrNull{it in setOf("Clock settings","Weather city","Other widgets","Icon style","Wallpapers","Review setup")} ?: vals.getOrNull(1) ?: "details"
    shot("setup-%02d-%s".format(7+i,name.lowercase().replace(Regex("[^a-z0-9]+"),"-")))
-   if(has("Finish setup")){click("Finish setup");Thread.sleep(1800);shot("setup-30-finish-result");break}
+   if(has("Finish setup")){
+    click("Finish setup")
+    compose.waitUntil(timeoutMillis=30_000){finished.value}
+    check(compose.runOnIdle{a.setupCelebration}){"Setup completed without its confirmation screen"}
+    // Render the same completion composable that Launcher mounts in the
+    // callback, without the unrelated launcher splash or default-home prompt.
+    show{FocusedTheme(a){SetupCelebration(a)}}
+    compose.waitUntil(timeoutMillis=10_000){
+     compose.onAllNodesWithText("All set").fetchSemanticsNodes().isNotEmpty()
+    }
+    compose.onNodeWithText("All set").assertIsDisplayed()
+    shot("setup-30-all-set")
+    return
+   }
    if(has("Next")) click("Next") else if(has("Continue")) click("Continue") else break
   }
+  error("Setup did not reach an enabled Finish setup action")
  }
  @Test fun qaCaptureLiveLauncher(){
   val a=compose.activity
@@ -146,9 +195,7 @@ class FocusedUiTest {
   }
   show{Box(Modifier.fillMaxSize()){Image(wallpaper,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop);Launcher(a)}}
   fun shot(name:String){compose.waitForIdle();Thread.sleep(400);picture("qa-"+name)}
-  compose.onNodeWithTag("home_dock").assertExists()
-  Thread.sleep(2200)
-  shot("home-01-default")
+  captureSettledQaHome("qa-home-01-default")
   compose.runOnIdle{a.iconConfig=a.iconConfig.copy(scale=1.3f);a.dock.add(apps[4].key)}
   shot("home-02-largest-five-apps")
   compose.runOnIdle{a.iconConfig=IconConfig();a.dock.removeAt(4)}
