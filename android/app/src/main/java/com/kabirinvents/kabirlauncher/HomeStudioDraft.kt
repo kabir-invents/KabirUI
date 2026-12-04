@@ -84,8 +84,9 @@ internal fun generateStudioDraft(
         HomeItem("studio-${UUID.randomUUID()}", it.kind, w = it.width.coerceAtMost(columns), h = it.height)
     } + appKeys.map { HomeItem("studio-${UUID.randomUUID()}", "app", key = it) }
     val cells = (0 until rows).flatMap { y -> (0 until columns).map { x -> x to y } }
-    val orderedCells = if (prompt.contains("bottom", ignoreCase = true)) cells.reversed() else cells
+    val appsAtBottom = prompt.contains("bottom", ignoreCase = true)
     for (item in candidates) {
+        val orderedCells = if (item.kind == "app" && appsAtBottom) cells.asReversed() else cells
         val placed = orderedCells.firstNotNullOfOrNull { (x, y) ->
             item.copy(x = x, y = y).takeIf { WorkspaceGrid.fits(it, items, columns, rows) }
         } ?: return null

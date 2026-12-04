@@ -222,6 +222,7 @@ class MainActivity: AppCompatActivity() {
    .apply()
  }
  var setupCelebration by mutableStateOf(false)
+ internal var setupFinishWallpaper: FinishWallpaper? = null
  var setupCelebrationWidgets:List<String> = emptyList()
  var defaultLauncherGatePending by mutableStateOf(false)
  var defaultLauncherMessage by mutableStateOf<String?>(null)

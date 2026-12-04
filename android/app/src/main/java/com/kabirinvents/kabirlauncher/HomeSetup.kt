@@ -188,12 +188,19 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
     )
    }
    val reviewWallpaper = rememberFinishWallpaper(a, wallpaper)
+   val reveal = remember { Animatable(if (a.reducedMotion) 1f else 0f) }
+   val homeShown by remember { derivedStateOf { reveal.value >= 1f } }
+   LaunchedEffect(reviewWallpaper.settled, a.reducedMotion) {
+    if (reviewWallpaper.settled) {
+     if (a.reducedMotion) reveal.snapTo(1f) else reveal.animateTo(1f, tween(a.motionDuration(850)))
+    }
+   }
    FocusedTheme(a) {
     Box(Modifier.fillMaxSize().testTag("finish_setup_review")) {
      CompositionLocalProvider(LocalPreviewIcons provides icons, LocalPreviewClock provides clockConfig,
       LocalPreviewPack provides pack, LocalPreviewLabels provides labels, LocalPreviewBadges provides badges) {
       FinishHomePreview(a, reviewLayout.items, reviewLayout.dock, gridColumns, gridRows, reviewWallpaper,
-       modifier = Modifier.systemBarsPadding())
+       modifier = Modifier.systemBarsPadding(), progress = { reveal.value }, immersive = homeShown)
      }
      PineGlassSecondaryButton(onClick = ::back, enabled = !applying,
       modifier = Modifier.align(Alignment.TopStart).statusBarsPadding().padding(12.dp)) { Text("Back") }
@@ -208,7 +215,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
         style = MaterialTheme.typography.bodySmall)
        if (selectedWidgets.isNotEmpty()) Text("Android widgets may need approval after setup.", style = MaterialTheme.typography.bodySmall)
        applyError?.let { Text(it, color = Color(0xFFFFB4AB)) }
-       PineGlassButton(onClick = ::finish, enabled = !applying && reviewWallpaper.settled,
+       PineGlassButton(onClick = { a.setupFinishWallpaper = reviewWallpaper; finish() }, enabled = !applying && reviewWallpaper.settled && homeShown,
         modifier = Modifier.fillMaxWidth().testTag("finish_setup_apply")) { Text(uiString(R.string.finish_setup)) }
       }
      }

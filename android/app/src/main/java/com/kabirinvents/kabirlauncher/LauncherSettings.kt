@@ -136,7 +136,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
  }
  var homeStudio by rememberSaveable { mutableStateOf(false) }
  if (homeStudio) {
-  HomeStudioScreen(a, onBack = { homeStudio = false }, onDone = back)
+  HomeStudioScreen(a, onBack = { homeStudio = false }, onDone = { homeStudio = false; back() })
   return
  }
  var nativeStyle by rememberSaveable {mutableStateOf<String?>(null)}
@@ -210,7 +210,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
      var showMoreSettings by rememberSaveable { mutableStateOf(false) }
      val entries = listOf(
       // Home
-      RootSettingsEntry(stringResource(R.string.settings_home_layout), stringResource(R.string.settings_home_layout_sub), "home grid columns rows free placement lock accent wallpaper material you edit bar labels", SettingsNavIcon.HOME, SettingsRootSection.HOME_SCREEN) { page = SettingsPage.HOME },
+      RootSettingsEntry(stringResource(R.string.settings_home_layout), stringResource(R.string.settings_home_layout_sub), "home studio grid columns rows free placement lock accent wallpaper material you edit bar labels", SettingsNavIcon.HOME, SettingsRootSection.HOME_SCREEN) { page = SettingsPage.HOME },
       RootSettingsEntry(stringResource(R.string.settings_clock_weather), stringResource(R.string.settings_clock_weather_sub), "clock weather temperature city format", SettingsNavIcon.CLOCK, SettingsRootSection.HOME_SCREEN) { onClockSettings() },
       RootSettingsEntry(stringResource(R.string.settings_app_drawer), stringResource(R.string.settings_app_drawer_sub), "drawer grid list hidden apps biometric most used", SettingsNavIcon.DRAWER, SettingsRootSection.APPS_SEARCH) { page = SettingsPage.APP_DRAWER },
       RootSettingsEntry(stringResource(R.string.settings_quick_search), stringResource(R.string.settings_quick_search_sub), "search contacts web google play store frosted recent files", SettingsNavIcon.SEARCH, SettingsRootSection.APPS_SEARCH) { page = SettingsPage.SEARCH },

@@ -147,6 +147,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
   scope.launch{
    opacity.animateTo(0f,if(a.reducedMotion)snap()else tween(a.motionDuration(320),easing=LinearEasing))
    a.setupCelebration=false
+   a.setupFinishWallpaper=null
    val widgets=a.setupCelebrationWidgets;a.setupCelebrationWidgets=emptyList();a.queueSetupWidgets(widgets)
   }
  }
@@ -154,7 +155,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
  LaunchedEffect(Unit){
   reveal.animateTo(1f,if(a.reducedMotion)snap()else tween(a.motionDuration(550),easing=FastOutSlowInEasing))
  }
- val wallpaper = rememberFinishWallpaper(a, -1)
+ val wallpaper = a.setupFinishWallpaper ?: rememberFinishWallpaper(a, -1)
  Box(Modifier.fillMaxSize().graphicsLayer{alpha=opacity.value}.background(Color.Black)){
   FinishHomePreview(a,a.items,a.dock,a.columns,a.rows,wallpaper,Modifier.systemBarsPadding())
   Surface(

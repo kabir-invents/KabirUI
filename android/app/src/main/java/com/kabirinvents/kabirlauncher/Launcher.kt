@@ -192,12 +192,11 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
 
         // Pager page 0 is the installable Google News page; workspace storage keeps its existing 0-based model.
         val pager = rememberPagerState(initialPage = 1, pageCount = { a.homePageCount + 1 + if (editing && !a.locked && a.homePageCount < 8) 1 else 0 })
-        LaunchedEffect(screen, a.studioPageRequest) {
-            val requested = a.studioPageRequest
-            if (screen == LauncherDestination.HOME && requested != null) {
-                a.studioPageRequest = null
-                pager.scrollToPage((requested + 1).coerceIn(1, a.homePageCount))
-            }
+        LaunchedEffect(a.studioPageRequest) {
+            val requested = a.studioPageRequest ?: return@LaunchedEffect
+            screen = LauncherDestination.HOME
+            pager.scrollToPage((requested + 1).coerceIn(1, a.homePageCount))
+            a.studioPageRequest = null
         }
         val pagerFlingBehavior = PagerDefaults.flingBehavior(pager, snapPositionalThreshold = .32f)
         val dockDragState = remember(pager) { DraggableState { delta -> pager.dispatchRawDelta(delta * 1.9f) } }

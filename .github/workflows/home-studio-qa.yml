@@ -19,7 +19,7 @@ jobs:
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v4
       - name: Build debug APK and run unit tests
-        run: bash android/gradlew -p android :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest
+        run: bash android/gradlew -p android -PstudioQa=true :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest
       - name: Upload debug test APK
         uses: actions/upload-artifact@v4
         with:

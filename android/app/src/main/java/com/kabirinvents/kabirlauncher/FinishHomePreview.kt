@@ -77,7 +77,10 @@ internal fun FinishHomePreview(
             ?.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY)?.coerceIn(0, 100) ?: 0
     }
     val installed = a.apps
-    val apps = remember(installed) { installed.associateBy { it.key } }
+    val modules = a.installedKabirUiModules
+    val apps = remember(installed, modules) {
+        (installed + KabirUiFeatureModules.drawerApps(modules)).associateBy { it.key }
+    }
     BoxWithConstraints(
         modifier.fillMaxSize().clip(RoundedCornerShape(if (immersive) 0.dp else 22.dp))
             .background(Color(0xFF101E19)).graphicsLayer { scaleX = scale; scaleY = scale },

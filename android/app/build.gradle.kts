@@ -9,8 +9,11 @@ android {
         version = release(37)
     }
 
+    val studioQa = providers.gradleProperty("studioQa").orNull == "true"
+
     defaultConfig {
         applicationId = "com.kabirinvents.kabirlauncher"
+        manifestPlaceholders["launcherDisplayName"] = "@string/app_name"
         minSdk = 24
         targetSdk = 37
         versionCode = 25
@@ -47,6 +50,12 @@ android {
         }
     }
     buildTypes {
+        debug {
+            if (studioQa) {
+                applicationIdSuffix = ".studioqa"
+                manifestPlaceholders["launcherDisplayName"] = "KabirUI Studio QA"
+            }
+        }
         release {
             // Supply private release credentials through user Gradle properties or environment.
             signingConfig = signingConfigs.findByName("privateRelease")

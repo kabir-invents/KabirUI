@@ -13,7 +13,8 @@ class HomeStudioDraftTest {
         assertTrue(validStudioLayout(top.items, 4, 6))
         assertTrue(validStudioLayout(bottom.items, 4, 6))
         assertEquals(apps, top.items.filter { it.kind == "app" }.map { it.key })
-        assertTrue(bottom.items.first().y > top.items.first().y)
+        assertEquals(top.items.first().y, bottom.items.first().y)
+        assertTrue(bottom.items.first { it.kind == "app" }.y > top.items.first { it.kind == "app" }.y)
         assertNull(generateStudioDraft("mode", 4, 6, -1, apps + "extra", emptySet(), ""))
     }
 

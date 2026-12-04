@@ -21,13 +21,21 @@ class HomeStudioUiTest {
         compose.runOnUiThread {
             a.systemMotionDisabled = true
             a.locked = false
+            val fixtureApp = a.apps.first { !it.key.startsWith(KabirUiFeatureModules.KEY_PREFIX) }
+            a.items.clear()
+            a.items.add(HomeItem("studio-existing-app", "app", key = fixtureApp.key, positionLocked = true))
+            a.dock.clear()
+            a.dock.add(fixtureApp.key)
+            a.getSharedPreferences("launcher", 0).edit().putBoolean("initialized_v2", true).apply()
             a.completeOnboarding()
+            resetSettingsNavigationState(a)
             a.getSharedPreferences("home_studio_draft", 0).edit().remove(a.activeHomeModeId).commit()
-            a.setContent { SettingsScreen(a, { a.setContent { Launcher(a) } }, {}, {}, {}, initialPage = SettingsPage.HOME) }
+            a.setContent { SettingsScreen(a, { a.setContent { Launcher(a) } }, {}, {}, {}) }
         }
         val original = compose.runOnIdle { a.captureHomeEdit() }
         val app = compose.runOnIdle { a.apps.first { !it.key.startsWith(KabirUiFeatureModules.KEY_PREFIX) } }
         val label = compose.runOnIdle { a.appLabel(app) }
+        compose.onNodeWithText(a.getString(R.string.settings_home_layout)).performScrollTo().performClick()
         val studio = compose.onNodeWithText("Home Studio")
         studio.performScrollTo().performClick()
         compose.onNodeWithTag("studio_prompt").performTextInput("Apps near the bottom")
