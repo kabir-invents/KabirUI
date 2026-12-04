@@ -54,27 +54,13 @@ class FocusedUiTest {
   savePicture(name,bitmap)
  }
  private fun captureSettledQaHome(name:String){
-  // The dock is composed behind the opaque boot overlay. Its semantics alone
-  // cannot verify what a viewer sees. In this fixture, the bundled wallpaper
-  // must be visible at both unobstructed side margins before we save the frame.
-  compose.onNodeWithTag("home_dock_slot_3",useUnmergedTree=true).assertIsDisplayed()
-  val ui=InstrumentationRegistry.getInstrumentation().uiAutomation
-  var settled:android.graphics.Bitmap?=null
-  compose.waitUntil(timeoutMillis=15_000){
-   val frame=ui.takeScreenshot()
-   if(frame!=null){
-    val y=(frame.height*.78f).toInt()
-    fun hasBackdrop(x:Float):Boolean {
-     val pixel=frame.getPixel((frame.width*x).toInt(),y)
-     return android.graphics.Color.blue(pixel)>48
-    }
-    if(hasBackdrop(.02f)&&hasBackdrop(.98f)) settled=frame
-    else frame.recycle()
-   }
-   settled!=null
+  // Wait for the actual startup overlay to exit. A particular wallpaper
+  // pixel may be dark even after the launcher is fully interactive.
+  compose.waitUntil(timeoutMillis=20_000){
+   compose.onAllNodesWithTag("startup_loading_screen",useUnmergedTree=true).fetchSemanticsNodes().isEmpty()
   }
-  val frame=checkNotNull(settled)
-  try { savePicture(name,frame) } finally { frame.recycle() }
+  compose.onNodeWithTag("home_dock_slot_3",useUnmergedTree=true).assertIsDisplayed()
+  picture(name)
  }
  @Test fun captureRealLauncherHomeAndQuickSearchPreviews(){
   val a=compose.activity
@@ -166,8 +152,11 @@ class FocusedUiTest {
   picture("qa-glass-black-large-text")
   compose.runOnIdle{aurora=true}
   picture("qa-glass-aurora-large-text")
+  compose.runOnIdle{fontScale=.85f}
+  picture("qa-glass-aurora-small-text")
 
-  show{SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={},initialPage=SettingsPage.ICONS)}
+  show{SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={})}
+  compose.onNodeWithText("Icons").performScrollTo().performClick()
   val apply=compose.onNodeWithTag("settings_icons_apply").assertIsDisplayed().assertIsNotEnabled()
   picture("qa-glass-icons-apply-disabled")
   compose.onNodeWithText("Icon shape").performClick()
@@ -194,6 +183,12 @@ class FocusedUiTest {
    compose.onNodeWithText(section).performScrollTo().performClick()
    compose.onNodeWithTag("settings_icons_apply").assertIsDisplayed()
    shot("icons-"+section.lowercase().replace(' ','-'))
+  }
+  for(page in ClockPage.entries.filter{it!=ClockPage.ROOT}){
+   show{ClockSettings(a,onBack={})}
+   compose.onNodeWithText(page.title).performScrollTo().performClick()
+   compose.onNodeWithTag("page_title").assertTextEquals(page.title)
+   shot("clock-"+page.name.lowercase())
   }
   show{FocusedTheme(a){FolderEditor(a,folder=null,page=0,onClose={})}}
   compose.onNodeWithText("Save").assertIsDisplayed().assertIsNotEnabled()

@@ -61,6 +61,30 @@ jobs:
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: bash ./android/scripts/run_emulator_checks.sh
 
+      - name: Record Android test counts
+        if: always() && github.ref_name == 'qa/pine-glass-actions'
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          build = Path('android/app/build')
+          summary = []
+          for label, root in [('Unit', build / 'test-results'), ('Instrumentation', build / 'outputs/androidTest-results')]:
+              suites = [ET.parse(path).getroot() for path in sorted(root.rglob('TEST-*.xml'))]
+              if not suites:
+                  summary.append(f'{label}: no XML result files')
+                  continue
+              counts = {key: sum(int(suite.get(key, '0')) for suite in suites) for key in ('tests', 'failures', 'errors', 'skipped')}
+              passed = counts['tests'] - counts['failures'] - counts['errors'] - counts['skipped']
+              summary.append(f"{label}: {passed}/{counts['tests']} passed, {counts['failures'] + counts['errors']} failed, {counts['skipped']} skipped")
+          for row in summary:
+              print(row)
+          reports = build / 'reports'
+          reports.mkdir(parents=True, exist_ok=True)
+          (reports / 'test-counts.txt').write_text('\n'.join(summary) + '\n')
+          PYTHON
+
       - name: Upload Test Reports
         if: always()
         uses: actions/upload-artifact@v4

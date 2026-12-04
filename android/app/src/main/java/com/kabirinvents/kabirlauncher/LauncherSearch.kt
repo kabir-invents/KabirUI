@@ -175,7 +175,7 @@ import kotlin.math.roundToInt
                     color = Color.White.copy(alpha = if (contrast) .94f else .72f), style = MaterialTheme.typography.bodySmall
                 )
             }
-            PineGlassIconButton(
+            IconButton(
                 onClick = { onFavorite(shortcut) },
                 modifier = Modifier.size(40.dp).semantics { contentDescription = uiFormat(if (favorite) R.string.remove_wallpaper_favorite else R.string.save_wallpaper_favorite, "name" to shortcut.label) }
                     .testTag("search_shortcut_favorite_$safeTag")

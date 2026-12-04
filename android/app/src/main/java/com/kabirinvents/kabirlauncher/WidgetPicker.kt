@@ -14,7 +14,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -224,7 +223,7 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
                Text(widget.title, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(app.name, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                PineGlassIconButton(onClick = { toggleFavorite(favoriteKey) }, modifier = Modifier.size(40.dp).semantics { contentDescription = if (favoriteKey in favorites) "Unsave ${widget.title} widget" else "Save ${widget.title} widget" }) {
+                IconButton(onClick = { toggleFavorite(favoriteKey) }, modifier = Modifier.size(40.dp).semantics { contentDescription = if (favoriteKey in favorites) "Unsave ${widget.title} widget" else "Save ${widget.title} widget" }) {
                  HeartGlyph(color = if (favoriteKey in favorites) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant, size = 20.dp)
                 }
                }
@@ -261,7 +260,7 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
              Text(widget.title,fontSize=14.sp,fontWeight=FontWeight.Medium,maxLines=1,overflow=TextOverflow.Ellipsis)
              Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
               Text(app.name,fontSize=11.sp,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.weight(1f),maxLines=1,overflow=TextOverflow.Ellipsis)
-              PineGlassIconButton(onClick={toggleFavorite(favoriteKey)},modifier=Modifier.size(40.dp).testTag("widget_favorite_${widget.info.provider.packageName}_${widget.info.provider.className}").semantics{contentDescription=if(favoriteKey in favorites)"Unsave ${widget.title} widget" else "Save ${widget.title} widget"}){
+              IconButton(onClick={toggleFavorite(favoriteKey)},modifier=Modifier.size(40.dp).testTag("widget_favorite_${widget.info.provider.packageName}_${widget.info.provider.className}").semantics{contentDescription=if(favoriteKey in favorites)"Unsave ${widget.title} widget" else "Save ${widget.title} widget"}){
                HeartGlyph(color=if(favoriteKey in favorites)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,size=20.dp)
               }
              }

@@ -68,7 +68,7 @@ internal fun PineGlassButton(
     val primary = variant == PineGlassButtonVariant.Primary
     val top = when {
         !enabled -> Color(0xFF252D28)
-        primary -> Color(0xFF355C4D)
+        primary -> Color(0xFF2D4D40)
         else -> Color(0xFF293D35)
     }
     val bottom = when {
@@ -95,14 +95,14 @@ internal fun PineGlassButton(
                 val w = size.width
                 val h = size.height
                 val topLight = Brush.radialGradient(
-                    listOf(Color(0xFFB6FFE1).copy(alpha = if (primary) .23f else .14f), Color.Transparent),
+                    listOf(Color(0xFFB6FFE1).copy(alpha = if (primary) .18f else .14f), Color.Transparent),
                     center = Offset(w * .24f, -h * .12f),
-                    radius = maxOf(w * .64f, h),
+                    radius = maxOf(w * .64f, h, 1f),
                 )
                 val caustic = Brush.radialGradient(
                     listOf(Color(0xFF75DAC0).copy(alpha = if (primary) .20f else .12f), Color.Transparent),
                     center = Offset(w * .85f, h * 1.21f),
-                    radius = maxOf(w * .42f, h * .7f),
+                    radius = maxOf(w * .42f, h * .7f, 1f),
                 )
                 val crest = Path().apply {
                     moveTo(w * .05f, h * .43f)
@@ -132,7 +132,7 @@ internal fun PineGlassButton(
                         drawRect(caustic)
                         drawPath(crest, crestLight, style = Stroke(1.25.dp.toPx()))
                         drawPath(lowerArc, lowerLight, style = Stroke(.85.dp.toPx()))
-                        if (press.value > 0f) drawRect(Color(0xFFBCF7DF), alpha = press.value * .11f)
+                        if (press.value > 0f) drawRect(Color(0xFFBCF7DF), alpha = press.value * .08f)
                     }
                 }
             }
