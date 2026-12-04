@@ -65,7 +65,16 @@ class FocusedUiTest {
    compose.onAllNodesWithTag("startup_loading_screen",useUnmergedTree=true).fetchSemanticsNodes().isEmpty()
   }
   compose.onNodeWithTag("home_dock_slot_3",useUnmergedTree=true).assertIsDisplayed()
-  picture(name)
+  val automation=InstrumentationRegistry.getInstrumentation().uiAutomation
+  val activeWindow=automation.rootInActiveWindow
+  // A background Pixel Launcher ANR sometimes covers the test activity.
+  // Dismiss only that emulator app's system dialog and keep KabirUI errors visible.
+  if(activeWindow?.findAccessibilityNodeInfosByText("Pixel Launcher isn't responding")?.isNotEmpty()==true){
+   activeWindow.findAccessibilityNodeInfosByText("Wait").firstOrNull{it.isClickable}
+    ?.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK)
+  }
+  val bitmap=compose.onNodeWithTag("qa_launcher_capture_root",useUnmergedTree=true).captureToImage().asAndroidBitmap()
+  try{savePicture(name,bitmap)}finally{bitmap.recycle()}
  }
  @Test fun captureRealLauncherHomeAndQuickSearchPreviews(){
   val a=compose.activity
@@ -219,6 +228,9 @@ class FocusedUiTest {
    shot("intro-02-performance")
    compose.onNodeWithText("Continue with ",substring=true).performClick()
   }
+  compose.waitUntil(timeoutMillis=10_000){
+   compose.onAllNodesWithTag("intro_aurora_backdrop",useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()
+  }
   shot("intro-03-welcome")
   click("Next");shot("intro-04-whats-new")
   compose.onNodeWithText("Built-in tools").performScrollTo();shot("intro-05-comparison")
@@ -286,7 +298,7 @@ class FocusedUiTest {
    a.dock.clear();a.dock.addAll(apps.take(4).map{it.key})
    a.iconConfig=IconConfig()
   }
-  show{Box(Modifier.fillMaxSize()){Image(wallpaper,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop);Launcher(a)}}
+  show{Box(Modifier.fillMaxSize().testTag("qa_launcher_capture_root")){Image(wallpaper,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop);Launcher(a)}}
   fun shot(name:String){compose.waitForIdle();Thread.sleep(400);picture("qa-"+name)}
   captureSettledQaHome("qa-home-01-default")
   compose.runOnIdle{a.iconConfig=a.iconConfig.copy(scale=1.3f);a.dock.add(apps[4].key)}

@@ -266,12 +266,15 @@ def main() -> int:
     xml = dump_ui()
     if tap_text("Settings", wait=1.5) or tap_text("Performance", wait=1.0):
         xml = dump_ui()
-    settings_bits = any(
-        s in dump_ui()
-        for s in ("Performance", "Experience profile", "KabirUI+", "Performance score", "Language")
-    )
+    def recognized_launcher_screen(candidate: str) -> bool:
+        return home_setup_choice(candidate) or manual_app_picker(candidate) or any(
+            has_text(candidate, label)
+            for label in ("Settings", "Visual effects", "Performance", "Performance score", "Language")
+        )
+
+    xml = wait_for_screen(xml, recognized_launcher_screen)
     record("settings_or_home_reachable", bool(pidof()), "process alive")
-    record("settings_strings_somewhere", settings_bits or "Settings" in xml, "")
+    record("launcher_screen_after_relaunch", recognized_launcher_screen(xml), f"texts={visible_texts(xml)[:8]}")
 
     # Final crash check
     crash = fatal_in_log()

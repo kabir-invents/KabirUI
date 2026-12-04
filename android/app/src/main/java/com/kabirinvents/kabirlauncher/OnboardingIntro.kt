@@ -48,6 +48,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -160,7 +161,7 @@ internal fun WelcomeScreen(
         aurora?.let { photo ->
             Image(
                 photo, contentDescription = null, contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize().graphicsLayer {
+                modifier = Modifier.fillMaxSize().testTag("intro_aurora_backdrop").graphicsLayer {
                     val progress = if (reduced) 1f else reveal.value
                     scaleX = 1.06f - .06f * progress
                     scaleY = scaleX
