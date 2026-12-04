@@ -159,8 +159,9 @@ internal fun PineGlassSecondaryButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
     content: @Composable RowScope.() -> Unit,
-) = PineGlassButton(onClick, modifier, enabled, PineGlassButtonVariant.Secondary, content = content)
+) = PineGlassButton(onClick, modifier, enabled, PineGlassButtonVariant.Secondary, contentPadding = contentPadding, content = content)
 
 @Composable
 internal fun PineGlassIconButton(

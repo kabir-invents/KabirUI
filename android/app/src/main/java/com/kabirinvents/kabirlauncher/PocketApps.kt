@@ -296,16 +296,16 @@ private fun pocketCountdownDetail(count:Int,date:String)=uiFormat(if(count==1)R.
             if(error.isNotBlank())Text(uiText(error),color=MaterialTheme.colorScheme.error,fontSize=13.sp)
         }
     },confirmButton={PineGlassButton(onClick={
-        val cleanTitle=title.trim();if(cleanTitle.isBlank()){error=uiString(R.string.add_a_name_first);return@TextButton}
+        val cleanTitle=title.trim();if(cleanTitle.isBlank()){error=uiString(R.string.add_a_name_first);return@PineGlassButton}
         when(id){
-            "link_board"->{val normalized=link.trim().let{if(it.startsWith("http://")||it.startsWith("https://"))it else "https://$it"};val uri=runCatching{Uri.parse(normalized)}.getOrNull();if((uri?.scheme!="https"&&uri?.scheme!="http")||uri?.host.isNullOrBlank()||normalized.any(Char::isWhitespace)){error=uiString(R.string.enter_a_valid_web_address);return@TextButton};onSave(PocketEntry(UUID.randomUUID().toString(),cleanTitle,normalized))}
-            "quick_notes","text_snippets"->{if(body.isBlank()){error=uiString(R.string.add_some_text_first);return@TextButton};onSave(PocketEntry(UUID.randomUUID().toString(),cleanTitle,body.trim()))}
-            "app_stacks"->{if(chosen.isEmpty()){error=uiString(R.string.choose_at_least_one_app);return@TextButton};onSave(PocketEntry(UUID.randomUUID().toString(),cleanTitle,apps=apps.map{it.key}.filter{it in chosen}))}
+            "link_board"->{val normalized=link.trim().let{if(it.startsWith("http://")||it.startsWith("https://"))it else "https://$it"};val uri=runCatching{Uri.parse(normalized)}.getOrNull();if((uri?.scheme!="https"&&uri?.scheme!="http")||uri?.host.isNullOrBlank()||normalized.any(Char::isWhitespace)){error=uiString(R.string.enter_a_valid_web_address);return@PineGlassButton};onSave(PocketEntry(UUID.randomUUID().toString(),cleanTitle,normalized))}
+            "quick_notes","text_snippets"->{if(body.isBlank()){error=uiString(R.string.add_some_text_first);return@PineGlassButton};onSave(PocketEntry(UUID.randomUUID().toString(),cleanTitle,body.trim()))}
+            "app_stacks"->{if(chosen.isEmpty()){error=uiString(R.string.choose_at_least_one_app);return@PineGlassButton};onSave(PocketEntry(UUID.randomUUID().toString(),cleanTitle,apps=apps.map{it.key}.filter{it in chosen}))}
             "daily_checkin"->onSave(PocketEntry(UUID.randomUUID().toString(),cleanTitle,body.trim()))
             "shopping_list"->onSave(PocketEntry(UUID.randomUUID().toString(),cleanTitle,body.trim()))
             "habit_tracker"->onSave(PocketEntry(UUID.randomUUID().toString(),cleanTitle))
-            "countdown_board"->{val millis=runCatching{SimpleDateFormat("yyyy-MM-dd",Locale.US).apply{isLenient=false}.parse(body.trim())?.time}.getOrNull();if(millis==null||millis<System.currentTimeMillis()){error=uiString(R.string.use_a_future_date_like_2026_12_31);return@TextButton};onSave(PocketEntry(UUID.randomUUID().toString(),cleanTitle,target=millis))}
-            else->return@TextButton
+            "countdown_board"->{val millis=runCatching{SimpleDateFormat("yyyy-MM-dd",Locale.US).apply{isLenient=false}.parse(body.trim())?.time}.getOrNull();if(millis==null||millis<System.currentTimeMillis()){error=uiString(R.string.use_a_future_date_like_2026_12_31);return@PineGlassButton};onSave(PocketEntry(UUID.randomUUID().toString(),cleanTitle,target=millis))}
+            else->return@PineGlassButton
         }
     }){Text(uiString(R.string.save))}},dismissButton={PineGlassSecondaryButton(onClick=onDismiss){Text(uiString(R.string.cancel))}})
 }

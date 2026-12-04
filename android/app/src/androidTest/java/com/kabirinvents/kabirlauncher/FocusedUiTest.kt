@@ -179,7 +179,7 @@ class FocusedUiTest {
    a.updateIcons(a.iconConfig.copy(shape=oldShape))
   }
   show{SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={},initialPage=SettingsPage.BACKUP)}
-  compose.onNodeWithText("Restore from backup").performScrollTo().performClick()
+  compose.onNodeWithText("Restore a backup").performScrollTo().performClick()
   compose.onNodeWithText("Choose backup").assertIsDisplayed()
   picture("qa-glass-backup-dialog")
  }

@@ -822,16 +822,16 @@ private fun AddSmartHomeTriggerDialog(
         confirmButton = {
             val calendarReady = kind != SmartHomeTriggerKind.CALENDAR || (calendarGranted && selectedCalendarId.isNotBlank())
             val bluetoothReady = kind != SmartHomeTriggerKind.BLUETOOTH || bluetoothGranted
-            TextButton(
+            PineGlassButton(
                 onClick = {
                     val target = when (kind) {
                         SmartHomeTriggerKind.WIFI -> SmartHomeTriggerTarget("wifi-connected", uiString(R.string.smart_trigger_any_wifi))
                         SmartHomeTriggerKind.BLUETOOTH -> SmartHomeTriggerTarget("bluetooth-connected", uiString(R.string.smart_trigger_any_bluetooth))
-                        SmartHomeTriggerKind.CALENDAR -> calendarOptions.firstOrNull { it.id == selectedCalendarId } ?: return@TextButton
+                        SmartHomeTriggerKind.CALENDAR -> calendarOptions.firstOrNull { it.id == selectedCalendarId } ?: return@PineGlassButton
                     }
                     if (selectedModeId == returnModeId) {
                         error = uiString(R.string.smart_trigger_modes_must_differ)
-                        return@TextButton
+                        return@PineGlassButton
                     }
                     onSave(SmartHomeTrigger(kind = kind, targetId = target.id, targetLabel = target.label, modeId = selectedModeId, returnModeId = returnModeId))
                 },
