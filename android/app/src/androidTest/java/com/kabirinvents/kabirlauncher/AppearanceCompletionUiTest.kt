@@ -125,6 +125,9 @@ class AppearanceCompletionUiTest {
     @Test fun clockAndIconSubpagesInBothAppearances(){
         val a=compose.activity
         listOf(false,true).forEach { dark ->
+            show(dark,2f){ClockSettings(a,{})}
+            compose.onNodeWithTag("clock_controls_live_preview").assertIsDisplayed()
+            picture("clock-controls-$dark")
             ClockPage.entries.filter{it!=ClockPage.ROOT}.forEach { page ->
                 show(dark,2f){ClockSettings(a,{})}
                 compose.onNodeWithText(page.title).performScrollTo().performClick()
@@ -152,9 +155,13 @@ class AppearanceCompletionUiTest {
         listOf(false,true).forEach { dark ->
             show(dark){SettingsScreen(a,{},{},{},{},initialPage=SettingsPage.FEATURES)};picture("features-$dark")
             show(dark){OptimizedWidgetsScreen(a,{})};picture("widgets-$dark")
-            show(dark){WallpaperHub(a,{})};picture("wallpaper-$dark")
+            show(dark){WallpaperHub(a,{})}
+            compose.onNodeWithTag("wallpaper_hub_preview").assertIsDisplayed()
+            picture("wallpaper-$dark")
             show(dark){WidgetsScreen(a,0,onBack={})};picture("picker-$dark")
-            show(dark){ChangeLogScreen(a,{})};picture("changelog-$dark")
+            show(dark){ChangeLogScreen(a,{})}
+            compose.onNodeWithTag("changelog_published_on").assertIsDisplayed()
+            picture("changelog-$dark")
             show(dark){HomeSetup(a,showIntro=true)};picture("onboarding-$dark")
             show(dark,2f){HomeSetup(a,showIntro=true)};picture("onboarding-large-$dark")
             show(dark,2f){LegalConsentScreen(a,{})};picture("consent-$dark")

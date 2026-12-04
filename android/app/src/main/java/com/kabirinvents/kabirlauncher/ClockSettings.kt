@@ -14,6 +14,7 @@ import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.text.style.*
 import androidx.compose.ui.unit.*
@@ -162,7 +163,7 @@ internal enum class ClockPage(val title:String) { ROOT("Clock"), TIME("Time form
  val pages=listOf(ClockPage.TIME,ClockPage.DETAILS,ClockPage.WEATHER,ClockPage.COLOR,ClockPage.LAYOUT,ClockPage.TYPEFACE)
  val c=config;var now by remember{mutableStateOf(Date())}
  val forecastPlace=if(source=="auto")a.deviceWeatherPlace?:place else place
- LaunchedEffect(c.showSeconds,page) { if(page!=ClockPage.ROOT)while(true) { now=Date(); delay(clockRefreshDelay(c.showSeconds,System.currentTimeMillis())) } }
+ LaunchedEffect(c.showSeconds) { while(true) { now=Date(); delay(clockRefreshDelay(c.showSeconds,System.currentTimeMillis())) } }
  fun back(){if(onContinue!=null){if(onCityPage!=null&&page==ClockPage.WEATHER){onBack();return};val i=pages.indexOf(page);if(i>0)page=pages[i-1]else onBack()}else if(page!=ClockPage.ROOT)page=ClockPage.ROOT else onBack()}
  FocusedTheme(a){FocusedPage(uiText(page.title),if(page==ClockPage.ROOT)uiText("Customize clock display and weather.")else "",onBack={back()},footer=if(onContinue==null)null else {{PremiumButton(if(page==pages.last())uiString(R.string.s_continue)else uiString(R.string.action_next),{if(onCityPage!=null&&page==ClockPage.WEATHER)onCityPage()else{val i=pages.indexOf(page);if(i==pages.lastIndex)onContinue()else page=pages[i+1]}})}}){
   if(onContinue!=null && page!=ClockPage.ROOT)CompactPreview{ClockStyleFace(0,now,72,configOverride=c,weatherOverride=weatherOverride,placeOverride=forecastPlace,staleOverride=staleOverride,instanceScoped=true)}
@@ -172,7 +173,48 @@ internal enum class ClockPage(val title:String) { ROOT("Clock"), TIME("Time form
     Spacer(Modifier.height(12.dp))
    }
    when(page){
-    ClockPage.ROOT->pages.forEach{destination->NavigationCard(uiText(destination.title),onClick={page=destination})}
+    ClockPage.ROOT->{
+     val colors = MaterialTheme.colorScheme
+     val chrome = colors.onSurface
+     val batteryPercent = remember(a) {
+      a.getSystemService(android.os.BatteryManager::class.java)
+       ?.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY)
+       ?.takeIf { it in 0..100 } ?: -1
+     }
+     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+      Surface(
+       modifier = Modifier.fillMaxWidth().testTag("clock_controls_live_preview"),
+       shape = RoundedCornerShape(24.dp),
+       color = colors.surface,
+       border = BorderStroke(1.dp, chrome.copy(alpha = if (a.highContrast) .32f else .13f))
+      ) {
+       Column(
+        Modifier.fillMaxWidth().background(
+         Brush.verticalGradient(listOf(chrome.copy(alpha = .09f), chrome.copy(alpha = .02f)))
+        ).padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+       ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+         SettingsNavGlyph(SettingsNavIcon.CLOCK, chrome.copy(alpha = .75f), Modifier.size(18.dp))
+         Text(uiString(R.string.preview), style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant)
+        }
+        Box(Modifier.fillMaxWidth().height(126.dp), contentAlignment = Alignment.Center) {
+         ClockStyleFace(0,now,batteryPercent,configOverride=c,weatherOverride=weatherOverride,placeOverride=forecastPlace,staleOverride=staleOverride,instanceScoped=true)
+        }
+       }
+      }
+      Column {
+       NavigationCard(uiText(ClockPage.TIME.title),uiText("24-hour time, AM/PM, and seconds")) { page = ClockPage.TIME }
+       NavigationCard(uiText(ClockPage.DETAILS.title),uiText("Date, city, and battery percentage")) { page = ClockPage.DETAILS }
+       NavigationCard(uiText(ClockPage.WEATHER.title),uiText("Forecast location and temperature units")) { page = ClockPage.WEATHER }
+      }
+      Column {
+       NavigationCard(uiText(ClockPage.COLOR.title),uiText("Clock tint and background opacity")) { page = ClockPage.COLOR }
+       NavigationCard(uiText(ClockPage.LAYOUT.title),uiText("Alignment, scale, and spacing")) { page = ClockPage.LAYOUT }
+       NavigationCard(uiText(ClockPage.TYPEFACE.title),uiText("Choose the font for the clock")) { page = ClockPage.TYPEFACE }
+      }
+     }
+    }
     ClockPage.TIME->{
      FocusToggle(uiString(R.string.n_24_hour_time),c.time24,onChange={onConfigChange(c.copy(time24=it))})
      FocusToggle(uiString(R.string.leading_zero),c.leadingZero,onChange={onConfigChange(c.copy(leadingZero=it))})
