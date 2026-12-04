@@ -2,11 +2,17 @@ package com.kabirinvents.kabirlauncher
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.fadeIn
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -19,6 +25,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -35,6 +44,7 @@ internal fun HomeStudioScreen(a: MainActivity, onBack: () -> Unit, onDone: () ->
     var configuring by rememberSaveable(modeId) { mutableStateOf(recovered == null) }
     var catalog by rememberSaveable(modeId) { mutableStateOf(false) }
     var applying by remember { mutableStateOf(false) }
+    var confirmingApply by rememberSaveable(modeId) { mutableStateOf(false) }
     var appliedPage by rememberSaveable(modeId) { mutableStateOf<Int?>(null) }
     var prompt by rememberSaveable(modeId) { mutableStateOf("") }
     var query by rememberSaveable(modeId) { mutableStateOf("") }
@@ -42,7 +52,7 @@ internal fun HomeStudioScreen(a: MainActivity, onBack: () -> Unit, onDone: () ->
         mutableStateOf(ArrayList(recovered?.items?.filter { it.kind == "app" }?.map { it.key }.orEmpty()))
     }
     var widgets by rememberSaveable(modeId) {
-        mutableStateOf(ArrayList(recovered?.items?.map { it.kind }?.filter { kind -> StudioWidget.entries.any { it.kind == kind } }.orEmpty()))
+        mutableStateOf(ArrayList(recovered?.items?.map { it.kind }?.filter { kind -> HomeDraftWidget.entries.any { it.kind == kind } }.orEmpty()))
     }
     var wallpaperChoice by rememberSaveable(modeId) { mutableIntStateOf(recovered?.wallpaper ?: -1) }
     var wallpaperResolution by rememberSaveable(modeId) { mutableIntStateOf(a.wallpaperResolution) }
@@ -53,6 +63,14 @@ internal fun HomeStudioScreen(a: MainActivity, onBack: () -> Unit, onDone: () ->
     val keyboard = LocalSoftwareKeyboardController.current
     val progress = remember { Animatable(1f) }
     val motion = !a.reducedMotion
+    val density = LocalDensity.current
+    val screenHeight = LocalConfiguration.current.screenHeightDp.dp
+    var measuredPanel by remember { mutableIntStateOf(0) }
+    val panelInset by animateDpAsState(
+        if (measuredPanel == 0) 145.dp else with(density) { measuredPanel.toDp() } + 12.dp,
+        if (motion) tween(320) else snap(), label = "Studio panel inset",
+    )
+    val arranging by remember { derivedStateOf { progress.value < .5f } }
     val installed = a.apps.filterNot { it.key.startsWith(KabirUiFeatureModules.KEY_PREFIX) }
 
     fun rememberDraft(next: HomeStudioDraft) {
@@ -106,7 +124,7 @@ internal fun HomeStudioScreen(a: MainActivity, onBack: () -> Unit, onDone: () ->
                                 val next = generateStudioDraft(
                                     modeId, a.columns, a.rows, wallpaperChoice,
                                     appKeys.filter { key -> installed.any { it.key == key } },
-                                    StudioWidget.entries.filter { it.kind in widgets }.toSet(), prompt,
+                                    HomeDraftWidget.entries.filter { it.kind in widgets }.toSet(), prompt,
                                 )
                                 if (next == null) error = "These items won’t fit on one page. Choose fewer apps or widgets."
                                 else scope.launch {
@@ -116,6 +134,7 @@ internal fun HomeStudioScreen(a: MainActivity, onBack: () -> Unit, onDone: () ->
                                     rememberDraft(next)
                                     configuring = false
                                     editing = false
+                                    confirmingApply = false
                                     target = null
                                     composing = true
                                 }
@@ -137,7 +156,7 @@ internal fun HomeStudioScreen(a: MainActivity, onBack: () -> Unit, onDone: () ->
                         NavigationCard("Choose from catalog", if (wallpaperChoice == -1) "Preview only" else LauncherWallpapers.name(wallpaperChoice)) { catalog = true }
                     }
                     item { Text("Widgets", style = MaterialTheme.typography.titleMedium) }
-                    items(StudioWidget.entries, key = { it.kind }) { widget ->
+                    items(HomeDraftWidget.entries, key = { it.kind }) { widget ->
                         StudioSelection(widget.label, widget.kind in widgets, true, Modifier.testTag("studio_widget_${widget.kind}")) {
                             widgets = ArrayList(if (widget.kind in widgets) widgets - widget.kind else widgets + widget.kind)
                         }
@@ -149,9 +168,16 @@ internal fun HomeStudioScreen(a: MainActivity, onBack: () -> Unit, onDone: () ->
                         val selectedApps = appKeys.mapNotNull { key -> installed.firstOrNull { it.key == key } }
                         if (selectedApps.isNotEmpty()) Row(Modifier.fillMaxWidth().height(45.dp), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                             selectedApps.forEach { app ->
-                                key(app.key) { Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                                    AppIcon(app, a.round, Modifier.size(32.dp))
-                                } }
+                                key(app.key) {
+                                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                                        var shown by remember { mutableStateOf(!motion) }
+                                        LaunchedEffect(Unit) { shown = true }
+                                        AnimatedVisibility(shown, enter = if (motion) scaleIn(initialScale = .7f) + fadeIn()
+                                            else androidx.compose.animation.EnterTransition.None) {
+                                            AppIcon(app, a.round, Modifier.size(32.dp))
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -170,9 +196,9 @@ internal fun HomeStudioScreen(a: MainActivity, onBack: () -> Unit, onDone: () ->
     FocusedTheme(a) {
         Box(Modifier.fillMaxSize().background(Color(0xFF070D0A))) {
             FinishHomePreview(
-                a, renderedDraft.items, emptyList(), renderedDraft.columns, renderedDraft.rows, wallpaper,
-                modifier = Modifier.systemBarsPadding().padding(bottom = if (editing) 120.dp else 0.dp),
-                progress = progress.value, immersive = !editing,
+                a, renderedDraft.items, a.dock, renderedDraft.columns, renderedDraft.rows, wallpaper,
+                modifier = Modifier.systemBarsPadding(),
+                progress = { progress.value }, bottomOverlay = panelInset, immersive = !editing && !composing,
                 selectedId = target, onItem = if (editing && !applying) ({ target = it.id; error = null }) else null,
             )
             Column(Modifier.align(Alignment.TopStart).statusBarsPadding().padding(12.dp)) {
@@ -182,15 +208,16 @@ internal fun HomeStudioScreen(a: MainActivity, onBack: () -> Unit, onDone: () ->
             }
             Surface(
                 modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding()
-                    .widthIn(max = 620.dp).fillMaxWidth().padding(12.dp),
+                    .widthIn(max = 620.dp).fillMaxWidth().padding(12.dp).onSizeChanged { measuredPanel = it.height },
                 shape = RoundedCornerShape(24.dp), color = Color(0xF412211A), contentColor = Color.White,
             ) {
-                Column(Modifier.padding(13.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.heightIn(max = screenHeight * .57f).verticalScroll(rememberScrollState()).padding(13.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     val title = when {
                         composing && !wallpaper.settled -> "Preparing wallpaper"
-                        composing && progress.value < .5f -> "Wallpaper ready · arranging apps"
+                        composing && arranging -> "Wallpaper ready · arranging apps"
                         composing -> "Apps placed · placing widgets"
                         editing -> "Make changes"
+                        confirmingApply && appliedPage == null -> "Apply this layout?"
                         else -> "Your home is ready"
                     }
                     Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.testTag("studio_stage"))
@@ -206,7 +233,7 @@ internal fun HomeStudioScreen(a: MainActivity, onBack: () -> Unit, onDone: () ->
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text(selected?.let { item ->
                                     installed.firstOrNull { it.key == item.key }?.let(a::appLabel)
-                                        ?: StudioWidget.entries.firstOrNull { it.kind == item.kind }?.label
+                                        ?: HomeDraftWidget.entries.firstOrNull { it.kind == item.kind }?.label
                                 } ?: "Tap an app or widget to scope the edit.")
                                 OutlinedTextField(edit, { edit = it.take(100) }, Modifier.fillMaxWidth().testTag("studio_scoped_prompt"),
                                     label = { Text("Type move or remove") }, singleLine = true)
@@ -230,19 +257,26 @@ internal fun HomeStudioScreen(a: MainActivity, onBack: () -> Unit, onDone: () ->
                                 PineGlassButton(onClick = { editing = false; target = null; error = null }, modifier = Modifier.weight(1f)) { Text("Review") }
                             }
                         } else if (appliedPage == null) {
-                            Text(if (renderedDraft.wallpaper == -1) "Apply adds a page and keeps your current wallpaper."
+                            if (wallpaper.settled && wallpaper.image == null) {
+                                Text("Wallpaper image unavailable in this preview.", style = MaterialTheme.typography.bodySmall)
+                            }
+                            Text(if (renderedDraft.wallpaper == -1) "Apply adds a page and keeps your current dock and wallpaper."
                                 else "Catalog wallpaper is preview only. Apply adds a page with your current wallpaper.",
                                 style = MaterialTheme.typography.bodySmall)
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                PineGlassSecondaryButton(onClick = { editing = true; error = null }, modifier = Modifier.weight(1f).testTag("studio_make_changes")) { Text("Make changes") }
-                                PineGlassButton(onClick = {
+                                PineGlassSecondaryButton(onClick = { confirmingApply = false; editing = true; error = null }, modifier = Modifier.weight(1f).testTag("studio_make_changes")) { Text("Make changes") }
+                                if (!confirmingApply) {
+                                    PineGlassButton(onClick = { confirmingApply = true }, modifier = Modifier.weight(1f).testTag("studio_review_continue")) {
+                                        Text("Continue")
+                                    }
+                                } else PineGlassButton(onClick = {
                                     applying = true
                                     error = null
                                     scope.launch {
                                         // Allow the overlay to draw before the synchronous workspace commit.
                                         withFrameNanos { }
                                         withFrameNanos { }
-                                        val page = a.applyHomeStudioDraft(renderedDraft)
+                                        val page = runCatching { a.applyHomeStudioDraft(renderedDraft) }.getOrNull()
                                         applying = false
                                         if (page == null) error = "Couldn’t add the page. Check the grid, page limit, installed apps, and Home lock. Your draft is saved."
                                         else {

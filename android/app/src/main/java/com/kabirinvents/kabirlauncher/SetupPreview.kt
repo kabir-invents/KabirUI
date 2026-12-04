@@ -136,7 +136,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
 }
 
 @Composable internal fun SetupCelebration(a:MainActivity){
- val appCount=a.items.count{it.kind=="app"}
+ val appCount=(a.items.filter{it.kind=="app"}.map{it.key}+a.dock).filter{it.isNotBlank()}.distinct().size
  val reveal=remember{Animatable(0f)}
  val opacity=remember{Animatable(1f)}
  val scope=rememberCoroutineScope()
@@ -154,43 +154,26 @@ internal fun setupPreviewWeatherReading():WeatherReading{
  LaunchedEffect(Unit){
   reveal.animateTo(1f,if(a.reducedMotion)snap()else tween(a.motionDuration(550),easing=FastOutSlowInEasing))
  }
- Box(Modifier.fillMaxSize().graphicsLayer{alpha=opacity.value}.background(Color.Black).systemBarsPadding().padding(horizontal=26.dp),contentAlignment=Alignment.Center){
-  DataPixelArc(power=a.power,reducedMotion=a.reducedMotion,modifier=Modifier.fillMaxSize(),dimBands=listOf(0.36f..0.66f))
-  Column(Modifier.fillMaxWidth().graphicsLayer{
-   alpha=reveal.value
-   cameraDistance=18f*density
-   rotationX=if(a.reducedMotion)0f else (1f-reveal.value)*14f
-   scaleX=.82f+.18f*reveal.value
-   scaleY=scaleX
-  },horizontalAlignment=Alignment.CenterHorizontally){
-   Surface(Modifier.size(88.dp),shape=CircleShape,color=Color.White){Box(contentAlignment=Alignment.Center){Text(uiString(R.string.str),fontSize=42.sp,color=Color.Black)}}
-   Text(uiString(R.string.all_set),fontSize=30.sp,color=Color.White,modifier=Modifier.padding(top=24.dp))
-   val addedAppsText = uiFormat(R.string.appcount_apps_added_to_your_home_screen,"appCount" to appCount).let { if (appCount == 1) it.replace("1 apps ", "1 app ") else it }
-   Text(addedAppsText,fontSize=14.sp,color=Color.White.copy(alpha=.70f),modifier=Modifier.padding(top=10.dp))
-   Row(Modifier.padding(top=22.dp),horizontalArrangement=Arrangement.spacedBy(12.dp)){
-    a.items.filter{it.kind=="app"}.take(5).forEach{item->a.apps.firstOrNull{it.key==item.key}?.let{app->AppIcon(app,a.round,Modifier.size(42.dp))}}
-   }
-   Spacer(Modifier.height(32.dp))
-   PineGlassButton(
-    onClick={finishCelebration()},
-    modifier=Modifier.fillMaxWidth().testTag("all_set_continue"),
-    shape=CircleShape,
-    minSize=50.dp,
-    contentPadding=PaddingValues(horizontal=18.dp,vertical=14.dp),
-   ){
-    Text(uiString(R.string.s_continue),fontSize=15.sp,fontWeight=FontWeight.SemiBold)
-   }
-   Spacer(Modifier.height(12.dp))
-   PineGlassButton(
-    onClick={a.openKofi()},
-    modifier=Modifier.fillMaxWidth().testTag("all_set_kofi"),
-    variant=PineGlassButtonVariant.Secondary,
-    shape=CircleShape,
-    contentPadding=PaddingValues(horizontal=18.dp,vertical=13.dp),
-   ){
-    HeartGlyph(color=LocalContentColor.current,size=16.dp)
-    Spacer(Modifier.width(8.dp))
-    Text(uiString(R.string.kofi_support_title),fontSize=14.sp,fontWeight=FontWeight.Medium)
+ val wallpaper = rememberFinishWallpaper(a, -1)
+ Box(Modifier.fillMaxSize().graphicsLayer{alpha=opacity.value}.background(Color.Black)){
+  FinishHomePreview(a,a.items,a.dock,a.columns,a.rows,wallpaper,Modifier.systemBarsPadding())
+  Surface(
+   modifier=Modifier.align(Alignment.BottomCenter).navigationBarsPadding().widthIn(max=620.dp)
+    .fillMaxWidth().padding(12.dp).graphicsLayer{alpha=reveal.value;translationY=(1f-reveal.value)*16.dp.toPx()},
+   shape=RoundedCornerShape(24.dp),color=Color(0xF412211A),contentColor=Color.White,
+  ){
+   Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+    Text(uiString(R.string.all_set),fontSize=24.sp,fontWeight=FontWeight.SemiBold)
+    val addedAppsText=uiFormat(R.string.appcount_apps_added_to_your_home_screen,"appCount" to appCount)
+    Text(addedAppsText,fontSize=14.sp)
+    PineGlassButton(onClick=::finishCelebration,modifier=Modifier.fillMaxWidth().testTag("all_set_continue")){
+     Text(uiString(R.string.s_continue))
+    }
+    PineGlassSecondaryButton(onClick={a.openKofi()},modifier=Modifier.fillMaxWidth().testTag("all_set_kofi")){
+     HeartGlyph(color=LocalContentColor.current,size=16.dp)
+     Spacer(Modifier.width(8.dp))
+     Text(uiString(R.string.kofi_support_title))
+    }
    }
   }
  }

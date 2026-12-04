@@ -7,7 +7,7 @@ class HomeStudioDraftTest {
     @Test fun selectedItemsFitAndBottomPromptChangesPlacement() {
         val apps = (1..8).map { "fixture-$it" }
         fun generate(prompt: String) =
-            generateStudioDraft("mode", 4, 6, -1, apps, StudioWidget.entries.toSet(), prompt)!!
+            generateStudioDraft("mode", 4, 6, -1, apps, HomeDraftWidget.entries.toSet(), prompt)!!
         val top = generate("")
         val bottom = generate("Apps near the bottom")
         assertTrue(validStudioLayout(top.items, 4, 6))
@@ -18,7 +18,7 @@ class HomeStudioDraftTest {
     }
 
     @Test fun scopedEditsLeaveOtherItemsUntouchedAndKeepUndo() {
-        val before = generateStudioDraft("mode", 4, 6, -1, listOf("camera", "calendar"), setOf(StudioWidget.Clock), "")!!
+        val before = generateStudioDraft("mode", 4, 6, -1, listOf("camera", "calendar"), setOf(HomeDraftWidget.Clock), "")!!
         val selected = before.items.last()
         val moved = before.editItem(selected.id, "move")!!
         assertNotEquals(selected, moved.items.last())

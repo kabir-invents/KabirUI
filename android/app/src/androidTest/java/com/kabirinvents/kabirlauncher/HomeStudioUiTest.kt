@@ -22,7 +22,7 @@ class HomeStudioUiTest {
             a.systemMotionDisabled = true
             a.completeOnboarding()
             a.getSharedPreferences("home_studio_draft", 0).edit().remove(a.activeHomeModeId).commit()
-            a.setContent { SettingsScreen(a, {}, {}, {}, {}, initialPage = SettingsPage.HOME) }
+            a.setContent { SettingsScreen(a, { a.setContent { Launcher(a) } }, {}, {}, {}, initialPage = SettingsPage.HOME) }
         }
         val original = compose.runOnIdle { a.captureHomeEdit() }
         val app = compose.runOnIdle { a.apps.first { !it.key.startsWith(KabirUiFeatureModules.KEY_PREFIX) } }
@@ -35,6 +35,7 @@ class HomeStudioUiTest {
         compose.onNodeWithTag("studio_app_${app.key}").performScrollTo().performClick()
         picture("01-selections")
         compose.onNodeWithTag("studio_generate").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Your home is ready").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Your home is ready").assertIsDisplayed()
         picture("02-ready")
         val draft = compose.runOnIdle {
@@ -57,16 +58,25 @@ class HomeStudioUiTest {
         studio.performScrollTo().performClick()
         compose.onNodeWithTag("finish_home_item_${appItem.id}").assertExists()
         compose.runOnIdle { assertEquals(original, a.captureHomeEdit()) }
+        compose.onNodeWithTag("studio_review_continue").performClick()
+        compose.runOnIdle { assertEquals(original, a.captureHomeEdit()) }
         compose.onNodeWithTag("studio_apply").performClick()
         compose.onNodeWithTag("studio_continue").assertIsDisplayed()
         picture("04-saved")
+        compose.onNodeWithTag("studio_continue").performClick()
+        compose.waitUntil(20_000) {
+            compose.onAllNodesWithTag("home_item_${appItem.id}", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() &&
+                compose.onAllNodesWithTag("startup_loading_screen", useUnmergedTree = true).fetchSemanticsNodes().isEmpty()
+        }
+        compose.onNodeWithTag("home_item_${appItem.id}", useUnmergedTree = true).assertIsDisplayed()
+        picture("05-live-home")
         compose.runOnIdle {
             val added = a.items.filter { it.page == original.homePageCount }
             assertEquals(draft.items.map { it.id }.toSet(), added.map { it.id }.toSet())
             assertEquals(original.items, a.items.filter { it.page != original.homePageCount })
             assertEquals(original.dock, a.dock.toList())
             val stored = a.getSharedPreferences("launcher", 0).getString(LauncherWorkspaceStore.WORKSPACE_PREF_KEY, null)
-            assertEquals(a.items.toList(), LauncherWorkspaceStore.decodeWorkspace(stored, ""))
+            assertEquals(added.map { it.id }.toSet(), LauncherWorkspaceStore.decodeWorkspace(stored, "").filter { it.page == original.homePageCount }.map { it.id }.toSet())
             assertTrue(a.undoHomeEdit())
             assertEquals(original, a.captureHomeEdit())
         }

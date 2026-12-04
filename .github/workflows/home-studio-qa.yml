@@ -41,6 +41,42 @@ jobs:
           disable-animations: true
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: bash android/scripts/run_home_studio_qa.sh
+      - name: Summarize tests and screenshot review
+        if: always()
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+
+          suites = [ET.parse(file).getroot() for file in Path('android/app/build/test-results/testDebugUnitTest').glob('TEST-*.xml')]
+          for name in ('tests', 'failures', 'errors', 'skipped'):
+              print(f'UNIT {name}={sum(int(suite.get(name, 0)) for suite in suites)}')
+          PYTHON
+          python3 -m venv "$RUNNER_TEMP/studio-evidence"
+          "$RUNNER_TEMP/studio-evidence/bin/pip" -q install Pillow
+          "$RUNNER_TEMP/studio-evidence/bin/python" - <<'PYTHON'
+          from base64 import b64encode
+          from pathlib import Path
+          from PIL import Image, ImageDraw
+
+          directory = Path('android/app/build/reports/home-studio')
+          captures = sorted(directory.glob('studio-*.png')) + sorted(directory.glob('*setup-22*')) + sorted(directory.glob('*setup-30*'))
+          if not captures:
+              raise SystemExit(0)
+          sheet = Image.new('RGB', (300 * min(len(captures), 4), 696 * ((len(captures) + 3) // 4)), '#0e1612')
+          labels = ImageDraw.Draw(sheet)
+          for index, capture in enumerate(captures):
+              with Image.open(capture) as image:
+                  image.thumbnail((290, 659))
+                  x, y = 300 * (index % 4), 696 * (index // 4)
+                  sheet.paste(image.convert('RGB'), (x + (300 - image.width) // 2, y))
+              labels.text((x + 8, y + 667), capture.stem, fill='white')
+          preview = directory / 'studio-contact.jpg'
+          sheet.save(preview, quality=84)
+          encoded = b64encode(preview.read_bytes()).decode()
+          for start in range(0, len(encoded), 4000):
+              print(f'STUDIO_CONTACT {start // 4000} {encoded[start:start+4000]}')
+          PYTHON
       - name: Upload test evidence
         if: always()
         uses: actions/upload-artifact@v4

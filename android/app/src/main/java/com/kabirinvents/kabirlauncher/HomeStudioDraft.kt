@@ -3,7 +3,7 @@ package com.kabirinvents.kabirlauncher
 import org.json.JSONObject
 import java.util.UUID
 
-internal enum class StudioWidget(val kind: String, val label: String, val width: Int, val height: Int) {
+internal enum class HomeDraftWidget(val kind: String, val label: String, val width: Int, val height: Int) {
     Clock("clock", "Clock", 4, 2),
     Battery("battery", "Battery", 2, 1),
     Weather("weather", "Weather", 2, 1),
@@ -64,7 +64,7 @@ internal fun validStudioLayout(items: List<HomeItem>, columns: Int, rows: Int): 
     val apps = items.filter { it.kind == "app" }
     if (apps.size > 8 || apps.any { it.key.isBlank() } || apps.map { it.key }.distinct().size != apps.size) return false
     return items.all { item ->
-        item.page == 0 && (item.kind == "app" || StudioWidget.entries.any { it.kind == item.kind }) &&
+        item.page == 0 && (item.kind == "app" || HomeDraftWidget.entries.any { it.kind == item.kind }) &&
             WorkspaceGrid.fits(item, items, columns, rows)
     }
 }
@@ -75,12 +75,12 @@ internal fun generateStudioDraft(
     rows: Int,
     wallpaper: Int,
     appKeys: List<String>,
-    widgets: Set<StudioWidget>,
+    widgets: Set<HomeDraftWidget>,
     prompt: String,
 ): HomeStudioDraft? {
     if (columns !in 3..6 || rows !in 4..8 || appKeys.size > 8) return null
     val items = mutableListOf<HomeItem>()
-    val candidates = StudioWidget.entries.filter { it in widgets }.map {
+    val candidates = HomeDraftWidget.entries.filter { it in widgets }.map {
         HomeItem("studio-${UUID.randomUUID()}", it.kind, w = it.width.coerceAtMost(columns), h = it.height)
     } + appKeys.map { HomeItem("studio-${UUID.randomUUID()}", "app", key = it) }
     val cells = (0 until rows).flatMap { y -> (0 until columns).map { x -> x to y } }
