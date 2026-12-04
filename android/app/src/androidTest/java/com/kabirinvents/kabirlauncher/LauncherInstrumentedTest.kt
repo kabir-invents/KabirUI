@@ -382,21 +382,29 @@ import org.junit.runner.RunWith
  }
  @Test fun placementAndAppearancePersist(){var id="";compose.runOnIdle{val a=compose.activity;a.addApp(a.apps.first(),1);val item=a.items.last();id=item.id;a.move(id,2,2,2);a.round=false;a.save()};repeat(2){compose.activityRule.scenario.recreate();compose.waitForIdle();Assert.assertEquals(2,compose.activity.items.first{it.id==id}.page);Assert.assertEquals(2,compose.activity.items.first{it.id==id}.x);Assert.assertFalse(compose.activity.round)}}
  @Test fun retiredHomeModesKeepTheCurrentLayoutOnUpgrade(){
-  val a=compose.activity
-  val current=a.activeHomeModeId
-  val workspace=a.items.toList()
-  val dock=a.dock.toList()
-  compose.runOnIdle{
+  val clock=ClockWidgetSettings(config=ClockConfig(time24=true,showDate=false,showBattery=true,scale=1.15f))
+  val (current,workspace,dock)=compose.runOnIdle{
+   val a=compose.activity
+   a.updateClockWidgetSettings("test-clock",clock)
+   val position=a.items.toList()
+   Assert.assertEquals(clock,a.clockWidgetSettings(position.single{it.id=="test-clock"}))
    val p=a.getSharedPreferences("launcher",0)
    p.edit().putString(KabirUiFeatureModules.PREF_KEY,"[\"home_modes\",\"today_page\"]").commit()
    NativeSettingsMigration.apply(a)
    Assert.assertEquals(setOf("today_page"),KabirUiFeatureModules.decode(p.getString(KabirUiFeatureModules.PREF_KEY,null)))
+   Triple(a.activeHomeModeId,position,a.dock.toList())
   }
   compose.activityRule.scenario.recreate()
-  compose.waitForIdle()
-  Assert.assertEquals(current,compose.activity.activeHomeModeId)
-  Assert.assertEquals(workspace,compose.activity.items.toList())
-  Assert.assertEquals(dock,compose.activity.dock.toList())
+  compose.runOnIdle{
+   val restored=compose.activity
+   val restoredItems=restored.items.toList()
+   // A clock's serialized JSON may be normalized on load; compare the parsed configuration as well as its placement.
+   fun layout(items:List<HomeItem>)=items.map{if(it.id=="test-clock")it.copy(settingsJson="") else it}
+   Assert.assertEquals(current,restored.activeHomeModeId)
+   Assert.assertEquals(layout(workspace),layout(restoredItems))
+   Assert.assertEquals(clock,restored.clockWidgetSettings(restoredItems.single{it.id=="test-clock"}))
+   Assert.assertEquals(dock,restored.dock.toList())
+  }
   Assert.assertNull(KabirUiFeatureModules.settingsPageFor("home_modes"))
   Assert.assertTrue(NativeSettingsMigration.isRetiredShortcut("kabirui://home_modes"))
   Assert.assertFalse(KabirUiFeatureModules.drawerApps(setOf("home_modes")).any{it.key=="kabirui://home_modes"})
