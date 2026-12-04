@@ -26,7 +26,7 @@ import java.util.Date
 class WidgetStyleRenderingTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
-    @Test fun pineGlassShortWidgetShowsPercentageAndChargingBolt() {
+    @Test fun pineGlassShortWidgetShowsRingPercentageAndChargingBolt() {
         val charging = mutableStateOf(true)
         val activity = compose.activity
         compose.runOnUiThread {
@@ -38,11 +38,19 @@ class WidgetStyleRenderingTest {
                 }
             }
         }
-        compose.onNodeWithTag("battery_compact_bar").assertIsDisplayed()
+        compose.onNodeWithTag("battery_compact_ring").assertIsDisplayed()
         compose.onNodeWithText("92%", useUnmergedTree = true).assertIsDisplayed()
-        compose.onNodeWithTag("battery_compact_charging", useUnmergedTree = true).assertExists()
+        compose.onAllNodesWithContentDescription("Charging", useUnmergedTree = true).onFirst().assertExists()
         compose.runOnIdle { charging.value = false }
-        compose.onNodeWithTag("battery_compact_charging", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithContentDescription("Charging", useUnmergedTree = true).assertDoesNotExist()
+    }
+
+    @Test fun batteryGaugePaletteUsesRedWhiteGreenIndependentlyOfCharging() {
+        for (charging in listOf(false, true)) {
+            assertEquals(Color(0xFFFF453A), batteryBarColor(0, charging))
+            assertEquals(Color.White, batteryBarColor(50, charging))
+            assertEquals(Color(0xFF34E87A), batteryBarColor(100, charging))
+        }
     }
 
     @Test fun setupOffersPineGlassAndClassicBarAndSelectsEachIndependently() {

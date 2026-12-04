@@ -174,19 +174,15 @@ import kotlin.math.roundToInt
     ClockStyleFace(style, now, battery,config,weather,place,stale,instanceScoped)
 }
 
+// The default gauge color represents charge level, independently of the charging bolt.
+@Suppress("UNUSED_PARAMETER")
 internal fun batteryBarColor(level: Int, charging: Boolean): Color {
-    val green = Color(0xFF34E87A)
-    if (charging) return green
     if (level < 0) return Color(0xFF9AA3AD)
     val clamped = level.coerceIn(0, 100)
     val red = Color(0xFFFF453A)
-    val amber = Color(0xFFFFB340)
-    return when {
-        clamped <= 15 -> red
-        clamped <= 30 -> lerpColor(red, amber, (clamped - 15) / 15f)
-        clamped <= 60 -> lerpColor(amber, green, (clamped - 30) / 30f)
-        else -> green
-    }
+    val green = Color(0xFF34E87A)
+    return if (clamped <= 50) lerpColor(red, Color.White, clamped / 50f)
+        else lerpColor(Color.White, green, (clamped - 50) / 50f)
 }
 
 private fun lerpColor(start: Color, end: Color, fraction: Float): Color {
@@ -282,11 +278,17 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
 }
 
 /** Stable samples in setup and the picker use the same faces as real home widgets. */
-@Composable internal fun BatteryChoicePreview(style: Int) {
+@Composable internal fun BatteryChoicePreview(style: Int, settings: BatteryWidgetSettings? = null) {
     val classic = style == WidgetStyleCatalog.CLASSIC_BATTERY_STYLE
-    val sample = if (classic) 92 else 72
-    BatteryStyleFace(style, sample, classic, { sample / 100f }, { batteryBarColor(sample, classic) },
-        reducedMotion = true, showStatus = false)
+    val sample = if (classic) 92 else 46
+    BatteryStyleFace(
+        style, sample, true,
+        { sample / 100f }, { batteryWidgetColor(settings?.accent ?: 0, sample, true) },
+        reducedMotion = true, showPercentage = settings?.showPercentage ?: true,
+        showStatus = settings?.showStatus ?: !classic,
+        showChargingIndicator = settings?.showChargingIndicator ?: true,
+        surfaceAlpha = settings?.surfaceAlpha ?: 1f
+    )
 }
 
 /** The original compact battery card: bold reading, right charging bolt, and green bar. */
@@ -380,7 +382,7 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
         val fontScale = LocalDensity.current.fontScale
         val layout = when {
             width >= 190.dp && height >= 100.dp -> 2
-            width >= 96.dp && height >= 36.dp && height <= 88.dp && width >= height * 1.5f -> 3
+            width >= 82.dp && height >= 32.dp && width >= height * 1.38f -> 3
             width >= 112.dp && height >= 48.dp -> 1
             else -> 0
         }
@@ -412,36 +414,38 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
             }
         ) { mode ->
             when (mode) {
-                3 -> Column(
+                3 -> Row(
                     Modifier.fillMaxSize()
                         .semantics { contentDescription = a11yDescription }
-                        .testTag("battery_compact_bar"),
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally
+                        .testTag("battery_compact_ring"),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(minOf(8.dp, width * .075f))
                 ) {
-                    if (showPercentage || (charging && showChargingIndicator)) {
-                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                            if (showPercentage) {
-                                AnimatedBatteryPercent(
-                                    battery = battery,
-                                    fontSize = (minOf(height.value * .49f, 27f) / fontScale).sp,
-                                    reducedMotion = reducedMotion,
-                                    preview = preview,
-                                    textAlign = TextAlign.Center
+                    val ringSide = minOf(height * .83f, width * .36f, 55.dp)
+                    val showsBolt = charging && showChargingIndicator
+                    BatteryRing(level(), fillColor(), ringSide, "",
+                        reducedMotion, showsBolt)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
+                        if (showPercentage || showsBolt) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                if (showPercentage) AnimatedBatteryPercent(
+                                    battery,
+                                    (minOf(height.value * .37f, width.value * .177f, 25f) / fontScale).sp,
+                                    reducedMotion, preview, TextAlign.Start
                                 )
-                            }
-                            if (charging && showChargingIndicator) {
-                                ChargingBolt(
-                                    Modifier.align(Alignment.CenterEnd).size(minOf(15.dp, height * .34f))
+                                if (showsBolt && width >= 105.dp) ChargingBolt(
+                                    Modifier.padding(start = 3.dp).size(minOf(14.dp, height * .30f))
                                         .testTag("battery_compact_charging"),
-                                    reducedMotion,
-                                    fillColor()
+                                    reducedMotion, fillColor()
                                 )
                             }
                         }
-                        Spacer(Modifier.height(minOf(4.dp, height * .09f)))
+                        if (showStatus && height >= 38.dp) Text(
+                            statusLabel, fontSize = 10.sp, lineHeight = 11.sp,
+                            color = Color.White.copy(alpha = .76f), maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
-                    BatteryTrack(level(), fillColor(), Modifier.fillMaxWidth().height(4.dp))
                 }
                 0 -> Box(
                     Modifier.fillMaxSize().semantics { contentDescription = a11yDescription },
