@@ -378,18 +378,28 @@ import org.junit.runner.RunWith
   compose.waitForIdle()
  }
  @Test fun swipeOpensBeforeReleaseAndGridSwipeCloses(){
-  compose.onRoot().performTouchInput{
-   down(androidx.compose.ui.geometry.Offset(width*.1f,height*.7f))
-   moveBy(androidx.compose.ui.geometry.Offset(0f,-150f));advanceEventTime(50)
-   moveBy(androidx.compose.ui.geometry.Offset(0f,-150f));advanceEventTime(50)
+  val originalMode = compose.runOnIdle {
+   compose.activity.drawerConfig.viewMode.also {
+    compose.activity.drawerConfigChanged { config -> config.copy(viewMode=DrawerViewMode.GRID) }
+   }
   }
-  val bounds=compose.onNodeWithTag("app_drawer").fetchSemanticsNode().boundsInRoot
-  val screenHeight=compose.onRoot().fetchSemanticsNode().boundsInRoot.height
-  Assert.assertTrue("Drawer must appear during upward swipe",bounds.top>=0f && bounds.top<screenHeight)
-  compose.onRoot().performTouchInput{up()};compose.waitForIdle()
-  compose.onNodeWithTag("drawer_pages").assertIsDisplayed()
-  compose.onAllNodesWithTag("drawer_grid",useUnmergedTree=true).onFirst().performTouchInput{swipeDown()}
-  compose.waitForIdle();compose.onNodeWithTag("app_drawer").assertDoesNotExist()
+  try {
+   swipeUpToDrawer(release=false)
+   val bounds=compose.onNodeWithTag("app_drawer").fetchSemanticsNode().boundsInRoot
+   val screenHeight=compose.onRoot().fetchSemanticsNode().boundsInRoot.height
+   Assert.assertTrue("Drawer must appear during upward swipe",bounds.top>=0f && bounds.top<screenHeight)
+   compose.onRoot().performTouchInput{up()}
+   compose.waitForIdle()
+   compose.onNodeWithTag("drawer_pages").assertIsDisplayed()
+   val grids=compose.onAllNodesWithTag("drawer_grid",useUnmergedTree=true)
+   compose.waitUntil(5000) { grids.fetchSemanticsNodes().indices.any { grids[it].isDisplayed() } }
+   val visibleGridIndex=grids.fetchSemanticsNodes().indices.first { grids[it].isDisplayed() }
+   grids[visibleGridIndex].performTouchInput{swipeDown()}
+   compose.waitForIdle()
+   compose.onNodeWithTag("app_drawer").assertDoesNotExist()
+  } finally {
+   compose.runOnIdle { compose.activity.drawerConfigChanged { config -> config.copy(viewMode=originalMode) } }
+  }
  }
  @Test fun dockIconsHaveVisibleSize(){
   compose.runOnIdle{if(compose.activity.dock.isEmpty()){compose.activity.dock.add(compose.activity.apps.first().key)}}

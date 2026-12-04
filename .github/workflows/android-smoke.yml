@@ -70,7 +70,7 @@ jobs:
           script: bash ./android/scripts/run_emulator_checks.sh
 
       - name: Record Android test counts
-        if: always() && github.ref_name == 'qa/pine-glass-actions'
+        if: always() && (github.ref_name == 'qa/pine-glass-actions' || github.ref_name == 'qa/visual-discovery-6')
         run: |
           python3 - <<'PYTHON'
           from pathlib import Path
