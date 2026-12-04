@@ -1,17 +1,20 @@
 package com.kabirinvents.kabirlauncher
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -34,24 +37,73 @@ internal fun WhatsNewInSix() {
         IntroLabel("KABIRUI 6")
         IntroTitle(uiString(R.string.intro_whats_new))
         IntroCopy(uiString(R.string.intro_whats_new_copy))
-        Spacer(Modifier.height(18.dp))
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color(0xFF141618))) {
-            Row(Modifier.fillMaxWidth().background(Color(0xFF20272C)).padding(14.dp),
-                horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text("5.2.0", Modifier.weight(1f), color = IntroSecondaryGrey, fontWeight = FontWeight.SemiBold)
-                Text("6.0.0", Modifier.weight(1f), color = Color.White, fontWeight = FontWeight.Bold)
-            }
-            releaseChanges.forEach { change ->
-                HorizontalDivider(color = Color.White.copy(alpha = .11f))
-                Column(Modifier.padding(horizontal = 14.dp, vertical = 11.dp)) {
-                    Text(uiString(change.area), color = Color(0xFFA8DBD1), fontWeight = FontWeight.Bold)
-                    Row(Modifier.fillMaxWidth().padding(top = 5.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                        Text(uiString(change.before), Modifier.weight(1f), color = IntroSecondaryGrey, fontSize = 13.sp, lineHeight = 18.sp)
-                        Text(uiString(change.after), Modifier.weight(1f), color = Color.White, fontSize = 13.sp, lineHeight = 18.sp)
-                    }
+        Spacer(Modifier.height(20.dp))
+        val fontScale = LocalDensity.current.fontScale
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val stackVersions = maxWidth < 310.dp || fontScale > 1.15f
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                releaseChanges.forEach { change ->
+                    ReleaseChangeCard(change, stackVersions)
                 }
             }
         }
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(12.dp))
+    }
+}
+
+@Composable
+private fun ReleaseChangeCard(change: IntroReleaseRow, stackVersions: Boolean) {
+    val shape = RoundedCornerShape(18.dp)
+    Column(
+        Modifier.fillMaxWidth()
+            .clip(shape)
+            .background(Color(0xFF141414))
+            .border(1.dp, Color(0xFF2C2C2C), shape)
+            .padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(11.dp)
+    ) {
+        Text(
+            text = uiString(change.area),
+            modifier = Modifier.semantics { heading() },
+            color = Color.White,
+            fontFamily = IntroGeistSans,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 16.sp,
+            lineHeight = 21.sp
+        )
+        if (stackVersions) {
+            ReleaseVersion("5.2.0", change.before, isCurrent = false)
+            ReleaseVersion("6.0.0", change.after, isCurrent = true)
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                ReleaseVersion("5.2.0", change.before, isCurrent = false, modifier = Modifier.weight(1f))
+                ReleaseVersion("6.0.0", change.after, isCurrent = true, modifier = Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReleaseVersion(version: String, copy: Int, isCurrent: Boolean, modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        val labelShape = RoundedCornerShape(6.dp)
+        Text(
+            text = version,
+            modifier = Modifier.clip(labelShape)
+                .background(Color(if (isCurrent) 0xFFEDEDED else 0xFF272727))
+                .padding(horizontal = 7.dp, vertical = 3.dp),
+            color = if (isCurrent) Color.Black else Color(0xFFD6D6D6),
+            fontFamily = IntroGeistSans,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 12.sp,
+            lineHeight = 16.sp
+        )
+        Text(
+            text = uiString(copy),
+            color = if (isCurrent) Color(0xFFF2F2F2) else Color(0xFFBBBBBB),
+            fontFamily = IntroGeistSans,
+            fontSize = 14.sp,
+            lineHeight = 20.sp
+        )
     }
 }
