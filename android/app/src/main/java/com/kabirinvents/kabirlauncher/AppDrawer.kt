@@ -22,6 +22,7 @@ import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
@@ -404,9 +405,8 @@ internal fun Drawer(
     val kabirDrawerKeys = remember(kabirDrawerApps) { kabirDrawerApps.mapTo(hashSetOf()) { it.key } }
     val allApps = a.apps.filter { it.key !in a.hiddenApps && it.key !in kabirDrawerKeys }
     val categoryRows = remember(config.customCategories, config.pageOrder) {
-        AppDrawerStore.categories(config).filter { it.id != "all" } + DrawerCategory("hidden", "Hidden", false)
+        AppDrawerStore.categories(config) + DrawerCategory("hidden", "Hidden", false)
     }
-    val hiddenIndex = categoryRows.indexOfFirst { it.id == "hidden" }
     val scope = rememberCoroutineScope()
     var search by rememberSaveable { mutableStateOf("") }
     var searchFocused by remember { mutableStateOf(false) }
@@ -455,9 +455,11 @@ internal fun Drawer(
                     else -> {
                         val catRegular = sortedAppsForCategory(category.id, "", allApps, config, installTimes, usageTimes, a)
                         val catKabir = if (!selecting) kabirDrawerApps.filter {
-                            it.key !in a.hiddenApps && AppDrawerStore.categoryIdFor(config, it) == category.id
+                            it.key !in a.hiddenApps && (category.id == "all" || AppDrawerStore.categoryIdFor(config, it) == category.id)
                         } else emptyList()
-                        val combined = catKabir.map { it to true } + catRegular.map { it to false }
+                        val regularItems = catRegular.map { it to false }
+                        val kabirItems = catKabir.map { it to true }
+                        val combined = if (category.id == "all") regularItems + kabirItems else kabirItems + regularItems
                         val chunks = combined.chunked(pageSize).ifEmpty { listOf(emptyList()) }
                         chunks.forEachIndexed { subIdx, chunk ->
                             add(DrawerUnifiedPage(category, catIdx, subIdx, items = chunk))
@@ -475,11 +477,7 @@ internal fun Drawer(
         }
     }
     val pager = rememberPagerState(initialPage = 0, pageCount = { unifiedPages.size.coerceAtLeast(1) })
-    val activeCategoryKey = unifiedPages.getOrNull(pager.currentPage)?.category?.id ?: "all"
     val activeCategoryIndex = unifiedPages.getOrNull(pager.currentPage)?.categoryIndex ?: 0
-
-    // Remember position across open/close and category switches using a saved map
-    val drawerScrollPositions = remember { mutableStateMapOf<String, Int>() }
 
     LaunchedEffect(isOpen) {
         if (!isOpen) {
@@ -495,11 +493,7 @@ internal fun Drawer(
             drawerActionsExpanded = false
             categoryPicker = false
         } else {
-            // Restore position for current category on open
-            val savedPage = drawerScrollPositions[activeCategoryKey] ?: 0
-            if (savedPage in 0 until unifiedPages.size && pager.currentPage != savedPage) {
-                scope.launch { pager.scrollToPage(savedPage) }
-            }
+            pager.scrollToPage(categoryStartPage["all"] ?: 0)
         }
     }
 
@@ -507,7 +501,6 @@ internal fun Drawer(
         val pageKey = unifiedPages.getOrNull(pager.currentPage)?.category?.id ?: return@LaunchedEffect
         if (pageKey != "hidden") {
             if (hiddenBioRequired) hiddenUnlocked = false
-            drawerScrollPositions[pageKey] = pager.currentPage
         }
     }
     LaunchedEffect(hiddenBioRequired) {
@@ -633,7 +626,7 @@ internal fun Drawer(
                         apps = if (pageData.category.id == "hidden") a.apps.filter { it.key in a.hiddenApps && it.key !in kabirDrawerKeys }
                         else sortedAppsForCategory(pageData.category.id, "", allApps, config, installTimes, usageTimes, a),
                         kabirApps = if (pageData.category.id == "hidden") kabirDrawerApps.filter { it.key in a.hiddenApps }
-                        else if (!selecting) kabirDrawerApps.filter { it.key !in a.hiddenApps && AppDrawerStore.categoryIdFor(config, it) == pageData.category.id }
+                        else if (!selecting) kabirDrawerApps.filter { it.key !in a.hiddenApps && (pageData.category.id == "all" || AppDrawerStore.categoryIdFor(config, it) == pageData.category.id) }
                         else emptyList(),
                         onKabirLaunch = onKabirApp,
                         onKabirHold = onKabirHold,
@@ -644,7 +637,8 @@ internal fun Drawer(
                         title = if (pageData.category.id == "hidden") (if (compactDrawerText) "Hidden apps" else "Hidden apps stay out of your regular app list.") else "",
                         emptyText = if (pageData.category.id == "hidden") "No hidden apps." else "No apps in this category yet.",
                         showShelves = false,
-                        showKabirHeading = false,
+                        showKabirHeading = pageData.category.id == "all",
+                        showKabirAfterRegular = pageData.category.id == "all",
                         mostUsed = mostUsedApps,
                         usageEnabled = config.showMostUsed,
                         usageAccess = a.hasUsageAccess(),
@@ -971,6 +965,7 @@ private fun DrawerAppList(
     onEnableUsage: () -> Unit = {}, onLaunch: (DeviceApp) -> Unit, onHold: (DeviceApp) -> Unit,
     kabirApps: List<DeviceApp> = emptyList(),
     showKabirHeading: Boolean = true,
+    showKabirAfterRegular: Boolean = false,
     onKabirLaunch: (DeviceApp) -> Unit = onLaunch,
     onKabirHold: (DeviceApp) -> Unit = onHold,
     onCommitOrder: (List<String>) -> Unit = {},
@@ -996,8 +991,9 @@ private fun DrawerAppList(
             .distinct().sortedWith(compareBy { if (it == '#') Int.MAX_VALUE else it.code })
     }
     val kabirHeadingVisible = showKabirHeading && kabirApps.isNotEmpty()
-    val firstAppIndex = (if (showShelves && usageEnabled) 1 else 0) + kabirApps.size +
-        (if (kabirHeadingVisible) 1 else 0) + (if (title.isNotBlank()) 1 else 0)
+    val kabirItemsBeforeRegular = if (showKabirAfterRegular) 0 else kabirApps.size + (if (kabirHeadingVisible) 1 else 0)
+    val firstAppIndex = (if (showShelves && usageEnabled) 1 else 0) + kabirItemsBeforeRegular +
+        (if (title.isNotBlank()) 1 else 0)
     val scope = rememberCoroutineScope()
     var activeLetter by remember { mutableStateOf<Char?>(null) }
     var draggingScroller by remember { mutableStateOf(false) }
@@ -1018,15 +1014,19 @@ private fun DrawerAppList(
                     else if (!usageReady) DrawerShelfLoading("Most used apps")
                     else if (mostUsed.isNotEmpty()) DrawerShelf("Most used", mostUsed, labels, iconSize, onLaunch, onHold, selecting, selectedApps, onToggleSelection)
                 }
-                if (kabirHeadingVisible) item(key = "kabirui_apps_heading") { DrawerSectionHeading(uiString(R.string.kabirui_apps_2)) }
-                items(kabirApps, key = { "kabirui_${it.key}" }) { app ->
-                    DrawerAppRow(app, labels(app), iconSize, app.key in selectedApps, selecting, { if (selecting) onToggleSelection(app.key) else onKabirLaunch(app) }, { if (selecting) onToggleSelection(app.key) else onKabirHold(app) })
+                fun LazyListScope.kabirSection() {
+                    if (kabirHeadingVisible) item(key = "kabirui_apps_heading") { DrawerSectionHeading(uiString(R.string.kabirui_apps_2)) }
+                    items(kabirApps, key = { "kabirui_${it.key}" }) { app ->
+                        DrawerAppRow(app, labels(app), iconSize, app.key in selectedApps, selecting, { if (selecting) onToggleSelection(app.key) else onKabirLaunch(app) }, { if (selecting) onToggleSelection(app.key) else onKabirHold(app) })
+                    }
                 }
+                if (!showKabirAfterRegular) kabirSection()
                 if (title.isNotBlank()) item(key = "app_list_title") { Text(uiText(title), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 8.dp)) }
                 if (sorted.isEmpty() && kabirApps.isEmpty()) item(key = "empty_drawer") { DrawerEmptyState(emptyText) }
                 items(sorted, key = { it.key }) { app ->
                     DrawerAppRow(app, labels(app), iconSize, app.key in selectedApps, selecting, { if (selecting) onToggleSelection(app.key) else onLaunch(app) }, { if (selecting) onToggleSelection(app.key) else onHold(app) })
                 }
+                if (showKabirAfterRegular) kabirSection()
             }
             if (letters.size > 1) {
                 AlphabetScroller(
