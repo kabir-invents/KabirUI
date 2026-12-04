@@ -4,7 +4,6 @@ import androidx.compose.ui.semantics.*
 
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -54,6 +53,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
 internal data class MotionPreset(
     val id: String,
@@ -64,6 +65,20 @@ internal data class MotionPreset(
     val intensityScale: Float,
     val reducedMotion: Boolean = false
 )
+
+internal enum class MotionOverlay(val baseDurationMs: Int, val scaleDelta: Float) {
+    DRAWER(320, .06f),
+    SEARCH(270, .12f)
+}
+
+internal data class OverlayMotion(val durationMs: Int, private val travel: Float, private val scaleDelta: Float) {
+    fun settleDuration(from: Float, to: Float): Int = (durationMs * abs(to - from)).roundToInt()
+    fun offset(progress: Float, distance: Float): Float = (1f - progress.coerceIn(0f, 1f)) * distance * travel
+    fun scale(progress: Float): Float = 1f - offset(progress, scaleDelta)
+}
+
+internal fun MainActivity.overlayMotion(overlay: MotionOverlay): OverlayMotion =
+    MotionPresetCatalog.overlay(overlay, motionPresetId, power, systemMotionDisabled, motionDurationScale, motionIntensityScale)
 
 /** Presets scale KabirUI's existing motion system; the performance control remains the upper bound. */
 internal object MotionPresetCatalog {
@@ -97,6 +112,17 @@ internal object MotionPresetCatalog {
         return PerformanceScore.durationMs(base, power, get(id).durationScale, 1f)
     }
 
+    fun overlay(type: MotionOverlay, id: String, power: Int, systemMotionDisabled: Boolean, durationTuning: Float, travelTuning: Float): OverlayMotion {
+        if (isReduced(id, power, systemMotionDisabled)) return OverlayMotion(0, 0f, type.scaleDelta)
+        // Reserve room across the entire slider; clipping raw travel at the score cap
+        // made Balanced/Bold stop responding before the slider reached its upper end.
+        val travel = PerformanceScore.factor(power) * (get(id).intensityScale / maxPresetIntensity) *
+            (travelTuning.coerceIn(.25f, 1.5f) / 1.5f)
+        return OverlayMotion(tunedDuration(type.baseDurationMs, id, power, systemMotionDisabled, durationTuning), travel, type.scaleDelta)
+    }
+
+    private val maxPresetIntensity = presets.maxOf { it.intensityScale }
+
     fun tunedIntensity(id: String, power: Int, systemMotionDisabled: Boolean, tuning: Float): Float {
         if (isReduced(id, power, systemMotionDisabled)) return 0f
         return PerformanceScore.intensity(power, get(id).intensityScale, tuning)
@@ -113,23 +139,35 @@ internal fun MotionStudioScreen(a: MainActivity, back: () -> Unit) {
     val selectedPreset = MotionPresetCatalog.get(a.motionPresetId)
     var previewRun by rememberSaveable { mutableStateOf(0) }
     val progress = remember { Animatable(1f) }
-    LaunchedEffect(previewRun, selectedPreset.id, a.power, a.systemMotionDisabled) {
-        if (previewRun > 0) {
+    val motion = a.overlayMotion(MotionOverlay.DRAWER)
+    LaunchedEffect(previewRun, a.reducedMotion) {
+        if (a.reducedMotion) {
+            progress.snapTo(1f)
+        } else if (previewRun > 0) {
             progress.snapTo(0f)
             progress.animateTo(
                 1f,
-                animationSpec = if (a.reducedMotion) snap() else tween(a.motionDuration(420), easing = FastOutSlowInEasing)
+                animationSpec = tween(motion.durationMs, easing = FastOutSlowInEasing)
             )
         }
     }
-    val colors = MaterialTheme.colorScheme
-
     FocusedTheme(a) {
+    val colors = MaterialTheme.colorScheme
     FocusedPage("Animations", "Choose how pages and controls move.", onBack=back) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom=20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        if (a.reducedMotion) {
+            Text(
+                when {
+                    a.systemMotionDisabled -> uiString(R.string.android_animations_are_off_so_kabirui_keeps_moti_af168fd8)
+                    a.power <= 1 -> uiString(R.string.performance_score_is_1_static_your_preset_is_sav_3f7920e6)
+                    else -> uiText("Quiet is selected. Choose another preset to preview motion.")
+                },
+                color = colors.onSurfaceVariant, fontSize = 13.sp, lineHeight = 18.sp
+            )
+        }
         Surface(
             Modifier.fillMaxWidth().testTag("motion_studio_live_preview"),
             shape = RoundedCornerShape(26.dp),
@@ -144,10 +182,10 @@ internal fun MotionStudioScreen(a: MainActivity, back: () -> Unit) {
                     }
                         Text(uiText(selectedPreset.name), Modifier.clip(CircleShape).background(colors.primary.copy(alpha = .15f)).padding(horizontal = 11.dp, vertical = 7.dp), fontSize = 13.sp, color = colors.primary)
                 }
-                MotionDrawerExample(progress.value, a.motionIntensity, Modifier.fillMaxWidth().height(150.dp))
+                MotionDrawerExample(progress.value, motion, Modifier.fillMaxWidth().height(150.dp))
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(uiText(selectedPreset.example), Modifier.weight(1f).padding(end = 10.dp), fontSize = 13.sp, lineHeight = 19.sp, color = colors.onSurfaceVariant)
-                    Button(onClick = { previewRun++ }, modifier = Modifier.testTag("motion_studio_preview_button")) {
+                    Button(onClick = { previewRun++ }, enabled = !a.reducedMotion, modifier = Modifier.testTag("motion_studio_preview_button")) {
                         Text(uiString(R.string.replay))
                     }
                 }
@@ -173,6 +211,7 @@ internal fun MotionStudioScreen(a: MainActivity, back: () -> Unit) {
                     value = a.motionDurationScale,
                     onValueChange = { a.setMotionTuning(duration = it, intensity = a.motionIntensityScale) },
                     valueRange = .5f..1.5f, steps = 9,
+                    onValueChangeFinished = { if (!a.reducedMotion) previewRun++ },
                     modifier = Modifier.semantics{contentDescription=uiString(R.string.transition_length)}.testTag("motion_studio_duration_slider")
                 )
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
@@ -183,9 +222,10 @@ internal fun MotionStudioScreen(a: MainActivity, back: () -> Unit) {
                     value = a.motionIntensityScale,
                     onValueChange = { a.setMotionTuning(duration = a.motionDurationScale, intensity = it) },
                     valueRange = .25f..1.5f, steps = 4,
+                    onValueChangeFinished = { if (!a.reducedMotion) previewRun++ },
                     modifier = Modifier.semantics{contentDescription=uiString(R.string.movement_distance)}.testTag("motion_studio_intensity_slider")
                 )
-                TextButton(onClick = { a.setMotionTuning(1f, 1f) }, modifier = Modifier.align(Alignment.End).testTag("motion_studio_reset_tuning")) {
+                TextButton(onClick = { a.setMotionTuning(1f, 1f); if (!a.reducedMotion) previewRun++ }, modifier = Modifier.align(Alignment.End).testTag("motion_studio_reset_tuning")) {
                     Text(uiString(R.string.reset_tuning))
                 }
             }
@@ -201,7 +241,7 @@ internal fun MotionStudioScreen(a: MainActivity, back: () -> Unit) {
             val active = preset.id == selectedPreset.id
             Surface(
                 modifier = Modifier.fillMaxWidth()
-                    .selectable(selected = active, role = Role.RadioButton, onClick = { a.setMotionPreset(preset.id) })
+                    .selectable(selected = active, role = Role.RadioButton, onClick = { a.setMotionPreset(preset.id); if (!a.reducedMotion) previewRun++ })
                     .semantics { contentDescription = "${uiText(preset.name)}. ${uiText(preset.description)} ${uiString(R.string.motion_example_label)}: ${uiText(preset.example)}" }
                     .testTag("motion_preset_${preset.id}"),
                 shape = RoundedCornerShape(22.dp),
@@ -241,7 +281,7 @@ internal fun MotionStudioScreen(a: MainActivity, back: () -> Unit) {
     }
 
 @Composable
-private fun MotionDrawerExample(progress: Float, intensity: Float, modifier: Modifier = Modifier) {
+private fun MotionDrawerExample(progress: Float, motion: OverlayMotion, modifier: Modifier = Modifier) {
     val primary = MaterialTheme.colorScheme.primary
     val previewInk=Color.White
     val canvas = KabirDesign.chromeBackground
@@ -258,15 +298,16 @@ private fun MotionDrawerExample(progress: Float, intensity: Float, modifier: Mod
             drawCircle(color.copy(alpha = 1f - progress * .72f), h * .045f, Offset(x, h * .64f))
             drawRoundRect(previewInk.copy(alpha = (1f - progress * .65f) * .55f), Offset(x - w * .045f, h * .72f), Size(w * .09f, h * .025f), CornerRadius(h * .02f))
         }
-        val reveal = (.62f + .38f * intensity.coerceIn(0f, 1f)) * progress
-        val panelLeft = w * (.96f - .48f * reveal)
-        drawRoundRect(KabirDesign.chromeSurface.copy(alpha = .98f * progress), Offset(panelLeft, h * .08f), Size(w * .48f, h * .84f), CornerRadius(h * .08f))
-        drawRoundRect(primary.copy(alpha = .36f * progress), Offset(panelLeft + w * .05f, h * .16f), Size(w * .37f, h * .12f), CornerRadius(h * .04f))
+        val panelScale = motion.scale(progress)
+        val panelLeft = (w - w * .88f * panelScale) / 2f
+        val panelTop = h * .08f + motion.offset(progress, h * .22f)
+        drawRoundRect(KabirDesign.chromeSurface.copy(alpha = .98f * progress), Offset(panelLeft, panelTop), Size(w * .88f * panelScale, h * .84f * panelScale), CornerRadius(h * .08f))
+        drawRoundRect(primary.copy(alpha = .36f * progress), Offset(panelLeft + w * .07f, panelTop + h * .08f), Size(w * .74f * panelScale, h * .12f), CornerRadius(h * .04f))
         for (index in 0..5) {
             val col = index % 3
             val row = index / 3
-            val cx = panelLeft + w * (.10f + col * .13f)
-            val cy = h * (.42f + row * .25f)
+            val cx = panelLeft + w * (.18f + col * .26f) * panelScale
+            val cy = panelTop + h * (.34f + row * .25f) * panelScale
             drawCircle(iconColors[index % iconColors.size].copy(alpha = progress), h * .045f, Offset(cx, cy))
             drawRoundRect(previewInk.copy(alpha = .42f * progress), Offset(cx - w * .045f, cy + h * .065f), Size(w * .09f, h * .022f), CornerRadius(h * .02f))
         }
@@ -278,7 +319,8 @@ internal fun MotionPresetSample(preset: MotionPreset, power: Int, systemMotionDi
     val primary = MaterialTheme.colorScheme.primary
     val previewInk=Color.White
     val intensity = MotionPresetCatalog.effectiveIntensity(preset.id, power, systemMotionDisabled)
-    val speed = (1.35f / preset.durationScale.coerceAtLeast(.1f)).coerceIn(.42f, 1f)
+    val speed = if (MotionPresetCatalog.isReduced(preset.id, power, systemMotionDisabled)) 0f
+        else (.60f / preset.durationScale).coerceIn(.42f, 1f)
     Canvas(modifier.clip(RoundedCornerShape(16.dp)).background(KabirDesign.chromeBackground).semantics {
         contentDescription = "${uiText(preset.name)} ${uiFormat(R.string.motion_score_description, "score" to power)}"
     }) {
@@ -304,7 +346,7 @@ internal fun MotionStudioMarketPreview() {
         Surface(shape = RoundedCornerShape(26.dp), color = colors.surfaceVariant.copy(alpha = .64f)) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
                 Text(uiString(R.string.live_preview_app_drawer), fontSize=13.sp, letterSpacing = 1.sp, fontWeight = FontWeight.Bold, color = colors.primary)
-                MotionDrawerExample(1f, MotionPresetCatalog.effectiveIntensity("balanced", 80, false), Modifier.fillMaxWidth().height(190.dp))
+                MotionDrawerExample(1f, MotionPresetCatalog.overlay(MotionOverlay.DRAWER, "balanced", 80, false, 1f, 1f), Modifier.fillMaxWidth().height(190.dp))
                 Text(uiString(R.string.balanced), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurface)
                 Text(uiString(R.string.a_steady_pace_with_comfortable_movement), fontSize = 13.sp, color = colors.onSurfaceVariant)
             }
