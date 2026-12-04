@@ -86,27 +86,18 @@ class FocusedUiTest {
   compose.onNodeWithText("See photos").performClick()
   compose.onNodeWithTag("intro_photo_home").assertIsDisplayed()
  }
- @Test fun onboardingShowsPhotosThenPracticesBothGestures(){
+ @Test fun onboardingShowsPhotosAndGoesStraightToSetup(){
   openIntroGallery()
   picture("onboarding-photo")
   compose.onNodeWithText("Next photo").performClick()
   compose.onNodeWithTag("intro_photo_drawer").assertIsDisplayed()
   compose.onNodeWithText("Next photo").performClick()
   compose.onNodeWithTag("intro_photo_search").assertIsDisplayed()
-  compose.onNodeWithText("Try gestures").performClick()
-  compose.onNodeWithText("Swipe up for apps").assertIsDisplayed()
-  compose.onNodeWithTag("intro_practice_home").performTouchInput { swipeUp() }
-  compose.onNodeWithText("Drawer opened").assertIsDisplayed()
-  compose.onNodeWithText("Back to demo home").performClick()
-  compose.onNodeWithText("Pull down to search").assertIsDisplayed()
-  compose.onNodeWithTag("intro_practice_home").performTouchInput { swipeDown() }
-  compose.onNodeWithTag("intro_sample_query").assertIsDisplayed().performTextInput("Clock")
-  compose.onNodeWithTag("intro_result_Clock").assertIsDisplayed()
-  compose.onNodeWithTag("intro_result_Calendar").assertDoesNotExist()
-  compose.onNodeWithTag("intro_sample_query").performTextReplacement("zzzz")
-  compose.onNodeWithText("No sample apps match.").assertIsDisplayed()
+  compose.onNodeWithText("Try gestures").assertDoesNotExist()
+  compose.onNodeWithText("Start setup").performClick()
+  compose.onNodeWithText("Choose myself").assertExists()
  }
- @Test fun onboardingCanSkipPhotosAndPracticeWithoutSkippingSetup(){
+ @Test fun onboardingCanSkipPhotosWithoutSkippingSetup(){
   openIntroGallery()
   compose.onNodeWithText("Start setup").performClick()
   compose.onNodeWithTag("intro_photo_gallery").assertDoesNotExist()
@@ -650,4 +641,3 @@ class FocusedUiTest {
   picture("clock-weather")
  }
 }
-
