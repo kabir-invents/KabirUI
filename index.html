@@ -180,9 +180,86 @@
     .preview-section{position:relative;isolation:isolate;overflow:hidden}
     .preview-section::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-130px;left:50%;width:min(1440px,145vw);height:680px;transform:translateX(-50%);background:radial-gradient(ellipse 34% 23% at 34% 55%,#087d8d66,transparent 100%),radial-gradient(ellipse 40% 32% at 65% 61%,#49329985,transparent 100%),radial-gradient(ellipse 37% 36% at 49% 68%,#133a6c90,transparent 100%);mask-image:linear-gradient(transparent 17%,black 38%,black 66%,transparent 100%)}
     .preview-section::after{content:"";position:absolute;z-index:-1;pointer-events:none;top:108px;left:50%;width:min(1100px,130vw);height:275px;transform:translateX(-50%) rotate(-9deg);border-radius:50%;border-top:43px solid #30cff449;box-shadow:0 -18px 45px #3883d23d,inset 0 10px 50px #734cf741;filter:blur(28px);mask-image:linear-gradient(90deg,transparent,black 24%,black 75%,transparent)}
+    .boot-screen[hidden] { display: none; }
+    .boot-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 24px;
+      background: radial-gradient(ellipse 38% 27% at 50% 54%, #0c1826, transparent), #000;
+      pointer-events: none;
+      transition: opacity .28s ease-out;
+    }
+    .boot-screen.is-done { opacity: 0; }
+    .boot-screen img { width: 96px; height: 96px; object-fit: contain; }
+    .boot-track {
+      width: 120px;
+      height: 2px;
+      border-radius: 2px;
+      overflow: hidden;
+      background: #ffffff30;
+    }
+    .boot-track span {
+      display: block;
+      width: 40%;
+      height: 100%;
+      border-radius: inherit;
+      background: #fff;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .boot-track span { animation: boot-scan .95s ease-in-out infinite; }
+      .is-booting :is(.hero-chrome-arc, .hero-line .letter, .hero-sub, .hero-actions) {
+        animation-play-state: paused;
+      }
+      .phone-3d-wrapper .phone-chassis {
+        transform: perspective(1300px) rotateX(var(--showcase-pitch, 0deg)) rotateY(var(--showcase-yaw, 0deg)) translateY(var(--showcase-lift, 0px));
+        transform-origin: center 30%;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .boot-screen { transition: none; }
+      .boot-track span { margin-inline: auto; }
+    }
+    @keyframes boot-scan {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(250%); }
+    }
   </style>
 </head>
 <body class="landing-page">
+  <div class="boot-screen" id="boot-screen" aria-hidden="true" hidden>
+    <img src="assets/kabirui-icon-chrome-k.png" alt="" width="96" height="96" fetchpriority="high">
+    <div class="boot-track"><span></span></div>
+  </div>
+  <script>
+    (() => {
+      const screen = document.getElementById('boot-screen');
+      const root = document.documentElement;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let closing = false;
+      screen.hidden = false;
+      if (!reduced) root.classList.add('is-booting');
+      const started = performance.now();
+      function close() {
+        if (closing) return;
+        closing = true;
+        clearTimeout(fallback);
+        root.classList.remove('is-booting');
+        if (reduced) { screen.remove(); return; }
+        screen.classList.add('is-done');
+        setTimeout(() => screen.remove(), 300);
+      }
+      const fallback = setTimeout(close, 1450);
+      document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(close, Math.max(0, (reduced ? 0 : 560) - (performance.now() - started)));
+      }, { once: true });
+      window.addEventListener('pointerdown', close, { once: true, capture: true });
+      window.addEventListener('keydown', close, { once: true, capture: true });
+    })();
+  </script>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header>
@@ -439,5 +516,43 @@
     </div>
   </footer>
 
+  <script>
+    (() => {
+      const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+      const stage = document.querySelector('.hero-stage');
+      const phone = stage?.querySelector('.phone-chassis');
+      if (!phone) return;
+      let queued = 0;
+      let visible = true;
+
+      function render() {
+        queued = 0;
+        const frame = stage.getBoundingClientRect();
+        const height = window.innerHeight;
+        const p = Math.min(1, Math.max(0, (height * .96 - frame.top) / (height * .72)));
+        const eased = p * p * (3 - 2 * p);
+        const offset = 1 - eased;
+        const mobile = window.innerWidth < 640;
+        phone.style.setProperty('--showcase-pitch', (offset * (mobile ? 9 : 17)).toFixed(2) + 'deg');
+        phone.style.setProperty('--showcase-yaw', (offset * (mobile ? -7 : -15)).toFixed(2) + 'deg');
+        phone.style.setProperty('--showcase-lift', (offset * (mobile ? 16 : 32)).toFixed(2) + 'px');
+      }
+
+      function schedule() {
+        if (visible && motion.matches && !queued) queued = requestAnimationFrame(render);
+      }
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          schedule();
+        }, { rootMargin: '80px 0px' }).observe(stage);
+      }
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule, { passive: true });
+      motion.addEventListener('change', schedule);
+      schedule();
+    })();
+  </script>
 </body>
 </html>
