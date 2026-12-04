@@ -68,6 +68,103 @@ class FocusedUiTest {
    picture("onboarding-search-real")
   }finally{compose.runOnUiThread{a.items.clear();a.items.addAll(oldItems);a.dock.clear();a.dock.addAll(oldDock);a.onboarded=wasOnboarded;a.searchWebEnabled=searchOptions[0];a.searchContactsEnabled=searchOptions[1];a.searchFilesEnabled=searchOptions[2];a.searchPlayStoreEnabled=searchOptions[3]}}
  }
+
+ @Test fun qaCaptureSettingsAndTools(){
+  val a=compose.activity
+  fun shot(name:String){compose.waitForIdle();Thread.sleep(130);picture("qa-$name")}
+  SettingsPage.entries.filter{it!=SettingsPage.IMPORT}.forEach{page->
+   try {
+    show{SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={},initialPage=page)}
+    shot("settings-"+page.name.lowercase())
+   }catch(e:Throwable){android.util.Log.w("KabirQa","Missing settings "+page.name,e)}
+  }
+  show{WallpaperHub(a,onBack={})};shot("wallpaper-hub")
+  show{WallpaperMarketScreen(a,onBack={},onApplied={})};shot("wallpaper-market")
+  show{ClockSettings(a,onBack={})};shot("clock-controls")
+  show{ChangeLogScreen(a,onBack={})};shot("changelog")
+  show{WidgetsScreen(a,0,onBack={})};shot("widget-picker")
+ }
+ @Test fun qaCaptureOnboarding(){
+  val a=compose.activity
+  show{HomeSetup(a,showIntro=true,onComplete={})}
+  fun shot(name:String){compose.waitForIdle();picture("qa-"+name)}
+  fun click(name:String)=compose.onNodeWithText(name).performClick()
+  shot("intro-01-language")
+  click("Continue")
+  if(compose.onAllNodesWithText("Continue with ",substring=true).fetchSemanticsNodes().isNotEmpty()){
+   shot("intro-02-performance")
+   compose.onNodeWithText("Continue with ",substring=true).performClick()
+  }
+  shot("intro-03-welcome")
+  click("Next");shot("intro-04-whats-new")
+  compose.onNodeWithText("Built-in tools").performScrollTo();shot("intro-05-comparison")
+  compose.runOnIdle{a.legalConsentAccepted=false}
+  click("See photos");shot("intro-06-legal")
+  val legal=compose.onAllNodesWithText("I agree to the Privacy Policy",substring=true).fetchSemanticsNodes()
+  if(legal.isNotEmpty()){
+   click("I agree to the Privacy Policy");click("I agree to the Terms of Use");click("Agree and continue")
+  }
+  compose.onNodeWithTag("intro_photo_home").assertIsDisplayed()
+  shot("intro-07-photo-home");click("Next photo");shot("intro-08-photo-drawer")
+  click("Next photo");shot("intro-09-photo-search");click("Start setup");shot("setup-01-choice")
+  click("Choose myself");shot("setup-02-pick-apps")
+  val list=compose.onNodeWithTag("setup_app_selection_list")
+  if(!compose.onNodeWithText("Arrange apps").fetchSemanticsNode().config.contains(SemanticsActions.OnClick) || compose.onAllNodes(hasText("Arrange apps") and isEnabled()).fetchSemanticsNodes().isEmpty()){
+   val name=a.apps.first{it.label.isNotBlank()}.label
+   list.performScrollToNode(hasText(name));compose.onNodeWithText(name).performClick()
+  }
+  click("Arrange apps");shot("setup-03-arrange")
+  fun has(name:String)=compose.onAllNodes(hasText(name) and hasClickAction() and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+  val presets=compose.onAllNodes(hasText("Use this layout") and hasClickAction())
+  if(presets.fetchSemanticsNodes().isNotEmpty()) presets.onFirst().performClick() else if(has("Next: Widgets")) click("Next: Widgets")
+  else error("Setup did not reach the layout choice")
+  shot("setup-05-clock");click("Next")
+  shot("setup-06-battery");click("Next")
+  shot("setup-07-weather");click("Next")
+  for(i in 1..20){
+   val titles=compose.onAllNodes(SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.Text),useUnmergedTree=true)
+   val vals=titles.fetchSemanticsNodes().flatMap{it.config[androidx.compose.ui.semantics.SemanticsProperties.Text]}.map{it.text}
+   val name=vals.firstOrNull{it in setOf("Clock settings","Weather city","Other widgets","Icon style","Wallpapers","Review setup")} ?: vals.getOrNull(1) ?: "details"
+   shot("setup-%02d-%s".format(7+i,name.lowercase().replace(Regex("[^a-z0-9]+"),"-")))
+   if(has("Finish setup")){click("Finish setup");Thread.sleep(1800);shot("setup-30-finish-result");break}
+   if(has("Next")) click("Next") else if(has("Continue")) click("Continue") else break
+  }
+ }
+ @Test fun qaCaptureLiveLauncher(){
+  val a=compose.activity
+  val apps=a.apps.filter{it.key !in a.hiddenApps}
+  val wallpaper=LauncherWallpapers.bitmap(a,0,1080,2400).asImageBitmap()
+  compose.runOnIdle {
+   a.onboarded=true;a.defaultLauncherGatePending=false;a.legalConsentAccepted=true;a.dismissWhatsNewBanner()
+   a.items.clear()
+   a.items.add(HomeItem("qa-clock","clock",x=0,y=0,w=4,h=2))
+   a.items.add(HomeItem("qa-battery","battery",x=0,y=2,w=2,h=1))
+   a.items.add(HomeItem("qa-weather","weather",x=2,y=2,w=2,h=1))
+   apps.drop(5).take(8).forEachIndexed{i,app->a.items.add(HomeItem("qa-app-$i","app",key=app.key,x=i%4,y=3+i/4))}
+   a.dock.clear();a.dock.addAll(apps.take(4).map{it.key})
+   a.iconConfig=IconConfig()
+  }
+  show{Box(Modifier.fillMaxSize()){Image(wallpaper,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop);Launcher(a)}}
+  fun shot(name:String){compose.waitForIdle();Thread.sleep(400);picture("qa-"+name)}
+  compose.onNodeWithTag("home_dock").assertExists()
+  Thread.sleep(2200)
+  shot("home-01-default")
+  compose.runOnIdle{a.iconConfig=a.iconConfig.copy(scale=1.3f);a.dock.add(apps[4].key)}
+  shot("home-02-largest-five-apps")
+  compose.runOnIdle{a.iconConfig=IconConfig();a.dock.removeAt(4)}
+  compose.onRoot().performTouchInput{swipe(androidx.compose.ui.geometry.Offset(width*.5f,height*.82f),androidx.compose.ui.geometry.Offset(width*.5f,height*.40f),250)}
+  compose.onNodeWithTag("app_drawer").assertExists()
+  compose.onNodeWithTag("drawer_category_all").assertIsSelected()
+  shot("home-03-drawer")
+  for (tab in listOf("communication","media","games","utilities","all")){
+   compose.onNodeWithTag("drawer_category_$tab").performClick().assertIsSelected()
+   if(tab!="all") shot("home-drawer-$tab")
+  }
+  compose.onNodeWithTag("drawer_search",useUnmergedTree=true).performTextInput("cal")
+  shot("home-04-drawer-search")
+  show{Box(Modifier.fillMaxSize()){Image(wallpaper,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop);FocusedTheme(a){UniversalSearch(a,onBack={},onLaunch={},onHold={},onLaunchShortcut={},onSaveShortcut={},initialQuery="cal",requestFocus=false)}}}
+  shot("home-05-quick-search")
+ }
  private fun openIntroGallery(){
   show{HomeSetup(compose.activity,showIntro=true)}
   compose.onNodeWithText("System default").assertExists()
