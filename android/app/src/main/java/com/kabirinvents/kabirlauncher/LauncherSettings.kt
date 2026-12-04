@@ -181,10 +181,10 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
      val languageTitle = stringResource(R.string.settings_language)
      val languageSubtitle = stringResource(R.string.settings_language_subtitle)
      val languageKeywords = stringResource(R.string.settings_language_keywords)
-     val sectionHomeScreen = stringResource(R.string.settings_home_layout)
+     val sectionHomeScreen = stringResource(R.string.settings_section_home)
      val sectionAppsSearch = stringResource(R.string.settings_section_apps_search)
      val sectionWallpaperStyle = stringResource(R.string.settings_section_wallpaper_style)
-     val sectionGestures = stringResource(R.string.settings_gestures)
+     val sectionGestures = stringResource(R.string.settings_section_use)
      val sectionSystem = stringResource(R.string.settings_section_system)
      val clearSearchCd = stringResource(R.string.settings_clear_search_cd)
      val searchPlaceholder = stringResource(R.string.settings_search_placeholder)
@@ -235,29 +235,18 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
       Text(stringResource(R.string.settings_no_results_hint),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=6.dp))
       TextButton(onClick={settingsQuery=""}){Text(stringResource(R.string.settings_clear_search))}
      }
-     var previousGroup: SettingsRootSection? = null
-     filtered.forEach { entry ->
-      if(q.isBlank() && entry.section != previousGroup) {
-       val label = when (entry.section) {
-        SettingsRootSection.HOME_SCREEN -> sectionHomeScreen
-        SettingsRootSection.APPS_SEARCH -> sectionAppsSearch
-        SettingsRootSection.WALLPAPER_STYLE -> sectionWallpaperStyle
-        SettingsRootSection.GESTURES -> sectionGestures
-        SettingsRootSection.SYSTEM -> sectionSystem
-       }
-       Text(uiText(label),style=MaterialTheme.typography.titleSmall,color=colors.onSurfaceVariant,modifier=Modifier.padding(start=4.dp,top=14.dp,bottom=10.dp))
-       previousGroup=entry.section
-      }
+     @Composable fun ResultRow(entry: RootSettingsEntry, inGroup: Boolean) {
        val optionalFeatureId = entry.optionalFeatureId
        if (optionalFeatureId == null) {
-        NavigationCard(entry.title, entry.subtitle, icon = entry.icon, onClick = entry.onClick)
+        if (inGroup) SettingsHubRow(a, entry.title, entry.subtitle, entry.icon, entry.onClick)
+        else NavigationCard(entry.title, entry.subtitle, icon = entry.icon, onClick = entry.onClick)
        } else {
         OptionalFeatureSettingRow(
          title = entry.title,
          description = entry.subtitle,
          icon = entry.icon,
          value = a.isKabirUiModuleInstalled(optionalFeatureId),
-         modifier = Modifier.testTag("settings_optional_feature_row_$optionalFeatureId"),
+         modifier = Modifier.then(if (inGroup) Modifier.padding(horizontal = 8.dp) else Modifier).testTag("settings_optional_feature_row_$optionalFeatureId"),
          switchModifier = Modifier.testTag("settings_optional_feature_toggle_$optionalFeatureId"),
          enabled = !rootFeatureDisabling,
          onOpen = entry.onClick
@@ -271,6 +260,26 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
          }
         }
        }
+     }
+     if (q.isBlank()) {
+      SettingsHomeHero(a) { page = SettingsPage.HOME }
+      filtered.groupBy { it.section }.forEach { (section, items) ->
+       val label = when (section) {
+        SettingsRootSection.HOME_SCREEN -> sectionHomeScreen
+        SettingsRootSection.APPS_SEARCH -> sectionAppsSearch
+        SettingsRootSection.WALLPAPER_STYLE -> sectionWallpaperStyle
+        SettingsRootSection.GESTURES -> sectionGestures
+        SettingsRootSection.SYSTEM -> sectionSystem
+       }
+       SettingsTaskGroup(label) {
+        items.forEachIndexed { index, entry ->
+         if (index > 0) HorizontalDivider(Modifier.padding(horizontal = 14.dp), color = colors.onSurface.copy(alpha = .10f))
+         ResultRow(entry, inGroup = true)
+        }
+       }
+      }
+     } else {
+      filtered.forEach { ResultRow(it, inGroup = false) }
      }
      if (q.isBlank()) {
       PineGlassSecondaryButton(
@@ -378,7 +387,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
                      stringResource(R.string.settings_edit_tray_labels_sub),
                      a.editTrayLabels
                     ) { a.editTrayLabels = it; a.save() }
-
+                    SettingsLayoutPreview(a, drawer = false)
     }
     SettingsPage.IMPORT->{ }
     SettingsPage.FEATURES -> LauncherFeaturesSettings(a) { destination ->
@@ -452,7 +461,10 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
       dismissButton={PineGlassSecondaryButton(enabled=!googleNewsDisabling,onClick={confirmGoogleNewsDisable=false}){Text(stringResource(R.string.keep_enabled))}}
      )
     }
-    SettingsPage.APP_DRAWER->{DrawerSettingsContent(a)}
+    SettingsPage.APP_DRAWER->{
+     SettingsLayoutPreview(a, drawer = true)
+     DrawerSettingsContent(a)
+    }
     SettingsPage.UNIVERSAL_FONT->{
      Text(uiString(R.string.applies_to_kabirui_screens_built_in_widgets_and_app_labels),fontSize=13.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(bottom=12.dp))
      kabirFontNames.forEachIndexed{index,name->SelectionCard(name,fontDraft==index,{fontDraft=index})}
@@ -465,7 +477,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
                     PremiumButton(if(a.hasUsageAccess())"Manage usage access"else"Enable usage access",{a.open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))},secondary=true)
                     Spacer(Modifier.height(16.dp))
 
-     Text(uiString(R.string.search_background),style=MaterialTheme.typography.titleMedium)
+     SettingsSectionHeading(uiString(R.string.search_background))
      Text(uiString(R.string.choose_how_the_background_looks_when_search_is_open),fontSize=13.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=4.dp,bottom=10.dp))
      SearchAppearancePreviews(a.searchFrosted){a.searchFrosted=it;a.save()}
      Spacer(Modifier.height(16.dp))

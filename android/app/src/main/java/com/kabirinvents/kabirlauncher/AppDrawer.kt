@@ -522,11 +522,6 @@ internal fun Drawer(
     }
 
     val query = search.trim()
-    val searchWidthFraction by animateFloatAsState(
-        targetValue = if (searchFocused || query.isNotEmpty()) 0.96f else 0.90f,
-        animationSpec = if (a.reducedMotion) snap() else spring(dampingRatio = 0.78f, stiffness = 520f),
-        label = "drawer_search_expand"
-    )
     fun submitSearch() {
         if (query.isBlank()) return
         keyboard?.hide()
@@ -762,7 +757,7 @@ internal fun Drawer(
                         }
                     },
                     reducedMotion = a.reducedMotion,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 4.dp, bottom = 2.dp).testTag("drawer_page_indicators")
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 8.dp, bottom = 4.dp).testTag("drawer_page_indicators")
                 )
             }
 
@@ -774,19 +769,58 @@ internal fun Drawer(
                 ) { Text(uiString(R.string.search_everything), fontWeight = FontWeight.Medium) }
             }
 
+            if (query.isBlank() && config.showCategoryButtons && categoryRows.count { it.id != "hidden" } > 1) {
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
+                        .padding(horizontal = 16.dp)
+                        .testTag("drawer_category_strip"),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    categoryRows.forEachIndexed { index, row ->
+                        if (row.id == "hidden") return@forEachIndexed
+                        val isSelected = activeCategoryIndex == index
+                        Box(
+                            modifier = Modifier
+                                .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                                .clip(RoundedCornerShape(16.dp))
+                                .selectable(
+                                    selected = isSelected,
+                                    role = Role.Tab,
+                                    onClick = { selectCategoryPage(index) }
+                                )
+                                .testTag("drawer_category_${row.id}"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                row.localizedTitle(),
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(if (isSelected) Color.White.copy(alpha = .16f) else Color.Transparent)
+                                    .padding(horizontal = 9.dp, vertical = 5.dp),
+                                maxLines = 1,
+                                fontSize = 13.sp,
+                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                                color = Color.White.copy(alpha = if (isSelected) 1f else .79f)
+                            )
+                        }
+                    }
+                }
+            }
+
             Box(
-                modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 4.dp),
+                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 10.dp),
                 contentAlignment = Alignment.Center
             ) {
                 BasicTextField(
                     value = search,
                     onValueChange = { search = it },
                     modifier = Modifier
-                        .fillMaxWidth(searchWidthFraction)
+                        .fillMaxWidth()
                         .heightIn(min = 58.dp)
-                        .clip(RoundedCornerShape(22.dp))
-                        .background(KabirDesign.chromeRaised.copy(alpha = 0.96f))
-                        .border(1.dp, Color.White.copy(alpha = 0.22f), RoundedCornerShape(22.dp))
+                        .pineGlassSearchField(22.dp, searchFocused, a.highContrast)
                         .onFocusChanged { searchFocused = it.isFocused }
                         .testTag("drawer_search"),
                     singleLine = true,
@@ -867,46 +901,6 @@ internal fun Drawer(
                         }
                     }
                 )
-            }
-
-            if (query.isBlank() && config.showCategoryButtons && categoryRows.count { it.id != "hidden" } > 1) {
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    categoryRows.forEachIndexed { index, row ->
-                        if (row.id == "hidden") return@forEachIndexed
-                        val isSelected = activeCategoryIndex == index
-                        Box(
-                            modifier = Modifier
-                                .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                                .clip(RoundedCornerShape(16.dp))
-                                .selectable(
-                                    selected = isSelected,
-                                    role = Role.Tab,
-                                    onClick = { selectCategoryPage(index) }
-                                )
-                                .testTag("drawer_category_${row.id}"),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                row.localizedTitle(),
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(999.dp))
-                                    .background(if (isSelected) Color.White.copy(alpha = .16f) else Color.Transparent)
-                                    .padding(horizontal = 9.dp, vertical = 5.dp),
-                                maxLines = 1,
-                                fontSize = 13.sp,
-                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
-                                color = Color.White.copy(alpha = if (isSelected) 1f else .79f)
-                            )
-                        }
-                    }
-                }
             }
         }
     }

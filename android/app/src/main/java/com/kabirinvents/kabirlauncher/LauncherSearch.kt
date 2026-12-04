@@ -33,6 +33,7 @@ import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -63,6 +64,7 @@ import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -214,6 +216,24 @@ import kotlin.math.roundToInt
  }
 }
 
+@Composable
+private fun SearchSectionHeading(label: String, modifier: Modifier = Modifier) {
+    Row(
+        modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 2.dp)
+            .semantics { heading() },
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.SemiBold,
+            color = Color(0xFFD9F4E6),
+        )
+        HorizontalDivider(Modifier.weight(1f), color = Color(0xFF476357))
+    }
+}
+
 private var searchScrollMemory = 0 to 0
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -222,6 +242,8 @@ private var searchScrollMemory = 0 to 0
     initialQuery: String = "", requestFocus: Boolean = true, modifier: Modifier = Modifier) {
     var query by remember(initialQuery) { mutableStateOf(initialQuery) }
     val focusRequester = remember { FocusRequester() }
+    var inputFocused by remember { mutableStateOf(false) }
+    val searchFieldRadius = 25.dp
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
@@ -431,12 +453,60 @@ private var searchScrollMemory = 0 to 0
         searchScrollMemory = searchListState.firstVisibleItemIndex to searchListState.firstVisibleItemScrollOffset
     }
     Column(modifier.fillMaxSize().systemBarsPadding().imePadding()) {
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            placeholder = { Text(uiString(R.string.search), color = Color.White.copy(alpha = 0.75f)) },
+            singleLine = true,
+            leadingIcon = { IconSearch(color = Color.White.copy(alpha = 0.85f)) },
+            shape = RoundedCornerShape(searchFieldRadius),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions(onSearch = {
+                keyboard?.hide(); focusManager.clearFocus()
+                when {
+                    playCommand && a.searchPlayStoreEnabled && playQuery.isNotBlank() -> a.searchPlayStore(playQuery)
+                    webCommand && a.searchWebEnabled && webQuery.isNotBlank() -> a.searchWeb(webQuery)
+                    calculatorResult != null -> copyCalculation(calculatorResult)
+                    showWebFirst && a.searchWebEnabled && webQuery.isNotBlank() -> a.searchWeb(webQuery)
+                    a.searchAppsEnabled && matchingApps.isNotEmpty() -> launch(matchingApps.first())
+                    a.searchAppsEnabled && shortcutResults.isNotEmpty() -> launchShortcut(shortcutResults.first())
+                    a.searchSettingsEnabled && settingsMatches.isNotEmpty() -> a.openDeviceSetting(settingsMatches.first().action)
+                    a.searchWebEnabled && webQuery.isNotBlank() -> a.searchWeb(webQuery)
+                    a.searchPlayStoreEnabled && rawQuery.isNotBlank() -> a.searchPlayStore(rawQuery)
+                }
+            }),
+            trailingIcon = {
+                PineGlassIconButton(
+                    onClick = { if (query.isNotEmpty()) query = "" else onBack() },
+                    modifier = Modifier.semantics {
+                        contentDescription = if (query.isNotEmpty()) uiString(R.string.clear_search) else uiString(R.string.close_search)
+                    }
+                ) { CloseGlyph(color = Color.White.copy(alpha = 0.85f), size = 14.dp) }
+            },
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = Color.Transparent,
+                unfocusedContainerColor = Color.Transparent,
+                focusedBorderColor = Color.Transparent,
+                unfocusedBorderColor = Color.Transparent,
+                focusedTextColor = Color.White,
+                unfocusedTextColor = Color.White,
+                cursorColor = KabirDesign.chromeAccent
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 6.dp)
+                .heightIn(min = if (a.largeTouchTargets) 64.dp else 58.dp)
+                .pineGlassSearchField(searchFieldRadius, inputFocused, a.highContrast)
+                .focusRequester(focusRequester)
+                .onFocusChanged { inputFocused = it.isFocused }
+                .testTag("search_input")
+        )
         LazyColumn(Modifier.fillMaxWidth().weight(1f).graphicsLayer{
             alpha=resultsEntrance.value;translationY=14.dp.toPx()*(1f-resultsEntrance.value)
             scaleX=.98f+.02f*resultsEntrance.value;scaleY=scaleX;transformOrigin=TransformOrigin(.5f,1f)
         }.testTag("search_results"),
             state = searchListState,
-            contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if(query.isBlank()) {
                 if (recentSearches.isNotEmpty()) {
                     item("recent_searches_section") {
@@ -450,7 +520,8 @@ private var searchScrollMemory = 0 to 0
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "Recent searches",
+                                    text = uiText("Recent searches"),
+                                    modifier = Modifier.semantics { heading() },
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = Color.White.copy(alpha = 0.85f)
@@ -505,45 +576,51 @@ private var searchScrollMemory = 0 to 0
                                 verticalArrangement = Arrangement.spacedBy(14.dp)
                             ) {
                                 Text(
-                                    text = "Suggested apps",
+                                    text = uiText("Suggested apps"),
+                                    modifier = Modifier.semantics { heading() },
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = Color.White
                                 )
-                                suggestedApps.chunked(4).forEach { rowApps ->
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                    ) {
-                                        rowApps.forEach { app ->
-                                            var anchor by remember(app.key) { mutableStateOf(Rect.Zero) }
-                                            Column(
-                                                horizontalAlignment = Alignment.CenterHorizontally,
-                                                modifier = Modifier
-                                                    .weight(1f)
-                                                    .clip(RoundedCornerShape(16.dp))
-                                                    .onGloballyPositioned { anchor = it.boundsInWindow() }
-                                                    .combinedClickable(
-                                                        onClick = { launch(app) },
-                                                        onLongClick = { a.appMenuAnchor = anchor; manage(app) }
-                                                    )
-                                                    .padding(vertical = 4.dp)
-                                                    .testTag("smart_icons_${app.key}")
+                                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                                    val columns = if (maxWidth < 288.dp || a.largeTouchTargets) 3 else 4
+                                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                        suggestedApps.chunked(columns).forEach { rowApps ->
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                horizontalArrangement = Arrangement.spacedBy(8.dp)
                                             ) {
-                                                AppIcon(app, a.round, Modifier.size(54.dp))
-                                                Text(
-                                                    text = a.appLabel(app),
-                                                    fontSize = 12.sp,
-                                                    color = Color.White,
-                                                    maxLines = 1,
-                                                    overflow = TextOverflow.Ellipsis,
-                                                    textAlign = TextAlign.Center,
-                                                    modifier = Modifier.padding(top = 6.dp).fillMaxWidth()
-                                                )
+                                                rowApps.forEach { app ->
+                                                    var anchor by remember(app.key) { mutableStateOf(Rect.Zero) }
+                                                    Column(
+                                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                                        modifier = Modifier
+                                                            .weight(1f)
+                                                            .clip(RoundedCornerShape(16.dp))
+                                                            .onGloballyPositioned { anchor = it.boundsInWindow() }
+                                                            .combinedClickable(
+                                                                onClick = { launch(app) },
+                                                                onLongClick = { a.appMenuAnchor = anchor; manage(app) }
+                                                            )
+                                                            .padding(vertical = 4.dp)
+                                                            .testTag("smart_icons_${app.key}")
+                                                    ) {
+                                                        AppIcon(app, a.round, Modifier.size(if (columns == 3) 46.dp else 50.dp))
+                                                        Text(
+                                                            text = a.appLabel(app),
+                                                            fontSize = 12.sp,
+                                                            color = Color.White,
+                                                            maxLines = 1,
+                                                            overflow = TextOverflow.Ellipsis,
+                                                            textAlign = TextAlign.Center,
+                                                            modifier = Modifier.padding(top = 6.dp).fillMaxWidth()
+                                                        )
+                                                    }
+                                                }
+                                                repeat(columns - rowApps.size) {
+                                                    Spacer(Modifier.weight(1f))
+                                                }
                                             }
-                                        }
-                                        repeat(4 - rowApps.size) {
-                                            Spacer(Modifier.weight(1f))
                                         }
                                     }
                                 }
@@ -565,6 +642,7 @@ private var searchScrollMemory = 0 to 0
                             ) {
                                 Text(
                                     text = uiString(R.string.favorites_2),
+                                    modifier = Modifier.semantics { heading() },
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = Color.White
@@ -614,7 +692,7 @@ private var searchScrollMemory = 0 to 0
                 if (showWebFirst) addWebResults()
                 if (a.searchAppsEnabled && matchingApps.isNotEmpty()) {
                     item("apps_heading") {
-                        Text(uiString(R.string.apps), modifier = Modifier.testTag("search_apps").padding(horizontal = 4.dp, vertical = 4.dp), color = Color.White.copy(alpha = .85f), fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                        SearchSectionHeading(uiString(R.string.apps), Modifier.testTag("search_apps"))
                     }
                     items(matchingApps, key = { "app_${it.key}" }) { app ->
                         SearchAppRow(app, "search_app_${app.key}", { found -> launch(found) }, ::manage)
@@ -622,7 +700,7 @@ private var searchScrollMemory = 0 to 0
                 }
                 if (a.searchAppsEnabled && shortcutResults.isNotEmpty()) {
                     item("shortcuts_heading") {
-                        Text(uiString(R.string.app_shortcuts), modifier = Modifier.testTag("search_shortcuts").padding(horizontal = 4.dp, vertical = 4.dp), color = Color.White.copy(alpha = .85f), fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                        SearchSectionHeading(uiString(R.string.app_shortcuts), Modifier.testTag("search_shortcuts"))
                     }
                     items(shortcutResults, key = { "shortcut_${it.favoriteKey}" }) { shortcut ->
                         SearchShortcutRow(
@@ -638,7 +716,7 @@ private var searchScrollMemory = 0 to 0
 
                 if (a.searchContactsEnabled && hasContactsPermission && contacts.isNotEmpty()) {
                     item("contacts_heading") {
-                        Text(uiString(R.string.contacts), modifier = Modifier.testTag("search_contacts").padding(horizontal = 4.dp, vertical = 4.dp), color = Color.White.copy(alpha = .85f), fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                        SearchSectionHeading(uiString(R.string.contacts), Modifier.testTag("search_contacts"))
                     }
                     contacts.forEach { contact ->
                         val contactKey = "${contact.name}_${contact.number}"
@@ -654,14 +732,14 @@ private var searchScrollMemory = 0 to 0
                 val showDialAction=a.searchContactsEnabled && !webCommand && !playCommand && calculatorResult==null && contactMode!="message" && dialQuery.trim().matches(Regex("^\\+?[0-9][0-9 ()-]{2,}$"))
                 if(showDialAction) item("dial") { SearchAction("Call this number", dialQuery, "search_dial") { a.dialPhone(dialQuery) } }
                 if(a.searchSettingsEnabled && settingsMatches.isNotEmpty()) {
-                    item("settings_heading") { Text(uiString(R.string.device_settings), modifier = Modifier.padding(horizontal=4.dp,vertical=4.dp), color=Color.White.copy(alpha=.7f), fontSize=12.sp, fontWeight=FontWeight.Medium) }
+                    item("settings_heading") { SearchSectionHeading(uiString(R.string.device_settings)) }
                     items(settingsMatches, key = { "device_setting_${it.action}" }) { setting ->
                         SearchAction(setting.localizedName(), "Open this setting", "device_setting_${setting.name}") { a.openDeviceSetting(setting.action) }
                     }
                 }
                 if (a.searchFilesEnabled && files.isNotEmpty()) {
                     item("files_heading") {
-                        Text(uiString(R.string.files), modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp), color = Color.White.copy(alpha = .85f), fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                        SearchSectionHeading(uiString(R.string.files))
                     }
                     items(files, key = { "file_${it.uri}" }) { file ->
                         SearchAction(file.name, file.path.ifBlank { file.mime }, "search_file_${file.uri}") { a.openSearchFile(file) }
@@ -680,52 +758,6 @@ private var searchScrollMemory = 0 to 0
                 if (!hasResult) item("no_results") { SearchStatus(uiString(R.string.quick_search_no_results)) }
             }
         }
-        OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            placeholder = { Text(uiString(R.string.search), color = Color.White.copy(alpha = 0.55f)) },
-            singleLine = true,
-            leadingIcon = { IconSearch(color = Color.White.copy(alpha = 0.85f)) },
-            shape = RoundedCornerShape(27.dp),
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            keyboardActions = KeyboardActions(onSearch = {
-                keyboard?.hide(); focusManager.clearFocus()
-                when {
-                    playCommand && a.searchPlayStoreEnabled && playQuery.isNotBlank() -> a.searchPlayStore(playQuery)
-                    webCommand && a.searchWebEnabled && webQuery.isNotBlank() -> a.searchWeb(webQuery)
-                    calculatorResult != null -> copyCalculation(calculatorResult)
-                    showWebFirst && a.searchWebEnabled && webQuery.isNotBlank() -> a.searchWeb(webQuery)
-                    a.searchAppsEnabled && matchingApps.isNotEmpty() -> launch(matchingApps.first())
-                    a.searchAppsEnabled && shortcutResults.isNotEmpty() -> launchShortcut(shortcutResults.first())
-                    a.searchSettingsEnabled && settingsMatches.isNotEmpty() -> a.openDeviceSetting(settingsMatches.first().action)
-                    a.searchWebEnabled && webQuery.isNotBlank() -> a.searchWeb(webQuery)
-                    a.searchPlayStoreEnabled && rawQuery.isNotBlank() -> a.searchPlayStore(rawQuery)
-                }
-            }),
-            trailingIcon = {
-                PineGlassIconButton(
-                    onClick = { if (query.isNotEmpty()) query = "" else onBack() },
-                    modifier = Modifier.semantics {
-                        contentDescription = if (query.isNotEmpty()) uiString(R.string.clear_search) else uiString(R.string.close_search)
-                    }
-                ) { CloseGlyph(color = Color.White.copy(alpha = 0.85f), size = 14.dp) }
-            },
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = KabirDesign.chromeRaised.copy(alpha = 0.96f),
-                unfocusedContainerColor = KabirDesign.chromeRaised.copy(alpha = 0.92f),
-                focusedBorderColor = Color.White.copy(alpha = 0.16f),
-                unfocusedBorderColor = Color.White.copy(alpha = 0.12f),
-                focusedTextColor = Color.White,
-                unfocusedTextColor = Color.White,
-                cursorColor = KabirDesign.chromeAccent
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 10.dp)
-                .height(54.dp)
-                .focusRequester(focusRequester)
-                .testTag("search_input")
-        )
     }
 }
 

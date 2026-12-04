@@ -2,7 +2,7 @@ name: Android Emulator Smoke Test
 
 on:
   push:
-    branches: [qa/visual-polish-6, qa/pine-glass-actions]
+    branches: [qa/visual-polish-6, qa/pine-glass-actions, qa/visual-discovery-6]
   workflow_dispatch:
     inputs:
       api_level:
@@ -47,6 +47,14 @@ jobs:
       - name: Build Debug APK and Run Unit Tests
         working-directory: android
         run: bash ./gradlew :app:assembleDebug :app:testDebugUnitTest
+
+      - name: Save visual discovery debug APK
+        if: github.ref_name == 'qa/visual-discovery-6'
+        uses: actions/upload-artifact@v4
+        with:
+          name: kabirui-6-visual-discovery-test-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
 
       - name: Boot Emulator and Run Smoke + Instrumented Tests
         uses: reactivecircus/android-emulator-runner@v2

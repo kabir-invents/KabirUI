@@ -71,6 +71,24 @@ class AppearanceCompletionUiTest {
             }
         } }
     }
+    @Test fun settingsDashboardPreviewNavigatesAndSearchKeepsResultsOnly(){
+        val a = compose.activity
+        compose.runOnUiThread { resetSettingsNavigationState(a) }
+        show(dark = true, scale = 2f) { SettingsScreen(a, {}, {}, {}, {}) }
+        compose.onNodeWithTag("settings_home_hero").assertIsDisplayed()
+        compose.onNodeWithTag("settings_home_hero_edit").performScrollTo().performClick()
+        compose.onNodeWithTag("settings_home_layout_preview").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithContentDescription("Back").performClick()
+        compose.onNodeWithTag("settings_search_input").performScrollTo().performTextReplacement("app drawer")
+        compose.onNodeWithTag("settings_home_hero").assertDoesNotExist()
+        compose.onNodeWithText("App drawer").performScrollTo().performClick()
+        val preview = compose.onNodeWithTag("settings_drawer_layout_preview")
+        preview.performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("List").performScrollTo().performClick()
+        compose.onNode(hasTestTag("settings_drawer_layout_preview") and hasAnyDescendant(hasText("Layout: List")))
+            .performScrollTo().assertIsDisplayed()
+    }
+
     @Test fun appMenuHasOnlyOneModalAndCustomizationIsAccessible(){
         val a=compose.activity
         listOf(false,true).forEach { dark ->
@@ -165,6 +183,13 @@ class AppearanceCompletionUiTest {
             show(dark){ChangeLogScreen(a,{})}
             compose.onNodeWithTag("changelog_published_on").assertIsDisplayed()
             picture("changelog-$dark")
+            listOf("battery", "drawer", "look").forEach { card ->
+                compose.onNodeWithTag("changelog_highlight_$card").performScrollTo().assertIsDisplayed()
+                picture("changelog-$card-$dark")
+            }
+            show(dark,2f){ChangeLogScreen(a,{})}
+            compose.onNodeWithTag("changelog_highlight_battery").performScrollTo().assertIsDisplayed()
+            picture("changelog-battery-large-$dark")
             show(dark){HomeSetup(a,showIntro=true)};picture("onboarding-$dark")
             show(dark,2f){HomeSetup(a,showIntro=true)};picture("onboarding-large-$dark")
             show(dark,2f){LegalConsentScreen(a,{})};picture("consent-$dark")

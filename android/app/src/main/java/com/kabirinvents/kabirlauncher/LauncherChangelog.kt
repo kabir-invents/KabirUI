@@ -5,6 +5,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.Column
@@ -32,6 +34,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -265,6 +269,88 @@ internal fun WhatsNewWidget(
 }
 
 @Composable
+private fun VisualReleaseCard(
+    title: String,
+    description: String,
+    tag: String,
+    preview: @Composable () -> Unit
+) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        Modifier.fillMaxWidth().testTag(tag),
+        shape = RoundedCornerShape(22.dp),
+        color = colors.surface,
+        border = BorderStroke(1.dp, colors.onSurface.copy(alpha = .16f))
+    ) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            preview()
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(description, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun VisualReleasePhoto(image: Int) {
+    Image(
+        painterResource(image),
+        contentDescription = null,
+        modifier = Modifier.fillMaxWidth().height(124.dp).clip(RoundedCornerShape(16.dp)),
+        contentScale = ContentScale.Crop,
+        alignment = Alignment.TopCenter
+    )
+}
+
+@Composable
+private fun VisualBatterySample(style: Int, label: String, modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(7.dp)) {
+        Box(Modifier.fillMaxWidth().height(78.dp).background(Color(0xFF0B1010), RoundedCornerShape(16.dp))) {
+            BatteryChoicePreview(style)
+        }
+        Text(label, style = MaterialTheme.typography.labelLarge)
+    }
+}
+
+@Composable
+private fun VisualReleaseHighlights() {
+    Text(
+        uiString(R.string.changelog_at_a_glance),
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.padding(start = 2.dp)
+    )
+    VisualReleaseCard(
+        uiString(R.string.changelog_visual_battery),
+        uiString(R.string.changelog_visual_battery_sub),
+        "changelog_highlight_battery"
+    ) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            if (maxWidth >= 280.dp && androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.45f) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    VisualBatterySample(0, uiString(R.string.changelog_pine_glass), Modifier.weight(1f))
+                    VisualBatterySample(WidgetStyleCatalog.CLASSIC_BATTERY_STYLE, uiString(R.string.changelog_classic_bar), Modifier.weight(1f))
+                }
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    VisualBatterySample(0, uiString(R.string.changelog_pine_glass), Modifier.width(208.dp))
+                    VisualBatterySample(WidgetStyleCatalog.CLASSIC_BATTERY_STYLE, uiString(R.string.changelog_classic_bar), Modifier.width(208.dp))
+                }
+            }
+        }
+    }
+    VisualReleaseCard(
+        uiString(R.string.intro_gallery_drawer),
+        uiString(R.string.changelog_visual_drawer_sub),
+        "changelog_highlight_drawer"
+    ) { VisualReleasePhoto(R.drawable.intro_photo_drawer) }
+    VisualReleaseCard(
+        uiString(R.string.changelog_visual_look),
+        uiString(R.string.changelog_visual_look_sub),
+        "changelog_highlight_look"
+    ) { VisualReleasePhoto(R.drawable.intro_photo_home) }
+}
+
+@Composable
 internal fun ChangeLogContent(
     versionName: String = KabirUIChangelog.VERSION_NAME,
     changes: List<ReleaseChange> = KabirUIChangelog.currentChanges,
@@ -319,6 +405,7 @@ internal fun ChangeLogContent(
                 )
             }
         }
+        if (versionName.trim() == KabirUIChangelog.VERSION_NAME) VisualReleaseHighlights()
         Text(
             uiString(R.string.changes_in_this_update),
             style = MaterialTheme.typography.titleMedium,

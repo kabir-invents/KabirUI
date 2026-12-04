@@ -118,6 +118,12 @@ import org.junit.runner.RunWith
    Assert.assertTrue(tab.fetchSemanticsNode().boundsInRoot.height >= minHeight-1)
   }
   val search=compose.onNodeWithTag("drawer_search",useUnmergedTree=true)
+  val strip=compose.onNodeWithTag("drawer_category_strip",useUnmergedTree=true)
+  val drawer=compose.onNodeWithTag("app_drawer",useUnmergedTree=true)
+  val density=compose.activity.resources.displayMetrics.density
+  val searchBounds=search.fetchSemanticsNode().boundsInRoot
+  Assert.assertTrue("Search has its own row beneath the categories",searchBounds.top-strip.fetchSemanticsNode().boundsInRoot.bottom >= 8f*density-1f)
+  Assert.assertTrue("Search spans the drawer width inside equal margins",searchBounds.width >= drawer.fetchSemanticsNode().boundsInRoot.width-32f*density-1f)
   search.performTextReplacement("Calendar")
   all.assertDoesNotExist()
   compose.onNodeWithTag("drawer_search_everything").assertIsDisplayed()
@@ -185,6 +191,27 @@ import org.junit.runner.RunWith
   compose.onNodeWithTag("search_results").performScrollToNode(hasTestTag("search_google"))
   dismissFrom("search_google")
   openQuickSearch();dismissFrom("search_results")
+ }
+ @Test fun quickSearchKeepsInputAboveResultsAndBothFieldsCanClear(){
+  val density=compose.activity.resources.displayMetrics.density
+  openQuickSearch()
+  val quickInput=compose.onNodeWithTag("search_input")
+  val quickResults=compose.onNodeWithTag("search_results")
+  Assert.assertTrue(quickInput.fetchSemanticsNode().boundsInRoot.bottom <= quickResults.fetchSemanticsNode().boundsInRoot.top + 1f)
+  Assert.assertTrue(quickInput.fetchSemanticsNode().boundsInRoot.height >= 58f*density-1f)
+  quickInput.performTextReplacement("zzzz-no-matching-app")
+  quickInput.assertTextEquals("zzzz-no-matching-app")
+  compose.onNodeWithContentDescription(compose.activity.getString(R.string.clear_search)).performClick()
+  quickInput.assertIsFocused()
+  compose.onNodeWithContentDescription(compose.activity.getString(R.string.close_search)).performClick()
+  compose.onNodeWithTag("quick_search").assertDoesNotExist()
+  swipeUpToDrawer()
+  val drawer=compose.onNodeWithTag("drawer_search",useUnmergedTree=true)
+  Assert.assertTrue(drawer.fetchSemanticsNode().boundsInRoot.height >= 58f*density-1f)
+  drawer.performTextReplacement("zzzz-no-matching-app")
+  compose.onNodeWithTag("drawer_search_everything").assertExists()
+  compose.onNodeWithContentDescription(compose.activity.getString(R.string.clear_app_search)).performClick()
+  compose.onNodeWithTag("drawer_search_everything").assertDoesNotExist()
  }
  @Test fun searchResultGroupsAndRecentAppPreferencesPersist(){
   val oldCount=compose.activity.recentAppCount;val oldIcons=compose.activity.recentAppsAsIcons;val oldRecents=compose.activity.recentApps.toList()

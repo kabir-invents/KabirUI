@@ -2448,4 +2448,12 @@
     <string name="backup_restored_launcher_data">Backup restored. Your home layout and settings are ready.</string>
     <string name="setup_optional_choose_layout">Optional: Choose a layout</string>
     <string name="setup_pick_apps_or_layout">Pick spots for your apps or choose a preset layout.</string>
+    <string name="changelog_at_a_glance">At a glance</string>
+    <string name="changelog_visual_battery">Two battery styles</string>
+    <string name="changelog_visual_battery_sub">Choose a round gauge or a classic horizontal bar.</string>
+    <string name="changelog_pine_glass">Pine Glass</string>
+    <string name="changelog_classic_bar">Classic Bar</string>
+    <string name="changelog_visual_drawer_sub">Open All Apps and search from the bottom bar.</string>
+    <string name="changelog_visual_look">A new look</string>
+    <string name="changelog_visual_look_sub">Squircle icons, a cleaner dock, and more room for your wallpaper.</string>
 </resources>

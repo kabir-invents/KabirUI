@@ -24,6 +24,12 @@ if [[ "${GITHUB_REF_NAME:-}" == qa/pine-glass-actions ]]; then
     grep -q 'OK (1 test)' "$out/$method.txt" || status=1
   done
 fi
+if [[ "${GITHUB_REF_NAME:-}" == qa/visual-discovery-6 ]]; then
+  for method in settingsDashboardPreviewNavigatesAndSearchKeepsResultsOnly allPublicPagesAndEmptyStatesInBothAppearances; do
+    timeout 245s adb shell am instrument -w -e class "$pkg.AppearanceCompletionUiTest#$method" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$out/$method.txt" || status=1
+    grep -q 'OK (1 test)' "$out/$method.txt" || status=1
+  done
+fi
 adb pull "/sdcard/Android/data/$pkg/files/." "$out/" || status=1
 find "$out" -maxdepth 1 -name 'redesign-qa-*.png' | wc -l
 exit "$status"
