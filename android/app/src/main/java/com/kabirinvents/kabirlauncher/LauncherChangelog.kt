@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -168,14 +169,14 @@ internal fun KofiHomeBanner(onOpen: () -> Unit, onDismiss: () -> Unit) {
         shadowElevation = 2.dp
     ) {
         Row(
-            Modifier.padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 12.dp),
+            Modifier.padding(start = 12.dp, top = 5.dp, bottom = 5.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Surface(
                 shape = RoundedCornerShape(10.dp),
                 color = Color.White.copy(alpha = 0.12f),
-                modifier = Modifier.size(36.dp)
+                modifier = Modifier.size(32.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     HeartGlyph(color = Color.White, size = 16.dp)
@@ -202,23 +203,27 @@ internal fun KofiHomeBanner(onOpen: () -> Unit, onDismiss: () -> Unit) {
             Surface(
                 modifier = Modifier
                     .clip(RoundedCornerShape(999.dp))
+                    .heightIn(min = 48.dp)
                     .clickable(role = Role.Button, onClick = onOpen)
                     .testTag("kofi_home_open"),
                 shape = RoundedCornerShape(999.dp),
                 color = Color.White,
                 contentColor = Color.Black
             ) {
-                Text(
-                    uiString(R.string.settings_about_open),
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color.Black,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                )
+                Box(Modifier.padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
+                    Text(
+                        uiString(R.string.settings_about_open),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.Black,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
             Box(
                 Modifier
-                    .size(34.dp)
+                    .size(48.dp)
                     .clip(RoundedCornerShape(10.dp))
                     .clickable(role = Role.Button, onClick = onDismiss)
                     .semantics { contentDescription = uiString(R.string.kofi_dismiss) }

@@ -198,8 +198,13 @@ def main() -> int:
     if ("Get started" in xml or "Introducing" in xml or "A minimal home screen" in xml) and "Matched to this phone" not in xml and "KabirUI+" not in xml:
         if tap_text("Get started", wait=1.5) or tap_text("Next", wait=1.5):
             xml = dump_ui()
-    if "See photos" in xml and tap_text("See photos", wait=1.2):
-        xml = dump_ui()
+    # The comparison has its own Continue button, distinct from other setup pages.
+    if has_text(xml, "5.2.0") and has_text(xml, "6.0.0"):
+        cta = find_node(xml, text="Continue", partial=False)
+        if cta:
+            tap_xy(cta[0], cta[1])
+            time.sleep(1.2)
+            xml = dump_ui()
     if "Before you continue" in xml or "I agree to the Privacy Policy" in xml:
         tap_text("I agree to the Privacy Policy", wait=0.6)
         tap_text("I agree to the Terms of Use", wait=0.6)

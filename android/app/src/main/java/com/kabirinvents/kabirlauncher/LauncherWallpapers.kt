@@ -42,21 +42,31 @@ internal object LauncherWallpapers {
         intArrayOf(0xFF333D55.toInt(), 0xFF0B101C.toInt(), 0xFF536A86.toInt())
     )
 
-    fun bitmap(context: Context, index: Int, width: Int, height: Int): Bitmap {
+    fun bitmap(context: Context, index: Int, width: Int, height: Int): Bitmap =
+        loadBitmap(context, index, width, height, includePendingPhoto = true)
+            ?: checkNotNull(loadBitmap(context, if (index == PersonalWallpaper.STYLE || index > 8) 0 else 5, width, height, includePendingPhoto = false))
+
+    // Unlike general previews, this must not substitute another wallpaper for a missing
+    // local source or show a photo that has only been staged, not yet applied.
+    fun selectedPreview(context: Context, index: Int, width: Int, height: Int): Bitmap? =
+        loadBitmap(context, index, width, height, includePendingPhoto = false)
+
+    private fun loadBitmap(context: Context, index: Int, width: Int, height: Int, includePendingPhoto: Boolean): Bitmap? {
         val activeId = context.getSharedPreferences(HomeModeRepository.PREFERENCES, Context.MODE_PRIVATE)
             .getString(HomeModeRepository.KEY_ACTIVE, HomeModeRepository.EVERYDAY_ID) ?: HomeModeRepository.EVERYDAY_ID
         val isPrivateActive = PrivateModeWallpapers.isUnlocked(activeId)
         if (index == PersonalWallpaper.STYLE) {
             val source = if (isPrivateActive) {
                 runCatching {
-                    PrivateModeWallpapers.readPendingOrWallpaper(context, activeId)
-                        ?.let { PersonalWallpaper.decodePreviewBytes(it) }
+                    val sourceBytes = if (includePendingPhoto) PrivateModeWallpapers.readPendingOrWallpaper(context, activeId)
+                    else PrivateModeWallpapers.readWallpaper(context, activeId)
+                    sourceBytes?.let(PersonalWallpaper::decodePreviewBytes)
                 }.getOrNull()
             } else {
-                val file = PersonalWallpaper.pendingFile(context, activeId).takeIf { it.isFile }
+                val file = PersonalWallpaper.pendingFile(context, activeId).takeIf { includePendingPhoto && it.isFile }
                     ?: HomeModeRepository.modeWallpaperFile(context, activeId)
                 if (file.isFile) PersonalWallpaper.decodePreview(file) else null
-            } ?: return bitmap(context, 0, width, height)
+            } ?: return null
             return centerCrop(source, width, height)
         }
         if (index in 6..8) return amoledBitmap(index, width, height)
@@ -69,10 +79,10 @@ internal object LauncherWallpapers {
             } else {
                 val sourceFile = File(context.filesDir, "wallpapers/current.webp")
                 if (sourceFile.isFile) decodeSampledFile(sourceFile.absolutePath, width, height) else null
-            } ?: return bitmap(context, 0, width, height)
+            } ?: return null
             return centerCrop(source, width, height)
         }
-        if (index !in 0..5) return bitmap(context, 5, width, height)
+        if (index !in 0..5) return null
 
         val colors = palettes[index.coerceIn(0, 5)]
         val result = Bitmap.createBitmap(width.coerceAtLeast(1), height.coerceAtLeast(1), Bitmap.Config.ARGB_8888)

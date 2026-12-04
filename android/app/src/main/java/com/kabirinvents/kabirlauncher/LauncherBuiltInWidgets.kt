@@ -259,6 +259,10 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
         if(reducedMotion) snap() else tween(if(preview)100 else 450, easing = LinearEasing), label = "battery_color")
     val level = animateFloatAsState(battery.coerceIn(0, 100) / 100f,
         if(reducedMotion) snap() else tween(if(preview)100 else 600, easing = if(preview)LinearEasing else FastOutSlowInEasing), label = "battery_level")
+    if (style == WidgetStyleCatalog.CLASSIC_BATTERY_STYLE) {
+        ClassicBarBatteryFace(battery, charging, { level.value }, { color.value }, reducedMotion, preview, showPercentage, showChargingIndicator, surfaceAlpha, showStatus)
+        return
+    }
     if (style != 0) {
         BatteryStyleFace(style, battery, charging, { level.value }, { color.value }, reducedMotion, showPercentage, showStatus, surfaceAlpha, showChargingIndicator)
         return
@@ -275,6 +279,75 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
         showChargingIndicator = showChargingIndicator,
         surfaceAlpha = surfaceAlpha
     )
+}
+
+/** The original compact battery card: reading left, a charging bolt right, and a full-width bar. */
+@Composable internal fun ClassicBarBatteryFace(
+    battery: Int,
+    charging: Boolean,
+    level: () -> Float,
+    fillColor: () -> Color,
+    reducedMotion: Boolean = true,
+    preview: Boolean = true,
+    showPercentage: Boolean = true,
+    showChargingIndicator: Boolean = true,
+    surfaceAlpha: Float = 1f,
+    showStatus: Boolean = true
+) {
+    val description = if (battery < 0) uiString(R.string.battery_level_unavailable)
+        else uiFormat(R.string.battery_battery_percent, "battery" to battery)
+    val shape = RoundedCornerShape(16.dp)
+    BoxWithConstraints(
+        Modifier.fillMaxSize()
+            .clip(shape)
+            .background(Color(0xFF1D2432).copy(alpha = .64f * surfaceAlpha.coerceIn(.35f, 1f)))
+            .border(1.dp, Color.White.copy(alpha = .16f), shape)
+            .semantics { contentDescription = description }
+            .testTag("battery_classic_bar")
+    ) {
+        val width = maxWidth
+        val height = if (constraints.hasBoundedHeight) maxHeight else 75.dp
+        val fontScale = LocalDensity.current.fontScale
+        val sizing = minOf(width.value * .20f, height.value * .36f, 27f).coerceAtLeast(7f) / fontScale
+        val hasBolt = charging && showChargingIndicator
+        Column(
+            Modifier.fillMaxWidth().height(height)
+                .padding(horizontal = minOf(12.dp, width * .09f)),
+            verticalArrangement = Arrangement.Center
+        ) {
+            if (showPercentage || hasBolt) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    if (showPercentage) {
+                        Box(Modifier.weight(1f).padding(start = minOf(9.dp, width * .07f))) {
+                            AnimatedBatteryPercent(battery, sizing.sp, reducedMotion, preview, TextAlign.Start)
+                        }
+                    } else Spacer(Modifier.weight(1f))
+                    if (hasBolt) ChargingBolt(
+                        Modifier.size(minOf(16.dp, width * .16f, height * .27f)).testTag("battery_classic_charging"),
+                        reducedMotion,
+                        fillColor()
+                    )
+                }
+                Spacer(Modifier.height(minOf(4.dp, height * .07f)))
+            }
+            BatteryTrack(level(), fillColor(), Modifier.fillMaxWidth().height(minOf(4.dp, height * .09f)))
+            if (showStatus && height >= 96.dp) {
+                val status = when {
+                    battery < 0 -> uiString(R.string.battery_status_unknown)
+                    charging && battery == 100 -> uiString(R.string.fully_charged)
+                    charging -> uiString(R.string.charging)
+                    battery < 15 -> uiString(R.string.battery_status_low)
+                    else -> uiString(R.string.battery_2)
+                }
+                Text(status, modifier = Modifier.padding(top = 6.dp), color = Color.White.copy(alpha = .76f),
+                    fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+    }
 }
 
 /** Shared pine-glass battery layout used on home and in style pickers (style 0). */

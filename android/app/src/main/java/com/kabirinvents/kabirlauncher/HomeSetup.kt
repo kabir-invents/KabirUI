@@ -213,7 +213,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
   val setupFooter:(@Composable ()->Unit)?=when {
    page in listOf(SetupPage.CHOICE,SetupPage.PLACE,SetupPage.OPTIMIZE,SetupPage.LEGAL) || compactAppSelection -> null
    page==SetupPage.WELCOME -> {{PremiumButton(nextLabel,{skipAfterLegal=false;next()})}}
-   page==SetupPage.WHATS_NEW -> {{PremiumButton(uiString(R.string.intro_see_photos),{next()})}}
+   page==SetupPage.WHATS_NEW -> {{PremiumButton(continueLabel,{next()})}}
    else -> {{PremiumButton(when(page){SetupPage.LANGUAGE->continueLabel;SetupPage.SEARCH_INTRO->uiString(R.string.setup_start_guided);SetupPage.SHOWCASE,SetupPage.HOME_MODES_INTRO,SetupPage.SEARCH_APPEARANCE->startSetupLabel;SetupPage.APPS->arrangeAppsLabel;SetupPage.REVIEW->if(applying)applyingSetupLabel else finishSetupLabel;else->nextLabel},{next()},enabled=!applying && !placing && (page!=SetupPage.APPS || chosen.isNotEmpty()))}}
   }
   FocusedTheme(a){Box(Modifier.fillMaxSize()){CompositionLocalProvider(LocalPreviewClock provides clockConfig){FocusedPage(setupTitle,setupDescription,onBack={back()},footer=setupFooter){
@@ -571,7 +571,8 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
   LazyRow(horizontalArrangement=Arrangement.spacedBy(10.dp),contentPadding=PaddingValues(end=4.dp),modifier=Modifier.testTag("setup_widget_${kind}_styles")){
    items(styleIds.size,key={styleIds[it]}){index->
     val style=styleIds[index]
-    Column(Modifier.width(170.dp).border(if(selected==style)2.dp else 1.dp,if(selected==style)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,RoundedCornerShape(18.dp)).clickable{pick(style)}.padding(6.dp).testTag("setup_widget_${kind}_style_$style")){
+    val tileWidth = if (clock) Modifier.width(170.dp) else Modifier.fillParentMaxWidth(.48f)
+    Column(tileWidth.border(if(selected==style)2.dp else 1.dp,if(selected==style)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,RoundedCornerShape(18.dp)).clickable{pick(style)}.padding(6.dp).testTag("setup_widget_${kind}_style_$style")){
      Box(Modifier.fillMaxWidth().height(105.dp)){if(clock)ClockStyleFace(style,now,72)else BatteryStyleFace(style,72,false,{.72f},{batteryBarColor(72,false)})}
      Text(uiText(names[style])+if(selected==style)" ✓"else"",fontSize=13.sp,modifier=Modifier.padding(5.dp),maxLines=1,overflow=TextOverflow.Ellipsis)
     }

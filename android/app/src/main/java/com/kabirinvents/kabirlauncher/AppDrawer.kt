@@ -35,6 +35,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.horizontalScroll
@@ -768,8 +769,14 @@ internal fun Drawer(
             if (query.isNotBlank()) {
                 OutlinedButton(
                     onClick = ::submitSearch,
-                    modifier = Modifier.align(Alignment.End).padding(horizontal = 16.dp).padding(bottom = 4.dp).heightIn(min = 44.dp).testTag("drawer_search_everything")
-                ) { Text(uiString(R.string.search_everything)) }
+                    modifier = Modifier.align(Alignment.End).padding(horizontal = 16.dp).padding(bottom = 4.dp)
+                        .heightIn(min = 48.dp).testTag("drawer_search_everything"),
+                    border = BorderStroke(1.dp, Color.White.copy(alpha = .42f)),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        containerColor = KabirDesign.chromeRaised,
+                        contentColor = Color.White
+                    )
+                ) { Text(uiString(R.string.search_everything), fontWeight = FontWeight.Medium) }
             }
 
             Box(
@@ -867,32 +874,42 @@ internal fun Drawer(
                 )
             }
 
-            if (config.showCategoryButtons && categoryRows.count { it.id != "hidden" } > 1) {
+            if (query.isBlank() && config.showCategoryButtons && categoryRows.count { it.id != "hidden" } > 1) {
                 Row(
                     Modifier
                         .fillMaxWidth()
                         .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp, vertical = 2.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                        .padding(horizontal = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     categoryRows.forEachIndexed { index, row ->
                         if (row.id == "hidden") return@forEachIndexed
                         val isSelected = activeCategoryIndex == index
-                        Text(
-                            row.localizedTitle(),
-                            maxLines = 1,
-                            fontSize = 11.sp,
-                            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                            color = if (isSelected) Color.White.copy(alpha = 0.92f) else Color.White.copy(alpha = 0.36f),
+                        Box(
                             modifier = Modifier
-                                .clickable(
-                                    interactionSource = remember { MutableInteractionSource() },
-                                    indication = null
-                                ) { selectCategoryPage(index) }
-                                .semantics { this.selected = isSelected }
-                                .testTag("drawer_category_${row.id}")
-                        )
+                                .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                                .clip(RoundedCornerShape(16.dp))
+                                .selectable(
+                                    selected = isSelected,
+                                    role = Role.Tab,
+                                    onClick = { selectCategoryPage(index) }
+                                )
+                                .testTag("drawer_category_${row.id}"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                row.localizedTitle(),
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(if (isSelected) Color.White.copy(alpha = .16f) else Color.Transparent)
+                                    .padding(horizontal = 9.dp, vertical = 5.dp),
+                                maxLines = 1,
+                                fontSize = 13.sp,
+                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                                color = Color.White.copy(alpha = if (isSelected) 1f else .79f)
+                            )
+                        }
                     }
                 }
             }
