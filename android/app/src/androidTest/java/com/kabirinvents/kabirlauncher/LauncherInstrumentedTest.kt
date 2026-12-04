@@ -79,6 +79,51 @@ import org.junit.runner.RunWith
   swipeUpToDrawer()
   all.assertIsSelected()
  }
+ @Test fun dismissibleSupportBannerDoesNotOverlapClockOrMoveDock(){
+  val a=compose.activity
+  val originalDismissed=compose.runOnIdle { a.kofiCardDismissed }
+  val originalUpdateDismissed=compose.runOnIdle { a.updateBannerDismissed }
+  val prefs=a.getSharedPreferences("launcher",0)
+  val originalPreference=prefs.getBoolean("kofi_home_card_dismissed",false)
+  val hadPreference=prefs.contains("kofi_home_card_dismissed")
+  try {
+   compose.runOnIdle { a.kofiCardDismissed=false; a.updateBannerDismissed=true }
+   fun bounds(tag:String)=compose.onNodeWithTag(tag,useUnmergedTree=true).fetchSemanticsNode().boundsInRoot
+   val notice=bounds("kofi_home_card")
+   val clock=bounds("home_item_test-clock")
+   val dock=bounds("home_dock")
+   Assert.assertTrue("Notice must sit above the clock widget", notice.bottom <= clock.top)
+   compose.onNodeWithTag("kofi_home_dismiss",useUnmergedTree=true).performClick()
+   compose.onNodeWithTag("kofi_home_card",useUnmergedTree=true).assertDoesNotExist()
+   Assert.assertTrue(prefs.getBoolean("kofi_home_card_dismissed",false))
+   Assert.assertEquals("The dock does not move when the banner is dismissed",dock,bounds("home_dock"))
+  } finally {
+   compose.runOnIdle {
+    a.kofiCardDismissed=originalDismissed
+    a.updateBannerDismissed=originalUpdateDismissed
+    val editor=prefs.edit()
+    if(hadPreference)editor.putBoolean("kofi_home_card_dismissed",originalPreference) else editor.remove("kofi_home_card_dismissed")
+    editor.apply()
+   }
+  }
+ }
+ @Test fun categoryTabsHaveTouchTargetsAndHideDuringGlobalSearch(){
+  compose.runOnIdle { compose.activity.drawerConfigChanged { it.copy(showCategoryButtons=true) } }
+  swipeUpToDrawer()
+  val all=compose.onNodeWithTag("drawer_category_all",useUnmergedTree=true)
+  val communication=compose.onNodeWithTag("drawer_category_communication",useUnmergedTree=true)
+  all.assertIsSelected()
+  val minHeight=48 * compose.activity.resources.displayMetrics.density
+  for(tab in listOf(all,communication)){
+   Assert.assertTrue(tab.fetchSemanticsNode().boundsInRoot.height >= minHeight-1)
+  }
+  val search=compose.onNodeWithTag("drawer_search",useUnmergedTree=true)
+  search.performTextReplacement("Calendar")
+  all.assertDoesNotExist()
+  compose.onNodeWithTag("drawer_search_everything").assertIsDisplayed()
+  search.performTextReplacement("")
+  all.assertIsSelected()
+ }
  private fun swipeUpToDrawer(release:Boolean=true){
   val root=compose.onRoot()
   root.performTouchInput{
@@ -259,10 +304,15 @@ import org.junit.runner.RunWith
   compose.onRoot().performTouchInput{
    down(androidx.compose.ui.geometry.Offset(width*.1f,height*.4f))
    moveBy(androidx.compose.ui.geometry.Offset(0f,dragStep));advanceEventTime(50)
+  }
+  val overlay=compose.onNodeWithTag("quick_search")
+  fun progress()=overlay.fetchSemanticsNode().config[QuickSearchGestureProgress]
+  val first=progress()
+  compose.onRoot().performTouchInput{
    moveBy(androidx.compose.ui.geometry.Offset(0f,dragStep));advanceEventTime(50)
   }
-  val bounds=compose.onNodeWithTag("quick_search").fetchSemanticsNode().boundsInRoot
-  Assert.assertTrue("Search must move into view before release",bounds.bottom>0f && bounds.bottom<height)
+  val second=progress()
+  Assert.assertTrue("Search must follow both drag steps before release",first > 0f && second > first && second < 1f)
   compose.onRoot().performTouchInput{up()};compose.waitForIdle()
   compose.onNode(hasSetTextAction()).assertIsFocused().performTextInput("zzzz-no-matching-app")
   compose.runOnIdle{val a=compose.activity;androidx.core.view.WindowCompat.getInsetsController(a.window,a.window.decorView).hide(androidx.core.view.WindowInsetsCompat.Type.ime())}
