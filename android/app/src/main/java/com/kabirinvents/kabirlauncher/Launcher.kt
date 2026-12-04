@@ -532,7 +532,7 @@ import kotlin.math.roundToInt
         LaunchedEffect(a.apps) { a.initialize(); a.sanitizeWorkspace() }
         var observedHomeSignal by remember{mutableIntStateOf(a.homeSignal)}
         LaunchedEffect(a.homeSignal,a.onboarded) {
-            if(observedHomeSignal!=a.homeSignal){observedHomeSignal=a.homeSignal;widgetMenuId=null;widgetSettingsId=null;menu=null;openFolder = null; folderEditor = false; drawerSettle?.cancel(); drawerProgress = 0f; screen = LauncherDestination.HOME; editing = false; selected = null; searchSettle?.cancel(); searchProgress = 0f; setupReturnsToHomeModes = false}
+            if(observedHomeSignal!=a.homeSignal){observedHomeSignal=a.homeSignal;widgetMenuId=null;widgetSettingsId=null;menu=null;openFolder = null; folderEditor = false; drawerSettle?.cancel(); drawerProgress = 0f; screen = LauncherDestination.HOME; editing = false; selected = null; searchSettle?.cancel(); searchProgress = 0f}
         }
         LaunchedEffect(screen, editing, drawerVisible, searchVisible, openFolder, folderEditor, menu, widgetMenuId, widgetSettingsId, a.onboarded, a.pendingScheduledModeId) {
             a.homeInteractionActive = screen != LauncherDestination.HOME || !a.onboarded || editing || drawerVisible || searchVisible || openFolder != null || folderEditor || menu != null || widgetMenuId != null || widgetSettingsId != null
