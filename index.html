@@ -227,45 +227,78 @@
       0% { transform: translateX(-100%); }
       100% { transform: translateX(250%); }
     }
-    .version-compare { margin-top: clamp(36px, 6vw, 80px); scroll-margin-top: 96px; }
+    .version-compare {
+      width: min(100%, 920px);
+      margin: 0 auto clamp(40px, 6vw, 80px);
+      scroll-margin-top: 96px;
+    }
+    .version-compare .section-head {
+      display: block;
+      margin: 0 auto clamp(18px, 4vw, 30px);
+      text-align: center;
+    }
+    .version-compare .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.85rem, 4vw, 3.25rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      font-weight: 500;
+    }
+    .version-compare .section-head p { margin: 12px auto 0; }
     .compare-frame {
-      max-width: 920px;
-      margin-inline: auto;
       overflow: hidden;
-      border: 1px solid #393c45;
+      background: #000;
+      border: 1px solid var(--line, #ffffff24);
       border-radius: clamp(14px, 3vw, 24px);
     }
     .compare-table {
       width: 100%;
       table-layout: fixed;
       border-collapse: collapse;
-      color: #b9bec8;
-      font: 400 clamp(.78rem, 1.5vw, 1rem)/1.45 system-ui, sans-serif;
-      text-align: left;
+      color: var(--secondary, #a1a1aa);
+      font-size: clamp(.78rem, 1.5vw, 1rem);
+      line-height: 1.5;
       overflow-wrap: anywhere;
     }
     .compare-table th, .compare-table td {
       padding: clamp(9px, 2vw, 20px);
       text-align: left;
       vertical-align: top;
-      border-bottom: 1px solid #292c35;
-    }
-    .compare-table thead th {
-      background: #101216;
-      color: #fff;
-      font-size: clamp(.86rem, 2vw, 1.24rem);
+      border-bottom: 1px solid var(--line, #ffffff24);
     }
     .compare-table th:first-child { width: 24%; }
-    .compare-table tbody th { color: #f3f3f6; font-weight: 650; }
-    .compare-table :is(th, td):last-child {
-      background: #10151f;
-      color: #ebf0f9;
-      border-inline-start: 1px solid #354259;
+    .compare-table thead th {
+      background: #0d0d0e;
+      font-size: clamp(.86rem, 2vw, 1.25rem);
     }
-    .compare-table thead th:last-child { background: #1a2435; }
+    .compare-table th { color: #fff; font-weight: 600; }
+    .compare-table :is(th, td):last-child {
+      background: #0a0a0b;
+      color: #ededf0;
+      border-inline-start: 1px solid var(--line, #ffffff24);
+    }
+    .compare-table thead th:last-child {
+      background: linear-gradient(155deg, #272729, #111113 85%);
+      box-shadow: inset 0 1px #ffffff35;
+    }
     .compare-table tbody tr:last-child > * { border-bottom: 0; }
-    .compare-table a { color: #c4dcff; text-decoration: underline; text-underline-offset: .18em; }
-    .version-compare .section-head h3 { margin: 0 0 10px; font-size: clamp(1.65rem, 4vw, 2.6rem); letter-spacing: -.045em; }
+    .compare-table a { color: #fff; text-decoration: underline; text-underline-offset: .18em; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-stage { perspective: 1200px; }
+      .hero-stage .preview-left { --spread-direction: 1; }
+      .hero-stage .preview-right { --spread-direction: -1; }
+      .hero-stage .preview-side {
+        transform: translate3d(calc(var(--spread-direction) * var(--showcase-spread, 0px)), var(--showcase-drop, 0px), 0)
+          rotateY(calc(var(--spread-direction) * var(--showcase-wing-angle, 0deg)))
+          rotateZ(calc(var(--spread-direction) * var(--showcase-wing-roll, 0deg)))
+          scale(var(--showcase-wing-scale, 1));
+      }
+      .feature-block .ui-card-phone {
+        transform: perspective(1100px) translateY(var(--feature-lift, 0px))
+          rotateY(var(--feature-yaw, 0deg)) rotateX(var(--feature-pitch, 0deg))
+          scale(var(--feature-scale, 1));
+      }
+    }
   </style>
 </head>
 <body class="landing-page">
@@ -385,6 +418,56 @@
       </div>
     </section>
 
+    <section class="version-compare" id="compare-versions" aria-labelledby="compare-versions-title">
+      <div class="section-head">
+        <h2 id="compare-versions-title">5.2.0 vs 6.0.0</h2>
+        <p>5.2.0 shipped with rough edges. In 6.0.0, we focused on fixes and making the launcher more reliable.</p>
+      </div>
+      <div class="compare-frame">
+        <table class="compare-table" aria-labelledby="compare-versions-title">
+          <thead>
+            <tr>
+              <th scope="col">Area</th>
+              <th scope="col">5.2.0</th>
+              <th scope="col">6.0.0</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Stability</th>
+              <td>Shipped with rough edges in everyday use.</td>
+              <td>Reworked the core launcher with stability as the priority.</td>
+            </tr>
+            <tr>
+              <th scope="row">Setup &amp; launch</th>
+              <td>Earlier setup and launch experience.</td>
+              <td>Passed emulator checks for first launch, setup and relaunch in a <a href="https://github.com/kabir-invents/KabirUI/actions/runs/47108409784">6.0.0 test build</a>.</td>
+            </tr>
+            <tr>
+              <th scope="row">Widgets</th>
+              <td>Earlier clock, battery and weather designs.</td>
+              <td>Reworked clock and battery styles, live charging colours and clearer weather icons.</td>
+            </tr>
+            <tr>
+              <th scope="row">Quick Search</th>
+              <td>Basic app matches, with no results shown when nothing matched.</td>
+              <td>Reworked search layout. Local app results stay separate from web suggestions.</td>
+            </tr>
+            <tr>
+              <th scope="row">App drawer</th>
+              <td>Apps came first, with shortcuts grouped separately.</td>
+              <td>Kept apps first and cleaned up the drawer layout.</td>
+            </tr>
+            <tr>
+              <th scope="row">Built-in tools</th>
+              <td>Included Music, Timer, Countdown and Quick Note widgets.</td>
+              <td>Removed those four widgets to focus on the core launcher.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <p class="home-screen-line">Your Android home screen</p>
 
     <section class="features-section" id="features">
@@ -473,55 +556,6 @@
           </div>
         </article>
       </div>
-      <section class="version-compare" id="compare-versions" aria-labelledby="compare-versions-title">
-        <div class="section-head">
-          <h3 id="compare-versions-title">5.2.0 vs 6.0.0</h3>
-          <p>5.2.0 shipped with rough edges. In 6.0.0, we focused on fixes and making the launcher more reliable.</p>
-        </div>
-        <div class="compare-frame">
-          <table class="compare-table" aria-labelledby="compare-versions-title">
-            <thead>
-              <tr>
-                <th scope="col">Area</th>
-                <th scope="col">5.2.0</th>
-                <th scope="col">6.0.0</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Stability</th>
-                <td>Shipped with rough edges in everyday use.</td>
-                <td>Reworked the core launcher with stability as the priority.</td>
-              </tr>
-              <tr>
-                <th scope="row">Setup &amp; launch</th>
-                <td>Earlier setup and launch experience.</td>
-                <td>Passed emulator checks for first launch, setup and relaunch in a <a href="https://github.com/kabir-invents/KabirUI/actions/runs/47108409784">6.0.0 test build</a>.</td>
-              </tr>
-              <tr>
-                <th scope="row">Widgets</th>
-                <td>Earlier clock, battery and weather designs.</td>
-                <td>Reworked clock and battery styles, live charging colours and clearer weather icons.</td>
-              </tr>
-              <tr>
-                <th scope="row">Quick Search</th>
-                <td>Basic app matches, with no results shown when nothing matched.</td>
-                <td>Reworked search layout. Local app results stay separate from web suggestions.</td>
-              </tr>
-              <tr>
-                <th scope="row">App drawer</th>
-                <td>Apps came first, with shortcuts grouped separately.</td>
-                <td>Kept apps first and cleaned up the drawer layout.</td>
-              </tr>
-              <tr>
-                <th scope="row">Built-in tools</th>
-                <td>Included Music, Timer, Countdown and Quick Note widgets.</td>
-                <td>Removed those four widgets to focus on the core launcher.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
     </section>
 
     <section class="features-section" id="faq" aria-labelledby="faq-title">
@@ -609,32 +643,60 @@
       const motion = matchMedia('(prefers-reduced-motion: no-preference)');
       const stage = document.querySelector('.hero-stage');
       const phone = stage?.querySelector('.phone-chassis');
-      if (!phone) return;
+      const features = [...document.querySelectorAll('.feature-block')].map((card, i) => ({
+        target: card, image: card.querySelector('.ui-card-phone'), direction: i % 2 ? 1 : -1
+      })).filter(({image}) => image);
+      if (!stage || !phone) return;
+      const scenes = new Map([[stage, null], ...features.map(entry => [entry.target, entry])]);
+      const active = new Set(scenes.keys());
       let queued = 0;
-      let visible = true;
+      const ease = n => {
+        const t = Math.max(0, Math.min(1, n));
+        return t * t * (3 - 2 * t);
+      };
+      const set = (el, name, value, unit = '') => el.style.setProperty(name, value.toFixed(3) + unit);
 
       function render() {
         queued = 0;
-        const frame = stage.getBoundingClientRect();
-        const height = window.innerHeight;
-        const p = Math.min(1, Math.max(0, (height * .96 - frame.top) / (height * .72)));
-        const eased = p * p * (3 - 2 * p);
-        const offset = 1 - eased;
+        const h = window.innerHeight;
         const mobile = window.innerWidth < 640;
-        phone.style.setProperty('--showcase-pitch', (offset * (mobile ? 9 : 17)).toFixed(2) + 'deg');
-        phone.style.setProperty('--showcase-yaw', (offset * (mobile ? -7 : -15)).toFixed(2) + 'deg');
-        phone.style.setProperty('--showcase-lift', (offset * (mobile ? 16 : 32)).toFixed(2) + 'px');
+        const frames = [...active].map(target => [target, target.getBoundingClientRect().top]);
+
+        for (const [target, top] of frames) {
+          const feature = scenes.get(target);
+          if (!feature) {
+            const depth = 1 - ease((h * .98 - top) / (h * .74));
+            set(phone, '--showcase-pitch', depth * (mobile ? 13 : 22), 'deg');
+            set(phone, '--showcase-yaw', depth * (mobile ? -9 : -20), 'deg');
+            set(phone, '--showcase-lift', depth * (mobile ? 22 : 42), 'px');
+            set(stage, '--showcase-spread', depth * (mobile ? 22 : 90), 'px');
+            set(stage, '--showcase-drop', depth * (mobile ? 24 : 68), 'px');
+            set(stage, '--showcase-wing-angle', depth * (mobile ? 20 : 36), 'deg');
+            set(stage, '--showcase-wing-roll', depth * (mobile ? 5 : 8), 'deg');
+            set(stage, '--showcase-wing-scale', 1 - depth * (mobile ? .07 : .17));
+            continue;
+          }
+          const depth = 1 - ease((h * .96 - top) / (h * .57));
+          set(feature.image, '--feature-lift', depth * (mobile ? 14 : 34), 'px');
+          set(feature.image, '--feature-yaw', feature.direction * depth * (mobile ? 11 : 26), 'deg');
+          set(feature.image, '--feature-pitch', depth * (mobile ? 8 : 16), 'deg');
+          set(feature.image, '--feature-scale', 1 - depth * (mobile ? .06 : .12));
+        }
       }
 
       function schedule() {
-        if (visible && motion.matches && !queued) queued = requestAnimationFrame(render);
+        if (active.size && motion.matches && !queued) queued = requestAnimationFrame(render);
       }
 
       if ('IntersectionObserver' in window) {
-        new IntersectionObserver(([entry]) => {
-          visible = entry.isIntersecting;
+        const observer = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) active.add(entry.target);
+            else active.delete(entry.target);
+          }
           schedule();
-        }, { rootMargin: '80px 0px' }).observe(stage);
+        }, { rootMargin: '80px 0px' });
+        scenes.forEach((_, target) => observer.observe(target));
       }
       window.addEventListener('scroll', schedule, { passive: true });
       window.addEventListener('resize', schedule, { passive: true });
