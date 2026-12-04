@@ -1,6 +1,9 @@
 name: Android Emulator Smoke Test
 
 on:
+  push:
+    branches: [ci/repair-android-workflow]
+    paths: ['.github/workflows/android-smoke.yml', 'android/scripts/run_emulator_checks.sh']
   workflow_dispatch:
     inputs:
       api_level:
@@ -51,33 +54,13 @@ jobs:
         env:
           TEST_CLASS: ${{ inputs.test_class }}
         with:
-          api-level: ${{ inputs.api_level }}
+          api-level: ${{ inputs.api_level || '35' }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          # The emulator action stops on a failed command, so run all
-          # checks in one shell and return a combined verdict at the end.
-          script: >-
-            bash -o pipefail -c '
-              reports=android/app/build/reports;
-              mkdir -p "$reports";
-              bash ./android/gradlew -p android :app:installDebug || exit $?;
-              smoke_status=0; instrumentation_status=0;
-              python3 android/scripts/emu_smoke_test.py 2>&1 | tee "$reports/smoke.log" || smoke_status=$?;
-              python3 android/scripts/capture_v6_screenshots.py "$reports/screenshots" || true;
-              adb shell pm clear com.kabirinvents.kabirlauncher || true;
-              adb push assets/aurora.webp /sdcard/Download/aurora.webp || true;
-              args=();
-              if [ -n "$TEST_CLASS" ]; then args+=("-Pandroid.testInstrumentationRunnerArguments.class=$TEST_CLASS"); fi;
-              bash ./android/gradlew -p android :app:connectedDebugAndroidTest "${args[@]}" 2>&1 | tee "$reports/instrumented.log" || instrumentation_status=$?;
-              adb pull /sdcard/Download/clock_styles "$reports/clock_styles" || true;
-              adb pull /sdcard/Download/battery_weather "$reports/battery_weather" || true;
-              adb pull /sdcard/Download/v6_screenshots "$reports/v6_screenshots" || true;
-              printf "Smoke exit: %s; instrumented exit: %s\n" "$smoke_status" "$instrumentation_status";
-              test "$smoke_status" -eq 0 && test "$instrumentation_status" -eq 0
-            '
+          script: bash ./android/scripts/run_emulator_checks.sh
 
       - name: Upload Test Reports
         if: always()
