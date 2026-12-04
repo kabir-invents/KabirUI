@@ -529,7 +529,7 @@ internal fun Drawer(
 
     val query = search.trim()
     val searchWidthFraction by animateFloatAsState(
-        targetValue = if (searchFocused || query.isNotEmpty()) 0.94f else 0.78f,
+        targetValue = if (searchFocused || query.isNotEmpty()) 0.96f else 0.90f,
         animationSpec = if (a.reducedMotion) snap() else spring(dampingRatio = 0.78f, stiffness = 520f),
         label = "drawer_search_expand"
     )
@@ -787,20 +787,20 @@ internal fun Drawer(
                     onValueChange = { search = it },
                     modifier = Modifier
                         .fillMaxWidth(searchWidthFraction)
-                        .height(46.dp)
-                        .clip(RoundedCornerShape(23.dp))
-                        .background(KabirDesign.chromeRaised.copy(alpha = 0.88f))
-                        .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(23.dp))
+                        .heightIn(min = 58.dp)
+                        .clip(RoundedCornerShape(22.dp))
+                        .background(KabirDesign.chromeRaised.copy(alpha = 0.96f))
+                        .border(1.dp, Color.White.copy(alpha = 0.22f), RoundedCornerShape(22.dp))
                         .onFocusChanged { searchFocused = it.isFocused }
                         .testTag("drawer_search"),
                     singleLine = true,
-                    textStyle = MaterialTheme.typography.bodyMedium.copy(color = Color.White),
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = Color.White),
                     cursorBrush = SolidColor(KabirDesign.chromeAccent),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     keyboardActions = KeyboardActions(onSearch = { submitSearch() }),
                     decorationBox = { innerTextField ->
                         Row(
-                            modifier = Modifier.fillMaxSize().padding(start = 16.dp, end = 8.dp),
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 58.dp).padding(start = 18.dp, end = 5.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
@@ -811,9 +811,9 @@ internal fun Drawer(
                             ) {
                                 if (search.isEmpty()) {
                                     Text(
-                                        uiString(R.string.search),
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = Color.White.copy(alpha = 0.55f),
+                                        uiString(R.string.search_apps),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        color = Color.White.copy(alpha = 0.72f),
                                         maxLines = 1
                                     )
                                 }
@@ -823,7 +823,7 @@ internal fun Drawer(
                                 IconButton(
                                     onClick = { search = "" },
                                     modifier = Modifier
-                                        .size(32.dp)
+                                        .size(48.dp)
                                         .semantics { contentDescription = uiString(R.string.clear_app_search) }
                                 ) {
                                     CloseGlyph(color = Color.White.copy(alpha = 0.85f), size = 14.dp)
@@ -833,7 +833,7 @@ internal fun Drawer(
                                     IconButton(
                                         onClick = { drawerActionsExpanded = true },
                                         modifier = Modifier
-                                            .size(32.dp)
+                                            .size(48.dp)
                                             .semantics { contentDescription = uiString(R.string.app_drawer_actions) }
                                     ) {
                                         MoreVertGlyph(color = Color.White.copy(alpha = 0.85f), size = 18.dp)
