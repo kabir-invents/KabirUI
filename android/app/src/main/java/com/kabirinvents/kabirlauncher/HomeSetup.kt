@@ -213,7 +213,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
   val setupFooter:(@Composable ()->Unit)?=when {
    page in listOf(SetupPage.CHOICE,SetupPage.PLACE,SetupPage.OPTIMIZE,SetupPage.LEGAL) || compactAppSelection -> null
    page==SetupPage.WELCOME -> {{PremiumButton(nextLabel,{skipAfterLegal=false;next()})}}
-   page==SetupPage.WHATS_NEW -> {{PremiumButton(uiString(R.string.intro_see_photos),{next()})}}
+   page==SetupPage.WHATS_NEW -> {{PremiumButton(continueLabel,{next()})}}
    else -> {{PremiumButton(when(page){SetupPage.LANGUAGE->continueLabel;SetupPage.SEARCH_INTRO->uiString(R.string.setup_start_guided);SetupPage.SHOWCASE,SetupPage.HOME_MODES_INTRO,SetupPage.SEARCH_APPEARANCE->startSetupLabel;SetupPage.APPS->arrangeAppsLabel;SetupPage.REVIEW->if(applying)applyingSetupLabel else finishSetupLabel;else->nextLabel},{next()},enabled=!applying && !placing && (page!=SetupPage.APPS || chosen.isNotEmpty()))}}
   }
   FocusedTheme(a){Box(Modifier.fillMaxSize()){CompositionLocalProvider(LocalPreviewClock provides clockConfig){FocusedPage(setupTitle,setupDescription,onBack={back()},footer=setupFooter){

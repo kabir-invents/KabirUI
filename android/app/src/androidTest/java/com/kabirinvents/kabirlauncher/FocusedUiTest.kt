@@ -79,11 +79,12 @@ class FocusedUiTest {
   picture("onboarding-aurora")
   compose.onNodeWithText("Next").performClick()
   compose.onNodeWithTag("intro_whats_new").assertIsDisplayed()
-  compose.onNodeWithText("5.2.0").assertIsDisplayed()
-  compose.onNodeWithText("6.0.0").assertIsDisplayed()
+  compose.onAllNodesWithText("5.2.0").onFirst().assertIsDisplayed()
+  compose.onAllNodesWithText("6.0.0").onFirst().assertIsDisplayed()
   compose.onNodeWithText("Built-in tools").performScrollTo().assertIsDisplayed()
   picture("onboarding-comparison")
-  compose.onNodeWithText("See photos").performClick()
+  compose.onNodeWithText("See photos").assertDoesNotExist()
+  compose.onNodeWithText("Continue").assertIsDisplayed().performClick()
   compose.onNodeWithTag("intro_photo_home").assertIsDisplayed()
  }
  @Test fun onboardingShowsPhotosAndGoesStraightToSetup(){

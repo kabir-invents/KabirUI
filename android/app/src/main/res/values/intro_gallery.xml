@@ -11,8 +11,7 @@
     <string name="intro_gallery_previous">Previous</string>
     <string name="intro_gallery_next">Next photo</string>
     <string name="intro_whats_new">What’s new in 6</string>
-    <string name="intro_whats_new_copy">5.2.0 shipped with rough edges. Here’s what changed in 6.0.0.</string>
-    <string name="intro_see_photos">See photos</string>
+    <string name="intro_whats_new_copy">See what changed from 5.2.0 to 6.0.0.</string>
     <string name="intro_change_stability">Stability</string>
     <string name="intro_old_stability">Shipped with rough edges in everyday use.</string>
     <string name="intro_new_stability">Reworked for stability. 45 emulator workflow runs over a 22-hour span.</string>

@@ -240,7 +240,6 @@ def main() -> int:
             "Set wallpaper",
             "Finish setup",
             "Use this home mode",
-            "See photos",
             "Start setup",
             "Continue with KabirUI",
             "Get started",
