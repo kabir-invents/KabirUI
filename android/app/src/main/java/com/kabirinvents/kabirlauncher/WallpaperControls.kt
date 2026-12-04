@@ -21,11 +21,14 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 internal enum class WallpaperPage { ROOT, MARKET }
+
+private data class WallpaperHubImage(val bitmap: ImageBitmap, val fromSelection: Boolean)
 
 @Composable
 internal fun WallpaperHub(a: MainActivity, onBack: () -> Unit) {
@@ -35,12 +38,15 @@ internal fun WallpaperHub(a: MainActivity, onBack: () -> Unit) {
         return
     }
     val style = a.wallpaperStyle
-    val preview by produceState<ImageBitmap?>(null, style, a.wallpaperPhotoRevision, a.activeHomeModeId) {
-        value = null
-        if (style != -1) {
+    val preview by key(style, a.wallpaperPhotoRevision, a.activeHomeModeId) {
+        produceState<WallpaperHubImage?>(null) {
             value = withContext(Dispatchers.IO) {
-                runCatching {
-                    LauncherWallpapers.bitmap(a, style, 240, 480).asImageBitmap()
+                // Android does not expose a reliable bitmap of the system-managed wallpaper
+                // to the launcher. A named catalog sample is not presented as that wallpaper.
+                val selected = runCatching { LauncherWallpapers.selectedPreview(a, style, 240, 480) }.getOrNull()
+                if (selected != null) WallpaperHubImage(selected.asImageBitmap(), true)
+                else runCatching {
+                    WallpaperHubImage(LauncherWallpapers.bitmap(a, 0, 240, 480).asImageBitmap(), false)
                 }.getOrNull()
             }
         }
@@ -76,7 +82,12 @@ internal fun WallpaperHub(a: MainActivity, onBack: () -> Unit) {
                             Box(Modifier.fillMaxSize().clip(frame), contentAlignment = Alignment.Center) {
                                 val image = preview
                                 if (image != null) {
-                                    Image(image, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                                    Image(
+                                        image.bitmap,
+                                        null,
+                                        Modifier.fillMaxSize().testTag(if (image.fromSelection) "wallpaper_hub_selected" else "wallpaper_hub_sample"),
+                                        contentScale = ContentScale.Crop
+                                    )
                                 } else {
                                     Box(
                                         Modifier.fillMaxSize().background(
@@ -90,15 +101,20 @@ internal fun WallpaperHub(a: MainActivity, onBack: () -> Unit) {
                             }
                         }
                         Text(
-                            uiString(R.string.current_wallpaper),
+                            if (preview?.fromSelection == true) uiText("KabirUI selection") else if (style == -1) uiText("System wallpaper") else uiText("KabirUI selection"),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold
                         )
-                        if (style != -1 && preview != null) {
+                        preview?.let { image ->
                             Text(
-                                uiText(LauncherWallpapers.name(style)),
+                                when {
+                                    image.fromSelection -> uiText(LauncherWallpapers.name(style))
+                                    style == -1 -> uiText("Current image unavailable. Showing Dusk as an example.")
+                                    else -> uiText("Saved preview unavailable. Showing Dusk as an example.")
+                                },
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = colors.onSurfaceVariant
+                                color = colors.onSurfaceVariant,
+                                textAlign = TextAlign.Center
                             )
                         }
                     }
