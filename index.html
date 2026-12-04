@@ -155,6 +155,15 @@
       display: inline-flex !important;
       align-items: center !important;
     }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-chrome-arc {
+        animation: hero-chrome-rise .9s cubic-bezier(.2, .72, .24, 1) .08s backwards;
+      }
+      @keyframes hero-chrome-rise {
+        from { opacity: 0; transform: translate(-50%, 96px); }
+        to { opacity: 1; transform: translate(-50%, 0); }
+      }
+    }
     .hero-chrome-arc {
       position: absolute;
       left: 50%;
