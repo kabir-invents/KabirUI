@@ -68,6 +68,7 @@ import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.SemanticsPropertyKey
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -98,6 +99,9 @@ import kotlin.math.roundToInt
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
+// Gesture completion is independent of reduced-motion transforms.
+internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSearchGestureProgress")
+
 @Composable fun Launcher(a: MainActivity) {
     val launcherColors = rememberLauncherColors(a)
     val accent = launcherColors.primary
@@ -467,6 +471,12 @@ import kotlin.math.roundToInt
         val drawerVisible by remember { derivedStateOf { drawerProgress > 0f || screen == LauncherDestination.DRAWER } }
         val searchVisible by remember { derivedStateOf { searchProgress > 0f || screen == LauncherDestination.SEARCH } }
         val searchReady by remember { derivedStateOf { screen == LauncherDestination.SEARCH && searchProgress == 1f } }
+        val updateRelease = a.availableLauncherUpdate
+        val updateUiVisible = screen == LauncherDestination.HOME && a.onboarded && !editing && !a.defaultLauncherGatePending && !drawerVisible && !searchVisible && !a.setupCelebration
+        // One banner at a time so the home grid stays the visual anchor.
+        val showUpdateBanner = updateUiVisible && updateRelease != null && !a.updateBannerDismissed
+        val showKofiCard = updateUiVisible && !showUpdateBanner && !a.kofiCardDismissed
+        val showWhatsNewBanner = updateUiVisible && !showUpdateBanner && !showKofiCard && !a.whatsNewBannerDismissed
         val darkAppearance=androidx.compose.foundation.isSystemInDarkTheme()
         val opaquePage=screen !in setOf(LauncherDestination.HOME,LauncherDestination.SEARCH) || !a.onboarded
         SideEffect {
@@ -673,6 +683,30 @@ import kotlin.math.roundToInt
                                             }
                                             .systemBarsPadding()
                                     ) {
+                                            if (!todayPageActive && (showUpdateBanner || showKofiCard || showWhatsNewBanner)) {
+                                                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+                                                    if (showUpdateBanner && updateRelease != null) {
+                                                        LauncherUpdateBanner(
+                                                            release = updateRelease,
+                                                            modifier = Modifier.fillMaxWidth(),
+                                                            onUpdate = a::openLauncherUpdate,
+                                                            onDismiss = a::dismissLauncherUpdateBanner
+                                                        )
+                                                    } else if (showKofiCard) {
+                                                        KofiHomeBanner(
+                                                            onOpen = { a.dismissKofiCard(); a.openKofi() },
+                                                            onDismiss = a::dismissKofiCard
+                                                        )
+                                                    } else if (showWhatsNewBanner) {
+                                                        WhatsNewBanner(
+                                                            versionName = a.changelogVersionName,
+                                                            summary = KabirUIChangelog.bannerSummary(a.changelogChanges),
+                                                            onOpen = { a.dismissWhatsNewBanner(); changelogReturnScreen = LauncherDestination.HOME; screen = LauncherDestination.CHANGELOG },
+                                                            onDismiss = a::dismissWhatsNewBanner
+                                                        )
+                                                    }
+                                                }
+                                            }
                                             // Edit miniaturizes the home as one piece (scale) â€” layout size stays full so the grid
                                             // keeps its real proportions. Tray/actions overlay the free space below.
                                             val editMini by animateFloatAsState(
@@ -1488,7 +1522,8 @@ import kotlin.math.roundToInt
                                                 transformOrigin = TransformOrigin(.5f,.22f)
                                                 alpha = searchProgress
                                             }
-                                            .then(if (searchVisible) Modifier.testTag("quick_search") else Modifier.clearAndSetSemantics { })) {
+                                            .testTag("quick_search")
+                                            .semantics { this[QuickSearchGestureProgress] = searchProgress }) {
                                             Box(Modifier.fillMaxSize().background(
                                                 if (a.searchFrosted) KabirDesign.chromeBackground.copy(alpha = a.visualQuality.frostScrimAlpha)
                                                 else KabirDesign.glassFill.copy(alpha = .72f)
@@ -1710,36 +1745,6 @@ import kotlin.math.roundToInt
                             a.applyHomeLayout(columns, rows, iconScale, labels, dockSlots, homePages)
                         }
                     )
-                }
-                val updateRelease = a.availableLauncherUpdate
-                val updateUiVisible = screen == LauncherDestination.HOME && a.onboarded && !editing && !a.defaultLauncherGatePending && !drawerVisible && !searchVisible && !a.setupCelebration
-                // One banner at a time so the home grid stays the visual anchor.
-                val showUpdateBanner = updateUiVisible && updateRelease != null && !a.updateBannerDismissed
-                val showKofiCard = updateUiVisible && !showUpdateBanner && !a.kofiCardDismissed
-                val showWhatsNewBanner = updateUiVisible && !showUpdateBanner && !showKofiCard && !a.whatsNewBannerDismissed
-                if (showUpdateBanner || showKofiCard || showWhatsNewBanner) {
-                    Column(Modifier.align(Alignment.TopCenter).systemBarsPadding().padding(horizontal = 14.dp, vertical = 6.dp)) {
-                        if (showUpdateBanner && updateRelease != null) {
-                            LauncherUpdateBanner(
-                                release = updateRelease,
-                                modifier = Modifier.fillMaxWidth(),
-                                onUpdate = a::openLauncherUpdate,
-                                onDismiss = a::dismissLauncherUpdateBanner
-                            )
-                        } else if (showKofiCard) {
-                            KofiHomeBanner(
-                                onOpen = { a.dismissKofiCard(); a.openKofi() },
-                                onDismiss = a::dismissKofiCard
-                            )
-                        } else if (showWhatsNewBanner) {
-                            WhatsNewBanner(
-                                versionName = a.changelogVersionName,
-                                summary = KabirUIChangelog.bannerSummary(a.changelogChanges),
-                                onOpen = { a.dismissWhatsNewBanner(); changelogReturnScreen = LauncherDestination.HOME; screen = LauncherDestination.CHANGELOG },
-                                onDismiss = a::dismissWhatsNewBanner
-                            )
-                        }
-                    }
                 }
                 if (updateUiVisible && updateRelease != null && a.showImportantUpdatePopup) {
                     LauncherImportantUpdateDialog(
