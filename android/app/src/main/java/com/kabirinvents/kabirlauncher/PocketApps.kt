@@ -295,7 +295,7 @@ private fun pocketCountdownDetail(count:Int,date:String)=uiFormat(if(count==1)R.
             }
             if(error.isNotBlank())Text(uiText(error),color=MaterialTheme.colorScheme.error,fontSize=13.sp)
         }
-    },confirmButton={TextButton(onClick={
+    },confirmButton={PineGlassButton(onClick={
         val cleanTitle=title.trim();if(cleanTitle.isBlank()){error=uiString(R.string.add_a_name_first);return@TextButton}
         when(id){
             "link_board"->{val normalized=link.trim().let{if(it.startsWith("http://")||it.startsWith("https://"))it else "https://$it"};val uri=runCatching{Uri.parse(normalized)}.getOrNull();if((uri?.scheme!="https"&&uri?.scheme!="http")||uri?.host.isNullOrBlank()||normalized.any(Char::isWhitespace)){error=uiString(R.string.enter_a_valid_web_address);return@TextButton};onSave(PocketEntry(UUID.randomUUID().toString(),cleanTitle,normalized))}
@@ -307,7 +307,7 @@ private fun pocketCountdownDetail(count:Int,date:String)=uiFormat(if(count==1)R.
             "countdown_board"->{val millis=runCatching{SimpleDateFormat("yyyy-MM-dd",Locale.US).apply{isLenient=false}.parse(body.trim())?.time}.getOrNull();if(millis==null||millis<System.currentTimeMillis()){error=uiString(R.string.use_a_future_date_like_2026_12_31);return@TextButton};onSave(PocketEntry(UUID.randomUUID().toString(),cleanTitle,target=millis))}
             else->return@TextButton
         }
-    }){Text(uiString(R.string.save))}},dismissButton={TextButton(onClick=onDismiss){Text(uiString(R.string.cancel))}})
+    }){Text(uiString(R.string.save))}},dismissButton={PineGlassSecondaryButton(onClick=onDismiss){Text(uiString(R.string.cancel))}})
 }
 
 @Composable internal fun FocusSessionHistory(a:MainActivity){

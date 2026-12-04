@@ -2,7 +2,7 @@ name: Android Emulator Smoke Test
 
 on:
   push:
-    branches: [qa/visual-polish-6]
+    branches: [qa/visual-polish-6, qa/pine-glass-actions]
   workflow_dispatch:
     inputs:
       api_level:
@@ -69,4 +69,5 @@ jobs:
           path: |
             android/app/build/reports/
             android/app/build/outputs/androidTest-results/
+            android/app/build/test-results/
           if-no-files-found: ignore

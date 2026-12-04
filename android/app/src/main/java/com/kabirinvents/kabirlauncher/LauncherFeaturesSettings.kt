@@ -98,7 +98,7 @@ internal fun LauncherFeaturesSettings(
             Text(if (impact != null) stringResource(impact) else KabirUiFeatureModules.dataSummary(id))
         },
         confirmButton = {
-            TextButton(
+            PineGlassButton(
                 onClick = {
                     pendingDisable = null
                     disabling = true
@@ -118,7 +118,7 @@ internal fun LauncherFeaturesSettings(
             ) { Text(stringResource(R.string.turn_off)) }
         },
         dismissButton = {
-            TextButton(onClick = { pendingDisable = null }) {
+            PineGlassSecondaryButton(onClick = { pendingDisable = null }) {
                 Text(stringResource(R.string.keep_enabled))
             }
         }

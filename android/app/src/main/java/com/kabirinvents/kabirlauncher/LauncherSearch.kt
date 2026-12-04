@@ -120,7 +120,7 @@ import kotlin.math.roundToInt
             AppIcon(app, true, Modifier.size(if(larger)38.dp else 32.dp))
             Text(appLabel, modifier = Modifier.padding(start = if(larger)12.dp else 10.dp).weight(1f), maxLines = 1,color=Color.White,
                 overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleSmall)
-            IconButton(onClick=openActions,modifier=Modifier.size(44.dp).semantics{contentDescription=uiFormat(R.string.actions_for_applabel, "appLabel" to appLabel)}.testTag("search_app_actions_${app.key}")) {
+            PineGlassIconButton(onClick=openActions,modifier=Modifier.size(44.dp).semantics{contentDescription=uiFormat(R.string.actions_for_applabel, "appLabel" to appLabel)}.testTag("search_app_actions_${app.key}")) {
                 MoreVertGlyph(color=Color.White.copy(alpha=if(contrast).92f else .72f),size=18.dp)
             }
         }
@@ -175,12 +175,12 @@ import kotlin.math.roundToInt
                     color = Color.White.copy(alpha = if (contrast) .94f else .72f), style = MaterialTheme.typography.bodySmall
                 )
             }
-            IconButton(
+            PineGlassIconButton(
                 onClick = { onFavorite(shortcut) },
                 modifier = Modifier.size(40.dp).semantics { contentDescription = uiFormat(if (favorite) R.string.remove_wallpaper_favorite else R.string.save_wallpaper_favorite, "name" to shortcut.label) }
                     .testTag("search_shortcut_favorite_$safeTag")
             ) { HeartGlyph(color = if (favorite) KabirDesign.chromeAccent else Color.White.copy(alpha = .72f), size = 18.dp) }
-            IconButton(
+            PineGlassIconButton(
                 onClick = { onSaveToHome(shortcut) },
                 modifier = Modifier.size(40.dp).semantics { contentDescription = uiFormat(R.string.shortcut_add_named_to_home, "name" to shortcut.label) }
                     .testTag("search_shortcut_add_home_$safeTag")
@@ -703,7 +703,7 @@ private var searchScrollMemory = 0 to 0
                 }
             }),
             trailingIcon = {
-                IconButton(
+                PineGlassIconButton(
                     onClick = { if (query.isNotEmpty()) query = "" else onBack() },
                     modifier = Modifier.semantics {
                         contentDescription = if (query.isNotEmpty()) uiString(R.string.clear_search) else uiString(R.string.close_search)

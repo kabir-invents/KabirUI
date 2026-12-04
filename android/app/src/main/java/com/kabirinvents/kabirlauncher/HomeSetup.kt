@@ -330,7 +330,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
         Text(uiFormat(R.string.setup_selected_apps_limit,"count" to chosen.size,"max" to 14),modifier=Modifier.weight(1f),fontWeight=FontWeight.Medium)
         if(compactAppSelection){
          if(chosen.isNotEmpty())TextButton(onClick={scope.launch{selectionScroll.animateScrollToItem(0)}}){Text(uiString(R.string.view_selected))}
-         Button(onClick={next()},enabled=chosen.isNotEmpty()&&!applying,modifier=Modifier.heightIn(min=48.dp),shape=RoundedCornerShape(15.dp),contentPadding=PaddingValues(horizontal=16.dp,vertical=8.dp)){Text(uiString(R.string.arrange_apps),fontSize=13.sp,fontWeight=FontWeight.SemiBold)}
+         PineGlassButton(onClick={next()},enabled=chosen.isNotEmpty()&&!applying,modifier=Modifier.heightIn(min=48.dp),shape=RoundedCornerShape(15.dp),contentPadding=PaddingValues(horizontal=16.dp,vertical=8.dp)){Text(uiString(R.string.arrange_apps),fontSize=13.sp,fontWeight=FontWeight.SemiBold)}
         }else if(chosen.isNotEmpty())TextButton(onClick={scope.launch{selectionScroll.animateScrollToItem(0)}}){Text(uiString(R.string.view_selected))}
        }
        LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("setup_app_selection_list"),state=selectionScroll,verticalArrangement=Arrangement.spacedBy(10.dp)){
@@ -426,7 +426,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){
         if(slots.count{it==null}>remaining.size && !placing)TextButton(onClick={slot=(slot+1 until slots.size).firstOrNull{slots[it]==null}?:slots.indices.first{slots[it]==null}}){Text(uiString(R.string.skip_spot))}
         else Spacer(Modifier.width(1.dp))
-        Button(onClick={go(SetupPage.CLOCK)},enabled=!placing){Text(uiString(R.string.next_widgets))}
+        PineGlassButton(onClick={go(SetupPage.CLOCK)},enabled=!placing){Text(uiString(R.string.next_widgets))}
        }
       }
 

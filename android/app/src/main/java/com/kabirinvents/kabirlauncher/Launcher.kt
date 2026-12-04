@@ -593,7 +593,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                 Spacer(Modifier.height(8.dp))
                                 Text(uiString(R.string.we_couldnt_load_your_apps), color = Color.White.copy(alpha = 0.6f))
                                 Spacer(Modifier.height(24.dp))
-                                Button(onClick = { AppCatalog.load(context, force = true) }) {
+                                PineGlassButton(onClick = { AppCatalog.load(context, force = true) }) {
                                     Text(uiString(R.string.retry))
                                 }
                             }
@@ -1782,7 +1782,7 @@ private var startupLoadingShown = false
  var expanded by remember(title){mutableStateOf(false)}
  val label=options.firstOrNull{it.first==selected}?.second?:options.first().second
  Row(Modifier.fillMaxWidth().padding(vertical=6.dp),verticalAlignment=Alignment.CenterVertically){Text(uiText(title),modifier=Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge);Box{
-  OutlinedButton(onClick={expanded=true}){Text(uiText(label))}
+  PineGlassSecondaryButton(onClick={expanded=true}){Text(uiText(label))}
   DropdownMenu(expanded=expanded,onDismissRequest={expanded=false}){options.forEach{(value,text)->DropdownMenuItem(text={Text(uiText(text))},onClick={expanded=false;onSelect(value)})}}
  }}
 }

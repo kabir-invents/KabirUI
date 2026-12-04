@@ -741,8 +741,8 @@ internal fun Drawer(
 
         if (selecting) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { categoryPicker = true }, enabled = selectedApps.isNotEmpty(), modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(uiString(R.string.move_to_category)) }
-                OutlinedButton(onClick = {
+                PineGlassButton(onClick = { categoryPicker = true }, enabled = selectedApps.isNotEmpty(), modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(uiString(R.string.move_to_category)) }
+                PineGlassSecondaryButton(onClick = {
                     a.hiddenApps.addAll(selectedApps.filterNot { it in a.hiddenApps }); a.save()
                     selectedApps = emptySet(); selecting = false
                     a.message(uiString(R.string.selected_apps_hidden))
@@ -767,15 +767,10 @@ internal fun Drawer(
             }
 
             if (query.isNotBlank()) {
-                OutlinedButton(
+                PineGlassSecondaryButton(
                     onClick = ::submitSearch,
                     modifier = Modifier.align(Alignment.End).padding(horizontal = 16.dp).padding(bottom = 4.dp)
-                        .heightIn(min = 48.dp).testTag("drawer_search_everything"),
-                    border = BorderStroke(1.dp, Color.White.copy(alpha = .42f)),
-                    colors = ButtonDefaults.outlinedButtonColors(
-                        containerColor = KabirDesign.chromeRaised,
-                        contentColor = Color.White
-                    )
+                        .heightIn(min = 48.dp).testTag("drawer_search_everything")
                 ) { Text(uiString(R.string.search_everything), fontWeight = FontWeight.Medium) }
             }
 
@@ -821,7 +816,7 @@ internal fun Drawer(
                                 innerTextField()
                             }
                             if (query.isNotEmpty()) {
-                                IconButton(
+                                PineGlassIconButton(
                                     onClick = { search = "" },
                                     modifier = Modifier
                                         .size(48.dp)
@@ -831,7 +826,7 @@ internal fun Drawer(
                                 }
                             } else {
                                 Box {
-                                    IconButton(
+                                    PineGlassIconButton(
                                         onClick = { drawerActionsExpanded = true },
                                         modifier = Modifier
                                             .size(48.dp)
@@ -936,7 +931,7 @@ internal fun Drawer(
                     }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(uiString(R.string.automatic_category), modifier = Modifier.fillMaxWidth()) }
                 }
             },
-            confirmButton = { TextButton(onClick = { categoryPicker = false }) { Text(uiString(R.string.cancel)) } }
+            confirmButton = { PineGlassButton(onClick = { categoryPicker = false }) { Text(uiString(R.string.cancel)) } }
         )
     }
     if (showCategoryManager) DrawerCategoryManager(a, onClose = { showCategoryManager = false })
@@ -1661,13 +1656,13 @@ private fun HiddenAppsLocked(onUnlock: () -> Unit) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(uiString(R.string.hidden_apps_are_locked), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             Text(uiString(R.string.unlock_to_view), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Button(onClick = onUnlock, modifier = Modifier.heightIn(min = 40.dp).testTag("unlock_hidden_apps"), contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)) { Text(uiString(R.string.unlock_hidden_apps), fontSize = 12.sp) }
+            PineGlassButton(onClick = onUnlock, modifier = Modifier.heightIn(min = 40.dp).testTag("unlock_hidden_apps"), contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)) { Text(uiString(R.string.unlock_hidden_apps), fontSize = 12.sp) }
         }
     } else {
         Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
             Text(uiString(R.string.hidden_apps_are_locked), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             Text(uiString(R.string.unlock_to_view_hidden_apps_in_kabirui), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp, bottom = 16.dp))
-            Button(onClick = onUnlock, modifier = Modifier.heightIn(min = 48.dp).testTag("unlock_hidden_apps")) { Text(uiString(R.string.unlock_hidden_apps)) }
+            PineGlassButton(onClick = onUnlock, modifier = Modifier.heightIn(min = 48.dp).testTag("unlock_hidden_apps")) { Text(uiString(R.string.unlock_hidden_apps)) }
         }
     }
 }
@@ -1719,27 +1714,27 @@ internal fun DrawerCategoryManager(a: MainActivity, onClose: () -> Unit) {
                     AppDrawerStore.categories(config).drop(1).forEachIndexed { index, row ->
                         Row(Modifier.fillMaxWidth().heightIn(min = 50.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(row.localizedTitle(), Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            IconButton(onClick = { a.drawerConfigChanged { AppDrawerStore.moveCategory(it, row.id, index - 1) } }, enabled = index > 0, modifier = Modifier.semantics { contentDescription = uiFormat(R.string.move_named_category_earlier, "name" to row.localizedTitle()) }) {
+                            PineGlassIconButton(onClick = { a.drawerConfigChanged { AppDrawerStore.moveCategory(it, row.id, index - 1) } }, enabled = index > 0, modifier = Modifier.semantics { contentDescription = uiFormat(R.string.move_named_category_earlier, "name" to row.localizedTitle()) }) {
                                 ArrowGlyph(up = true, color = if (index > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f))
                             }
                             val canMoveLater = index < AppDrawerStore.categories(config).size - 2
-                            IconButton(onClick = { a.drawerConfigChanged { AppDrawerStore.moveCategory(it, row.id, index + 1) } }, enabled = canMoveLater, modifier = Modifier.semantics { contentDescription = uiFormat(R.string.move_named_category_later, "name" to row.localizedTitle()) }) {
+                            PineGlassIconButton(onClick = { a.drawerConfigChanged { AppDrawerStore.moveCategory(it, row.id, index + 1) } }, enabled = canMoveLater, modifier = Modifier.semantics { contentDescription = uiFormat(R.string.move_named_category_later, "name" to row.localizedTitle()) }) {
                                 ArrowGlyph(up = false, color = if (canMoveLater) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f))
                             }
                             if (!row.builtIn) {
-                                IconButton(onClick = {
+                                PineGlassIconButton(onClick = {
                                     val category = config.customCategories.firstOrNull { it.id == row.id }
                                     if (category != null) { categoryName = category.name; editingId = category.id }
                                 }, modifier = Modifier.semantics { contentDescription = uiFormat(R.string.rename_named_category, "name" to row.localizedTitle()) }) {
                                     EditGlyph(color = MaterialTheme.colorScheme.onSurface)
                                 }
-                            IconButton(onClick = { deletingId = row.id }, modifier = Modifier.semantics { contentDescription = uiFormat(R.string.delete_named_category, "name" to row.localizedTitle()) }) {
+                            PineGlassIconButton(onClick = { deletingId = row.id }, modifier = Modifier.semantics { contentDescription = uiFormat(R.string.delete_named_category, "name" to row.localizedTitle()) }) {
                                     CloseGlyph(color = MaterialTheme.colorScheme.onSurface, size = 14.dp)
                                 }
                             }
                         }
                     }
-                    OutlinedButton(
+                    PineGlassSecondaryButton(
                         onClick = { categoryName = ""; creating = true },
                         enabled = config.customCategories.size < AppDrawerStore.MAX_CUSTOM_CATEGORIES,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(top = 8.dp)
@@ -1808,7 +1803,7 @@ internal fun DrawerSettingsContent(a: MainActivity) {
         }
         if (config.showMostUsed) {
             Text(if (usageAccess) uiString(R.string.usage_access_is_active) else uiString(R.string.enable_usage_access_in_android_settings_to_show_40436ffe), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            OutlinedButton(onClick = { a.open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(if (usageAccess) uiString(R.string.manage_usage_access) else uiString(R.string.enable_usage_access)) }
+            PineGlassSecondaryButton(onClick = { a.open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(if (usageAccess) uiString(R.string.manage_usage_access) else uiString(R.string.enable_usage_access)) }
         }
     }
 }

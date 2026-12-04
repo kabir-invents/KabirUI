@@ -355,7 +355,7 @@ internal fun KabirFeatureProfileStudio(a: MainActivity, id: String, back: () -> 
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).testTag("studio_profiles_$id"), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 ProfileStatusCard(entry.title, presetSummary(id, JSONObject(captureStudioConfig(id, a))))
                 undoConfig?.let { previous ->
-                    OutlinedButton(
+                    PineGlassSecondaryButton(
                         onClick = {
                             val restored = runCatching { applyStudioConfig(id, previous, a) }.getOrDefault(false)
                             if (restored) {
@@ -395,11 +395,11 @@ internal fun KabirFeatureProfileStudio(a: MainActivity, id: String, back: () -> 
                     TextButton(onClick = { profileName = ""; profileError = null; showSave = true }, enabled = !previewOnly, modifier = Modifier.testTag("studio_save_current_$id")) { Text(uiString(R.string.save_current)) }
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    OutlinedButton(
+                    PineGlassSecondaryButton(
                         onClick = { exportPack.launch("KabirUI-$id-styles.json") },
                         enabled = profiles.isNotEmpty() && !previewOnly, modifier = Modifier.weight(1f).testTag("studio_export_$id")
                     ) { Text(uiString(R.string.export_styles)) }
-                    OutlinedButton(
+                    PineGlassSecondaryButton(
                         onClick = { importPack.launch(arrayOf("application/json", "text/*", "application/octet-stream")) },
                         enabled = !previewOnly, modifier = Modifier.weight(1f).testTag("studio_import_$id")
                     ) { Text(uiString(R.string.import_styles)) }
@@ -413,7 +413,7 @@ internal fun KabirFeatureProfileStudio(a: MainActivity, id: String, back: () -> 
                             Text(saved.name, fontWeight = FontWeight.SemiBold)
                             Text(presetSummary(id, JSONObject(saved.config)), fontSize=13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                OutlinedButton(onClick = {
+                                PineGlassSecondaryButton(onClick = {
                                     applyTracked(saved.config, "${saved.name} applied")
                                 }, enabled = !previewOnly, modifier = Modifier.weight(1f).testTag("studio_apply_profile_${id}_${saved.name}")) { Text(uiString(R.string.apply)) }
                                 TextButton(onClick = {
@@ -440,7 +440,7 @@ internal fun KabirFeatureProfileStudio(a: MainActivity, id: String, back: () -> 
                 Text(uiText(profileError ?: if (copyingProfile != null) uiString(R.string.copy_stays_editable_on_this_phone_the_original_s_45a26f9c) else uiString(R.string.saved_only_on_this_phone_you_can_replace_a_style_94c46de8)), fontSize=13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
-        confirmButton = { TextButton(onClick = {
+        confirmButton = { PineGlassButton(onClick = {
             runCatching {
                 val source = copyingProfile
                 if (source == null) KabirFeatureProfileStore.upsert(profiles, profileName, captureStudioConfig(id, a), System.currentTimeMillis())
@@ -453,7 +453,7 @@ internal fun KabirFeatureProfileStudio(a: MainActivity, id: String, back: () -> 
                 }
                 .onFailure { profileError = uiText(it.message ?: "Could not save this style.") }
         }, modifier = Modifier.testTag("studio_profile_save_confirm_$id")) { Text(if (copyingProfile != null) uiString(R.string.copy) else uiString(R.string.save)) } },
-        dismissButton = { TextButton(onClick = { showSave = false; copyingProfile = null }) { Text(uiString(R.string.cancel)) } }
+        dismissButton = { PineGlassSecondaryButton(onClick = { showSave = false; copyingProfile = null }) { Text(uiString(R.string.cancel)) } }
     )
 }
 

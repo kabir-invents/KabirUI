@@ -196,7 +196,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
       leadingIcon = { IconSearch(color = colors.onSurfaceVariant) },
       trailingIcon = {
        if (settingsQuery.isNotBlank()) {
-        IconButton(onClick = { settingsQuery = "" },modifier=Modifier.semantics{contentDescription=clearSearchCd}) { CloseGlyph(color = colors.onSurfaceVariant, size = 13.dp) }
+        PineGlassIconButton(onClick = { settingsQuery = "" },modifier=Modifier.semantics{contentDescription=clearSearchCd}) { CloseGlyph(color = colors.onSurfaceVariant, size = 13.dp) }
        }
       },
       shape = KabirDesign.shape(KabirDesign.Radii.field),
@@ -273,7 +273,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
        }
      }
      if (q.isBlank()) {
-      OutlinedButton(
+      PineGlassSecondaryButton(
        onClick = { showMoreSettings = !showMoreSettings },
        modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 12.dp).heightIn(min = 48.dp)
       ) {
@@ -294,7 +294,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
         title = { Text(stringResource(R.string.settings_feature_turn_off, title)) },
         text = { Text(impact) },
         confirmButton = {
-         TextButton(
+         PineGlassButton(
           enabled = !rootFeatureDisabling,
           onClick = {
            pendingRootFeatureDisable = null
@@ -315,7 +315,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
          ) { Text(stringResource(R.string.turn_off)) }
         },
         dismissButton = {
-         TextButton(
+         PineGlassSecondaryButton(
           enabled = !rootFeatureDisabling,
           onClick = { pendingRootFeatureDisable = null }
          ) { Text(stringResource(R.string.keep_enabled)) }
@@ -404,8 +404,8 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
       onDismissRequest={confirmBackupRestore=false},
       title={Text(uiString(R.string.restore_backup))},
       text={Text(uiString(R.string.backup_replace_launcher_data))},
-      confirmButton={TextButton(onClick={confirmBackupRestore=false;a.chooseBackupToRestore()}){Text(uiString(R.string.choose_backup))}},
-      dismissButton={TextButton(onClick={confirmBackupRestore=false}){Text(uiString(R.string.cancel))}}
+      confirmButton={PineGlassButton(onClick={confirmBackupRestore=false;a.chooseBackupToRestore()}){Text(uiString(R.string.choose_backup))}},
+      dismissButton={PineGlassSecondaryButton(onClick={confirmBackupRestore=false}){Text(uiString(R.string.cancel))}}
      )
     }
     SettingsPage.TODAY->{
@@ -439,7 +439,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
       onDismissRequest={if(!googleNewsDisabling)confirmGoogleNewsDisable=false},
       title={Text(stringResource(R.string.settings_feature_turn_off,uiString(R.string.settings_google_news)))},
       text={Text(stringResource(R.string.settings_feature_reset_news))},
-      confirmButton={TextButton(enabled=!googleNewsDisabling,onClick={
+      confirmButton={PineGlassButton(enabled=!googleNewsDisabling,onClick={
        confirmGoogleNewsDisable=false
        googleNewsDisabling=true
        scope.launch {
@@ -449,7 +449,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
         finally { googleNewsDisabling=false }
        }
       }){Text(stringResource(R.string.turn_off))}},
-      dismissButton={TextButton(enabled=!googleNewsDisabling,onClick={confirmGoogleNewsDisable=false}){Text(stringResource(R.string.keep_enabled))}}
+      dismissButton={PineGlassSecondaryButton(enabled=!googleNewsDisabling,onClick={confirmGoogleNewsDisable=false}){Text(stringResource(R.string.keep_enabled))}}
      )
     }
     SettingsPage.APP_DRAWER->{DrawerSettingsContent(a)}
@@ -571,12 +571,12 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
    )
    if (report != null) {
     Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-     OutlinedButton(onClick={showDialog=true},modifier=Modifier.weight(1f).heightIn(min=44.dp)) { Text("View") }
-     OutlinedButton(onClick={
+     PineGlassSecondaryButton(onClick={showDialog=true},modifier=Modifier.weight(1f).heightIn(min=44.dp)) { Text("View") }
+     PineGlassSecondaryButton(onClick={
       clipboard.setText(androidx.compose.ui.text.AnnotatedString(report!!))
       a.message("Crash report copied")
      },modifier=Modifier.weight(1f).heightIn(min=44.dp)) { Text("Copy") }
-     OutlinedButton(onClick={
+     PineGlassSecondaryButton(onClick={
       val send=Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT,"KabirUI Crash Report").putExtra(Intent.EXTRA_TEXT,report)
       a.open(Intent.createChooser(send,"Share crash report"))
      },modifier=Modifier.weight(1f).heightIn(min=44.dp)) { Text("Share") }
@@ -594,7 +594,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
      Text(report!!,fontSize=11.sp,fontFamily=androidx.compose.ui.text.font.FontFamily.Monospace)
     }
    },
-   confirmButton={TextButton(onClick={showDialog=false}){Text(uiString(R.string.done))}}
+   confirmButton={PineGlassButton(onClick={showDialog=false}){Text(uiString(R.string.done))}}
   )
  }
 }

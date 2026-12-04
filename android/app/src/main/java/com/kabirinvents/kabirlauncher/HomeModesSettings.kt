@@ -30,7 +30,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
@@ -38,7 +37,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -113,13 +111,13 @@ private fun rememberPrivateModeToggleController(
                 title = { Text(uiString(R.string.private_home_intro_title)) },
                 text = { Text(uiString(R.string.private_home_intro_message)) },
                 confirmButton = {
-                    TextButton(onClick = {
+                    PineGlassButton(onClick = {
                         privateIntroModeId = null
                         requestPrivateModeToggle(mode.id, showIntro = false)
                     }) { Text(uiString(R.string.private_home_intro_turn_on)) }
                 },
                 dismissButton = {
-                    TextButton(onClick = { privateIntroModeId = null }) { Text(uiString(R.string.cancel)) }
+                    PineGlassSecondaryButton(onClick = { privateIntroModeId = null }) { Text(uiString(R.string.cancel)) }
                 },
                 modifier = Modifier.testTag("private_home_intro")
             )
@@ -195,7 +193,7 @@ internal fun EmptyHomeModeWelcome(onSetup: () -> Unit, onDismiss: () -> Unit, mo
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
             )
-            Button(onClick = onSetup, modifier = Modifier.fillMaxWidth().heightIn(min = if (compact) 44.dp else 48.dp).padding(top = 2.dp), shape = KabirDesign.shape(KabirDesign.Radii.sm)) {
+            PineGlassButton(onClick = onSetup, modifier = Modifier.fillMaxWidth().heightIn(min = if (compact) 44.dp else 48.dp).padding(top = 2.dp), shape = KabirDesign.shape(KabirDesign.Radii.sm)) {
                 Text(uiString(R.string.choose_apps))
             }
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = if (compact) 40.dp else 44.dp)) { Text(uiText("Later")) }
@@ -302,7 +300,7 @@ internal fun HomeModeAppSetupDialog(
                 error?.let { Text(uiText(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     TextButton(onClick = onDismiss, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(uiString(R.string.cancel)) }
-                    Button(
+                    PineGlassButton(
                         onClick = { val result = onFinish(modeName, selectedKeys); error = result; if (result == null) onDismiss() },
                         enabled = selectedKeys.isNotEmpty() && (!creatingMode || modeName.isNotBlank()),
                         modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag(if (creatingMode) "home_mode_create_confirm" else "home_mode_apps_confirm")
@@ -358,7 +356,7 @@ internal fun HomeModesSettings(a: MainActivity, onSetupNewMode: () -> Unit = {},
                             Text(uiFormat(R.string.switched_to_mode, "name" to a.activeHomeModeName), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                             Text(uiFormat(R.string.tap_undo_to_restore_mode, "name" to undoTarget.name), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        Button(
+                        PineGlassButton(
                             onClick = { a.undoHomeModeSwitch() },
                             modifier = Modifier.testTag("home_mode_undo_button")
                         ) { Text(uiString(R.string.undo_home_change_action)) }
@@ -368,7 +366,7 @@ internal fun HomeModesSettings(a: MainActivity, onSetupNewMode: () -> Unit = {},
             }
         }
         if (!preview) HomeModeSwitchSettings(a, modes)
-        if (!preview) Button(onClick = { createChoiceOpen = true }, enabled = modes.size < HomeModeRepository.MAX_MODES, modifier = Modifier.fillMaxWidth().testTag("home_mode_create")) {
+        if (!preview) PineGlassButton(onClick = { createChoiceOpen = true }, enabled = modes.size < HomeModeRepository.MAX_MODES, modifier = Modifier.fillMaxWidth().testTag("home_mode_create")) {
             Text(if (modes.size < HomeModeRepository.MAX_MODES) uiString(R.string.new_home_mode) else uiFormat(R.string.home_modes_limit_reached, "count" to HomeModeRepository.MAX_MODES))
         }
         modes.forEachIndexed { index, mode ->
@@ -406,12 +404,12 @@ internal fun HomeModesSettings(a: MainActivity, onSetupNewMode: () -> Unit = {},
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 if (!isActive) {
-                                    Button(
+                                    PineGlassButton(
                                         onClick = { a.activateHomeMode(mode.id) },
                                         modifier = Modifier.fillMaxWidth().testTag("home_mode_switch_${mode.id}")
                                     ) { Text(uiString(R.string.switch_to)) }
                                 } else {
-                                    OutlinedButton(
+                                    PineGlassSecondaryButton(
                                         onClick = { comparing = mode },
                                         modifier = Modifier.fillMaxWidth()
                                     ) { Text(uiString(R.string.home_screen_preview)) }
@@ -467,7 +465,7 @@ internal fun HomeModesSettings(a: MainActivity, onSetupNewMode: () -> Unit = {},
         Spacer(Modifier.height(4.dp))
         Text(uiString(R.string.schedules), style = MaterialTheme.typography.titleMedium)
         Text(uiString(R.string.automatically_switch_modes_at_set_times_during_the_week), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (!preview) Button(onClick = { scheduleOpen = true }, enabled = modes.size > 1, modifier = Modifier.fillMaxWidth().testTag("home_mode_add_schedule")) {
+        if (!preview) PineGlassButton(onClick = { scheduleOpen = true }, enabled = modes.size > 1, modifier = Modifier.fillMaxWidth().testTag("home_mode_add_schedule")) {
             Text(uiString(if (modes.size > 1) R.string.add_schedule else R.string.mode_schedule_needs_two))
         }
         if (schedules.isEmpty() && modes.size > 1) Text(uiString(R.string.no_schedules_yet), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -501,7 +499,7 @@ internal fun HomeModesSettings(a: MainActivity, onSetupNewMode: () -> Unit = {},
         Text(uiString(R.string.smart_switching), style = MaterialTheme.typography.titleMedium)
         Text(uiString(R.string.smart_switching_description), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(uiString(R.string.smart_switching_background_note), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (!preview) Button(
+        if (!preview) PineGlassButton(
             onClick = { smartTriggerOpen = true },
             enabled = modes.count { !it.isPrivate } > 1 && smartTriggers.size < 32,
             modifier = Modifier.fillMaxWidth().testTag("home_mode_add_smart_trigger")
@@ -539,19 +537,19 @@ internal fun HomeModesSettings(a: MainActivity, onSetupNewMode: () -> Unit = {},
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(uiString(R.string.choose_how_to_start), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Button(
+                PineGlassButton(
                     onClick = { createChoiceOpen = false; cloneName = ""; cloneError = null; cloneOpen = true },
                     modifier = Modifier.fillMaxWidth().testTag("home_mode_clone_current")
                 ) { Text(uiString(R.string.clone_current_home)) }
                 Text(uiString(R.string.clone_current_home_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                OutlinedButton(
+                PineGlassSecondaryButton(
                     onClick = { createChoiceOpen = false; onSetupNewMode() },
                     modifier = Modifier.fillMaxWidth().testTag("home_mode_create_new")
                 ) { Text(uiString(R.string.create_new_home)) }
                 Text(uiString(R.string.create_new_home_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
-        confirmButton = { TextButton(onClick = { createChoiceOpen = false }) { Text(uiString(R.string.cancel)) } }
+        confirmButton = { PineGlassButton(onClick = { createChoiceOpen = false }) { Text(uiString(R.string.cancel)) } }
     )
 
     if (!preview && cloneOpen) AlertDialog(
@@ -571,7 +569,7 @@ internal fun HomeModesSettings(a: MainActivity, onSetupNewMode: () -> Unit = {},
             }
         },
         confirmButton = {
-            TextButton(
+            PineGlassButton(
                 onClick = {
                     cloneError = a.cloneActiveHomeMode(cloneName) { comparing = it }
                     if (cloneError == null) cloneOpen = false
@@ -580,7 +578,7 @@ internal fun HomeModesSettings(a: MainActivity, onSetupNewMode: () -> Unit = {},
                 modifier = Modifier.testTag("home_mode_clone_confirm")
             ) { Text(uiString(R.string.clone_home_mode)) }
         },
-        dismissButton = { TextButton(onClick = { cloneOpen = false }) { Text(uiString(R.string.cancel)) } }
+        dismissButton = { PineGlassSecondaryButton(onClick = { cloneOpen = false }) { Text(uiString(R.string.cancel)) } }
     )
 
     if (!preview) editingMode?.let { mode ->
@@ -595,8 +593,8 @@ internal fun HomeModesSettings(a: MainActivity, onSetupNewMode: () -> Unit = {},
                     error?.let { Text(uiText(it), color = MaterialTheme.colorScheme.error, fontSize = 13.sp) }
                 }
             },
-            confirmButton = { TextButton(onClick = { a.renameHomeMode(mode.id, name) { result -> error = result; if (result == null) editingMode = null } }) { Text(uiString(R.string.save)) } },
-            dismissButton = { TextButton(onClick = { editingMode = null }) { Text(uiString(R.string.cancel)) } }
+            confirmButton = { PineGlassButton(onClick = { a.renameHomeMode(mode.id, name) { result -> error = result; if (result == null) editingMode = null } }) { Text(uiString(R.string.save)) } },
+            dismissButton = { PineGlassSecondaryButton(onClick = { editingMode = null }) { Text(uiString(R.string.cancel)) } }
         )
     }
 
@@ -611,12 +609,11 @@ internal fun HomeModesSettings(a: MainActivity, onSetupNewMode: () -> Unit = {},
                 if (mode.id == a.activeHomeModeId) append(uiString(R.string.another_saved_mode_will_become_active))
             }) },
             confirmButton = {
-                TextButton(
+                PineGlassButton(
                     onClick = { a.deleteHomeMode(mode.id) { error -> if (error == null) deletingMode = null else a.message(uiText(error)) } },
-                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
-                ) { Text(uiString(R.string.delete)) }
+                ) { Text(uiString(R.string.delete), color = Color(0xFFFFB4AB)) }
             },
-            dismissButton = { TextButton(onClick = { deletingMode = null }) { Text(uiString(R.string.cancel)) } }
+            dismissButton = { PineGlassSecondaryButton(onClick = { deletingMode = null }) { Text(uiString(R.string.cancel)) } }
         )
     }
 
@@ -690,7 +687,7 @@ private fun SmartHomeModePicker(
 ) {
     val selectedName = publicModes.firstOrNull { it.id == selectedId }?.name ?: uiString(R.string.choose_mode)
     Box {
-        OutlinedButton(
+        PineGlassSecondaryButton(
             onClick = { onExpandedMenuChange(key) },
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("smart_trigger_$key")
         ) { Text("$label: $selectedName", maxLines = 1, overflow = TextOverflow.Ellipsis) }
@@ -784,13 +781,13 @@ private fun AddSmartHomeTriggerDialog(
                     SmartHomeTriggerKind.WIFI -> Text(uiString(R.string.smart_trigger_wifi_help), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     SmartHomeTriggerKind.BLUETOOTH -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(uiString(R.string.smart_trigger_bluetooth_permission), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        if (!bluetoothGranted) OutlinedButton(onClick = { requestPermission(SmartHomeTriggerKind.BLUETOOTH) }, modifier = Modifier.fillMaxWidth()) {
+                        if (!bluetoothGranted) PineGlassSecondaryButton(onClick = { requestPermission(SmartHomeTriggerKind.BLUETOOTH) }, modifier = Modifier.fillMaxWidth()) {
                             Text(uiString(R.string.smart_trigger_allow_bluetooth))
                         }
                     }
                     SmartHomeTriggerKind.CALENDAR -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(uiString(R.string.smart_trigger_calendar_permission), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        if (!calendarGranted) OutlinedButton(onClick = { requestPermission(SmartHomeTriggerKind.CALENDAR) }, modifier = Modifier.fillMaxWidth()) {
+                        if (!calendarGranted) PineGlassSecondaryButton(onClick = { requestPermission(SmartHomeTriggerKind.CALENDAR) }, modifier = Modifier.fillMaxWidth()) {
                             Text(uiString(R.string.smart_trigger_allow_calendar))
                         }
                         else if (loadingCalendars) Text(uiString(R.string.smart_trigger_loading_calendar), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -798,7 +795,7 @@ private fun AddSmartHomeTriggerDialog(
                         else if (calendarOptions.isNotEmpty()) {
                             val selected = calendarOptions.firstOrNull { it.id == selectedCalendarId }
                             Box {
-                                OutlinedButton(onClick = { expandedMenu = "calendar" }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("smart_trigger_calendar_target")) {
+                                PineGlassSecondaryButton(onClick = { expandedMenu = "calendar" }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("smart_trigger_calendar_target")) {
                                     Text(selected?.label ?: uiString(R.string.smart_trigger_choose_calendar), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
                                 DropdownMenu(expanded = expandedMenu == "calendar", onDismissRequest = { expandedMenu = null }) {
@@ -842,7 +839,7 @@ private fun AddSmartHomeTriggerDialog(
                 modifier = Modifier.testTag("smart_trigger_save")
             ) { Text(uiString(R.string.smart_trigger_save)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(uiString(R.string.cancel)) } }
+        dismissButton = { PineGlassSecondaryButton(onClick = onDismiss) { Text(uiString(R.string.cancel)) } }
     )
 }
 
@@ -872,7 +869,7 @@ private fun AddModeScheduleDialog(a: MainActivity, modes: List<HomeMode>, onDism
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(uiString(R.string.switch_to), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 androidx.compose.foundation.layout.Box {
-                    OutlinedButton(onClick = { modeMenuOpen = true }, modifier = Modifier.fillMaxWidth().testTag("home_mode_schedule_target")) { Text(modes.firstOrNull { it.id == selectedModeId }?.name ?: uiString(R.string.choose_mode)) }
+                    PineGlassSecondaryButton(onClick = { modeMenuOpen = true }, modifier = Modifier.fillMaxWidth().testTag("home_mode_schedule_target")) { Text(modes.firstOrNull { it.id == selectedModeId }?.name ?: uiString(R.string.choose_mode)) }
                     DropdownMenu(expanded = modeMenuOpen, onDismissRequest = { modeMenuOpen = false }) {
                         modes.forEach { mode -> DropdownMenuItem(text = { Text(mode.name) }, onClick = { selectedModeId = mode.id; modeMenuOpen = false }) }
                     }
@@ -884,14 +881,14 @@ private fun AddModeScheduleDialog(a: MainActivity, modes: List<HomeMode>, onDism
                         FilterChip(selected = selected, onClick = { days = if (selected) days - day else days + day }, label = { Text(label) }, modifier = Modifier.size(width = 39.dp, height = 38.dp).semantics { contentDescription = DateFormatSymbols.getInstance().weekdays[day] })
                     }
                 }
-                OutlinedButton(onClick = {
+                PineGlassSecondaryButton(onClick = {
                     TimePickerDialog(a, { _, hour, minute -> minuteOfDay = hour * 60 + minute }, minuteOfDay / 60, minuteOfDay % 60, android.text.format.DateFormat.is24HourFormat(a)).show()
                 }, modifier = Modifier.fillMaxWidth().testTag("home_mode_schedule_time")) { Text(uiFormat(R.string.home_mode_schedule_time, "time" to "${minuteOfDay / 60}:${(minuteOfDay % 60).toString().padStart(2, '0')}")) }
                 error?.let { Text(uiText(it), color = MaterialTheme.colorScheme.error, fontSize = 13.sp) }
             }
         },
-        confirmButton = { TextButton(onClick = { error = a.addModeSchedule(selectedModeId, days, minuteOfDay); if (error == null) onDismiss() }, modifier = Modifier.testTag("home_mode_schedule_save")) { Text(uiString(R.string.save_schedule)) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(uiString(R.string.cancel)) } }
+        confirmButton = { PineGlassButton(onClick = { error = a.addModeSchedule(selectedModeId, days, minuteOfDay); if (error == null) onDismiss() }, modifier = Modifier.testTag("home_mode_schedule_save")) { Text(uiString(R.string.save_schedule)) } },
+        dismissButton = { PineGlassSecondaryButton(onClick = onDismiss) { Text(uiString(R.string.cancel)) } }
     )
 }
 

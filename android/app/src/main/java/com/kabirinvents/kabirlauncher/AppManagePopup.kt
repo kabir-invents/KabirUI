@@ -102,13 +102,13 @@ import kotlin.math.roundToInt
  if(showingDetails && kabirId!=null)AlertDialog(
   onDismissRequest={showingDetails=false},title={Text(a.appLabel(app))},
   text={Text(uiString(R.string.kabirui_shortcut_details))},
-  confirmButton={TextButton(onClick={showingDetails=false}){Text(uiString(R.string.done))}}
+  confirmButton={PineGlassButton(onClick={showingDetails=false}){Text(uiString(R.string.done))}}
  )
  if(confirmingUninstall && kabirId!=null)AlertDialog(
   onDismissRequest={confirmingUninstall=false},title={Text(if(optionalFeature)uiFormat(R.string.turn_off_named_feature_question,"app" to a.appLabel(app)) else uiFormat(R.string.remove_named_app_from_drawer_question,"app" to a.appLabel(app)))},
   text={Text(if(optionalFeature)uiFormat(R.string.turning_off_feature_clears_data,"data" to KabirUiFeatureModules.dataSummary(kabirId)) else uiString(R.string.drawer_shortcut_removal_details))},
-  confirmButton={TextButton(onClick={confirmingUninstall=false;a.lifecycleScope.launch { try { a.uninstallKabirUiModule(kabirId);a.message(if(optionalFeature)uiFormat(R.string.named_feature_turned_off,"app" to app.label) else uiFormat(R.string.named_app_removed_from_drawer,"app" to app.label)) } catch (_:Exception) { a.message(uiFormat(R.string.couldnt_update_named_app,"app" to app.label)) } };close()}){Text(if(optionalFeature)uiString(R.string.turn_off) else uiString(R.string.remove))}},
-  dismissButton={TextButton(onClick={confirmingUninstall=false}){Text(uiString(R.string.cancel))}}
+  confirmButton={PineGlassButton(onClick={confirmingUninstall=false;a.lifecycleScope.launch { try { a.uninstallKabirUiModule(kabirId);a.message(if(optionalFeature)uiFormat(R.string.named_feature_turned_off,"app" to app.label) else uiFormat(R.string.named_app_removed_from_drawer,"app" to app.label)) } catch (_:Exception) { a.message(uiFormat(R.string.couldnt_update_named_app,"app" to app.label)) } };close()}){Text(if(optionalFeature)uiString(R.string.turn_off) else uiString(R.string.remove))}},
+  dismissButton={PineGlassSecondaryButton(onClick={confirmingUninstall=false}){Text(uiString(R.string.cancel))}}
  )
  if(assigningCategory)AlertDialog(
   onDismissRequest={assigningCategory=false},
@@ -119,7 +119,7 @@ import kotlin.math.roundToInt
    }
    TextButton(onClick={close{a.drawerConfigChanged{AppDrawerStore.assign(it,listOf(app.key),null)}}},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){Text(uiString(R.string.automatic_category),modifier=Modifier.fillMaxWidth())}
   }},
-  confirmButton={TextButton(onClick={assigningCategory=false}){Text(uiString(R.string.cancel))}}
+  confirmButton={PineGlassButton(onClick={assigningCategory=false}){Text(uiString(R.string.cancel))}}
  )
 }
 
@@ -150,15 +150,15 @@ import kotlin.math.roundToInt
    Text(uiFormat(R.string.icon_size_percent_label,"percent" to (scale*100).toInt()),style=MaterialTheme.typography.labelLarge)
    LiquidGlassSlider(modifier=Modifier.semantics{contentDescription=uiString(R.string.icon_size)},value=scale,onValueChange={scale=it},valueRange=.75f..1.25f)
    Text(if(saved.iconUri.isBlank())uiString(R.string.default_icon_label) else uiString(R.string.custom_photo_label),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurface.copy(alpha=.7f))
-   OutlinedButton(onClick={a.pickAppIcon(app.key)},modifier=Modifier.fillMaxWidth()){Text(uiString(R.string.choose_custom_icon))}
+   PineGlassSecondaryButton(onClick={a.pickAppIcon(app.key)},modifier=Modifier.fillMaxWidth()){Text(uiString(R.string.choose_custom_icon))}
    TextButton(onClick={
     a.resetAppCustomization(app.key);name="";showLabel=true;shape=-1;scale=1f
    },modifier=Modifier.fillMaxWidth()){Text(uiString(R.string.reset_this_app))}
   }
- },confirmButton={TextButton(onClick={
+ },confirmButton={PineGlassButton(onClick={
   val current=a.appCustomizations[app.key]?:AppCustomization()
   a.updateAppCustomization(app.key,current.copy(label=name.trim(),showLabel=showLabel,shape=shape,scale=scale));onClose()
- }){Text(uiString(R.string.save))}},dismissButton={TextButton(onClick=onClose){Text(uiString(R.string.cancel))}})
+ }){Text(uiString(R.string.save))}},dismissButton={PineGlassSecondaryButton(onClick=onClose){Text(uiString(R.string.cancel))}})
 }
 
 @Composable internal fun WidgetManagePopup(a:MainActivity,widget:HomeItem,anchor:Rect,onDismiss:()->Unit,onSettings:()->Unit,onResize:()->Unit,onRemove:()->Unit){

@@ -1,7 +1,6 @@
 package com.kabirinvents.kabirlauncher
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.*
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.interaction.*
@@ -91,7 +90,6 @@ internal fun performLauncherHaptic(
 /** A single header, bounded content area, and an optional sticky action. */
 @Composable internal fun FocusedPage(title:String, subtitle:String="", onBack:()->Unit, embedded:Boolean=false, footer:(@Composable ()->Unit)?=null, compactTitle:Boolean=false, subtitleAnnotated:AnnotatedString?=null, backdrop:(@Composable BoxScope.()->Unit)?=null, content:@Composable ColumnScope.()->Unit) {
  val a=androidx.activity.compose.LocalActivity.current as? MainActivity
- val contrast=a?.highContrast==true
  val configuration=LocalConfiguration.current
  val compactHeight=configuration.screenHeightDp<=420
  val compactHeader=compactHeight||compactTitle
@@ -105,7 +103,9 @@ internal fun performLauncherHaptic(
    Column(Modifier.fillMaxSize().then(if(embedded)Modifier else Modifier.systemBarsPadding()).imePadding().padding(horizontal=if(compactHeight)14.dp else 18.dp)) {
    if(!embedded)Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.TopCenter) {
     Row(Modifier.then(frameModifier).fillMaxWidth().padding(top=if(compactHeader)2.dp else 6.dp,bottom=if(compactHeader)2.dp else 8.dp),verticalAlignment=Alignment.CenterVertically) {
-     Box(Modifier.size(34.dp).clip(KabirDesign.shape(KabirDesign.Radii.sm)).background(MaterialTheme.colorScheme.onSurface.copy(alpha=if(contrast).12f else .06f)).then(if(contrast)Modifier.border(1.dp,MaterialTheme.colorScheme.onSurface.copy(alpha=.24f),KabirDesign.shape(KabirDesign.Radii.sm)) else Modifier).clickable(role=Role.Button,onClick=onBack).semantics{contentDescription=uiString(R.string.back)},contentAlignment=Alignment.Center){Chevron(true)}
+     PineGlassIconButton(onClick=onBack,modifier=Modifier.semantics{contentDescription=uiString(R.string.back)}) {
+      Chevron(true, color=LocalContentColor.current)
+     }
      Text(if(inlineTitle&&title.isNotBlank())uiText(title) else uiString(R.string.back),modifier=Modifier.then(if(inlineTitle)Modifier.testTag("page_title")else Modifier).padding(start=if(compactHeader)8.dp else 10.dp),fontSize=if(inlineTitle)18.sp else 14.sp,fontWeight=if(inlineTitle)FontWeight.SemiBold else FontWeight.Normal,letterSpacing=0.sp,color=MaterialTheme.colorScheme.onSurfaceVariant,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
     }
    }
@@ -127,24 +127,19 @@ internal fun performLauncherHaptic(
 }
 
 @Composable internal fun PremiumButton(text:String,onClick:()->Unit,modifier:Modifier=Modifier,enabled:Boolean=true,secondary:Boolean=false) {
- val a=androidx.activity.compose.LocalActivity.current as? MainActivity
- val contrast=a?.highContrast==true
- val large=a?.largeTouchTargets==true
- val interactions=remember{MutableInteractionSource()}
- val pressed by interactions.collectIsPressedAsState()
- val scale by animateFloatAsState(if(pressed && a?.reducedMotion!=true).98f else 1f,label="button_press")
- val fill=if(secondary)KabirDesign.chromeRaised else Color.White
- val ink=if(secondary)Color.White else Color.Black
- val border=BorderStroke(if(contrast)1.5.dp else 1.dp,if(secondary)Color.White.copy(alpha=if(contrast).32f else .16f) else Color.White)
- Surface(modifier.fillMaxWidth().heightIn(min=if(large)60.dp else 54.dp).graphicsLayer{scaleX=scale;scaleY=scale;alpha=if(enabled)1f else .42f}.clip(KabirDesign.shape(KabirDesign.Radii.md)).semantics{if(!enabled)disabled()}.clickable(interactionSource=interactions,indication=androidx.compose.material3.ripple(),enabled=enabled,role=Role.Button,onClick=onClick),shape=KabirDesign.shape(KabirDesign.Radii.md),contentColor=ink,color=fill,border=border) {
-  Box(contentAlignment=Alignment.Center,modifier=Modifier.padding(horizontal=18.dp,vertical=if(large)17.dp else 15.dp)) {
-   Text(uiText(text),fontSize=16.sp,fontWeight=FontWeight.SemiBold,textAlign=androidx.compose.ui.text.style.TextAlign.Center,color=ink)
-  }
- }
+ val large=(androidx.activity.compose.LocalActivity.current as? MainActivity)?.largeTouchTargets==true
+ PineGlassButton(
+  onClick=onClick,
+  modifier=modifier.fillMaxWidth(),
+  enabled=enabled,
+  variant=if(secondary)PineGlassButtonVariant.Secondary else PineGlassButtonVariant.Primary,
+  contentPadding=PaddingValues(horizontal=18.dp,vertical=if(large)17.dp else 15.dp),
+  minSize=54.dp,
+  textStyle=MaterialTheme.typography.labelLarge.copy(fontSize=16.sp,fontWeight=FontWeight.SemiBold,textAlign=TextAlign.Center),
+ ){Text(uiText(text))}
 }
 
-@Composable internal fun Chevron(back:Boolean=false) {
- val color=MaterialTheme.colorScheme.onSurfaceVariant
+@Composable internal fun Chevron(back:Boolean=false,color:Color=MaterialTheme.colorScheme.onSurfaceVariant) {
  Canvas(Modifier.size(18.dp)){val x=if(back)-1f else 1f;drawLine(color,Offset(center.x-x*3.dp.toPx(),center.y-5.dp.toPx()),Offset(center.x+x*2.dp.toPx(),center.y),2.dp.toPx(),StrokeCap.Round);drawLine(color,Offset(center.x+x*2.dp.toPx(),center.y),Offset(center.x-x*3.dp.toPx(),center.y+5.dp.toPx()),2.dp.toPx(),StrokeCap.Round)}
 }
 
@@ -564,17 +559,13 @@ internal fun EditAction(label: String, icon: EditActionIcon, onClick: () -> Unit
         tooltip = { PlainTooltip { Text(label) } },
         state = rememberTooltipState()
     ) {
-        Surface(
-            modifier = Modifier.size(48.dp).clip(shape)
-                .clickable(role = Role.Button, onClick = onClick)
-                .semantics { contentDescription = label },
+        PineGlassButton(
+            onClick = onClick,
+            modifier = Modifier.semantics { contentDescription = label },
+            variant = PineGlassButtonVariant.Icon,
             shape = shape,
-            color = KabirDesign.chromeRaised,
-            contentColor = Color.White,
-            border = BorderStroke(1.dp, Color.White.copy(alpha = .14f))
-        ) {
-            Box(contentAlignment = Alignment.Center) { EditActionGlyph(icon) }
-        }
+            contentPadding = PaddingValues(0.dp),
+        ) { EditActionGlyph(icon) }
     }
 }
 

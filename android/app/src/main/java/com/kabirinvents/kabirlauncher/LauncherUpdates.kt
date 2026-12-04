@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -164,7 +163,7 @@ internal fun LauncherUpdateBanner(
             if (release.updateUrl != null) {
                 TextButton(onClick = onUpdate) { Text(uiString(R.string.update), color = KabirDesign.chromeAccent) }
             }
-            IconButton(onClick = onDismiss,modifier=Modifier.semantics{contentDescription=uiString(R.string.dismiss_update)}) {
+            PineGlassIconButton(onClick = onDismiss,modifier=Modifier.semantics{contentDescription=uiString(R.string.dismiss_update)}) {
                 CloseGlyph(color = KabirDesign.secondary, size = 14.dp)
             }
         }
@@ -187,9 +186,9 @@ internal fun LauncherImportantUpdateDialog(
             )
         },
         confirmButton = {
-            if (release.updateUrl != null) TextButton(onClick = onUpdate) { Text(uiString(R.string.update)) }
-            else TextButton(onClick = onLater) { Text(uiString(R.string.got_it)) }
+            if (release.updateUrl != null) PineGlassButton(onClick = onUpdate) { Text(uiString(R.string.update)) }
+            else PineGlassButton(onClick = onLater) { Text(uiString(R.string.got_it)) }
         },
-        dismissButton = if (release.updateUrl != null) ({ TextButton(onClick = onLater) { Text(uiString(R.string.later)) } }) else null
+        dismissButton = if (release.updateUrl != null) ({ PineGlassSecondaryButton(onClick = onLater) { Text(uiString(R.string.later)) } }) else null
     )
 }

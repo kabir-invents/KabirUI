@@ -15,6 +15,9 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -118,6 +121,67 @@ class FocusedUiTest {
   show{ClockSettings(a,onBack={})};shot("clock-controls")
   show{ChangeLogScreen(a,onBack={})};shot("changelog")
   show{WidgetsScreen(a,0,onBack={})};shot("widget-picker")
+ }
+ @Test fun qaCapturePineGlassStates(){
+  val a=compose.activity
+  val density=a.resources.displayMetrics.density
+  val wallpaper=LauncherWallpapers.bitmap(a,0,1080,2400).asImageBitmap()
+  var fontScale by mutableFloatStateOf(.85f)
+  var aurora by mutableStateOf(false)
+  var activated by mutableIntStateOf(0)
+  show{
+   CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density,fontScale)){
+    FocusedTheme(a){
+     Surface(Modifier.fillMaxSize(),color=androidx.compose.ui.graphics.Color.Black){
+      Box{
+       if(aurora) Image(wallpaper,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop)
+       androidx.compose.foundation.layout.Column(
+        modifier=Modifier.align(Alignment.Center),
+        horizontalAlignment=Alignment.CenterHorizontally,
+        verticalArrangement=androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+       ){
+        PineGlassButton(onClick={activated++},modifier=Modifier.testTag("glass_primary")){Text("Apply changes")}
+        PineGlassSecondaryButton(onClick={},modifier=Modifier.testTag("glass_secondary")){Text("Preview layout")}
+        PineGlassIconButton(onClick={},modifier=Modifier.testTag("glass_icon").semantics{contentDescription="Close preview"}){
+         CloseGlyph(LocalContentColor.current)
+        }
+        PineGlassButton(onClick={error("Disabled button was activated")},enabled=false,modifier=Modifier.testTag("glass_disabled")){Text("Apply changes")}
+       }
+      }
+     }
+    }
+   }
+  }
+  val primary=compose.onNodeWithTag("glass_primary").assertIsDisplayed().assertIsEnabled().assertHasClickAction()
+  compose.onNodeWithTag("glass_disabled").assertIsDisplayed().assertIsNotEnabled()
+  compose.onNodeWithContentDescription("Close preview").assertIsDisplayed().assertHasClickAction()
+  picture("qa-glass-black-small-text")
+  primary.performTouchInput{down(center)}
+  compose.waitForIdle()
+  picture("qa-glass-black-pressed")
+  primary.performTouchInput{up()}
+  compose.runOnIdle{Assert.assertEquals(1,activated);fontScale=1.45f}
+  picture("qa-glass-black-large-text")
+  compose.runOnIdle{aurora=true}
+  picture("qa-glass-aurora-large-text")
+
+  show{SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={},initialPage=SettingsPage.ICONS)}
+  val apply=compose.onNodeWithTag("settings_icons_apply").assertIsDisplayed().assertIsNotEnabled()
+  picture("qa-glass-icons-apply-disabled")
+  compose.onNodeWithText("Icon shape").performClick()
+  val oldShape=compose.runOnIdle{a.iconConfig.shape}
+  compose.onNodeWithText(if(oldShape==1)"System" else "Circle").performClick()
+  picture("qa-glass-icons-apply-enabled")
+  apply.assertIsEnabled().performClick()
+  apply.assertIsNotEnabled()
+  compose.runOnIdle{
+   Assert.assertEquals(if(oldShape==1)0 else 1,a.iconConfig.shape)
+   a.updateIcons(a.iconConfig.copy(shape=oldShape))
+  }
+  show{SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={},initialPage=SettingsPage.BACKUP)}
+  compose.onNodeWithText("Restore from backup").performScrollTo().performClick()
+  compose.onNodeWithText("Choose backup").assertIsDisplayed()
+  picture("qa-glass-backup-dialog")
  }
  @Test fun qaCaptureOnboarding(){
   val a=compose.activity

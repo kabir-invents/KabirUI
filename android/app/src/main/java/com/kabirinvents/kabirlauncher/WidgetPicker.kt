@@ -48,7 +48,7 @@ internal fun appWidgetGridSize(
 
 @Composable
 private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
- OutlinedButton(
+ PineGlassSecondaryButton(
   onClick=onAdd,
   modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)
    .semantics{contentDescription=uiFormat(R.string.add_title_widget,"title" to title)}
@@ -189,7 +189,7 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
       value=query,onValueChange={query=it},singleLine=true,
       placeholder={Text(uiString(R.string.search_apps_and_widgets))},
       leadingIcon={IconSearch(color=MaterialTheme.colorScheme.onSurfaceVariant)},
-      trailingIcon={if(query.isNotBlank())IconButton(onClick={query=""},modifier=Modifier.semantics{contentDescription=uiString(R.string.clear_search)}){CloseGlyph(color=MaterialTheme.colorScheme.onSurfaceVariant,size=14.dp)}},
+      trailingIcon={if(query.isNotBlank())PineGlassIconButton(onClick={query=""},modifier=Modifier.semantics{contentDescription=uiString(R.string.clear_search)}){CloseGlyph(color=MaterialTheme.colorScheme.onSurfaceVariant,size=14.dp)}},
       shape=KabirDesign.shape(KabirDesign.Radii.field),
       modifier=Modifier.fillMaxWidth().padding(bottom=8.dp).testTag("widget_search")
      )
@@ -229,7 +229,7 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
                Text(widget.title, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(app.name, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                IconButton(onClick = { toggleFavorite(favoriteKey) }, modifier = Modifier.size(40.dp).semantics { contentDescription = if (favoriteKey in favorites) "Unsave ${widget.title} widget" else "Save ${widget.title} widget" }) {
+                PineGlassIconButton(onClick = { toggleFavorite(favoriteKey) }, modifier = Modifier.size(40.dp).semantics { contentDescription = if (favoriteKey in favorites) "Unsave ${widget.title} widget" else "Save ${widget.title} widget" }) {
                  HeartGlyph(color = if (favoriteKey in favorites) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant, size = 20.dp)
                 }
                }
@@ -266,7 +266,7 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
              Text(widget.title,fontSize=14.sp,fontWeight=FontWeight.Medium,maxLines=1,overflow=TextOverflow.Ellipsis)
              Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
               Text(app.name,fontSize=11.sp,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.weight(1f),maxLines=1,overflow=TextOverflow.Ellipsis)
-              IconButton(onClick={toggleFavorite(favoriteKey)},modifier=Modifier.size(40.dp).testTag("widget_favorite_${widget.info.provider.packageName}_${widget.info.provider.className}").semantics{contentDescription=if(favoriteKey in favorites)"Unsave ${widget.title} widget" else "Save ${widget.title} widget"}){
+              PineGlassIconButton(onClick={toggleFavorite(favoriteKey)},modifier=Modifier.size(40.dp).testTag("widget_favorite_${widget.info.provider.packageName}_${widget.info.provider.className}").semantics{contentDescription=if(favoriteKey in favorites)"Unsave ${widget.title} widget" else "Save ${widget.title} widget"}){
                HeartGlyph(color=if(favoriteKey in favorites)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,size=20.dp)
               }
              }

@@ -26,7 +26,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
@@ -185,7 +184,7 @@ internal fun MotionStudioScreen(a: MainActivity, back: () -> Unit) {
                 MotionDrawerExample(progress.value, motion, Modifier.fillMaxWidth().height(150.dp))
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(uiText(selectedPreset.example), Modifier.weight(1f).padding(end = 10.dp), fontSize = 13.sp, lineHeight = 19.sp, color = colors.onSurfaceVariant)
-                    Button(onClick = { previewRun++ }, enabled = !a.reducedMotion, modifier = Modifier.testTag("motion_studio_preview_button")) {
+                    PineGlassButton(onClick = { previewRun++ }, enabled = !a.reducedMotion, modifier = Modifier.testTag("motion_studio_preview_button")) {
                         Text(uiString(R.string.replay))
                     }
                 }

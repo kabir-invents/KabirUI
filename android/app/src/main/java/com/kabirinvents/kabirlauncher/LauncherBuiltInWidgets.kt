@@ -1351,11 +1351,11 @@ internal fun weatherAccent(code:Int)=if(code==0)Color(0xFFFFD64A)else Color(0xFF
                     Text(uiText(title),style=MaterialTheme.typography.titleSmall,maxLines=1,overflow=TextOverflow.Ellipsis)
                     Text(uiText(subtitle),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant,maxLines=1,overflow=TextOverflow.Ellipsis)
                 }
-                if(favorite!=null)IconButton(onClick=onFavoriteToggle,modifier=Modifier.testTag("widget_favorite_${title.lowercase().replace(' ', '_')}").semantics { contentDescription=uiFormat(if(favorite)R.string.unsave_title_widget else R.string.save_title_widget,"title" to title) }) {
+                if(favorite!=null)PineGlassIconButton(onClick=onFavoriteToggle,modifier=Modifier.testTag("widget_favorite_${title.lowercase().replace(' ', '_')}").semantics { contentDescription=uiFormat(if(favorite)R.string.unsave_title_widget else R.string.save_title_widget,"title" to title) }) {
                     HeartGlyph(color=if(favorite)colors.primary else colors.onSurfaceVariant,size=20.dp)
                 }
             }
-            OutlinedButton(onClick=onAdd,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).semantics { contentDescription=uiFormat(R.string.add_title_widget, "title" to title) }) {
+            PineGlassSecondaryButton(onClick=onAdd,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).semantics { contentDescription=uiFormat(R.string.add_title_widget, "title" to title) }) {
                 Text(uiString(R.string.add_to_home),modifier=Modifier.weight(1f))
                 Text(sizeLabel,style=MaterialTheme.typography.labelMedium)
             }

@@ -131,7 +131,7 @@ import kotlin.math.round
   label={Text(uiString(R.string.enter_a_city))},
   keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),
   keyboardActions=KeyboardActions(onSearch={runSearch()}),
-  trailingIcon={if(query.isNotBlank())IconButton(onClick={query="";error=null},modifier=Modifier.semantics{contentDescription=uiString(R.string.clear_city_search)}){CloseGlyph(color=MaterialTheme.colorScheme.onSurfaceVariant,size=13.dp)}},
+  trailingIcon={if(query.isNotBlank())PineGlassIconButton(onClick={query="";error=null},modifier=Modifier.semantics{contentDescription=uiString(R.string.clear_city_search)}){CloseGlyph(color=MaterialTheme.colorScheme.onSurfaceVariant,size=13.dp)}},
   modifier=Modifier.fillMaxWidth().padding(vertical=8.dp)
  )
  PremiumButton(if(busy)"Searching…"else"Search cities",{runSearch()},enabled=query.trim().length>=2&&!busy&&!locating)
