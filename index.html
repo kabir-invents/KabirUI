@@ -227,6 +227,45 @@
       0% { transform: translateX(-100%); }
       100% { transform: translateX(250%); }
     }
+    .version-compare { margin-top: clamp(36px, 6vw, 80px); scroll-margin-top: 96px; }
+    .compare-frame {
+      max-width: 920px;
+      margin-inline: auto;
+      overflow: hidden;
+      border: 1px solid #393c45;
+      border-radius: clamp(14px, 3vw, 24px);
+    }
+    .compare-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      color: #b9bec8;
+      font: 400 clamp(.78rem, 1.5vw, 1rem)/1.45 system-ui, sans-serif;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+    .compare-table th, .compare-table td {
+      padding: clamp(9px, 2vw, 20px);
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid #292c35;
+    }
+    .compare-table thead th {
+      background: #101216;
+      color: #fff;
+      font-size: clamp(.86rem, 2vw, 1.24rem);
+    }
+    .compare-table th:first-child { width: 24%; }
+    .compare-table tbody th { color: #f3f3f6; font-weight: 650; }
+    .compare-table :is(th, td):last-child {
+      background: #10151f;
+      color: #ebf0f9;
+      border-inline-start: 1px solid #354259;
+    }
+    .compare-table thead th:last-child { background: #1a2435; }
+    .compare-table tbody tr:last-child > * { border-bottom: 0; }
+    .compare-table a { color: #c4dcff; text-decoration: underline; text-underline-offset: .18em; }
+    .version-compare .section-head h3 { margin: 0 0 10px; font-size: clamp(1.65rem, 4vw, 2.6rem); letter-spacing: -.045em; }
   </style>
 </head>
 <body class="landing-page">
@@ -434,6 +473,60 @@
           </div>
         </article>
       </div>
+      <section class="version-compare" id="compare-versions" aria-labelledby="compare-versions-title">
+        <div class="section-head">
+          <h3 id="compare-versions-title">5.2.0 vs 6.0.0</h3>
+          <p>See what changed, what stayed and what was removed.</p>
+        </div>
+        <div class="compare-frame">
+          <table class="compare-table" aria-labelledby="compare-versions-title">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">5.2.0</th>
+                <th scope="col">6.0.0</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Source code</th>
+                <td>Launcher source not published</td>
+                <td>First open-source release. <a href="https://github.com/kabir-invents/KabirUI/tree/staging/android">View Android source</a>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Clock &amp; battery</th>
+                <td>Built-in widgets; One UI 9 widget fixes</td>
+                <td>58 clock faces and 58 battery styles. Wallpaper-matched colours and live charging states.</td>
+              </tr>
+              <tr>
+                <th scope="row">Weather</th>
+                <td>Weather widget</td>
+                <td>Multi-tone icons and live conditions that adapt to widget size.</td>
+              </tr>
+              <tr>
+                <th scope="row">App drawer</th>
+                <td>Installed apps first, with KabirUI shortcuts grouped</td>
+                <td>Installed apps still come first, in a redesigned drawer.</td>
+              </tr>
+              <tr>
+                <th scope="row">Quick Search</th>
+                <td>Shows app results only when there’s a match</td>
+                <td>Redesigned Quick Search for apps, with optional web suggestions.</td>
+              </tr>
+              <tr>
+                <th scope="row">Fonts</th>
+                <td>Existing font choices</td>
+                <td>Adds Inter, Plus Jakarta Sans, Space Grotesk and Geist Pixel.</td>
+              </tr>
+              <tr>
+                <th scope="row">Built-in tools</th>
+                <td>Music, Timer, Countdown and Quick Note</td>
+                <td>These four built-in widgets were retired.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </section>
 
     <section class="features-section" id="faq" aria-labelledby="faq-title">
