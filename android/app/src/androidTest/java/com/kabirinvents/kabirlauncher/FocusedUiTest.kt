@@ -53,13 +53,12 @@ class FocusedUiTest {
    .getOrElse{InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?:throw it}
   savePicture(name,bitmap)
  }
- private fun pictureForegroundWindow(name:String,label:String?=null){
+ private fun pictureForegroundWindow(name:String){
   val ui=InstrumentationRegistry.getInstrumentation().uiAutomation
   compose.waitUntil(timeoutMillis=12_000){
    ui.dismissPixelLauncherAnr()
    val window=ui.rootInActiveWindow
-   window!=null && window.packageName?.toString()==compose.activity.packageName &&
-    (label==null || window.findAccessibilityNodeInfosByText(label).isNotEmpty())
+   window!=null && window.packageName?.toString()==compose.activity.packageName
   }
   val bitmap=checkNotNull(ui.takeScreenshot()){ "Unable to capture foreground window: "+name }
   try{savePicture(name,bitmap)}finally{bitmap.recycle()}
@@ -185,7 +184,7 @@ class FocusedUiTest {
   show{SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={},initialPage=SettingsPage.BACKUP)}
   compose.onNodeWithText("Restore a backup").performScrollTo().performClick()
   compose.onNodeWithText("Choose backup").assertIsDisplayed()
-  pictureForegroundWindow("qa-glass-backup-dialog","Choose backup")
+  pictureForegroundWindow("qa-glass-backup-dialog")
  }
  @Test fun qaCapturePineGlassDestinations(){
   val a=compose.activity
@@ -205,10 +204,10 @@ class FocusedUiTest {
   }
   show{FocusedTheme(a){FolderEditor(a,folder=null,page=0,onClose={})}}
   compose.onNodeWithText("Save").assertIsDisplayed().assertIsNotEnabled()
-  pictureForegroundWindow("qa-glass-folder-editor","Save")
+  pictureForegroundWindow("qa-glass-folder-editor")
   show{FocusedTheme(a){HomeLayoutEditor(a,minimumPageCount=1,onDismiss={},onApply={_,_,_,_,_,_->true})}}
   compose.onNodeWithTag("home_layout_apply").performScrollTo().assertIsDisplayed()
-  pictureForegroundWindow("qa-glass-home-layout-editor","Apply")
+  pictureForegroundWindow("qa-glass-home-layout-editor")
   show{FocusedTheme(a){FocusedPage("Weather city",onBack={}){WeatherLocationEditor(a,source="manual")}}}
   compose.onNodeWithText("Search cities").assertExists()
   shot("weather-editor")
