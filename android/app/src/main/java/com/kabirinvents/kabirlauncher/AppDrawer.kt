@@ -1764,7 +1764,7 @@ internal fun DrawerSettingsContent(a: MainActivity) {
     // SettingsScreen already owns the page's vertical scroll container. A second
     // unbounded scrollable here crashes when Compose measures this nested page.
     Column(Modifier.fillMaxWidth().padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(uiString(R.string.drawer_layout_and_categories_are_shared_across_all_home_mode), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(uiString(R.string.drawer_layout_and_categories_description), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(uiString(R.string.layout), style = MaterialTheme.typography.titleMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(config.viewMode == DrawerViewMode.GRID, { a.drawerConfigChanged { it.copy(viewMode = DrawerViewMode.GRID) } }, label = { Text(uiString(R.string.grid)) })

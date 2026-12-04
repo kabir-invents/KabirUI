@@ -39,7 +39,6 @@
 - **Clock & Battery Widgets** — Clear face and Pine glass keep the essentials easy to read.
 - **73+ Curated Wallpapers** — *Dusk* is built in, with 73 downloadable scenes in `/api/wallpapers` (plus 10 bundled AMOLED space scenes) in 720p, 1080p, 2K, and 4K WebP.
 - **Today Page** — A personal side page one swipe away for weather, calendar, headlines, tasks, photos, and quick info.
-- **Home Modes** — Separate layouts, wallpapers, and styles for work, home, or focus—switched manually or on a schedule.
 - **Universal Font & Adaptive Home** — Carry one typeface across KabirUI and surface useful apps based on on-device launches.
 - **Privacy-First Search & 25+ Languages** — Search locally on your phone, use web search by default, or pick a contact with Android's system contact picker.
 

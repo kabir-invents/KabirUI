@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-internal enum class SettingsPage(val title:String) { ROOT("Settings"), LANGUAGE("Language"), STYLES("Saved looks"), MOTION("Motion"), HOME("Home screen"), TODAY("Google News"), HOME_MODES("Home Modes"), BACKUP("Backup & transfer"), IMPORT("Backup & transfer"), APP_DRAWER("App drawer"), UNIVERSAL_FONT("Font"), ICONS("Icons"), SEARCH("Quick search"), SEARCH_TYPES("Result types"), RECENTS("Recent apps"), FILES("Files"), GESTURES("Gestures"), ACCESSIBILITY("Accessibility"), POWER_LEVEL("Performance"), LAUNCHER("Default home app"), ABOUT("About & support"), FEATURES("Features") }
+internal enum class SettingsPage(val title:String) { ROOT("Settings"), LANGUAGE("Language"), STYLES("Saved looks"), MOTION("Motion"), HOME("Home screen"), TODAY("Google News"), BACKUP("Backup & transfer"), IMPORT("Backup & transfer"), APP_DRAWER("App drawer"), UNIVERSAL_FONT("Font"), ICONS("Icons"), SEARCH("Quick search"), SEARCH_TYPES("Result types"), RECENTS("Recent apps"), FILES("Files"), GESTURES("Gestures"), ACCESSIBILITY("Accessibility"), POWER_LEVEL("Performance"), LAUNCHER("Default home app"), ABOUT("About & support"), FEATURES("Features") }
 
 @Composable
 internal fun settingsPageTitle(page: SettingsPage): String = when (page) {
@@ -124,8 +124,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
  onIconSettings:()->Unit={},
  onWallpapers:()->Unit={},
  onWallpaperMarket:()->Unit={},
- initialPage:SettingsPage=SettingsPage.ROOT,
- onModeSetup:()->Unit=onSetup
+ initialPage:SettingsPage=SettingsPage.ROOT
 ) {
  remember { SettingsNavigationState.load(a) }
  val effectiveInitialPage = if (initialPage == SettingsPage.ROOT) SettingsNavigationState.lastPage else initialPage
@@ -207,7 +206,6 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
      val entries = listOf(
       // Home
       RootSettingsEntry(stringResource(R.string.settings_home_layout), stringResource(R.string.settings_home_layout_sub), "home grid columns rows free placement lock accent wallpaper material you edit bar labels", SettingsNavIcon.HOME, SettingsRootSection.HOME_SCREEN) { page = SettingsPage.HOME },
-      RootSettingsEntry(stringResource(R.string.settings_home_modes), stringResource(R.string.settings_home_modes_sub), "home modes profiles schedules dock layout everyday optional feature", SettingsNavIcon.MODES, SettingsRootSection.HOME_SCREEN, optionalFeatureId = "home_modes", advanced = true) { page = SettingsPage.HOME_MODES },
       RootSettingsEntry(stringResource(R.string.settings_clock_weather), stringResource(R.string.settings_clock_weather_sub), "clock weather temperature city format", SettingsNavIcon.CLOCK, SettingsRootSection.HOME_SCREEN) { onClockSettings() },
       RootSettingsEntry(stringResource(R.string.settings_app_drawer), stringResource(R.string.settings_app_drawer_sub), "drawer grid list hidden apps biometric most used", SettingsNavIcon.DRAWER, SettingsRootSection.APPS_SEARCH) { page = SettingsPage.APP_DRAWER },
       RootSettingsEntry(stringResource(R.string.settings_quick_search), stringResource(R.string.settings_quick_search_sub), "search contacts web google play store frosted recent files", SettingsNavIcon.SEARCH, SettingsRootSection.APPS_SEARCH) { page = SettingsPage.SEARCH },
@@ -288,7 +286,6 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
        val title = uiText(pendingEntry.title)
        val impact = when (pendingId) {
         "today_page" -> stringResource(R.string.settings_feature_reset_news)
-        "home_modes" -> stringResource(R.string.settings_feature_remove_modes)
         "universal_font" -> stringResource(R.string.settings_feature_keep_font)
         else -> KabirUiFeatureModules.dataSummary(pendingId)
        }
@@ -383,14 +380,13 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
                     ) { a.editTrayLabels = it; a.save() }
 
     }
-    SettingsPage.HOME_MODES->{HomeModesSettings(a,onSetupNewMode=onModeSetup)}
     SettingsPage.IMPORT->{ }
     SettingsPage.FEATURES -> LauncherFeaturesSettings(a) { destination ->
      openedFromFeatures = true
      page = destination
     }
     SettingsPage.BACKUP->{
-     Text(uiString(R.string.save_your_home_modes_schedules_wallpapers_custom_icons_drawe),fontSize=14.sp,lineHeight=21.sp,color=colors.onSurfaceVariant)
+     Text(uiString(R.string.backup_launcher_data),fontSize=14.sp,lineHeight=21.sp,color=colors.onSurfaceVariant)
      Spacer(Modifier.height(16.dp))
      PremiumButton(uiString(R.string.create_backup),{a.chooseBackupDestination()},enabled=!a.backupBusy)
      Spacer(Modifier.height(10.dp))
@@ -407,7 +403,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
      if(confirmBackupRestore)AlertDialog(
       onDismissRequest={confirmBackupRestore=false},
       title={Text(uiString(R.string.restore_backup))},
-      text={Text(uiString(R.string.this_replaces_your_current_home_modes_schedules_and_settings))},
+      text={Text(uiString(R.string.backup_replace_launcher_data))},
       confirmButton={TextButton(onClick={confirmBackupRestore=false;a.chooseBackupToRestore()}){Text(uiString(R.string.choose_backup))}},
       dismissButton={TextButton(onClick={confirmBackupRestore=false}){Text(uiString(R.string.cancel))}}
      )

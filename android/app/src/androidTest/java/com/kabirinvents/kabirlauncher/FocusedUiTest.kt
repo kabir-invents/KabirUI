@@ -330,7 +330,7 @@ class FocusedUiTest {
  @Test fun everydayKabirUiAppsAppearBeforeGeneralStudioTools(){
   val apps=KabirUiFeatureModules.drawerApps(KabirUiFeatureModules.ids.toSet())
   val ids=apps.mapNotNull{KabirUiFeatureModules.idForAppKey(it.key)}
-  Assert.assertEquals(listOf("today_page","home_modes","universal_font"),ids.take(3))
+  Assert.assertEquals(listOf("today_page","universal_font"),ids.take(2))
   Assert.assertTrue(ids.none { it in KabirUiFeatureModules.retiredAppIds })
   Assert.assertFalse(ids.any { it in KabirUiFeatureModules.retiredWidgetKinds })
   Assert.assertTrue(apps.takeLast(2).map{it.key}.containsAll(listOf(KabirUiFeatureModules.SETTINGS_KEY,KabirUiFeatureModules.WALLPAPER_MARKET_KEY)))
@@ -367,16 +367,16 @@ class FocusedUiTest {
  @Test fun kabirUiManageMenuRoutesToFeatureSettings(){
   val a=compose.activity
   val managed=java.util.concurrent.CopyOnWriteArrayList<String>()
-  val app=KabirUiFeatureModules.drawerApps(setOf("home_modes")).first{it.key==KabirUiFeatureModules.appKey("home_modes")}
+  val app=KabirUiFeatureModules.drawerApps(setOf("today_page")).first{it.key==KabirUiFeatureModules.appKey("today_page")}
   show{
    MaterialTheme{
     AppManagePopup(a,app,androidx.compose.ui.geometry.Rect(90f,90f,160f,150f),null,{}, {}, {},onKabirManage={id->managed.add(id)})
    }
   }
-  compose.onNodeWithTag("app_manage_popup_content").performScrollToNode(hasTestTag("kabirui_manage_features_home_modes"))
-  compose.onNodeWithTag("kabirui_manage_features_home_modes").assertIsDisplayed().performClick()
-  compose.waitUntil(10000){managed.toList()==listOf("home_modes")}
-  Assert.assertEquals(listOf("home_modes"),managed.toList())
+  compose.onNodeWithTag("app_manage_popup_content").performScrollToNode(hasTestTag("kabirui_manage_features_today_page"))
+  compose.onNodeWithTag("kabirui_manage_features_today_page").assertIsDisplayed().performClick()
+  compose.waitUntil(10000){managed.toList()==listOf("today_page")}
+  Assert.assertEquals(listOf("today_page"),managed.toList())
  }
  @Test fun wallpaperMarketIsDefaultInstalledAndOpensFromKabirUiApps(){
   val coreApps=KabirUiFeatureModules.drawerApps(emptySet())
@@ -394,7 +394,7 @@ class FocusedUiTest {
   val a = compose.activity
   show { SettingsScreen(a, {}, {}, {}, {}, initialPage = SettingsPage.FEATURES) }
   compose.onNodeWithTag("page_title").assertTextEquals("Features")
-  val destinations = mapOf("today_page" to "Google News", "home_modes" to "Home Modes", "universal_font" to "Font")
+  val destinations = mapOf("today_page" to "Google News", "universal_font" to "Font")
   Assert.assertEquals(KabirUiFeatureModules.ids.toSet(), destinations.keys)
   destinations.forEach { (id, title) ->
    compose.onNodeWithTag("settings_feature_toggle_$id").performScrollTo().assertIsOn()
@@ -439,7 +439,7 @@ class FocusedUiTest {
  @Test fun customizationControlsAreNativeSettings(){
   show{SettingsScreen(compose.activity,{},{},{},{})}
   compose.onNodeWithText("More settings").performScrollTo().performClick()
-  listOf("Motion","Home screen","App drawer","Icons","Quick search","Gestures","Accessibility","Visual effects","Font","Google News","Home Modes","Wallpapers","About & support").forEach{
+  listOf("Motion","Home screen","App drawer","Icons","Quick search","Gestures","Accessibility","Visual effects","Font","Google News","Wallpapers","About & support").forEach{
    compose.onAllNodesWithText(it, substring = false).onFirst().performScrollTo().assertExists()
   }
   compose.onNodeWithText("Adaptive Home").assertDoesNotExist()
@@ -450,7 +450,7 @@ class FocusedUiTest {
  @Test fun marketAppsAreListedOnSettingsRoot(){
   show{SettingsScreen(compose.activity,{},{},{},{})}
   compose.onNodeWithText("More settings").performScrollTo().performClick()
-  listOf("Google News","Home Modes","Font").forEach{
+  listOf("Google News","Font").forEach{
    compose.onNodeWithText(it, substring = false).performScrollTo().assertExists()
   }
   compose.onNodeWithText("Adaptive Home").assertDoesNotExist()

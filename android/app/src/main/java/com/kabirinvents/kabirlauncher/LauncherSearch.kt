@@ -422,7 +422,7 @@ private var searchScrollMemory = 0 to 0
             visibleApps.take(8)
         }
     }
-    val settingsTopics = remember { listOf("Home Modes", "Wallpapers", "What's new", "Settings") }
+    val settingsTopics = remember { listOf("Wallpapers", "What's new", "Settings") }
     val searchListState = androidx.compose.foundation.lazy.rememberLazyListState(
         initialFirstVisibleItemIndex = searchScrollMemory.first,
         initialFirstVisibleItemScrollOffset = searchScrollMemory.second

@@ -124,12 +124,6 @@ import kotlin.math.roundToInt
         var featureFineTune by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
         var searchHandoff by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
         var setupReturnScreen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(LauncherDestination.HOME) }
-        var setupReturnsToHomeModes by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-        val emptyModeIntroPrefKey = "home_mode_empty_intro_dismissed_${a.activeHomeModeId}"
-        var emptyModeIntroDismissed by androidx.compose.runtime.saveable.rememberSaveable(a.activeHomeModeId) {
-            mutableStateOf(a.getSharedPreferences("launcher", 0).getBoolean(emptyModeIntroPrefKey, false))
-        }
-        var emptyModeAppSetupOpen by androidx.compose.runtime.saveable.rememberSaveable(a.activeHomeModeId) { mutableStateOf(false) }
         var editing by remember { mutableStateOf(false) }
         var showHomeLayoutEditor by remember { mutableStateOf(false) }
         var selected by remember { mutableStateOf<String?>(null) }
@@ -197,8 +191,6 @@ import kotlin.math.roundToInt
         val pagerFlingBehavior = PagerDefaults.flingBehavior(pager, snapPositionalThreshold = .32f)
         val dockDragState = remember(pager) { DraggableState { delta -> pager.dispatchRawDelta(delta * 1.9f) } }
         var dockDragActive by remember { mutableStateOf(false) }
-        val clickerDragState = remember(pager) { DraggableState { delta -> pager.dispatchRawDelta(delta * 1.9f) } }
-        var clickerDragActive by remember { mutableStateOf(false) }
         var dockDragOver by remember { mutableStateOf(false) }
         var trashDragOver by remember { mutableStateOf(false) }
         var dockDragging by remember { mutableStateOf(false) }
@@ -543,11 +535,10 @@ import kotlin.math.roundToInt
                 }
             }
         }
-        LaunchedEffect(a) { HomeModeSwitchState.switchingToName = null }
         LaunchedEffect(a.apps) { a.initialize(); a.sanitizeWorkspace() }
         var observedHomeSignal by remember{mutableIntStateOf(a.homeSignal)}
         LaunchedEffect(a.homeSignal,a.onboarded) {
-            if(observedHomeSignal!=a.homeSignal){observedHomeSignal=a.homeSignal;widgetMenuId=null;widgetSettingsId=null;menu=null;openFolder = null; folderEditor = false; drawerSettle?.cancel(); drawerProgress = 0f; screen = LauncherDestination.HOME; editing = false; selected = null; searchSettle?.cancel(); searchProgress = 0f; setupReturnsToHomeModes = false}
+            if(observedHomeSignal!=a.homeSignal){observedHomeSignal=a.homeSignal;widgetMenuId=null;widgetSettingsId=null;menu=null;openFolder = null; folderEditor = false; drawerSettle?.cancel(); drawerProgress = 0f; screen = LauncherDestination.HOME; editing = false; selected = null; searchSettle?.cancel(); searchProgress = 0f}
         }
         LaunchedEffect(screen, editing, drawerVisible, searchVisible, openFolder, folderEditor, menu, widgetMenuId, widgetSettingsId, a.onboarded, a.pendingScheduledModeId) {
             a.homeInteractionActive = screen != LauncherDestination.HOME || !a.onboarded || editing || drawerVisible || searchVisible || openFolder != null || folderEditor || menu != null || widgetMenuId != null || widgetSettingsId != null
@@ -732,7 +723,6 @@ import kotlin.math.roundToInt
                                                 }
                                                 Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
                                                 Spacer(Modifier.height(when {
-                                                    !editing && a.isKabirUiModuleInstalled("home_modes") -> 48.dp
                                                     else -> 8.dp
                                                 }))
 
@@ -1261,30 +1251,6 @@ import kotlin.math.roundToInt
                                                 Spacer(Modifier.height(dockAreaHeight + 22.dp))
                                                 } // Home page
                                             } // HorizontalPager
-                                            if (!editing && screen == LauncherDestination.HOME && !drawerVisible && !searchVisible && (pager.currentPage > 0 || clickerDragActive) && a.isKabirUiModuleInstalled("home_modes")) {
-                                                HomeModeSwitchControl(
-                                                    a,
-                                                    Modifier.align(Alignment.TopStart).padding(horizontal = 16.dp).zIndex(16f),
-                                                    scrolling = pager.isScrollInProgress || clickerDragActive,
-                                                    clickerSwipe = Modifier.draggable(
-                                                        state = clickerDragState,
-                                                        orientation = Orientation.Horizontal,
-                                                        reverseDirection = LocalLayoutDirection.current == LayoutDirection.Ltr,
-                                                        onDragStarted = { clickerDragActive = true },
-                                                        onDragStopped = { velocity ->
-                                                            try {
-                                                                pager.scroll { with(pagerFlingBehavior) { performFling(velocity) } }
-                                                                if (kotlin.math.abs(pager.currentPageOffsetFraction) > 0.01f) {
-                                                                    pager.animateScrollToPage(pager.currentPage.coerceIn(0, pager.pageCount - 1))
-                                                                }
-                                                            } finally {
-                                                                clickerDragActive = false
-                                                            }
-                                                        }
-                                                    ),
-                                                    onManage = { openFeatureApp("home_modes", LauncherDestination.HOME) }
-                                                )
-                                            }
                                             if ((pager.currentPage <= a.homePageCount || (editing && pager.currentPage < pager.pageCount)) && workspacePageProgress > .001f) {
                                                 KabirPageIndicators(
                                                     count = pager.pageCount,
@@ -1461,36 +1427,6 @@ import kotlin.math.roundToInt
                                     } // LocalHomeEditing
                                         }
 
-                                        if (
-                                            screen == LauncherDestination.HOME && !editing && !emptyModeIntroDismissed &&
-                                            a.activeHomeModeId != HomeModeRepository.EVERYDAY_ID && a.homeModes.size > 1 &&
-                                            a.items.isEmpty() && a.dock.isEmpty()
-                                        ) {
-                                            EmptyHomeModeWelcome(
-                                                modifier = Modifier.align(Alignment.Center).padding(horizontal = 24.dp).zIndex(20f),
-                                                onSetup = { emptyModeAppSetupOpen = true },
-                                                onDismiss = {
-                                                    emptyModeIntroDismissed = true
-                                                    a.getSharedPreferences("launcher", 0).edit().putBoolean(emptyModeIntroPrefKey, true).apply()
-                                                    editing = true
-                                                    selected = null
-                                                }
-                                            )
-                                            if (emptyModeAppSetupOpen) HomeModeAppSetupDialog(
-                                                a = a,
-                                                creatingMode = false,
-                                                onDismiss = { emptyModeAppSetupOpen = false },
-                                                onFinish = { _, appKeys ->
-                                                    a.applyAppsToActiveHomeMode(appKeys).also { error ->
-                                                        if (error == null) {
-                                                            emptyModeIntroDismissed = true
-                                                            a.getSharedPreferences("launcher", 0).edit().putBoolean(emptyModeIntroPrefKey, true).apply()
-                                                        }
-                                                    }
-                                                }
-                                            )
-                                        }
-
                                         // Home dimming handled by overlays
                                     }
 
@@ -1614,7 +1550,6 @@ import kotlin.math.roundToInt
                                                     a,
                                                     back = { screen = if(settingsReturnScreen==LauncherDestination.SETUP)LauncherDestination.SETUP else settingsReturnScreen },
                                                     onSetup = { screen = LauncherDestination.SETUP },
-                                                    onModeSetup = { pageStates.removeState("home_mode_setup"); setupReturnsToHomeModes = true; screen = LauncherDestination.SETUP },
                                                     onIntro = { screen = LauncherDestination.WELCOME },
                                                     onChangelog = { changelogReturnScreen = LauncherDestination.SETTINGS; screen = LauncherDestination.CHANGELOG },
                                                     onClockSettings = { screen = LauncherDestination.CLOCK_SETTINGS },
@@ -1649,20 +1584,18 @@ import kotlin.math.roundToInt
                                             when {
                                                 activeFeatureId in kabirProfileStudioIds && !featureFineTune -> KabirFeatureProfileStudio(a, activeFeatureId, back = { screen = featureReturnScreen }, onFineTune = { featureFineTune = true })
                                                 activeFeatureId == "motion_studio" -> MotionStudioScreen(a, back = { screen = featureReturnScreen })
-                                                else -> SettingsScreen(a, back = { if (featureFineTune) featureFineTune = false else screen = featureReturnScreen }, onSetup = { screen = LauncherDestination.SETUP }, onIntro = { screen = LauncherDestination.WELCOME }, onChangelog = { changelogReturnScreen = featureReturnScreen; screen = LauncherDestination.CHANGELOG }, initialPage = featureSettingsPage, onModeSetup = { pageStates.removeState("home_mode_setup"); setupReturnsToHomeModes = true; screen = LauncherDestination.SETUP })
+                                                else -> SettingsScreen(a, back = { if (featureFineTune) featureFineTune = false else screen = featureReturnScreen }, onSetup = { screen = LauncherDestination.SETUP }, onIntro = { screen = LauncherDestination.WELCOME }, onChangelog = { changelogReturnScreen = featureReturnScreen; screen = LauncherDestination.CHANGELOG }, initialPage = featureSettingsPage)
                                             }
                                         }
                                     }
                                     androidx.compose.animation.AnimatedVisibility(visible = screen == LauncherDestination.SETUP || screen == LauncherDestination.WELCOME, enter = overlayEnter, exit = overlayExit) {
-                                        pageStates.SaveableStateProvider(if (setupReturnsToHomeModes) "home_mode_setup" else "home_setup") {
-                                            key(screen == LauncherDestination.WELCOME) { HomeSetup(a,showIntro=screen==LauncherDestination.WELCOME, creatingMode=setupReturnsToHomeModes, onComplete = {
-                                                val completedHomeModeSetup = setupReturnsToHomeModes
-                                                setupReturnsToHomeModes = false
+                                        pageStates.SaveableStateProvider("home_setup") {
+                                            key(screen == LauncherDestination.WELCOME) { HomeSetup(a,showIntro=screen==LauncherDestination.WELCOME, onComplete = {
                                                 screen = LauncherDestination.HOME
                                                 editing = false
                                                 selected = null
-                                                if (!completedHomeModeSetup) a.requireDefaultHome()
-                                            }, onCancel = { if(setupReturnsToHomeModes){setupReturnsToHomeModes=false;openSettings(SettingsPage.HOME_MODES)}else openSettings() }) }
+                                                a.requireDefaultHome()
+                                            }, onCancel = { openSettings() }) }
                                         }
                                     }
                                     androidx.compose.animation.AnimatedVisibility(visible = screen == LauncherDestination.WIDGETS, enter = overlayEnter, exit = overlayExit) {
@@ -1823,57 +1756,6 @@ import kotlin.math.roundToInt
                         showStartupLoading = false
                     })
                 }
-                if (screen == LauncherDestination.HOME && HomeModeSwitchState.switchingToName == null && !a.setupCelebration) {
-                    val undoRevision = a.homeModeRevision
-                    val undoTarget = remember(undoRevision, a.activeHomeModeId) { a.undoHomeModeTarget }
-                    if (undoTarget != null) {
-                        Surface(
-                            modifier = Modifier
-                                .align(Alignment.TopCenter)
-                                .statusBarsPadding()
-                                .padding(top = 8.dp)
-                                .zIndex(30f)
-                                .testTag("home_screen_mode_undo"),
-                            shape = RoundedCornerShape(24.dp),
-                            color = Color(0xE6141414),
-                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.22f))
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(start = 14.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Text(
-                                    uiFormat(R.string.mode_badge_label, "name" to a.activeHomeModeName),
-                                    fontSize = 12.5.sp,
-                                    color = Color.White,
-                                    fontWeight = FontWeight.Medium
-                                )
-                                TextButton(
-                                    onClick = { a.undoHomeModeSwitch() },
-                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
-                                    modifier = Modifier.heightIn(min = 32.dp).testTag("home_screen_mode_undo_button")
-                                ) {
-                                    Text(uiFormat(R.string.undo_to_mode, "name" to undoTarget.name), fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
-                                }
-                                TextButton(
-                                    onClick = { a.dismissHomeModeUndo() },
-                                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
-                                    modifier = Modifier.heightIn(min = 32.dp)
-                                ) {
-                                    Text(uiText("×"), fontSize = 14.sp, color = Color.White.copy(alpha = 0.7f))
-                                }
-                            }
-                        }
-                    }
-                }
-                HomeModeSwitchState.switchingToName?.let { targetModeName ->
-                    HomeModeSwitchingSkeleton(
-                        modeName = targetModeName,
-                        columns = a.columns,
-                        dockSlots = a.dockSlots
-                    )
-                }
             }
         }
       }
@@ -1881,136 +1763,6 @@ import kotlin.math.roundToInt
 }
 
 private var startupLoadingShown = false
-
-@Composable
-private fun HomeModeSwitchingSkeleton(modeName: String, columns: Int, dockSlots: Int) {
-    val label = uiFormat(R.string.switching_home_mode, "name" to modeName)
-    val surfaceColor = Color(0xFF141414)
-    val innerBlockColor = Color(0xFF1E1E1E)
-    val hairlineBorder = BorderStroke(1.dp, Color.White.copy(alpha = 0.08f))
-    val gridColumns = columns.coerceIn(4, 5)
-    val dockCount = dockSlots.coerceIn(3, 5)
-
-    LaunchedEffect(modeName) {
-        delay(4000L)
-        if (HomeModeSwitchState.switchingToName == modeName) {
-            HomeModeSwitchState.switchingToName = null
-        }
-    }
-
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .zIndex(100f)
-            .background(Color.Black)
-            .testTag("home_mode_switching_skeleton")
-            .semantics { contentDescription = label }
-            .pointerInput(Unit) {
-                awaitPointerEventScope {
-                    while (true) {
-                        val event = awaitPointerEvent()
-                        event.changes.forEach { it.consume() }
-                    }
-                }
-            }
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .systemBarsPadding()
-                .padding(horizontal = 16.dp, vertical = 16.dp)
-        ) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Medium,
-                color = Color.White.copy(alpha = 0.88f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(horizontal = 4.dp)
-            )
-            Spacer(Modifier.height(16.dp))
-            Surface(
-                modifier = Modifier.fillMaxWidth().height(112.dp),
-                shape = RoundedCornerShape(20.dp),
-                color = surfaceColor,
-                border = hairlineBorder
-            ) {
-                Column(
-                    modifier = Modifier.fillMaxSize().padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
-                ) {
-                    Box(
-                        Modifier
-                            .width(120.dp)
-                            .height(28.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(innerBlockColor)
-                    )
-                    Box(
-                        Modifier
-                            .width(168.dp)
-                            .height(12.dp)
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(innerBlockColor)
-                    )
-                }
-            }
-            Spacer(Modifier.height(24.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                repeat(2) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceEvenly
-                    ) {
-                        repeat(gridColumns) {
-                            Column(
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Surface(
-                                    modifier = Modifier.size(48.dp),
-                                    shape = RoundedCornerShape(14.dp),
-                                    color = surfaceColor,
-                                    border = hairlineBorder
-                                ) {}
-                                Box(
-                                    Modifier
-                                        .width(36.dp)
-                                        .height(8.dp)
-                                        .clip(RoundedCornerShape(4.dp))
-                                        .background(surfaceColor)
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-            Spacer(Modifier.weight(1f))
-            Surface(
-                modifier = Modifier.fillMaxWidth().height(88.dp),
-                shape = RoundedCornerShape(24.dp),
-                color = surfaceColor,
-                border = hairlineBorder
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp),
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    repeat(dockCount) {
-                        Box(
-                            Modifier
-                                .size(48.dp)
-                                .clip(RoundedCornerShape(14.dp))
-                                .background(innerBlockColor)
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
 
 @Composable private fun Intro(a:MainActivity){HomeSetup(a,onComplete={a.requireDefaultHome()},onCancel={a.startManualHome();a.requireDefaultHome()})}
 

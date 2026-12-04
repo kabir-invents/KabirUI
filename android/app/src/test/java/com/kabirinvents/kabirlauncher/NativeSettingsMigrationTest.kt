@@ -23,6 +23,6 @@ class NativeSettingsMigrationTest {
         assertEquals(3,cleaned.getInt("universal_font"));assertEquals(42,cleaned.getInt("wallpaper_style"))
         assertEquals("[\"kabirui://universal_font\",\"kabirui://wallpaper_market\"]",cleaned.getString("dock_v2"))
         assertEquals(cleaned.toString(),NativeSettingsMigration.cleanSnapshot(cleaned).toString())
-        assertEquals(setOf("home_modes","today_page"),KabirUiFeatureModules.decode("[\"home_modes\",\"today_page\",\"kabirwatch\",\"icon_studio\"]"))
+        assertEquals(setOf("today_page"),KabirUiFeatureModules.decode("[\"home_modes\",\"today_page\",\"kabirwatch\",\"icon_studio\"]"))
     }
 }
