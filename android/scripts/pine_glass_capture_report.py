@@ -13,7 +13,9 @@ def main():
     parser.add_argument("directory", type=Path)
     parser.add_argument("--emit-review-thumbnails", action="store_true")
     args = parser.parse_args()
-    captures = sorted(args.directory.glob("redesign-qa-*.png"))
+    core_captures = list(args.directory.glob("redesign-qa-*.png"))
+    appearance_captures = list(args.directory.glob("completion-*.png"))
+    captures = sorted(core_captures) + sorted(appearance_captures)
     digests = {}
     rows = ["# Emulator capture inventory", "", "| Capture | Dimensions | Automated flags |", "|---|---|---|"]
     thumb_width, thumb_height = 280, 625
@@ -57,8 +59,8 @@ def main():
             print("::endgroup::")
     rows.extend(["", f"Total captures: {len(captures)}.", "", "Automated flags cover pixel-identical and near-uniform frames. Loading, clipping, and legibility require visual inspection."])
     (args.directory / "capture-inventory.md").write_text("\n".join(rows) + "\n")
-    if len(captures) < 64:
-        raise SystemExit(f"Expected at least 64 captures from the existing inventory, found {len(captures)}")
+    if len(core_captures) < 64:
+        raise SystemExit(f"Expected at least 64 captures from the existing inventory, found {len(core_captures)}")
 
 
 if __name__ == "__main__":

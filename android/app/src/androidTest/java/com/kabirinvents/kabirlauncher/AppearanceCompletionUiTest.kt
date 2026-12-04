@@ -46,15 +46,18 @@ class AppearanceCompletionUiTest {
     }
     private fun picture(name:String){
         compose.waitForIdle()
-        val active=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation.rootInActiveWindow
-        Assert.assertTrue("System UI blocked the screenshot",active?.findAccessibilityNodeInfosByText("isn't responding").isNullOrEmpty())
+        val ui=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation
+        compose.waitUntil(12_000){
+            ui.dismissPixelLauncherAnr()
+            val active=ui.rootInActiveWindow
+            active?.packageName?.toString()==compose.activity.packageName &&
+                active.findAccessibilityNodeInfosByText("isn't responding").isEmpty()
+        }
         val dialog=compose.onAllNodes(isDialog()).fetchSemanticsNodes().isNotEmpty()
         if(dialog&&android.os.Build.VERSION.SDK_INT<28)return
-        val image=runCatching {
-            (if(dialog)compose.onNode(isDialog()) else compose.onRoot()).captureToImage().asAndroidBitmap()
-        }.getOrElse {
-            androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: throw it
-        }
+        val image=if(dialog) checkNotNull(ui.takeScreenshot())
+            else runCatching { compose.onRoot().captureToImage().asAndroidBitmap() }
+                .getOrElse { ui.takeScreenshot() ?: throw it }
         File(compose.activity.getExternalFilesDir(null),"completion-$name.png").outputStream().use { image.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) }
     }
     @Test fun everySettingsDestinationInBothAppearancesAndLargeText(){

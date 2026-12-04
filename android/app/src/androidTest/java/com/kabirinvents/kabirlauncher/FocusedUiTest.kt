@@ -53,9 +53,15 @@ class FocusedUiTest {
    .getOrElse{InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?:throw it}
   savePicture(name,bitmap)
  }
- private fun pictureDialog(name:String,content:SemanticsMatcher){
-  val dialog=compose.onNode(isRoot() and hasAnyDescendant(content),useUnmergedTree=true)
-  val bitmap=dialog.captureToImage().asAndroidBitmap()
+ private fun pictureForegroundWindow(name:String,label:String?=null){
+  val ui=InstrumentationRegistry.getInstrumentation().uiAutomation
+  compose.waitUntil(timeoutMillis=12_000){
+   ui.dismissPixelLauncherAnr()
+   val window=ui.rootInActiveWindow
+   window?.packageName?.toString()==compose.activity.packageName &&
+    (label==null || window.findAccessibilityNodeInfosByText(label).isNotEmpty())
+  }
+  val bitmap=checkNotNull(ui.takeScreenshot()){ "Unable to capture foreground window: "+name }
   try{savePicture(name,bitmap)}finally{bitmap.recycle()}
  }
  private fun captureSettledQaHome(name:String){
@@ -65,16 +71,7 @@ class FocusedUiTest {
    compose.onAllNodesWithTag("startup_loading_screen",useUnmergedTree=true).fetchSemanticsNodes().isEmpty()
   }
   compose.onNodeWithTag("home_dock_slot_3",useUnmergedTree=true).assertIsDisplayed()
-  val automation=InstrumentationRegistry.getInstrumentation().uiAutomation
-  val activeWindow=automation.rootInActiveWindow
-  // A background Pixel Launcher ANR sometimes covers the test activity.
-  // Dismiss only that emulator app's system dialog and keep KabirUI errors visible.
-  if(activeWindow?.findAccessibilityNodeInfosByText("Pixel Launcher isn't responding")?.isNotEmpty()==true){
-   activeWindow.findAccessibilityNodeInfosByText("Wait").firstOrNull{it.isClickable}
-    ?.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK)
-  }
-  val bitmap=compose.onNodeWithTag("qa_launcher_capture_root",useUnmergedTree=true).captureToImage().asAndroidBitmap()
-  try{savePicture(name,bitmap)}finally{bitmap.recycle()}
+  pictureForegroundWindow(name)
  }
  @Test fun captureRealLauncherHomeAndQuickSearchPreviews(){
   val a=compose.activity
@@ -188,7 +185,7 @@ class FocusedUiTest {
   show{SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={},initialPage=SettingsPage.BACKUP)}
   compose.onNodeWithText("Restore a backup").performScrollTo().performClick()
   compose.onNodeWithText("Choose backup").assertIsDisplayed()
-  pictureDialog("qa-glass-backup-dialog",hasText("Choose backup"))
+  pictureForegroundWindow("qa-glass-backup-dialog","Choose backup")
  }
  @Test fun qaCapturePineGlassDestinations(){
   val a=compose.activity
@@ -208,10 +205,10 @@ class FocusedUiTest {
   }
   show{FocusedTheme(a){FolderEditor(a,folder=null,page=0,onClose={})}}
   compose.onNodeWithText("Save").assertIsDisplayed().assertIsNotEnabled()
-  pictureDialog("qa-glass-folder-editor",hasText("Save"))
+  pictureForegroundWindow("qa-glass-folder-editor","Save")
   show{FocusedTheme(a){HomeLayoutEditor(a,minimumPageCount=1,onDismiss={},onApply={_,_,_,_,_,_->true})}}
   compose.onNodeWithTag("home_layout_apply").performScrollTo().assertIsDisplayed()
-  pictureDialog("qa-glass-home-layout-editor",hasTestTag("home_layout_apply"))
+  pictureForegroundWindow("qa-glass-home-layout-editor","Apply")
   show{FocusedTheme(a){FocusedPage("Weather city",onBack={}){WeatherLocationEditor(a,source="manual")}}}
   compose.onNodeWithText("Search cities").assertExists()
   shot("weather-editor")
@@ -298,7 +295,7 @@ class FocusedUiTest {
    a.dock.clear();a.dock.addAll(apps.take(4).map{it.key})
    a.iconConfig=IconConfig()
   }
-  show{Box(Modifier.fillMaxSize().testTag("qa_launcher_capture_root")){Image(wallpaper,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop);Launcher(a)}}
+  show{Box(Modifier.fillMaxSize()){Image(wallpaper,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop);Launcher(a)}}
   fun shot(name:String){compose.waitForIdle();Thread.sleep(400);picture("qa-"+name)}
   captureSettledQaHome("qa-home-01-default")
   compose.runOnIdle{a.iconConfig=a.iconConfig.copy(scale=1.3f);a.dock.add(apps[4].key)}

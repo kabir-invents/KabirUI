@@ -11,6 +11,19 @@ for method in qaCaptureLiveLauncher qaCaptureSettingsAndTools qaCaptureOnboardin
   timeout 245s adb shell am instrument -w -e class "$pkg.FocusedUiTest#$method" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$out/$method.txt" || status=1
   grep -q 'OK (1 test)' "$out/$method.txt" || status=1
 done
+if [[ "${GITHUB_REF_NAME:-}" == qa/pine-glass-actions ]]; then
+  appearance_cases=(
+    appMenuHasOnlyOneModalAndCustomizationIsAccessible
+    folderEditorsAndStylePickerInBothAppearances
+    collectionEditorsKeepTheirPrimaryActionReachable
+    widgetEditorsInBothAppearancesAtLargeText
+    drawerMenusAndLargeTextIndexInBothAppearances
+  )
+  for method in "${appearance_cases[@]}"; do
+    timeout 245s adb shell am instrument -w -e class "$pkg.AppearanceCompletionUiTest#$method" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$out/$method.txt" || status=1
+    grep -q 'OK (1 test)' "$out/$method.txt" || status=1
+  done
+fi
 adb pull "/sdcard/Android/data/$pkg/files/." "$out/" || status=1
 find "$out" -maxdepth 1 -name 'redesign-qa-*.png' | wc -l
 exit "$status"
