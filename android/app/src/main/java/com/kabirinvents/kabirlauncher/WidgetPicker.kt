@@ -113,6 +113,19 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
  }
  val filtered=remember(apps,query,favoritesOnly,favorites){apps.mapNotNull{app->val widgets=app.widgets.filter{widget->(query.isBlank()||app.name.contains(query.trim(),true)||widget.title.contains(query.trim(),true))&&(!favoritesOnly||WidgetPickerFavorites.appWidgetKey(widget.info.provider.flattenToString()) in favorites)};app.takeIf{widgets.isNotEmpty()}?.copy(widgets=widgets)}}
  
+ @Composable fun BatteryPickerCard(style: Int) {
+  val key = if (style == 0) "battery" else "battery_classic"
+  val favoriteKey = WidgetPickerFavorites.builtInKey(key)
+  val name = WidgetStyleCatalog.batteryNames[style]
+  BuiltInWidgetCard(
+   "Battery · $name", "Battery level and charging status",
+   onAdd={if(a.addBuiltInWidget("battery",2,1,currentPage,style)){recordWidgetUsage(favoriteKey);onBack()}},
+   favorite=favoriteKey in favorites,
+   onFavoriteToggle={toggleFavorite(favoriteKey)},
+   sizeLabel="2 × 1"
+  ) { Box(Modifier.width(132.dp).height(75.dp)) { BatteryWidget(a.reducedMotion,style=style,preview=true) } }
+ }
+
  // Map of all available built-in widgets
  val builtInWidgetsMap: Map<String, @Composable () -> Unit> = mapOf(
   "clock" to {
@@ -121,9 +134,8 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
   "weather" to {
    BuiltInWidgetCard("Weather","Current temperature, forecast, humidity, and wind",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("weather"));a.addBuiltInWidget("weather",2,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("weather") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("weather"))},sizeLabel="2 × 2"){WeatherWidget(null,WeatherWidgetSettings(),reducedMotion=a.reducedMotion)}
   },
-  "battery" to {
-   BuiltInWidgetCard("Battery","Battery level and charging status",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("battery"));a.addBuiltInWidget("battery",2,1,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("battery") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("battery"))},sizeLabel="2 × 1"){Box(Modifier.width(132.dp).height(75.dp)){BatteryWidget(a.reducedMotion,preview=true)}}
-  },
+  "battery" to { BatteryPickerCard(0) },
+  "battery_classic" to { BatteryPickerCard(WidgetStyleCatalog.CLASSIC_BATTERY_STYLE) },
   "changelog" to {
    BuiltInWidgetCard("What’s new","Current version and release notes",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("changelog"));a.addBuiltInWidget("changelog",4,1,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("changelog") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("changelog"))},sizeLabel="4 × 1"){WhatsNewWidget(a.changelogVersionName)}
   }
@@ -270,7 +282,8 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
        if(favoritesOnly)item{Text(uiString(R.string.saved_kabirui_widgets),fontSize=13.sp,letterSpacing=0.sp,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurfaceVariant)}
        if(showBuiltIn("clock","clock weather time"))item{BuiltInWidgetCard("Clock and weather","Time, date, and local weather",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("clock"));a.addBuiltInWidget("clock",4,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("clock") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("clock"))},sizeLabel="4 × 2"){Clock()}}
        if(showBuiltIn("weather","weather forecast temperature humidity wind rain sunrise sunset"))item{BuiltInWidgetCard("Weather","Current temperature, forecast, humidity, and wind",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("weather"));a.addBuiltInWidget("weather",2,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("weather") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("weather"))},sizeLabel="2 × 2"){WeatherWidget(null,WeatherWidgetSettings(),reducedMotion=a.reducedMotion)}}
-       if(showBuiltIn("battery","battery power"))item{BuiltInWidgetCard("Battery","Battery level and charging status",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("battery"));a.addBuiltInWidget("battery",2,1,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("battery") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("battery"))},sizeLabel="2 × 1"){Box(Modifier.width(132.dp).height(75.dp)){BatteryWidget(a.reducedMotion,preview=true)}}}
+       if(showBuiltIn("battery","battery power pine glass"))item{BatteryPickerCard(0)}
+       if(showBuiltIn("battery_classic","battery power classic bar"))item{BatteryPickerCard(WidgetStyleCatalog.CLASSIC_BATTERY_STYLE)}
        if(showBuiltIn("changelog","what's new changelog version release notes kabirui"))item{BuiltInWidgetCard("What’s new","Current version and release notes",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("changelog"));a.addBuiltInWidget("changelog",4,1,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("changelog") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("changelog"))},sizeLabel="4 × 1"){WhatsNewWidget(a.changelogVersionName)}}
        if(tab==0&&!favoritesOnly&&query.isNotBlank()&&visibleBuiltInCount==0)item{Surface(Modifier.fillMaxWidth().testTag("widget_empty_built_in_search"),shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Text(uiString(R.string.no_widgets_match_your_search),modifier=Modifier.padding(16.dp),fontSize=14.sp)}}
        if(favoritesOnly&&favorites.isEmpty())item{Surface(Modifier.fillMaxWidth().testTag("widget_empty_saved"),shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){Text(uiString(R.string.widget_favorites_empty_title),fontWeight=FontWeight.Medium);Text(uiString(R.string.widget_favorites_empty_message),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)}}}

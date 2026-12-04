@@ -18,9 +18,9 @@ class WidgetStyleCatalogTest {
 
     @Test fun newStylesAppendAndNormalizeWithoutChangingLegacyIds() {
         assertEquals(57, WidgetStyleCatalog.maxStyle("clock"))
-        assertEquals(57, WidgetStyleCatalog.maxStyle("battery"))
+        assertEquals(58, WidgetStyleCatalog.maxStyle("battery"))
         assertEquals(57, WidgetStyleCatalog.savedStyleLimit("clock"))
-        assertEquals(57, WidgetStyleCatalog.savedStyleLimit("battery"))
+        assertEquals(58, WidgetStyleCatalog.savedStyleLimit("battery"))
         assertEquals(16, WidgetStyleCatalog.savedStyleLimit("folder"))
         assertEquals(listOf("Orbit Ring", "Calendar Split", "Quiet Rail"), WidgetStyleCatalog.clockNames.drop(10).take(3))
         assertEquals(listOf("Arc Segments", "Cell Stack", "Soft Gradient"), WidgetStyleCatalog.batteryNames.drop(10).take(3))
@@ -36,7 +36,7 @@ class WidgetStyleCatalogTest {
         assertEquals(listOf("Comet Arc", "Leaf Cell", "Tide Fill", "Pixel Meter", "Orbit Beads", "Stacked Current", "Arc Ladder", "Halo Pulse"), WidgetStyleCatalog.batteryNames.drop(40).take(8))
         assertEquals((0..12).toList(), (0..12).map { WidgetStyleCatalog.normalize("clock", it) })
         assertEquals(9, WidgetStyleCatalog.normalize("battery", 9))
-        assertEquals(57, WidgetStyleCatalog.normalize("battery", 99))
+        assertEquals(58, WidgetStyleCatalog.normalize("battery", 99))
         assertEquals(13, WidgetStyleCatalog.normalize("clock", 13))
         assertEquals(57, WidgetStyleCatalog.normalize("clock", 99))
         assertEquals(0, WidgetStyleCatalog.normalize("unknown", 99))
@@ -44,16 +44,21 @@ class WidgetStyleCatalogTest {
         assertTrue(WidgetStyleCatalog.batteryNames.distinct().size == WidgetStyleCatalog.batteryNames.size)
     }
 
-    @Test fun sixLaunchOffersOnlyTheTwoDefaultsWithoutDroppingSavedStyles() {
+    @Test fun sixLaunchOffersOneClockAndTwoBatteryStylesWithoutDroppingSavedStyles() {
+        val classic = WidgetStyleCatalog.CLASSIC_BATTERY_STYLE
+        assertEquals(58, classic)
+        assertEquals(listOf("All"), WidgetStyleCatalog.groups("clock"))
+        assertEquals(listOf("All"), WidgetStyleCatalog.groups("battery"))
+        assertEquals(listOf(0), WidgetStyleCatalog.stylesInGroup("clock", "All"))
+        assertEquals(listOf(0, classic), WidgetStyleCatalog.stylesInGroup("battery", "All"))
         for (kind in listOf("clock", "battery")) {
-            assertEquals(listOf("All"), WidgetStyleCatalog.groups(kind))
-            assertEquals(listOf(0), WidgetStyleCatalog.stylesInGroup(kind, "All"))
             assertTrue(WidgetStyleCatalog.stylesInGroup(kind, "New").isEmpty())
-            assertEquals(57, WidgetStyleCatalog.savedStyleLimit(kind))
             for (style in 0..57) assertEquals(style, WidgetStyleCatalog.normalize(kind, style))
         }
+        assertEquals(classic, WidgetStyleCatalog.normalize("battery", classic))
         assertEquals("Clear face", WidgetStyleCatalog.clockNames.first())
         assertEquals("Pine glass", WidgetStyleCatalog.batteryNames.first())
+        assertEquals("Classic bar", WidgetStyleCatalog.batteryNames[classic])
     }
 
     @Test fun tenNewClockAndBatteryStylesAppendWithoutReorderingSavedIds() {
@@ -63,7 +68,7 @@ class WidgetStyleCatalogTest {
         )
         assertEquals(
             listOf("Aura Arc", "Prism Bar", "Pulse Ladder", "Circuit Ring", "Liquid Core", "Orbit Meter", "Dot Matrix", "Power Sweep", "Soft Cell", "Current Wave"),
-            WidgetStyleCatalog.batteryNames.drop(48)
+            WidgetStyleCatalog.batteryNames.subList(48, 58)
         )
         assertEquals((48..57).toList(), (48..57).map { WidgetStyleCatalog.normalize("clock", it) })
         assertEquals((48..57).toList(), (48..57).map { WidgetStyleCatalog.normalize("battery", it) })

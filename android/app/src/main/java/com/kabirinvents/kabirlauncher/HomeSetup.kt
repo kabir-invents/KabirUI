@@ -571,7 +571,8 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
   LazyRow(horizontalArrangement=Arrangement.spacedBy(10.dp),contentPadding=PaddingValues(end=4.dp),modifier=Modifier.testTag("setup_widget_${kind}_styles")){
    items(styleIds.size,key={styleIds[it]}){index->
     val style=styleIds[index]
-    Column(Modifier.width(170.dp).border(if(selected==style)2.dp else 1.dp,if(selected==style)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,RoundedCornerShape(18.dp)).clickable{pick(style)}.padding(6.dp).testTag("setup_widget_${kind}_style_$style")){
+    val tileWidth = if (clock) Modifier.width(170.dp) else Modifier.fillParentMaxWidth(.48f)
+    Column(tileWidth.border(if(selected==style)2.dp else 1.dp,if(selected==style)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,RoundedCornerShape(18.dp)).clickable{pick(style)}.padding(6.dp).testTag("setup_widget_${kind}_style_$style")){
      Box(Modifier.fillMaxWidth().height(105.dp)){if(clock)ClockStyleFace(style,now,72)else BatteryStyleFace(style,72,false,{.72f},{batteryBarColor(72,false)})}
      Text(uiText(names[style])+if(selected==style)" ✓"else"",fontSize=13.sp,modifier=Modifier.padding(5.dp),maxLines=1,overflow=TextOverflow.Ellipsis)
     }
