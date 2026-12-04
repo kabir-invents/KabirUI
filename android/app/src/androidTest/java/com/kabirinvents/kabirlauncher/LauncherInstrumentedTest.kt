@@ -39,6 +39,30 @@ import org.junit.runner.RunWith
    a.onboarded=true;a.save()
   }
  }
+ @Test fun homeDockGrowsWithIconSizeAndKeepsItsSlotsSpaced(){
+  val dock=compose.onNodeWithTag("home_dock",useUnmergedTree=true)
+  fun slot(index:Int)=compose.onNodeWithTag("home_dock_slot_$index",useUnmergedTree=true)
+  fun setScale(scale:Float)=compose.runOnIdle {
+   val a=compose.activity
+   a.iconConfig=a.iconConfig.copy(scale=scale)
+  }
+  setScale(.8f)
+  val small=dock.fetchSemanticsNode().boundsInRoot
+  setScale(1.3f)
+  val large=dock.fetchSemanticsNode().boundsInRoot
+  Assert.assertTrue("The dock should get taller with larger icons", large.height>small.height)
+  Assert.assertTrue("The dock should grow upward, keeping its bottom anchor", large.top<small.top)
+  compose.runOnIdle {
+   val a=compose.activity
+   a.dock.clear()
+   a.dock.addAll(a.apps.take(5).map{it.key})
+  }
+  val full=dock.fetchSemanticsNode().boundsInRoot
+  val slots=(0..4).map{slot(it).fetchSemanticsNode().boundsInRoot}.sortedBy{it.left}
+  Assert.assertTrue("Keep padding on both sides", slots.first().left>full.left && slots.last().right<full.right)
+  Assert.assertTrue("Keep gaps between all app slots", slots.zipWithNext().all{(left,right)->left.right<right.left})
+  slots.forEach{Assert.assertTrue("Keep vertical padding", it.top>full.top && it.bottom<full.bottom)}
+ }
  private fun swipeUpToDrawer(release:Boolean=true){
   val root=compose.onRoot()
   root.performTouchInput{

@@ -140,7 +140,7 @@ import kotlin.math.roundToInt
     }
 }
 
-@Composable internal fun AppTile(app: DeviceApp, labels: Boolean, round: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit, onHold: (() -> Unit)? = null, labelColor:Color=Color.White, labelOverride:String?=null) {
+@Composable internal fun AppTile(app: DeviceApp, labels: Boolean, round: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit, onHold: (() -> Unit)? = null, labelColor:Color=Color.White, labelOverride:String?=null, iconSizeLimit: Dp = Dp.Unspecified) {
     val activity=androidx.activity.compose.LocalActivity.current as? MainActivity
     val custom=activity?.appCustomizations?.get(app.key)?:AppCustomization()
     val visibleLabel=labels && custom.showLabel
@@ -218,7 +218,7 @@ import kotlin.math.roundToInt
         val compactCell = maxHeight < 56.dp
         Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             BoxWithConstraints(Modifier.weight(1f, false).padding(if(compactCell) 1.dp else 2.dp), contentAlignment = Alignment.Center) {
-                val size = minOf(if(compactCell) 24.dp else 62.dp, maxHeight, maxWidth)
+                val size = minOf(if (iconSizeLimit != Dp.Unspecified) iconSizeLimit else if(compactCell) 24.dp else 62.dp, maxHeight, maxWidth)
                 AppIcon(app, round, Modifier.size(size))
             }
             if (visibleLabel) Text(displayLabel, fontSize = if(compactCell)9.sp else (11.5f * (activity?.iconConfig?.textScale ?: 1f)).sp,

@@ -284,16 +284,23 @@ import kotlin.math.roundToInt
                 else animate(drawerProgress, if (open) 1f else 0f, animationSpec = spring(dampingRatio = .86f, stiffness = 1150f)) { value, _ -> drawerProgress = value }
             }
         }
+        val dockIconScale = a.iconConfig.scale.coerceIn(.8f, 1.3f)
+        val dockHeight = (62.dp * dockIconScale + 30.dp).coerceAtLeast(84.dp)
+        val dockAreaHeight = dockHeight + 4.dp
         val dockContent: @Composable () -> Unit = {
             val dockHighlight = dockDragOver
             BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             val dockApps = a.dock.mapIndexedNotNull { idx, k -> if (k.isBlank()) null else idx to k }.take(5)
             val totalDockItems = dockApps.size + if (dockHighlight && dockApps.size in 1..4) 1 else 0
+            val slotGap = 10.dp
+            val sidePadding = 14.dp
             val slotWidth = if (totalDockItems > 0) {
-                ((maxWidth - 24.dp - 6.dp * (totalDockItems - 1).coerceAtLeast(0)) / totalDockItems).coerceIn(44.dp, 72.dp)
+                ((maxWidth - sidePadding * 2 - slotGap * (totalDockItems - 1)) / totalDockItems)
+                    .coerceIn(0.dp, (62.dp * dockIconScale + 16.dp).coerceAtLeast(48.dp))
             } else 72.dp
+            val slotHeight = dockHeight - 8.dp
             Surface(
-                Modifier.wrapContentWidth().widthIn(min = 140.dp).height(88.dp),
+                Modifier.wrapContentWidth().widthIn(min = 140.dp).height(dockHeight).testTag("home_dock"),
                 shape = KabirDesign.shape(KabirDesign.Radii.dock),
                 color = when {
                     dockHighlight -> Color.White.copy(alpha = .20f)
@@ -308,11 +315,11 @@ import kotlin.math.roundToInt
             ) {
                 Row(
                     Modifier
-                        .padding(horizontal = 12.dp)
+                        .padding(horizontal = sidePadding)
                         .animateContentSize(
                             animationSpec = if (a.reducedMotion) snap() else spring(dampingRatio = 0.80f, stiffness = 480f)
                         ),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(slotGap),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     if (dockApps.isEmpty()) {
@@ -416,18 +423,25 @@ import kotlin.math.roundToInt
                                         )
                                     }
                             } else Modifier
+                            val effectiveScale = a.iconConfig.scale * (a.appCustomizations[key]?.scale ?: 1f)
+                            // AppIcon applies scale at draw time, so leave room for the scaled graphic.
+                            val iconSize = minOf(
+                                62.dp,
+                                (slotWidth - 4.dp).coerceAtLeast(0.dp) / effectiveScale,
+                                (dockHeight - 30.dp) / effectiveScale
+                            )
                             if (app != null) {
-                                Box(Modifier.size(slotWidth, 80.dp).then(dockLiftMod)) {
+                                Box(Modifier.size(slotWidth, slotHeight).testTag("home_dock_slot_$index").then(dockLiftMod)) {
                                     AppTile(
-                                        app, false, a.round, Modifier.fillMaxSize(),
+                                        app, false, a.round, Modifier.fillMaxSize(), iconSizeLimit = iconSize,
                                         onClick = { if (editing) showAppMenu(app) else launchLauncherApp(app) }
                                     )
                                 }
                             } else {
                                 val tempApp = DeviceApp(key = key, label = "")
-                                Box(Modifier.size(slotWidth, 80.dp).then(dockLiftMod)) {
+                                Box(Modifier.size(slotWidth, slotHeight).testTag("home_dock_slot_$index").then(dockLiftMod)) {
                                     AppTile(
-                                        tempApp, false, a.round, Modifier.fillMaxSize(),
+                                        tempApp, false, a.round, Modifier.fillMaxSize(), iconSizeLimit = iconSize,
                                         onClick = {
                                             if (editing) showAppMenu(tempApp)
                                             else a.open(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(android.content.ComponentName.unflattenFromString(tempApp.key)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED))
@@ -438,7 +452,7 @@ import kotlin.math.roundToInt
                         }
                         if (dockHighlight && dockApps.size < 5) {
                             Box(
-                                Modifier.size(slotWidth.coerceAtMost(64.dp), 72.dp).padding(6.dp)
+                                Modifier.size(slotWidth, slotHeight).padding(6.dp)
                                     .clip(KabirDesign.shape(KabirDesign.Radii.md))
                                     .border(1.5.dp, Color.White.copy(alpha = .55f), KabirDesign.shape(KabirDesign.Radii.md)),
                                 contentAlignment = Alignment.Center
@@ -1238,7 +1252,7 @@ import kotlin.math.roundToInt
                                                     }
                                                 }
 
-                                                Spacer(Modifier.height(114.dp))
+                                                Spacer(Modifier.height(dockAreaHeight + 22.dp))
                                                 } // Home page
                                             } // HorizontalPager
                                             if (!editing && screen == LauncherDestination.HOME && !drawerVisible && !searchVisible && (pager.currentPage > 0 || clickerDragActive) && a.isKabirUiModuleInstalled("home_modes")) {
@@ -1276,7 +1290,7 @@ import kotlin.math.roundToInt
                                                     modifier = Modifier
                                                         .align(Alignment.BottomCenter)
                                                         .fillMaxWidth()
-                                                        .padding(bottom = 92.dp)
+                                                        .padding(bottom = dockAreaHeight)
                                                         .graphicsLayer { alpha = workspacePageProgress }
                                                         .zIndex(16f)
                                                 )
@@ -1286,8 +1300,8 @@ import kotlin.math.roundToInt
                                                     Modifier
                                                         .align(Alignment.BottomCenter)
                                                         .fillMaxWidth()
-                                                        .padding(horizontal = 16.dp)
-                                                        .height(92.dp)
+                                                        .padding(horizontal = 12.dp)
+                                                        .height(dockAreaHeight)
                                                         .graphicsLayer { alpha = workspacePageProgress }
                                                         .zIndex(16f)
                                                         .draggable(
