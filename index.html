@@ -299,6 +299,46 @@
           scale(var(--feature-scale, 1));
       }
     }
+    .scroll-progress {
+      display: none;
+      position: fixed;
+      inset: 0 0 auto;
+      height: 2px;
+      z-index: 20;
+      background: linear-gradient(90deg, #626672, #fff 75%, #dbe4f7);
+      transform: scaleX(var(--page-progress, 0));
+      transform-origin: left;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .scroll-progress { display: block; }
+      .preview-section::before {
+        transform: translate3d(calc(-50% + var(--aurora-shift, 0px)), var(--aurora-lift, 0px), 0)
+          scale(var(--aurora-scale, 1));
+        opacity: var(--aurora-opacity, 1);
+      }
+      .hero-stage .phone-chassis {
+        transform: perspective(1100px) translateY(var(--showcase-lift, 0px))
+          rotateX(var(--showcase-pitch, 0deg)) rotateY(var(--showcase-yaw, 0deg))
+          rotateZ(var(--showcase-roll, 0deg)) scale(var(--showcase-scale, 1));
+      }
+      .hero-stage .preview-side { opacity: var(--showcase-wing-opacity, 1); }
+      .feature-block .ui-card-desc {
+        transform: translate3d(var(--story-x, 0px), var(--story-y, 0px), 0);
+        opacity: var(--story-opacity, 1);
+      }
+      :is(#compare-versions, #features, #whats-new, #faq) > .section-head,
+      #support .support-copy {
+        transform: translateY(var(--chapter-lift, 0px));
+        opacity: var(--chapter-opacity, 1);
+      }
+      .release-grid > .ui-card-3d {
+        transform: perspective(1200px) translateY(var(--release-lift, 0px))
+          rotateX(var(--release-pitch, 0deg)) scale(var(--release-scale, 1));
+        opacity: var(--release-opacity, 1);
+      }
+      .release-grid { overflow: clip; overflow-clip-margin: 12px; }
+    }
   </style>
 </head>
 <body class="landing-page">
@@ -332,6 +372,7 @@
       window.addEventListener('keydown', close, { once: true, capture: true });
     })();
   </script>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header>
@@ -643,51 +684,90 @@
       const motion = matchMedia('(prefers-reduced-motion: no-preference)');
       const stage = document.querySelector('.hero-stage');
       const phone = stage?.querySelector('.phone-chassis');
-      const features = [...document.querySelectorAll('.feature-block')].map((card, i) => ({
-        target: card, image: card.querySelector('.ui-card-phone'), direction: i % 2 ? 1 : -1
-      })).filter(({image}) => image);
-      if (!stage || !phone) return;
-      const scenes = new Map([[stage, null], ...features.map(entry => [entry.target, entry])]);
+      const preview = stage?.closest('.preview-section');
+      const progress = document.querySelector('.scroll-progress');
+      if (!stage || !phone || !preview || !progress) return;
+
+      const scenes = new Map([[stage, { kind: 'showcase' }]]);
+      document.querySelectorAll('.feature-block').forEach((target, i) => {
+        const image = target.querySelector('.ui-card-phone');
+        const copy = target.querySelector('.ui-card-desc');
+        if (image && copy) scenes.set(target, { kind: 'feature', image, copy, direction: i % 2 ? 1 : -1 });
+      });
+      for (const target of document.querySelectorAll('#compare-versions, #features, #whats-new, #faq, #support')) {
+        const head = target.querySelector(':scope > .section-head, :scope > .support-copy');
+        if (head) scenes.set(target, { kind: 'chapter', head });
+      }
+      const grid = document.querySelector('.release-grid');
+      if (grid) scenes.set(grid, { kind: 'release', cards: [...grid.children] });
+
       const active = new Set(scenes.keys());
       let queued = 0;
-      const ease = n => {
-        const t = Math.max(0, Math.min(1, n));
-        return t * t * (3 - 2 * t);
-      };
+      const clamp = n => Math.max(0, Math.min(1, n));
+      const ease = n => { const t = clamp(n); return t * t * (3 - 2 * t); };
       const set = (el, name, value, unit = '') => el.style.setProperty(name, value.toFixed(3) + unit);
 
       function render() {
         queued = 0;
-        const h = window.innerHeight;
-        const mobile = window.innerWidth < 640;
-        const frames = [...active].map(target => [target, target.getBoundingClientRect().top]);
+        if (!motion.matches) return;
 
-        for (const [target, top] of frames) {
-          const feature = scenes.get(target);
-          if (!feature) {
-            const depth = 1 - ease((h * .98 - top) / (h * .74));
-            set(phone, '--showcase-pitch', depth * (mobile ? 13 : 22), 'deg');
-            set(phone, '--showcase-yaw', depth * (mobile ? -9 : -20), 'deg');
-            set(phone, '--showcase-lift', depth * (mobile ? 22 : 42), 'px');
-            set(stage, '--showcase-spread', depth * (mobile ? 22 : 90), 'px');
-            set(stage, '--showcase-drop', depth * (mobile ? 24 : 68), 'px');
-            set(stage, '--showcase-wing-angle', depth * (mobile ? 20 : 36), 'deg');
-            set(stage, '--showcase-wing-roll', depth * (mobile ? 5 : 8), 'deg');
-            set(stage, '--showcase-wing-scale', 1 - depth * (mobile ? .07 : .17));
-            continue;
+        const h = innerHeight;
+        const y = scrollY;
+        const max = document.documentElement.scrollHeight - h;
+        const mobile = innerWidth < 640;
+        const columns = grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 1;
+        const frames = [...active].map(target => {
+          const scene = scenes.get(target);
+          return { scene, top: target.getBoundingClientRect().top,
+            rowTops: scene.kind === 'release' ? scene.cards.map(el => el.offsetTop - grid.offsetTop) : null };
+        });
+        set(progress, '--page-progress', max > 0 ? clamp(y / max) : 0);
+        for (const {scene, top, rowTops} of frames) {
+          if (scene.kind === 'showcase') {
+            const p = ease((h * 1.02 - top) / (h * 1.08));
+            const depth = 1 - p;
+            set(phone, '--showcase-pitch', depth * (mobile ? 23 : 36), 'deg');
+            set(phone, '--showcase-yaw', depth * (mobile ? -19 : -38), 'deg');
+            set(phone, '--showcase-roll', depth * (mobile ? -4 : -7), 'deg');
+            set(phone, '--showcase-lift', depth * (mobile ? 86 : 142), 'px');
+            set(phone, '--showcase-scale', 1 - depth * (mobile ? .20 : .27));
+            set(stage, '--showcase-spread', depth * (mobile ? 42 : 174), 'px');
+            set(stage, '--showcase-drop', depth * (mobile ? 65 : 133), 'px');
+            set(stage, '--showcase-wing-angle', depth * (mobile ? 38 : 61), 'deg');
+            set(stage, '--showcase-wing-roll', depth * (mobile ? 9 : 14), 'deg');
+            set(stage, '--showcase-wing-scale', 1 - depth * (mobile ? .19 : .33));
+            set(stage, '--showcase-wing-opacity', .44 + .56 * p);
+            set(preview, '--aurora-shift', (p - .5) * (mobile ? 75 : 210), 'px');
+            set(preview, '--aurora-lift', depth * (mobile ? 50 : 110), 'px');
+            set(preview, '--aurora-scale', .88 + .18 * p);
+            set(preview, '--aurora-opacity', .55 + .45 * p);
+          } else if (scene.kind === 'feature') {
+            const depth = 1 - ease((h * 1.02 - top) / (h * .7));
+            set(scene.image, '--feature-lift', depth * (mobile ? 58 : 104), 'px');
+            set(scene.image, '--feature-yaw', scene.direction * depth * (mobile ? 22 : 42), 'deg');
+            set(scene.image, '--feature-pitch', depth * (mobile ? 19 : 29), 'deg');
+            set(scene.image, '--feature-scale', 1 - depth * (mobile ? .13 : .2));
+            set(scene.copy, '--story-x', depth * (mobile ? 0 : scene.direction * -44), 'px');
+            set(scene.copy, '--story-y', depth * (mobile ? 20 : 32), 'px');
+            set(scene.copy, '--story-opacity', 1 - depth * .25);
+          } else if (scene.kind === 'chapter') {
+            const depth = 1 - ease((h - top) / (h * .58));
+            set(scene.head, '--chapter-lift', depth * (mobile ? 26 : 52), 'px');
+            set(scene.head, '--chapter-opacity', 1 - depth * .24);
+          } else {
+            scene.cards.forEach((card, i) => {
+              const depth = 1 - ease((h * .98 - top - rowTops[i] - (i % columns) * 46) / (h * .51));
+              set(card, '--release-lift', depth * (mobile ? 32 : 62), 'px');
+              set(card, '--release-pitch', depth * (mobile ? 11 : 21), 'deg');
+              set(card, '--release-scale', 1 - depth * .065);
+              set(card, '--release-opacity', 1 - depth * .24);
+            });
           }
-          const depth = 1 - ease((h * .96 - top) / (h * .57));
-          set(feature.image, '--feature-lift', depth * (mobile ? 14 : 34), 'px');
-          set(feature.image, '--feature-yaw', feature.direction * depth * (mobile ? 11 : 26), 'deg');
-          set(feature.image, '--feature-pitch', depth * (mobile ? 8 : 16), 'deg');
-          set(feature.image, '--feature-scale', 1 - depth * (mobile ? .06 : .12));
         }
       }
-
       function schedule() {
-        if (active.size && motion.matches && !queued) queued = requestAnimationFrame(render);
+        if (!queued && motion.matches) queued = requestAnimationFrame(render);
       }
-
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(entries => {
           for (const entry of entries) {
@@ -695,11 +775,11 @@
             else active.delete(entry.target);
           }
           schedule();
-        }, { rootMargin: '80px 0px' });
+        }, { rootMargin: '110px 0px' });
         scenes.forEach((_, target) => observer.observe(target));
       }
-      window.addEventListener('scroll', schedule, { passive: true });
-      window.addEventListener('resize', schedule, { passive: true });
+      addEventListener('scroll', schedule, { passive: true });
+      addEventListener('resize', schedule, { passive: true });
       motion.addEventListener('change', schedule);
       schedule();
     })();
