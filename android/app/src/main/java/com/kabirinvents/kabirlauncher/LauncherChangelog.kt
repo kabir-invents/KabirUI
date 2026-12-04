@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,6 +19,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -30,7 +32,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -283,47 +284,86 @@ internal fun ChangeLogContent(
     channel: String? = null,
     publishedAtMillis: Long? = null
 ) {
+    val colors = MaterialTheme.colorScheme
+    val chrome = colors.onSurface
     val publishedLabel = KabirUIChangelog.displayPublishedOn(publishedAtMillis)
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.testTag("changelog_content")) {
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.testTag("changelog_content")) {
         Surface(
-            shape = RoundedCornerShape(22.dp),
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = .055f),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = .12f))
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            color = colors.surface,
+            border = BorderStroke(1.dp, chrome.copy(alpha = .18f))
         ) {
-            Column(Modifier.fillMaxWidth().padding(18.dp)) {
-                if (publishedLabel.isNotBlank() && !channel.isNullOrBlank()) {
-                    Text(uiFormat(R.string.release_channel_label, "channel" to channel.replaceFirstChar { it.titlecase(Locale.ROOT) }), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+            Column(
+                Modifier.fillMaxWidth()
+                    .background(Brush.verticalGradient(listOf(chrome.copy(alpha = .13f), chrome.copy(alpha = .025f))))
+                    .padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(9.dp)
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = chrome.copy(alpha = .11f),
+                    border = BorderStroke(1.dp, chrome.copy(alpha = .14f))
+                ) {
+                    Text(
+                        versionName.trim().ifBlank { KabirUIChangelog.VERSION_NAME },
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                    )
                 }
                 Text(
-                    kabirBrandStyledText(stringResource(R.string.welcome_title, stringResource(R.string.app_name))),
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.padding(top = 5.dp)
+                    kabirBrandStyledText("KabirUI ${KabirUIChangelog.displayVersion(versionName)}"),
+                    style = MaterialTheme.typography.headlineLarge,
+                    fontWeight = FontWeight.SemiBold
                 )
+                if (publishedLabel.isNotBlank() && !channel.isNullOrBlank()) {
+                    Text(
+                        uiFormat(R.string.release_channel_label, "channel" to channel.replaceFirstChar { it.titlecase(Locale.ROOT) }),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = colors.onSurfaceVariant
+                    )
+                }
                 Text(
-                    publishedLabel.ifBlank { uiString(R.string.changes_in_this_update) },
-                    fontSize = 13.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 5.dp).testTag("changelog_published_on")
+                    publishedLabel.ifBlank { uiString(R.string.release_notes) },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.onSurfaceVariant,
+                    modifier = Modifier.testTag("changelog_published_on")
                 )
             }
         }
-        if (changes.isEmpty()) {
-            Surface(shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = .035f), border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = .08f))) {
-                Text(uiString(R.string.no_release_notes_yet), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth().padding(16.dp))
-            }
-        }
-        changes.forEachIndexed { index, change ->
-            Surface(
-                shape = RoundedCornerShape(18.dp),
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = .035f),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = .08f))
-            ) {
-                Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
-                    Text("${index + 1}", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
-                    Column {
-                        Text(change.title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                        Text(change.detail, fontSize = 13.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+        Text(
+            uiString(R.string.changes_in_this_update),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(start = 2.dp)
+        )
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(20.dp),
+            color = colors.surface,
+            border = BorderStroke(1.dp, chrome.copy(alpha = .13f))
+        ) {
+            Column {
+                if (changes.isEmpty()) {
+                    Text(uiString(R.string.no_release_notes_yet), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant, modifier = Modifier.padding(16.dp))
+                }
+                changes.forEachIndexed { index, change ->
+                    if (index > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = chrome.copy(alpha = .10f))
+                    Row(
+                        Modifier.fillMaxWidth().padding(16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        Surface(shape = RoundedCornerShape(10.dp), color = chrome.copy(alpha = .08f)) {
+                            Box(Modifier.defaultMinSize(minWidth = 32.dp).padding(horizontal = 6.dp, vertical = 6.dp), contentAlignment = Alignment.Center) {
+                                Text((index + 1).toString().padStart(2, '0'), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                            }
+                        }
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(change.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                            Text(change.detail, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+                        }
                     }
                 }
             }
@@ -337,7 +377,6 @@ internal fun ChangeLogScreen(a: MainActivity, onBack: () -> Unit) {
     FocusedTheme(a) {
         FocusedPage(
             title = uiString(R.string.what_s_new),
-            subtitleAnnotated = kabirBrandStyledText("KabirUI ${KabirUIChangelog.displayVersion(a.changelogVersionName)}"),
             onBack = onBack
         ) {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 28.dp)) {
