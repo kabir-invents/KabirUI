@@ -98,6 +98,35 @@ def find_node(xml: str, text: str | None = None, desc: str | None = None, partia
     return None
 
 
+def visible_texts(xml: str) -> list[str]:
+    return [value for value in re.findall(r'text="([^"]+)"', xml) if value.strip()][:8]
+
+
+def has_text(xml: str, label: str) -> bool:
+    return find_node(xml, text=label, partial=False) is not None
+
+
+def home_setup_choice(xml: str) -> bool:
+    return all(has_text(xml, label) for label in (
+        "Set up your home screen.",
+        "Auto (Digital Wellbeing)",
+        "Choose myself",
+    ))
+
+
+def manual_app_picker(xml: str) -> bool:
+    return all(has_text(xml, label) for label in ("Pick your apps", "Arrange apps"))
+
+
+def wait_for_screen(xml, matches, attempts: int = 3) -> str:
+    for _ in range(attempts):
+        if matches(xml):
+            break
+        time.sleep(0.8)
+        xml = dump_ui()
+    return xml
+
+
 def tap_xy(x: int, y: int) -> None:
     adb("shell", "input", "tap", str(x), str(y))
 
@@ -179,57 +208,24 @@ def main() -> int:
     if "Start setup" in xml:
         tap_text("Start setup", wait=1.2)
         xml = dump_ui()
-    # Tier reveal / optimize page
-    tier_tokens = (
-        "KabirUI+",
-        "KabirUI Ultra",
-        "Matched to this phone",
-        "Optimized for your phone",
-        "Continue with",
-        "Performance",
-        "Experience profile",
-        "Battery",
-        "Calendar",
-        "Gmail",
-        "Settings",
-    )
-    tierish = any(s in xml for s in tier_tokens) or "KabirUI" in xml
-    if not tierish:
-        for _ in range(3):
-            time.sleep(1.5)
-            xml = dump_ui()
-            tierish = any(s in xml for s in tier_tokens) or "KabirUI" in xml
-            if tierish:
-                break
-    visible_texts = [t for t in re.findall(r'text="([^"]+)"', xml) if t.strip()][:8]
+    # KabirUI 6 opens the setup choice, not the retired tier reveal.
+    xml = wait_for_screen(xml, home_setup_choice)
+    choice = home_setup_choice(xml)
     record(
-        "optimize_tier_screen",
-        tierish,
-        "tier reveal or home screen reached after onboarding" if tierish else f"texts={visible_texts}",
+        "home_setup_choice_visible",
+        choice,
+        "guided and manual app choices shown" if choice else f"texts={visible_texts(xml)}",
     )
 
-    tier_cta_seen = "would like to change" in xml or "change" in xml.lower()
-
-    # Try continue with recommended
-    progressed = False
-    for label in (
-        "Continue with KabirUI+",
-        "Continue with KabirUI Ultra",
-        "Continue with KabirUI",
-        "Continue",
-        "Next",
-    ):
-        if tap_text(label, wait=1.2):
-            progressed = True
-            break
-    # Change tiers path
-    xml = dump_ui()
-    tier_cta_seen = tier_cta_seen or "would like to change" in xml or "change" in xml.lower() or "No, I would like to change" in xml
-    visible_texts = [t for t in re.findall(r'text="([^"]+)"', xml) if t.strip()][:8]
+    manual = find_node(xml, text="Choose myself", partial=False) if choice else None
+    if manual:
+        tap_xy(manual[0], manual[1])
+        xml = wait_for_screen(dump_ui(), manual_app_picker)
+    picker = manual_app_picker(xml)
     record(
-        "tier_change_cta_present",
-        tier_cta_seen or progressed,
-        "" if (tier_cta_seen or progressed) else f"texts={visible_texts}",
+        "setup_manual_app_picker_reachable",
+        picker,
+        "Choose myself opens the app picker" if picker else f"texts={visible_texts(xml)}",
     )
 
     p = pidof()
