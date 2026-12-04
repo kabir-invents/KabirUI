@@ -226,8 +226,45 @@ private fun DotMatrixClockCanvas(text: String, activeColor: Color, dimColor: Col
         val width = maxWidth; val height = maxHeight
         val fs = LocalDensity.current.fontScale
         val font = clockTypeface(config)
+        if (st == 0) {
+            // Clear face is the default, but its own layout must honor the same detail settings.
+            val details = if (width >= 86.dp && height >= 38.dp) listOfNotNull(
+                date.takeIf { config.showDate },
+                weather?.temperature(config.fahrenheit).takeIf { config.showWeather },
+                weather?.condition.takeIf { config.showWeather && config.showCondition },
+                place?.name?.takeIf { config.showLocation && it.isNotBlank() },
+                "$battery%".takeIf { config.showBattery && battery >= 0 }
+            ).joinToString(" · ") else ""
+            val showDetails = details.isNotBlank()
+            val fullTime = clockTimeDisplay(hours, minutes, seconds, config.showSeconds, suffix)
+            val align = when (config.alignment) { 0 -> TextAlign.Start; 2 -> TextAlign.End; else -> TextAlign.Center }
+            val timeLimit = minOf(
+                width.value / (fullTime.length * 0.60f).coerceAtLeast(3f),
+                height.value * if (showDetails) 0.51f else 0.64f
+            )
+            val textSize = (timeLimit * config.scale.coerceIn(0.65f, 1.35f) / fs)
+                .coerceAtMost(height.value * (if (showDetails) 0.63f else 0.88f) / fs)
+                .coerceAtLeast(1f)
+            val detailSize = minOf(11.5f * config.detailScale.coerceIn(0.75f, 1.35f), height.value * 0.22f) / fs
+            val tight = LocalTextStyle.current.copy(
+                fontFeatureSettings = "tnum",
+                platformStyle = androidx.compose.ui.text.PlatformTextStyle(includeFontPadding = false)
+            )
+            Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = clockAlignment(config.alignment)) {
+                Text(fullTime, Modifier.fillMaxWidth(), fontSize = textSize.sp, lineHeight = (textSize * 1.04f).sp,
+                    style = tight, fontFamily = font, fontWeight = FontWeight.Medium, color = ink,
+                    maxLines = 1, softWrap = false, textAlign = align)
+                if (showDetails) {
+                    Text(details,
+                        Modifier.fillMaxWidth().padding(top = minOf(config.spacing.coerceIn(0f, 16f), height.value * 0.08f).dp),
+                        fontSize = detailSize.sp, lineHeight = (detailSize * 1.15f).sp, style = tight,
+                        fontFamily = font, color = muted, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = align)
+                }
+            }
+            return@StyleFrame
+        }
         val compact = width < 120.dp || height < 65.dp
-        val details = if (st != 0 && !compact) listOfNotNull(
+        val details = if (!compact) listOfNotNull(
             if (st == 2) clockTimeDisplay(hours, minutes, seconds, config.showSeconds, suffix) else null,
             if (config.showDate && !rendersOwnDate) date else null,
             if (config.showWeather) weather?.temperature(config.fahrenheit) else null,
@@ -308,11 +345,6 @@ private fun DotMatrixClockCanvas(text: String, activeColor: Color, dimColor: Col
                 }
 
                 when {
-                    // #00 Clear face
-                    st == 0 -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Text(fullTime, fontSize = textSizeVal.sp, style = tightStyle, fontWeight = FontWeight.Medium, maxLines = 1, softWrap = false)
-                    }
-
                     // #01 Local Time (Pixel-style pill badge + crisp bold time)
                     st == 1 -> Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = clockAlignment(config.alignment)) {
                         if (!compact) {

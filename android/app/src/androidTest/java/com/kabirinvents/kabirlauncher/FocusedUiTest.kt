@@ -3,6 +3,8 @@ package com.kabirinvents.kabirlauncher
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -86,6 +88,30 @@ class FocusedUiTest {
    compose.onNodeWithText("Start setup").performClick()
   }
   compose.onRoot().assertExists()
+ }
+ @Test fun clearFaceShowsAndHidesClockDetails(){
+  val off=ClockConfig(showDate=false,showWeather=false,showCondition=false,showLocation=false,showBattery=false)
+  val config=mutableStateOf(off)
+  val date=Date(1_796_640_000_000L)
+  val place=WeatherPlace("Singapore",1.29,103.85)
+  val weather=WeatherReading(26.0,0,0L)
+  val expectedDate=java.text.SimpleDateFormat("dd / MM / yyyy",java.util.Locale.getDefault()).format(date)
+  show{FocusedTheme(compose.activity){
+   Box(Modifier.size(210.dp,68.dp)){
+    ClockStyleFace(0,date,94,config.value,weather,place,instanceScoped=true)
+   }
+  }}
+  compose.onNodeWithText("Singapore",substring=true).assertDoesNotExist()
+  compose.runOnIdle{config.value=off.copy(showDate=true,showLocation=true,showBattery=true,dateFormat=2)}
+  listOf(expectedDate,"Singapore","94%").forEach{
+   compose.onNodeWithText(it,substring=true).assertIsDisplayed()
+  }
+  compose.runOnIdle{config.value=off.copy(showWeather=true,showCondition=true)}
+  compose.onNodeWithText("26°",substring=true).assertIsDisplayed()
+  compose.onNodeWithText(weather.condition,substring=true).assertIsDisplayed()
+  listOf(expectedDate,"Singapore","94%").forEach{
+   compose.onNodeWithText(it,substring=true).assertDoesNotExist()
+  }
  }
  @Test fun setupOffersOnlyClearFaceAndPineGlass(){
   for ((kind, clock) in listOf("clock" to true,"battery" to false)) {
