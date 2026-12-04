@@ -50,7 +50,7 @@ class AppearanceCompletionUiTest {
         compose.waitUntil(12_000){
             ui.dismissPixelLauncherAnr()
             val active=ui.rootInActiveWindow
-            active?.packageName?.toString()==compose.activity.packageName &&
+            active!=null && active.packageName?.toString()==compose.activity.packageName &&
                 active.findAccessibilityNodeInfosByText("isn't responding").isEmpty()
         }
         val dialog=compose.onAllNodes(isDialog()).fetchSemanticsNodes().isNotEmpty()

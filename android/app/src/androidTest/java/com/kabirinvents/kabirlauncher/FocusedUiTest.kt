@@ -58,7 +58,7 @@ class FocusedUiTest {
   compose.waitUntil(timeoutMillis=12_000){
    ui.dismissPixelLauncherAnr()
    val window=ui.rootInActiveWindow
-   window?.packageName?.toString()==compose.activity.packageName &&
+   window!=null && window.packageName?.toString()==compose.activity.packageName &&
     (label==null || window.findAccessibilityNodeInfosByText(label).isNotEmpty())
   }
   val bitmap=checkNotNull(ui.takeScreenshot()){ "Unable to capture foreground window: "+name }
