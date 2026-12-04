@@ -35,7 +35,8 @@ class HomeStudioUiTest {
         val original = compose.runOnIdle { a.captureHomeEdit() }
         val app = compose.runOnIdle { a.apps.first { !it.key.startsWith(KabirUiFeatureModules.KEY_PREFIX) } }
         val label = compose.runOnIdle { a.appLabel(app) }
-        compose.onNodeWithText(a.getString(R.string.settings_home_layout)).performScrollTo().performClick()
+        compose.onNode(hasText(a.getString(R.string.settings_home_layout)) and hasClickAction())
+            .performScrollTo().performClick()
         val studio = compose.onNodeWithText("Home Studio")
         studio.performScrollTo().performClick()
         compose.onNodeWithTag("studio_prompt").performTextInput("Apps near the bottom")
