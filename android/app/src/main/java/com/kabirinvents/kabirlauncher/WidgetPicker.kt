@@ -123,7 +123,7 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
    favorite=favoriteKey in favorites,
    onFavoriteToggle={toggleFavorite(favoriteKey)},
    sizeLabel="2 × 1"
-  ) { Box(Modifier.width(132.dp).height(75.dp)) { BatteryWidget(a.reducedMotion,style=style,preview=true) } }
+  ) { Box(Modifier.width(132.dp).height(75.dp)) { BatteryChoicePreview(style) } }
  }
 
  // Map of all available built-in widgets

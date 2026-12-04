@@ -284,7 +284,10 @@ class FocusedUiTest {
    compose.onNodeWithTag("setup_widget_${kind}_style_0").assertExists()
    compose.onNodeWithTag("setup_widget_${kind}_style_1").assertDoesNotExist()
    val classic=compose.onNodeWithTag("setup_widget_${kind}_style_${WidgetStyleCatalog.CLASSIC_BATTERY_STYLE}")
-   if(clock)classic.assertDoesNotExist() else classic.assertExists()
+   if(clock)classic.assertDoesNotExist() else {
+    classic.assertExists()
+    compose.onNodeWithTag("battery_classic_charging",useUnmergedTree=true).assertExists()
+   }
    compose.onNodeWithTag("setup_widget_${kind}_group_all").assertDoesNotExist()
    picture("setup-widget-default-$kind")
   }
@@ -341,8 +344,17 @@ class FocusedUiTest {
    Assert.assertTrue(compose.activity.items.any{it.kind=="weather"})
    show{WidgetsScreen(compose.activity,0,onBack={})}
    compose.onNodeWithTag("widget_tab_built_in").performClick()
-   widgetList.performScrollToNode(hasText("Battery"))
-   compose.onAllNodesWithText("Battery").onFirst().assertExists()
+   compose.runOnUiThread{compose.activity.items.clear();compose.activity.save()}
+   listOf("Pine glass" to 0, "Classic bar" to WidgetStyleCatalog.CLASSIC_BATTERY_STYLE).forEach{(name,style)->
+    show{WidgetsScreen(compose.activity,0,onBack={})}
+    compose.onNodeWithTag("widget_tab_built_in").performClick()
+    val action="Add Battery · $name widget"
+    widgetList.performScrollToNode(hasContentDescription(action))
+    compose.onNodeWithContentDescription(action).assertIsDisplayed().performClick()
+    Assert.assertTrue("Missing battery style $name",compose.activity.items.any{it.kind=="battery"&&it.style==style})
+   }
+   show{WidgetsScreen(compose.activity,0,onBack={})}
+   compose.onNodeWithTag("widget_tab_built_in").performClick()
    widgetList.performScrollToNode(hasText("What’s new"))
    compose.onAllNodesWithText("What’s new").onFirst().assertExists()
   }finally{compose.runOnUiThread{val a=compose.activity;a.items.clear();a.items.addAll(original);a.save()}}

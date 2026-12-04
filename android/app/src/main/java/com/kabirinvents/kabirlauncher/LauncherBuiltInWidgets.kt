@@ -281,7 +281,15 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
     )
 }
 
-/** The original compact battery card: reading left, a charging bolt right, and a full-width bar. */
+/** Stable samples in setup and the picker use the same faces as real home widgets. */
+@Composable internal fun BatteryChoicePreview(style: Int) {
+    val classic = style == WidgetStyleCatalog.CLASSIC_BATTERY_STYLE
+    val sample = if (classic) 92 else 72
+    BatteryStyleFace(style, sample, classic, { sample / 100f }, { batteryBarColor(sample, classic) },
+        reducedMotion = true, showStatus = false)
+}
+
+/** The original compact battery card: bold reading, right charging bolt, and green bar. */
 @Composable internal fun ClassicBarBatteryFace(
     battery: Int,
     charging: Boolean,
@@ -300,7 +308,10 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
     BoxWithConstraints(
         Modifier.fillMaxSize()
             .clip(shape)
-            .background(Color(0xFF1D2432).copy(alpha = .64f * surfaceAlpha.coerceIn(.35f, 1f)))
+            .background(Brush.verticalGradient(
+                listOf(Color(0xFF232836).copy(alpha = .71f * surfaceAlpha.coerceIn(.35f, 1f)),
+                    Color(0xFF101116).copy(alpha = .64f * surfaceAlpha.coerceIn(.35f, 1f)))
+            ))
             .border(1.dp, Color.White.copy(alpha = .16f), shape)
             .semantics { contentDescription = description }
             .testTag("battery_classic_bar")
@@ -308,11 +319,11 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
         val width = maxWidth
         val height = if (constraints.hasBoundedHeight) maxHeight else 75.dp
         val fontScale = LocalDensity.current.fontScale
-        val sizing = minOf(width.value * .20f, height.value * .36f, 27f).coerceAtLeast(7f) / fontScale
+        val sizing = minOf(width.value * .19f, height.value * .35f, 27f).coerceAtLeast(7f) / fontScale
         val hasBolt = charging && showChargingIndicator
         Column(
             Modifier.fillMaxWidth().height(height)
-                .padding(horizontal = minOf(12.dp, width * .09f)),
+                .padding(horizontal = minOf(12.dp, width * .075f)),
             verticalArrangement = Arrangement.Center
         ) {
             if (showPercentage || hasBolt) {
@@ -322,12 +333,12 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     if (showPercentage) {
-                        Box(Modifier.weight(1f).padding(start = minOf(9.dp, width * .07f))) {
-                            AnimatedBatteryPercent(battery, sizing.sp, reducedMotion, preview, TextAlign.Start)
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                            AnimatedBatteryPercent(battery, sizing.sp, reducedMotion, preview, TextAlign.Center)
                         }
                     } else Spacer(Modifier.weight(1f))
                     if (hasBolt) ChargingBolt(
-                        Modifier.size(minOf(16.dp, width * .16f, height * .27f)).testTag("battery_classic_charging"),
+                        Modifier.size(minOf(16.dp, width * .13f, height * .24f)).testTag("battery_classic_charging"),
                         reducedMotion,
                         fillColor()
                     )
@@ -335,7 +346,7 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
                 Spacer(Modifier.height(minOf(4.dp, height * .07f)))
             }
             BatteryTrack(level(), fillColor(), Modifier.fillMaxWidth().height(minOf(4.dp, height * .09f)))
-            if (showStatus && height >= 96.dp) {
+            if (showStatus && height >= 112.dp) {
                 val status = when {
                     battery < 0 -> uiString(R.string.battery_status_unknown)
                     charging && battery == 100 -> uiString(R.string.fully_charged)

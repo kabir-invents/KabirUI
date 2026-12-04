@@ -573,7 +573,9 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
     val style=styleIds[index]
     val tileWidth = if (clock) Modifier.width(170.dp) else Modifier.fillParentMaxWidth(.48f)
     Column(tileWidth.border(if(selected==style)2.dp else 1.dp,if(selected==style)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,RoundedCornerShape(18.dp)).clickable{pick(style)}.padding(6.dp).testTag("setup_widget_${kind}_style_$style")){
-     Box(Modifier.fillMaxWidth().height(105.dp)){if(clock)ClockStyleFace(style,now,72)else BatteryStyleFace(style,72,false,{.72f},{batteryBarColor(72,false)})}
+     Box(Modifier.fillMaxWidth().height(105.dp),contentAlignment=Alignment.Center){
+      if(clock)ClockStyleFace(style,now,72) else Box(Modifier.fillMaxWidth().aspectRatio(1.76f)){BatteryChoicePreview(style)}
+     }
      Text(uiText(names[style])+if(selected==style)" ✓"else"",fontSize=13.sp,modifier=Modifier.padding(5.dp),maxLines=1,overflow=TextOverflow.Ellipsis)
     }
    }
@@ -664,7 +666,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
       Box(Modifier.offset(12.dp+cellWidth*item.x,cellHeight*item.y).size(cellWidth*item.w,cellHeight*item.h),contentAlignment=Alignment.Center){
        when(item.kind){
         "clock"->ClockStyleFace(item.style,now,72)
-        "battery"->BatteryStyleFace(item.style,72,false,{.72f},{batteryBarColor(72,false)})
+        "battery"->BatteryChoicePreview(item.style)
         "weather"->WeatherWidget(a.weather?:sampleWeather,WeatherWidgetSettings(place=a.weatherPlace?:WeatherPlace(uiString(R.string.weather_nearby_location),0.0,0.0),fahrenheit=a.clockConfig.fahrenheit,source=a.weatherSource),reducedMotion=true)
         "app"->appsByKey[item.key]?.let{app->Column(horizontalAlignment=Alignment.CenterHorizontally){AppIcon(app,a.round,Modifier.size(if(preset.columns>=5) 48.dp else 56.dp));if(a.labels)Text(a.appLabel(app),fontSize=13.sp,lineHeight=15.sp,color=Color.White,maxLines=1,overflow=TextOverflow.Ellipsis,modifier=Modifier.fillMaxWidth().padding(top=3.dp),textAlign=TextAlign.Center)}}
         "search_bar"->Surface(Modifier.fillMaxWidth().padding(6.dp),shape=RoundedCornerShape(30.dp),color=Color.White.copy(alpha=.16f)){Text(uiString(R.string.search_apps_and_more),color=Color.White,modifier=Modifier.padding(14.dp))}
