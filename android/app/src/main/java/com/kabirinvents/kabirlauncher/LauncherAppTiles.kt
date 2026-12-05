@@ -62,6 +62,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
@@ -70,7 +71,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import kotlinx.coroutines.Job
 import androidx.core.graphics.drawable.toBitmap
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.conflate
@@ -160,34 +160,22 @@ import kotlin.math.roundToInt
     val haptic = LocalHapticFeedback.current
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
-    var launchPulse by remember { mutableStateOf(false) }
-    LaunchedEffect(launchPulse) {
-        if (launchPulse) {
-            delay(90L)
-            launchPulse = false
-        }
-    }
-    val targetScale = when {
-        activity?.reducedMotion == true -> 1f
-        pressed -> 0.90f
-        launchPulse -> 1.06f
-        else -> 1f
-    }
+    // Keep the press feedback on the icon, not the label or touch target.
+    val reduceMotion = activity?.reducedMotion == true
     val tapScale by animateFloatAsState(
-        targetValue = targetScale,
-        animationSpec = spring(dampingRatio = 0.65f, stiffness = 500f),
-        label = "app_tile_scale"
+        targetValue = if (!reduceMotion && pressed) .94f else 1f,
+        animationSpec = if (reduceMotion) snap() else tween(
+            durationMillis = if (pressed) 75 else 100,
+            easing = FastOutSlowInEasing,
+        ),
+        label = "app_icon_press",
     )
+    val iconCoordinates = remember(app.key) { arrayOfNulls<LayoutCoordinates>(1) }
     val handleClick: () -> Unit = {
-        if (anchor.width > 0f && anchor.height > 0f) {
-            activity?.launchIconBounds = android.graphics.Rect(
-                anchor.left.roundToInt(),
-                anchor.top.roundToInt(),
-                anchor.right.roundToInt(),
-                anchor.bottom.roundToInt()
-            )
-        }
-        if (activity?.reducedMotion != true) launchPulse = true
+        val iconBounds = iconCoordinates[0]?.takeIf { it.isAttached }?.boundsInWindow()
+        activity?.launchIconBounds = iconBounds
+            ?.takeIf { it.width >= 1f && it.height >= 1f }
+            ?.let { android.graphics.Rect(it.left.roundToInt(), it.top.roundToInt(), it.right.roundToInt(), it.bottom.roundToInt()) }
         onClick()
     }
     val indication = androidx.compose.material3.ripple(color = Color.White.copy(alpha = 0.14f))
@@ -210,8 +198,6 @@ import kotlin.math.roundToInt
             .onGloballyPositioned { anchor = it.boundsInWindow() }
             .graphicsLayer {
                 rotationZ = jiggle?.value ?: 0f
-                scaleX = tapScale
-                scaleY = tapScale
             }
             .then(clickMod)
     ) {
@@ -219,7 +205,9 @@ import kotlin.math.roundToInt
         Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             BoxWithConstraints(Modifier.weight(1f, false).padding(if(compactCell) 1.dp else 2.dp), contentAlignment = Alignment.Center) {
                 val size = minOf(if (iconSizeLimit != Dp.Unspecified) iconSizeLimit else if(compactCell) 24.dp else 62.dp, maxHeight, maxWidth)
-                AppIcon(app, round, Modifier.size(size))
+                AppIcon(app, round, Modifier.size(size)
+                    .onGloballyPositioned { iconCoordinates[0] = it }
+                    .graphicsLayer { scaleX = tapScale; scaleY = tapScale })
             }
             if (visibleLabel) Text(displayLabel, fontSize = if(compactCell)9.sp else (11.5f * (activity?.iconConfig?.textScale ?: 1f)).sp,
                 maxLines = if(compactCell)1 else 2, overflow=TextOverflow.Ellipsis, textAlign = TextAlign.Center, color = labelColor,

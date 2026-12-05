@@ -1074,27 +1074,23 @@ class MainActivity: AppCompatActivity() {
  }
 
  internal fun appLaunchOptions(): android.os.Bundle? {
-  if (reducedMotion) return android.app.ActivityOptions.makeCustomAnimation(this, 0, 0).toBundle()
   val now = android.os.SystemClock.uptimeMillis()
-  val rect = launchIconBounds
+  val icon = launchIconBounds?.takeIf { (now - launchIconBoundsTime) in 0L..450L }
   launchIconBounds = null
-  if (rect != null && (now - launchIconBoundsTime) in 0L..450L) {
-   return android.app.ActivityOptions.makeClipRevealAnimation(
-    window.decorView,
-    rect.left.coerceAtLeast(0),
-    rect.top.coerceAtLeast(0),
-    rect.width().coerceAtLeast(1),
-    rect.height().coerceAtLeast(1)
-   ).toBundle()
-  }
-  if (now - launchTouchTime !in 0L..450L) return null
-  val size = (56 * resources.displayMetrics.density).toInt().coerceAtLeast(1)
-  return android.app.ActivityOptions.makeClipRevealAnimation(
-   window.decorView,
-   (launchTouchX - size / 2).coerceAtLeast(0),
-   (launchTouchY - size / 2).coerceAtLeast(0),
-   size,
-   size
+  val hasRecentTap = (now - launchTouchTime) in 0L..450L
+  launchTouchTime = -1000L
+  if (reducedMotion) return android.app.ActivityOptions.makeCustomAnimation(this, 0, 0).toBundle()
+  if (icon == null && !hasRecentTap) return null
+
+  val source = window.decorView
+  val size = (48 * resources.displayMetrics.density).toInt().coerceAtLeast(1)
+  val from = icon ?: android.graphics.Rect(
+   launchTouchX - size / 2, launchTouchY - size / 2,
+   launchTouchX - size / 2 + size, launchTouchY - size / 2 + size,
+  )
+  if (!from.intersect(0, 0, source.width, source.height)) return null
+  return android.app.ActivityOptions.makeScaleUpAnimation(
+   source, from.left, from.top, from.width(), from.height(),
   ).toBundle()
  }
 
