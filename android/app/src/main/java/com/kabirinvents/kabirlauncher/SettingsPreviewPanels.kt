@@ -44,10 +44,20 @@ internal fun SettingsSectionHeading(title: String) {
 internal fun SettingsTaskGroup(title: String, content: @Composable ColumnScope.() -> Unit) {
     val colors = MaterialTheme.colorScheme
     Column(
-        Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 5.dp),
+        Modifier.fillMaxWidth().padding(top = 15.dp, bottom = 7.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        if (title.isNotBlank()) SettingsSectionHeading(title)
+        if (title.isNotBlank()) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(9.dp),
+            ) {
+                Box(Modifier.width(3.dp).height(16.dp).background(settingsMint, RoundedCornerShape(3.dp)))
+                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.weight(1f).semantics { heading() })
+            }
+        }
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(24.dp),
@@ -81,37 +91,6 @@ internal fun SettingsHubRow(
             Text(uiText(summary), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
         }
         Chevron()
-    }
-}
-
-@Composable
-internal fun SettingsHomeHero(a: MainActivity, onEdit: () -> Unit) {
-    val title = uiString(R.string.your_home)
-    val note = uiString(R.string.home_screen_preview)
-    Surface(
-        Modifier.fillMaxWidth().testTag("settings_home_hero"),
-        shape = RoundedCornerShape(26.dp),
-        color = Color(0xFF101814),
-        border = BorderStroke(if (a.highContrast) 2.dp else 1.dp, Color(0xFF5C9279)),
-    ) {
-        Row(
-            Modifier.fillMaxWidth()
-                .background(Brush.linearGradient(listOf(Color(0xFF244537), Color(0xFF111A16), Color(0xFF0A100E))))
-                .padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(note, color = settingsMint, style = MaterialTheme.typography.labelMedium)
-                Text(title, color = Color.White, style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { heading() })
-                PineGlassButton(onClick = onEdit, modifier = Modifier.testTag("settings_home_hero_edit")) {
-                    Text(uiString(R.string.settings_preset_home))
-                }
-            }
-            // Decorative miniature is deliberately excluded from focus order; the CTA opens the editor.
-            SettingsWorkspaceMiniature(a, Modifier.widthIn(min = 68.dp, max = 100.dp).weight(.68f).height(162.dp))
-        }
     }
 }
 

@@ -71,12 +71,12 @@ class AppearanceCompletionUiTest {
             }
         } }
     }
-    @Test fun settingsDashboardPreviewNavigatesAndSearchKeepsResultsOnly(){
+    @Test fun settingsTopicsNavigateAndSearchKeepsResultsOnly(){
         val a = compose.activity
         compose.runOnUiThread { resetSettingsNavigationState(a) }
         show(dark = true, scale = 2f) { SettingsScreen(a, {}, {}, {}, {}) }
-        compose.onNodeWithTag("settings_home_hero").assertIsDisplayed()
-        compose.onNodeWithTag("settings_home_hero_edit").performScrollTo().performClick()
+        compose.onNodeWithTag("settings_home_hero").assertDoesNotExist()
+        compose.onNodeWithText("Home screen").performScrollTo().performClick()
         compose.onNodeWithTag("settings_home_layout_preview").performScrollTo().assertIsDisplayed()
         compose.onNodeWithContentDescription("Back").performClick()
         compose.onNodeWithTag("settings_search_input").performScrollTo().performTextReplacement("app drawer")

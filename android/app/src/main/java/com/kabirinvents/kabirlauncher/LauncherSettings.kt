@@ -262,7 +262,6 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
        }
      }
      if (q.isBlank()) {
-      SettingsHomeHero(a) { page = SettingsPage.HOME }
       filtered.groupBy { it.section }.forEach { (section, items) ->
        val label = when (section) {
         SettingsRootSection.HOME_SCREEN -> sectionHomeScreen
