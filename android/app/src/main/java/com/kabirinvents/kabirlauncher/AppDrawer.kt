@@ -428,7 +428,7 @@ internal fun Drawer(
     val compactHeight = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 450
     val rows = if (compactHeight) 3 else 5
     val pageSize = columns * rows
-    val iconSize = when (config.density) { DrawerDensity.COMPACT -> 42.dp; DrawerDensity.COMFORTABLE -> 50.dp; DrawerDensity.LARGE -> 56.dp }
+    val iconSize = when (config.density) { DrawerDensity.COMPACT -> 42.dp; DrawerDensity.COMFORTABLE -> 54.dp; DrawerDensity.LARGE -> 58.dp }
 
     val unifiedPages = remember(
         categoryRows, allApps, a.apps, a.hiddenApps, kabirDrawerApps, kabirDrawerKeys,
@@ -566,6 +566,89 @@ internal fun Drawer(
                     maxLines = 1
                 )
                 TextButton(onClick = { selecting = false; selectedApps = emptySet() }) { Text(uiString(R.string.cancel), color = Color.White) }
+            }
+        }
+
+        if (!selecting && query.isBlank()) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (config.showCategoryButtons && categoryRows.count { it.id != "hidden" } > 1) {
+                    Row(
+                        Modifier
+                            .weight(1f)
+                            .horizontalScroll(rememberScrollState())
+                            .padding(start = 4.dp)
+                            .testTag("drawer_category_strip"),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        categoryRows.forEachIndexed { index, row ->
+                            if (row.id == "hidden") return@forEachIndexed
+                            val isSelected = activeCategoryIndex == index
+                            Box(
+                                modifier = Modifier
+                                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .selectable(
+                                        selected = isSelected,
+                                        role = Role.Tab,
+                                        onClick = { selectCategoryPage(index) }
+                                    )
+                                    .testTag("drawer_category_${row.id}"),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    row.localizedTitle(),
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(999.dp))
+                                        .background(if (isSelected) Color.White.copy(alpha = .16f) else Color.Transparent)
+                                        .padding(horizontal = 9.dp, vertical = 5.dp),
+                                    maxLines = 1,
+                                    fontSize = 13.sp,
+                                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                                    color = Color.White.copy(alpha = if (isSelected) 1f else .79f)
+                                )
+                            }
+                        }
+                    }
+                } else Spacer(Modifier.weight(1f))
+                Box {
+                    IconButton(
+                        onClick = { drawerActionsExpanded = true },
+                        modifier = Modifier.size(48.dp)
+                            .semantics { contentDescription = uiString(R.string.app_drawer_actions) },
+                    ) { MoreVertGlyph(color = Color.White, size = 20.dp) }
+                    DropdownMenu(expanded = drawerActionsExpanded, onDismissRequest = { drawerActionsExpanded = false }) {
+                        DropdownMenuItem(
+                            text = {
+                                Column {
+                                    Text("Move apps")
+                                    Text(
+                                        "Moving apps is coming soon",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            },
+                            onClick = {
+                                drawerActionsExpanded = false
+                                a.message("Moving apps is coming soon")
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text(if (config.sortMode == DrawerSortMode.NEWEST) uiString(R.string.sort_a_to_z) else uiString(R.string.sort_recently_added_first)) },
+                            onClick = {
+                                drawerActionsExpanded = false
+                                a.drawerConfigChanged { it.copy(sortMode = if (it.sortMode == DrawerSortMode.NEWEST) DrawerSortMode.NAME else DrawerSortMode.NEWEST) }
+                            }
+                        )
+                        DropdownMenuItem(text = { Text(uiString(R.string.organize_categories)) }, onClick = { drawerActionsExpanded = false; showCategoryManager = true })
+                        DropdownMenuItem(text = { Text(uiString(R.string.select_apps)) }, onClick = { drawerActionsExpanded = false; selecting = true; selectedApps = emptySet() })
+                        DropdownMenuItem(text = { Text(uiString(R.string.app_drawer_settings)) }, onClick = { drawerActionsExpanded = false; onOpenSettings() })
+                    }
+                }
             }
         }
 
@@ -744,7 +827,7 @@ internal fun Drawer(
                 }, enabled = selectedApps.isNotEmpty(), modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(uiString(R.string.hide_selected)) }
             }
         } else {
-            if (query.isBlank()) {
+            if (query.isBlank() && !searchFocused) {
                 val visiblePageCount = unifiedPages.count { it.category.id != "hidden" }.coerceAtLeast(1)
                 val isHiddenPage = unifiedPages.getOrNull(pager.currentPage)?.category?.id == "hidden"
                 KabirPageIndicators(
@@ -757,7 +840,8 @@ internal fun Drawer(
                         }
                     },
                     reducedMotion = a.reducedMotion,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 8.dp, bottom = 4.dp).testTag("drawer_page_indicators")
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 8.dp, bottom = 4.dp).testTag("drawer_page_indicators"),
+                    roundDots = true
                 )
             }
 
@@ -769,47 +853,6 @@ internal fun Drawer(
                 ) { Text(uiString(R.string.search_everything), fontWeight = FontWeight.Medium) }
             }
 
-            if (query.isBlank() && config.showCategoryButtons && categoryRows.count { it.id != "hidden" } > 1) {
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp)
-                        .testTag("drawer_category_strip"),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    categoryRows.forEachIndexed { index, row ->
-                        if (row.id == "hidden") return@forEachIndexed
-                        val isSelected = activeCategoryIndex == index
-                        Box(
-                            modifier = Modifier
-                                .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                                .clip(RoundedCornerShape(16.dp))
-                                .selectable(
-                                    selected = isSelected,
-                                    role = Role.Tab,
-                                    onClick = { selectCategoryPage(index) }
-                                )
-                                .testTag("drawer_category_${row.id}"),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                row.localizedTitle(),
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(999.dp))
-                                    .background(if (isSelected) Color.White.copy(alpha = .16f) else Color.Transparent)
-                                    .padding(horizontal = 9.dp, vertical = 5.dp),
-                                maxLines = 1,
-                                fontSize = 13.sp,
-                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
-                                color = Color.White.copy(alpha = if (isSelected) 1f else .79f)
-                            )
-                        }
-                    }
-                }
-            }
-
             Box(
                 modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 10.dp),
                 contentAlignment = Alignment.Center
@@ -818,9 +861,8 @@ internal fun Drawer(
                     value = search,
                     onValueChange = { search = it },
                     modifier = Modifier
-                        .fillMaxWidth()
+                        .launcherSearchPill(searchFocused || search.isNotEmpty(), searchFocused, a.highContrast, a.reducedMotion)
                         .heightIn(min = 58.dp)
-                        .pineGlassSearchField(22.dp, searchFocused, a.highContrast)
                         .onFocusChanged { searchFocused = it.isFocused }
                         .testTag("drawer_search"),
                     singleLine = true,
@@ -841,7 +883,7 @@ internal fun Drawer(
                             ) {
                                 if (search.isEmpty()) {
                                     Text(
-                                        uiString(R.string.search_apps),
+                                        uiString(R.string.search),
                                         style = MaterialTheme.typography.bodyLarge,
                                         color = Color.White.copy(alpha = 0.72f),
                                         maxLines = 1
@@ -857,45 +899,6 @@ internal fun Drawer(
                                         .semantics { contentDescription = uiString(R.string.clear_app_search) }
                                 ) {
                                     CloseGlyph(color = Color.White.copy(alpha = 0.85f), size = 14.dp)
-                                }
-                            } else {
-                                Box {
-                                    PineGlassIconButton(
-                                        onClick = { drawerActionsExpanded = true },
-                                        modifier = Modifier
-                                            .size(48.dp)
-                                            .semantics { contentDescription = uiString(R.string.app_drawer_actions) }
-                                    ) {
-                                        MoreVertGlyph(color = Color.White.copy(alpha = 0.85f), size = 18.dp)
-                                    }
-                                    DropdownMenu(expanded = drawerActionsExpanded, onDismissRequest = { drawerActionsExpanded = false }) {
-                                        DropdownMenuItem(
-                                            text = {
-                                                Column {
-                                                    Text("Move apps")
-                                                    Text(
-                                                        "Moving apps is coming soon",
-                                                        style = MaterialTheme.typography.bodySmall,
-                                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                                    )
-                                                }
-                                            },
-                                            onClick = {
-                                                drawerActionsExpanded = false
-                                                a.message("Moving apps is coming soon")
-                                            }
-                                        )
-                                        DropdownMenuItem(
-                                            text = { Text(if (config.sortMode == DrawerSortMode.NEWEST) uiString(R.string.sort_a_to_z) else uiString(R.string.sort_recently_added_first)) },
-                                            onClick = {
-                                                drawerActionsExpanded = false
-                                                a.drawerConfigChanged { it.copy(sortMode = if (it.sortMode == DrawerSortMode.NEWEST) DrawerSortMode.NAME else DrawerSortMode.NEWEST) }
-                                            }
-                                        )
-                                        DropdownMenuItem(text = { Text(uiString(R.string.organize_categories)) }, onClick = { drawerActionsExpanded = false; showCategoryManager = true })
-                                        DropdownMenuItem(text = { Text(uiString(R.string.select_apps)) }, onClick = { drawerActionsExpanded = false; selecting = true; selectedApps = emptySet() })
-                                        DropdownMenuItem(text = { Text(uiString(R.string.app_drawer_settings)) }, onClick = { drawerActionsExpanded = false; onOpenSettings() })
-                                    }
                                 }
                             }
                         }
@@ -1454,7 +1457,7 @@ private fun DrawerAppTile(
         }
         Text(
             label,
-            maxLines = 2,
+            maxLines = if (LocalDensity.current.fontScale >= 1.5f) 2 else 1,
             overflow = TextOverflow.Ellipsis,
             lineHeight = (15f * labelScale).sp,
             fontSize = (12f * labelScale).sp,

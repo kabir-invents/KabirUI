@@ -177,7 +177,8 @@ internal fun KabirPageIndicators(
     onSelect: (Int) -> Unit,
     reducedMotion: Boolean,
     modifier: Modifier = Modifier,
-    todayIndex: Int = -1
+    todayIndex: Int = -1,
+    roundDots: Boolean = false,
 ) {
     if (count <= 0) return
 
@@ -185,8 +186,8 @@ internal fun KabirPageIndicators(
     
     // Dot sizing & spacing measurements
     val dotWidth = 7.dp
-    val dotHeight = 6.dp
-    val selectedWidth = 22.dp
+    val dotHeight = if (roundDots) dotWidth else 6.dp
+    val selectedWidth = if (roundDots) dotWidth else 22.dp
     val todayWidth = 10.dp
     val spacing = 7.dp // 3.5.dp horizontal padding on each side of dot = 7.dp total gap between dots approx
 
@@ -271,7 +272,7 @@ internal fun KabirPageIndicators(
                                     isSelected && isToday -> accent
                                     isSelected -> Color.Transparent // Sliding pill covers selected spot
                                     isToday -> accent.copy(alpha = .50f)
-                                    else -> Color.White.copy(alpha = .28f)
+                                    else -> Color.White.copy(alpha = if (roundDots) .52f else .28f)
                                 }
                             )
                             .clickable { onSelect(i) }

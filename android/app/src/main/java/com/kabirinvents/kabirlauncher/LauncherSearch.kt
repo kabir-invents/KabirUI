@@ -243,7 +243,7 @@ private var searchScrollMemory = 0 to 0
     var query by remember(initialQuery) { mutableStateOf(initialQuery) }
     val focusRequester = remember { FocusRequester() }
     var inputFocused by remember { mutableStateOf(false) }
-    val searchFieldRadius = 25.dp
+    val searchFieldShape = RoundedCornerShape(50)
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
@@ -453,54 +453,57 @@ private var searchScrollMemory = 0 to 0
         searchScrollMemory = searchListState.firstVisibleItemIndex to searchListState.firstVisibleItemScrollOffset
     }
     Column(modifier.fillMaxSize().systemBarsPadding().imePadding()) {
-        OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            placeholder = { Text(uiString(R.string.search), color = Color.White.copy(alpha = 0.75f)) },
-            singleLine = true,
-            leadingIcon = { IconSearch(color = Color.White.copy(alpha = 0.85f)) },
-            shape = RoundedCornerShape(searchFieldRadius),
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            keyboardActions = KeyboardActions(onSearch = {
-                keyboard?.hide(); focusManager.clearFocus()
-                when {
-                    playCommand && a.searchPlayStoreEnabled && playQuery.isNotBlank() -> a.searchPlayStore(playQuery)
-                    webCommand && a.searchWebEnabled && webQuery.isNotBlank() -> a.searchWeb(webQuery)
-                    calculatorResult != null -> copyCalculation(calculatorResult)
-                    showWebFirst && a.searchWebEnabled && webQuery.isNotBlank() -> a.searchWeb(webQuery)
-                    a.searchAppsEnabled && matchingApps.isNotEmpty() -> launch(matchingApps.first())
-                    a.searchAppsEnabled && shortcutResults.isNotEmpty() -> launchShortcut(shortcutResults.first())
-                    a.searchSettingsEnabled && settingsMatches.isNotEmpty() -> a.openDeviceSetting(settingsMatches.first().action)
-                    a.searchWebEnabled && webQuery.isNotBlank() -> a.searchWeb(webQuery)
-                    a.searchPlayStoreEnabled && rawQuery.isNotBlank() -> a.searchPlayStore(rawQuery)
-                }
-            }),
-            trailingIcon = {
-                PineGlassIconButton(
-                    onClick = { if (query.isNotEmpty()) query = "" else onBack() },
-                    modifier = Modifier.semantics {
-                        contentDescription = if (query.isNotEmpty()) uiString(R.string.clear_search) else uiString(R.string.close_search)
+        Box(
+            Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 6.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                placeholder = { Text(uiString(R.string.search), color = Color.White.copy(alpha = 0.75f)) },
+                singleLine = true,
+                leadingIcon = { IconSearch(color = Color.White.copy(alpha = 0.85f)) },
+                shape = searchFieldShape,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = {
+                    keyboard?.hide(); focusManager.clearFocus()
+                    when {
+                        playCommand && a.searchPlayStoreEnabled && playQuery.isNotBlank() -> a.searchPlayStore(playQuery)
+                        webCommand && a.searchWebEnabled && webQuery.isNotBlank() -> a.searchWeb(webQuery)
+                        calculatorResult != null -> copyCalculation(calculatorResult)
+                        showWebFirst && a.searchWebEnabled && webQuery.isNotBlank() -> a.searchWeb(webQuery)
+                        a.searchAppsEnabled && matchingApps.isNotEmpty() -> launch(matchingApps.first())
+                        a.searchAppsEnabled && shortcutResults.isNotEmpty() -> launchShortcut(shortcutResults.first())
+                        a.searchSettingsEnabled && settingsMatches.isNotEmpty() -> a.openDeviceSetting(settingsMatches.first().action)
+                        a.searchWebEnabled && webQuery.isNotBlank() -> a.searchWeb(webQuery)
+                        a.searchPlayStoreEnabled && rawQuery.isNotBlank() -> a.searchPlayStore(rawQuery)
                     }
-                ) { CloseGlyph(color = Color.White.copy(alpha = 0.85f), size = 14.dp) }
-            },
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = Color.Transparent,
-                unfocusedContainerColor = Color.Transparent,
-                focusedBorderColor = Color.Transparent,
-                unfocusedBorderColor = Color.Transparent,
-                focusedTextColor = Color.White,
-                unfocusedTextColor = Color.White,
-                cursorColor = KabirDesign.chromeAccent
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 6.dp)
-                .heightIn(min = if (a.largeTouchTargets) 64.dp else 58.dp)
-                .pineGlassSearchField(searchFieldRadius, inputFocused, a.highContrast)
-                .focusRequester(focusRequester)
-                .onFocusChanged { inputFocused = it.isFocused }
-                .testTag("search_input")
-        )
+                }),
+                trailingIcon = {
+                    IconButton(
+                        onClick = { if (query.isNotEmpty()) query = "" else onBack() },
+                        modifier = Modifier.semantics {
+                            contentDescription = if (query.isNotEmpty()) uiString(R.string.clear_search) else uiString(R.string.close_search)
+                        }
+                    ) { CloseGlyph(color = Color.White.copy(alpha = 0.85f), size = 14.dp) }
+                },
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = Color.Transparent,
+                    unfocusedContainerColor = Color.Transparent,
+                    focusedBorderColor = Color.Transparent,
+                    unfocusedBorderColor = Color.Transparent,
+                    focusedTextColor = Color.White,
+                    unfocusedTextColor = Color.White,
+                    cursorColor = KabirDesign.chromeAccent
+                ),
+                modifier = Modifier
+                    .launcherSearchPill(inputFocused || query.isNotEmpty(), inputFocused, a.highContrast, a.reducedMotion)
+                    .heightIn(min = if (a.largeTouchTargets) 64.dp else 58.dp)
+                    .focusRequester(focusRequester)
+                    .onFocusChanged { inputFocused = it.isFocused }
+                    .testTag("search_input")
+            )
+        }
         LazyColumn(Modifier.fillMaxWidth().weight(1f).graphicsLayer{
             alpha=resultsEntrance.value;translationY=14.dp.toPx()*(1f-resultsEntrance.value)
             scaleX=.98f+.02f*resultsEntrance.value;scaleY=scaleX;transformOrigin=TransformOrigin(.5f,1f)

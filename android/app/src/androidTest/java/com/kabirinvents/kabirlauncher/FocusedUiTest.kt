@@ -312,6 +312,8 @@ class FocusedUiTest {
   shot("home-04-drawer-search")
   show{Box(Modifier.fillMaxSize()){Image(wallpaper,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop);FocusedTheme(a){UniversalSearch(a,onBack={},onLaunch={},onHold={},onLaunchShortcut={},onSaveShortcut={},initialQuery="cal",requestFocus=false)}}}
   shot("home-05-quick-search")
+  show{Box(Modifier.fillMaxSize()){Image(wallpaper,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop);FocusedTheme(a){UniversalSearch(a,onBack={},onLaunch={},onHold={},onLaunchShortcut={},onSaveShortcut={},requestFocus=false)}}}
+  shot("home-06-quick-search-idle")
  }
  private fun openIntroGallery(){
   show{HomeSetup(compose.activity,showIntro=true)}

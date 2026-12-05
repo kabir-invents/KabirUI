@@ -1500,7 +1500,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                             scaleX = s
                                             scaleY = s
                                         }.then(if (drawerVisible) Modifier.testTag("app_drawer") else Modifier.clearAndSetSemantics { })
-                                            .background(KabirDesign.chromeBackground.copy(alpha = 0.66f * drawerProgress))
+                                            .background(KabirDesign.chromeBackground.copy(alpha = (if (visual.allowBlur) .53f else .66f) * drawerProgress))
                                             .nestedScroll(dismissConnection)) {
                                             Drawer(a, isOpen = drawerVisible, onBack = { settleDrawer(false) }, onLaunch = { a.launch(it) }, onHold = { showAppMenu(it) }, onSearchEverything = { query -> searchHandoff = query; settleDrawer(false); settleSearch(true) }, onOpenSettings = { settleDrawer(false); openSettings(SettingsPage.APP_DRAWER) }, onDrawerDrag = { amount -> drawerSettle?.cancel(); drawerProgress = (drawerProgress - amount / (screenHeightPx * .18f)).coerceIn(0f, 1f) }, onDrawerDragEnd = { settleDrawer(drawerProgress > .80f) }, kabirApps = KabirUiFeatureModules.drawerApps(a.installedKabirUiModules), onKabirApp = { app ->
                                                 val id=KabirUiFeatureModules.idForAppKey(app.key)
@@ -1564,7 +1564,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                         }
                                                     },
                                                     initialQuery = searchHandoff,
-                                                    requestFocus = searchReady,
+                                                    requestFocus = searchReady && searchHandoff.isNotBlank(),
                                                     modifier = Modifier.weight(1f))
 
                                             }

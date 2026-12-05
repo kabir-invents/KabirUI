@@ -123,7 +123,10 @@ import org.junit.runner.RunWith
   val density=compose.activity.resources.displayMetrics.density
   val searchBounds=search.fetchSemanticsNode().boundsInRoot
   Assert.assertTrue("Search has its own row beneath the categories",searchBounds.top-strip.fetchSemanticsNode().boundsInRoot.bottom >= 8f*density-1f)
-  Assert.assertTrue("Search spans the drawer width inside equal margins",searchBounds.width >= drawer.fetchSemanticsNode().boundsInRoot.width-32f*density-1f)
+  val drawerWidth=drawer.fetchSemanticsNode().boundsInRoot.width
+  Assert.assertTrue("Idle app search is a compact pill",searchBounds.width < drawerWidth*.8f)
+  search.performClick().assertIsFocused()
+  Assert.assertTrue("Focused app search fills the drawer within margins",search.fetchSemanticsNode().boundsInRoot.width >= drawerWidth-32f*density-1f)
   search.performTextReplacement("Calendar")
   all.assertDoesNotExist()
   compose.onNodeWithTag("drawer_search_everything").assertIsDisplayed()
@@ -175,7 +178,12 @@ import org.junit.runner.RunWith
  }
  private fun openQuickSearch(){
   compose.onRoot().performTouchInput{swipe(androidx.compose.ui.geometry.Offset(width*.1f,height*.4f),androidx.compose.ui.geometry.Offset(width*.1f,height*.7f),300)}
-  compose.waitForIdle();compose.onNodeWithTag("search_input").assertIsFocused()
+  compose.waitForIdle()
+  val input=compose.onNodeWithTag("search_input")
+  input.assertIsNotFocused()
+  val idleWidth=input.fetchSemanticsNode().boundsInRoot.width
+  input.performClick().assertIsFocused()
+  Assert.assertTrue("Quick Search grows on tap",input.fetchSemanticsNode().boundsInRoot.width > idleWidth*1.3f)
  }
  private fun dismissFrom(tag:String){
   val height=compose.onRoot().fetchSemanticsNode().boundsInRoot.height
