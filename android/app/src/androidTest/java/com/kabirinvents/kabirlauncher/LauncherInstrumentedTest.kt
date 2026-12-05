@@ -79,7 +79,7 @@ import org.junit.runner.RunWith
   swipeUpToDrawer()
   all.assertIsSelected()
  }
- @Test fun dismissibleSupportBannerDoesNotOverlapClockOrMoveDock(){
+ @Test fun dismissibleSupportBannerDoesNotMoveHomeItems(){
   val a=compose.activity
   val originalDismissed=compose.runOnIdle { a.kofiCardDismissed }
   val originalUpdateDismissed=compose.runOnIdle { a.updateBannerDismissed }
@@ -87,16 +87,16 @@ import org.junit.runner.RunWith
   val originalPreference=prefs.getBoolean("kofi_home_card_dismissed",false)
   val hadPreference=prefs.contains("kofi_home_card_dismissed")
   try {
-   compose.runOnIdle { a.kofiCardDismissed=false; a.updateBannerDismissed=true }
    fun bounds(tag:String)=compose.onNodeWithTag(tag,useUnmergedTree=true).fetchSemanticsNode().boundsInRoot
-   val notice=bounds("kofi_home_card")
-   val clock=bounds("home_item_test-clock")
-   val dock=bounds("home_dock")
-   Assert.assertTrue("Notice must sit above the clock widget", notice.bottom <= clock.top)
+   compose.runOnIdle { a.kofiCardDismissed=true; a.updateBannerDismissed=true }
+   val homeBounds=listOf("home_item_test-clock","home_item_test-app-0","home_dock").associateWith(::bounds)
+   compose.runOnIdle { a.kofiCardDismissed=false }
+   compose.onNodeWithTag("kofi_home_card",useUnmergedTree=true).assertIsDisplayed()
+   homeBounds.forEach { (tag,before) -> Assert.assertEquals("$tag must not move when the notice appears",before,bounds(tag)) }
    compose.onNodeWithTag("kofi_home_dismiss",useUnmergedTree=true).performClick()
    compose.onNodeWithTag("kofi_home_card",useUnmergedTree=true).assertDoesNotExist()
    Assert.assertTrue(prefs.getBoolean("kofi_home_card_dismissed",false))
-   Assert.assertEquals("The dock does not move when the banner is dismissed",dock,bounds("home_dock"))
+   homeBounds.forEach { (tag,before) -> Assert.assertEquals("$tag must not move when the notice is dismissed",before,bounds(tag)) }
   } finally {
    compose.runOnIdle {
     a.kofiCardDismissed=originalDismissed

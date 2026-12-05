@@ -683,30 +683,6 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                             }
                                             .systemBarsPadding()
                                     ) {
-                                            if (!todayPageActive && (showUpdateBanner || showKofiCard || showWhatsNewBanner)) {
-                                                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
-                                                    if (showUpdateBanner && updateRelease != null) {
-                                                        LauncherUpdateBanner(
-                                                            release = updateRelease,
-                                                            modifier = Modifier.fillMaxWidth(),
-                                                            onUpdate = a::openLauncherUpdate,
-                                                            onDismiss = a::dismissLauncherUpdateBanner
-                                                        )
-                                                    } else if (showKofiCard) {
-                                                        KofiHomeBanner(
-                                                            onOpen = { a.dismissKofiCard(); a.openKofi() },
-                                                            onDismiss = a::dismissKofiCard
-                                                        )
-                                                    } else if (showWhatsNewBanner) {
-                                                        WhatsNewBanner(
-                                                            versionName = a.changelogVersionName,
-                                                            summary = KabirUIChangelog.bannerSummary(a.changelogChanges),
-                                                            onOpen = { a.dismissWhatsNewBanner(); changelogReturnScreen = LauncherDestination.HOME; screen = LauncherDestination.CHANGELOG },
-                                                            onDismiss = a::dismissWhatsNewBanner
-                                                        )
-                                                    }
-                                                }
-                                            }
                                             // Edit miniaturizes the home as one piece (scale) â€” layout size stays full so the grid
                                             // keeps its real proportions. Tray/actions overlay the free space below.
                                             val editMini by animateFloatAsState(
@@ -1461,7 +1437,34 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                     } // LocalHomeEditing
                                         }
 
-                                        // Home dimming handled by overlays
+                                        // Home notices float over the grid and never reserve layout space.
+                                        if (screen == LauncherDestination.HOME && !editing && !todayPageActive &&
+                                            !drawerVisible && !searchVisible && (showUpdateBanner || showKofiCard || showWhatsNewBanner)) {
+                                            Column(Modifier.align(Alignment.TopCenter).fillMaxWidth().systemBarsPadding()
+                                                .padding(horizontal = 16.dp, vertical = 4.dp)) {
+                                                if (showUpdateBanner && updateRelease != null) {
+                                                    LauncherUpdateBanner(
+                                                        release = updateRelease,
+                                                        modifier = Modifier.fillMaxWidth(),
+                                                        onUpdate = a::openLauncherUpdate,
+                                                        onDismiss = a::dismissLauncherUpdateBanner
+                                                    )
+                                                } else if (showKofiCard) {
+                                                    KofiHomeBanner(
+                                                        onOpen = { a.dismissKofiCard(); a.openKofi() },
+                                                        onDismiss = a::dismissKofiCard
+                                                    )
+                                                } else if (showWhatsNewBanner) {
+                                                    WhatsNewBanner(
+                                                        versionName = a.changelogVersionName,
+                                                        summary = KabirUIChangelog.bannerSummary(a.changelogChanges),
+                                                        onOpen = { a.dismissWhatsNewBanner(); changelogReturnScreen = LauncherDestination.HOME; screen = LauncherDestination.CHANGELOG },
+                                                        onDismiss = a::dismissWhatsNewBanner
+                                                    )
+                                                }
+                                            }
+                                        }
+
                                     }
 
                                     // OVERLAYS (AnimatedVisibility)
