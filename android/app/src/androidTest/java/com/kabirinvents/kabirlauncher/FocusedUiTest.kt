@@ -240,8 +240,8 @@ class FocusedUiTest {
    click("I agree to the Privacy Policy");click("I agree to the Terms of Use");shot("intro-06-legal-enabled");click("Agree and continue")
   }
   compose.onNodeWithTag("intro_photo_home").assertIsDisplayed()
-  shot("intro-07-photo-home");click("Next photo");shot("intro-08-photo-drawer")
-  click("Next photo");shot("intro-09-photo-search");click("Start setup");shot("setup-01-choice")
+  shot("intro-07-photo-home");click("Continue");shot("intro-08-photo-drawer")
+  click("Continue");shot("intro-09-photo-search");click("Start setup");shot("setup-01-choice")
   click("Choose myself");shot("setup-02-pick-apps")
   val list=compose.onNodeWithTag("setup_app_selection_list")
   if(!compose.onNodeWithText("Arrange apps").fetchSemanticsNode().config.contains(SemanticsActions.OnClick) || compose.onAllNodes(hasText("Arrange apps") and isEnabled()).fetchSemanticsNodes().isEmpty()){
@@ -349,9 +349,9 @@ class FocusedUiTest {
  @Test fun onboardingShowsPhotosAndGoesStraightToSetup(){
   openIntroGallery()
   picture("onboarding-photo")
-  compose.onNodeWithText("Next photo").performClick()
+  compose.onNodeWithText("Continue").performClick()
   compose.onNodeWithTag("intro_photo_drawer").assertIsDisplayed()
-  compose.onNodeWithText("Next photo").performClick()
+  compose.onNodeWithText("Continue").performClick()
   compose.onNodeWithTag("intro_photo_search").assertIsDisplayed()
   compose.onNodeWithText("Try gestures").assertDoesNotExist()
   compose.onNodeWithText("Start setup").performClick()
