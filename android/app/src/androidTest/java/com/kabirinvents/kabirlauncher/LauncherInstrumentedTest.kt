@@ -349,7 +349,9 @@ import org.junit.runner.RunWith
   val second=progress()
   Assert.assertTrue("Search must follow both drag steps before release",first > 0f && second > first && second < 1f)
   compose.onRoot().performTouchInput{up()};compose.waitForIdle()
-  compose.onNode(hasSetTextAction()).assertIsFocused().performTextInput("zzzz-no-matching-app")
+  val input=compose.onNodeWithTag("search_input")
+  input.assertIsNotFocused().performClick()
+  input.assertIsFocused().performTextInput("zzzz-no-matching-app")
   compose.runOnIdle{val a=compose.activity;androidx.core.view.WindowCompat.getInsetsController(a.window,a.window.decorView).hide(androidx.core.view.WindowInsetsCompat.Type.ime())}
   compose.waitForIdle()
   compose.onNodeWithTag("search_results").performScrollToNode(hasTestTag("search_google"))
