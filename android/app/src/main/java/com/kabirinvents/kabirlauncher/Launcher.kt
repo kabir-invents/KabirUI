@@ -288,7 +288,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
         }
         val dockIconScale = a.iconConfig.scale.coerceIn(.8f, 1.3f)
         val dockHeight = (62.dp * dockIconScale + 30.dp).coerceAtLeast(84.dp)
-        val dockAreaHeight = dockHeight + 4.dp
+        val dockAreaHeight = if (a.showHomeDock) dockHeight + 4.dp else 0.dp
         val dockContent: @Composable () -> Unit = {
             val dockHighlight = dockDragOver
             BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -307,12 +307,12 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                 color = when {
                     dockHighlight -> Color.White.copy(alpha = .20f)
                     a.highContrast -> Color.White.copy(alpha = .16f)
-                    else -> KabirDesign.glassFillSoft.compositeOver(accent.copy(alpha = .08f))
+                    else -> Color.Transparent
                 },
                 border = when {
                     dockHighlight -> BorderStroke(1.5.dp, Color.White.copy(alpha = .75f))
                     a.highContrast -> BorderStroke(1.5.dp, Color.White.copy(alpha = .28f))
-                    else -> KabirDesign.glassStrokeSoft
+                    else -> null
                 }
             ) {
                 Row(
@@ -881,7 +881,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                                     trashDragOver=overTrash
                                                                     if(overTrash) performLauncherHaptic(haptic,a,HapticFeedbackType.TextHandleMove)
                                                                 }
-                                                                val overDock=!overTrash && item.kind=="app" && fingerY>cellY*a.rows+with(density){10.dp.toPx()} && a.dock.count{it.isNotBlank()}<a.dockSlots
+                                                                val overDock=a.showHomeDock && !overTrash && item.kind=="app" && fingerY>cellY*a.rows+with(density){10.dp.toPx()} && a.dock.count{it.isNotBlank()}<a.dockSlots
                                                                 if(overDock!=dockDragOver){
                                                                     dockDragOver=overDock
                                                                     if(overDock){ editing=true; performLauncherHaptic(haptic,a,HapticFeedbackType.TextHandleMove) }
@@ -909,7 +909,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                                     dockDragOver=false;trashDragOver=false;liveGridPreview=null;activeDragId=null;lastHoveredCell=null;selected=null
                                                                     return
                                                                 }
-                                                                if(!cancel && dockDragOver && item.kind=="app" && a.dock.count{it.isNotBlank()}<a.dockSlots){
+                                                                if(!cancel && a.showHomeDock && dockDragOver && item.kind=="app" && a.dock.count{it.isNotBlank()}<a.dockSlots){
                                                                     if(item.key !in a.dock){
                                                                         val blankIdx=a.dock.indexOfFirst{it.isBlank()}
                                                                         if(blankIdx>=0)a.dock[blankIdx]=item.key else a.dock.add(item.key)
@@ -1301,7 +1301,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                         .zIndex(16f)
                                                 )
                                             }
-                                            if (pager.currentPage <= a.homePageCount && (workspacePageProgress > .001f || dockDragActive || pager.isScrollInProgress)) {
+                                            if (a.showHomeDock && pager.currentPage <= a.homePageCount && (workspacePageProgress > .001f || dockDragActive || pager.isScrollInProgress)) {
                                                 Box(
                                                     Modifier
                                                         .align(Alignment.BottomCenter)
@@ -1716,6 +1716,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                     else -> a.message(uiString(R.string.remove_a_dock_app_first))
                                 }
                                 if (added) {
+                                    if (!a.showHomeDock) a.setHomeDockVisibility(true)
                                     if(drawerVisible) settleDrawer(false)
                                     if(searchVisible) settleSearch(false)
                                 }

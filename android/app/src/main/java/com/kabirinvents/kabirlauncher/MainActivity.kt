@@ -114,6 +114,16 @@ class MainActivity: AppCompatActivity() {
  var rows by mutableIntStateOf(6)
  var homePageCount by mutableIntStateOf(3)
  var dockSlots by mutableIntStateOf(4)
+ internal var homeDockVisibilityOverride by mutableStateOf<Boolean?>(null)
+  private set
+ internal val showHomeDock: Boolean
+  get() = homeDockVisibilityOverride ?: dock.any { it.isNotBlank() }
+ internal fun setHomeDockVisibility(visible: Boolean?) {
+  homeDockVisibilityOverride = visible
+  val editor = prefs.edit()
+  if (visible == null) editor.remove("show_home_dock") else editor.putBoolean("show_home_dock", visible)
+  editor.apply()
+ }
  private val homeEditHistory=mutableListOf<HomeEditSnapshot>()
  private val undoWidgetIds=mutableSetOf<Int>()
  internal var homeUndoRevision by mutableIntStateOf(0)
@@ -408,6 +418,7 @@ class MainActivity: AppCompatActivity() {
    }
   }
   runCatching {dock.addAll(LauncherWorkspaceStore.decodeDock(prefs.getString(LauncherWorkspaceStore.DOCK_PREF_KEY,"[]")))}
+  homeDockVisibilityOverride = if (prefs.contains("show_home_dock")) prefs.getBoolean("show_home_dock", false) else null
   val inferredHomePageCount=maxOf(3,(items.maxOfOrNull{it.page}?:0)+2).coerceAtMost(8)
   homePageCount=prefs.getInt("home_page_count",inferredHomePageCount).coerceIn(((items.maxOfOrNull{it.page}?:0)+1).coerceIn(1,8),8)
   dockSlots=prefs.getInt("dock_slots",dock.size.takeIf{it in 1..5}?:4).coerceIn(1,5)

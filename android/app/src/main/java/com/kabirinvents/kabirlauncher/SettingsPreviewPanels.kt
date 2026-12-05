@@ -136,7 +136,7 @@ private fun SettingsWorkspaceMiniature(a: MainActivity, modifier: Modifier) {
         val columns = a.columns.coerceIn(3, 8)
         val rows = a.rows.coerceIn(4, 10)
         val cellWidth = maxWidth / columns
-        val workHeight = (maxHeight - 30.dp).coerceAtLeast(24.dp)
+        val workHeight = (maxHeight - if (a.showHomeDock) 30.dp else 8.dp).coerceAtLeast(24.dp)
         val cellHeight = workHeight / rows
         a.items.filter { it.page == 0 && it.kind != "empty" }.take(40).forEach { item ->
             val w = item.w.coerceIn(1, columns)
@@ -162,9 +162,8 @@ private fun SettingsWorkspaceMiniature(a: MainActivity, modifier: Modifier) {
                 }
             }
         }
-        if (a.dock.isNotEmpty()) {
-            Row(Modifier.align(Alignment.BottomCenter).padding(2.dp).fillMaxWidth().height(20.dp)
-                .background(Color.Black.copy(alpha = .62f), RoundedCornerShape(8.dp)),
+        if (a.showHomeDock && a.dock.isNotEmpty()) {
+            Row(Modifier.align(Alignment.BottomCenter).padding(2.dp).fillMaxWidth().height(20.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
                 a.dock.take(a.dockSlots.coerceIn(3, 6)).forEach { key ->
                     Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {

@@ -300,6 +300,18 @@ class FocusedUiTest {
   compose.runOnIdle{a.iconConfig=a.iconConfig.copy(scale=1.3f);a.dock.add(apps[4].key)}
   shot("home-02-largest-five-apps")
   compose.runOnIdle{a.iconConfig=IconConfig();a.dock.removeAt(4)}
+  val originalDockVisibility = compose.runOnIdle { a.homeDockVisibilityOverride }
+  val dockBefore = compose.runOnIdle { a.dock.toList() }
+  try {
+   compose.runOnIdle { a.setHomeDockVisibility(false) }
+   compose.onNodeWithTag("home_dock").assertDoesNotExist()
+   shot("home-dock-hidden")
+   compose.runOnIdle { a.setHomeDockVisibility(true) }
+   compose.onNodeWithTag("home_dock_slot_3").assertIsDisplayed()
+   Assert.assertEquals(dockBefore, compose.runOnIdle { a.dock.toList() })
+  } finally {
+   compose.runOnIdle { a.setHomeDockVisibility(originalDockVisibility) }
+  }
   compose.onRoot().performTouchInput{swipe(androidx.compose.ui.geometry.Offset(width*.5f,height*.82f),androidx.compose.ui.geometry.Offset(width*.5f,height*.40f),250)}
   compose.onNodeWithTag("app_drawer").assertExists()
   compose.onNodeWithTag("drawer_category_all").assertIsSelected()

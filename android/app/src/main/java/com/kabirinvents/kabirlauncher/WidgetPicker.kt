@@ -26,6 +26,16 @@ import kotlin.math.ceil
 private data class StudioWidget(val info:AppWidgetProviderInfo,val title:String)
 private data class StudioApp(val key:String,val name:String,val icon:ImageBitmap?,val widgets:List<StudioWidget>)
 
+internal object GoogleSearchWidget {
+ fun matches(packageName: String, className: String, label: String): Boolean {
+  if (packageName != "com.google.android.googlequicksearchbox") return false
+  val receiver = className.substringAfterLast('.').substringAfterLast('$')
+  return receiver.equals("SearchWidgetProvider", true) ||
+   receiver.equals("SearchBarWidgetProvider", true) ||
+   label.trim().equals("Search", true) || label.trim().equals("Google Search", true)
+ }
+}
+
 internal object WidgetPickerFavorites {
  fun builtInKey(kind:String)="builtin:$kind"
  fun appWidgetKey(provider:String)="app:$provider"
@@ -112,6 +122,12 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
  }
  val filtered=remember(apps,query,favoritesOnly,favorites){apps.mapNotNull{app->val widgets=app.widgets.filter{widget->(query.isBlank()||app.name.contains(query.trim(),true)||widget.title.contains(query.trim(),true))&&(!favoritesOnly||WidgetPickerFavorites.appWidgetKey(widget.info.provider.flattenToString()) in favorites)};app.takeIf{widgets.isNotEmpty()}?.copy(widgets=widgets)}}
  
+ val googleSearch = remember(apps) {
+  apps.firstOrNull { it.key == "com.google.android.googlequicksearchbox" }?.widgets?.firstOrNull {
+   GoogleSearchWidget.matches(it.info.provider.packageName, it.info.provider.className, it.title)
+  }
+ }
+
  @Composable fun BatteryPickerCard(style: Int) {
   val key = if (style == 0) "battery" else "battery_classic"
   val favoriteKey = WidgetPickerFavorites.builtInKey(key)
@@ -234,6 +250,33 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
               }
              }
             }
+           }
+          }
+         }
+        }
+       }
+      }
+
+      if (tab == 0 && !favoritesOnly && importWidgetId == null && googleSearch != null &&
+       (query.isBlank() || "Google Search".contains(query.trim(), ignoreCase = true))
+      ) {
+       visibleBuiltInCount++
+       item("google_search_widget") {
+        val info = googleSearch.info
+        val title = uiString(R.string.google_search_home_widget)
+        val (width, height) = appWidgetGridSize(a, info)
+        Surface(
+         Modifier.fillMaxWidth().testTag("google_search_widget"),
+         shape = KabirDesign.shape(KabirDesign.Radii.lg),
+         color = MaterialTheme.colorScheme.surfaceVariant,
+        ) {
+         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+          Text(title, style = MaterialTheme.typography.titleMedium)
+          AppWidgetPreview(a, info, compact = true)
+          AppWidgetGalleryAdd(title, "$width × $height") {
+           if (a.addWidget(info, currentPage)) {
+            recordWidgetUsage(WidgetPickerFavorites.appWidgetKey(info.provider.flattenToString()))
+            onBack()
            }
           }
          }

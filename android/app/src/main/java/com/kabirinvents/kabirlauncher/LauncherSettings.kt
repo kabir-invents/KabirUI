@@ -205,7 +205,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
      var showMoreSettings by rememberSaveable { mutableStateOf(false) }
      val entries = listOf(
       // Home
-      RootSettingsEntry(stringResource(R.string.settings_home_layout), stringResource(R.string.settings_home_layout_sub), "home grid columns rows free placement lock accent wallpaper material you edit bar labels", SettingsNavIcon.HOME, SettingsRootSection.HOME_SCREEN) { page = SettingsPage.HOME },
+      RootSettingsEntry(stringResource(R.string.settings_home_layout), stringResource(R.string.settings_home_layout_sub), "home grid columns rows free placement lock accent wallpaper material you edit bar labels dock", SettingsNavIcon.HOME, SettingsRootSection.HOME_SCREEN) { page = SettingsPage.HOME },
       RootSettingsEntry(stringResource(R.string.settings_clock_weather), stringResource(R.string.settings_clock_weather_sub), "clock weather temperature city format", SettingsNavIcon.CLOCK, SettingsRootSection.HOME_SCREEN) { onClockSettings() },
       RootSettingsEntry(stringResource(R.string.settings_app_drawer), stringResource(R.string.settings_app_drawer_sub), "drawer grid list hidden apps biometric most used", SettingsNavIcon.DRAWER, SettingsRootSection.APPS_SEARCH) { page = SettingsPage.APP_DRAWER },
       RootSettingsEntry(stringResource(R.string.settings_quick_search), stringResource(R.string.settings_quick_search_sub), "search contacts web google play store frosted recent files", SettingsNavIcon.SEARCH, SettingsRootSection.APPS_SEARCH) { page = SettingsPage.SEARCH },
@@ -380,6 +380,11 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
                             (4..7).forEach { r -> FilterChip(selected = a.rows == r, onClick = { a.grid(a.columns, r) }, label = { Text(r.toString()) }) }
                         }
                     }
+                    SettingToggle(
+                        stringResource(R.string.settings_show_home_dock),
+                        stringResource(R.string.settings_show_home_dock_sub),
+                        a.showHomeDock
+                    ) { a.setHomeDockVisibility(it) }
                     SettingToggle(uiString(R.string.lock_layout), "Prevent accidental changes on your home screen", a.locked) { a.locked = it; a.save() }
                     SettingToggle(
                      stringResource(R.string.settings_edit_tray_labels),
