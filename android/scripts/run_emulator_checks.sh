@@ -20,6 +20,10 @@ adb pull /sdcard/Download/clock_styles "$reports/clock_styles" || true
 adb pull /sdcard/Download/battery_weather "$reports/battery_weather" || true
 adb pull /sdcard/Download/v6_screenshots "$reports/v6_screenshots" || true
 adb pull /sdcard/Android/data/com.kabirinvents.kabirlauncher/files "$reports/ui-captures" || true
+# The Android test runner can uninstall its target at teardown.
+if ! adb shell pm path com.kabirinvents.kabirlauncher | grep -q '^package:'; then
+    adb install -r android/app/build/outputs/apk/debug/app-debug.apk || true
+fi
 timeout 150s python3 android/scripts/capture_v6_screenshots.py "$reports/screenshots" || true
 
 printf 'Smoke exit: %s; instrumented exit: %s\n' "$smoke_status" "$instrumentation_status"

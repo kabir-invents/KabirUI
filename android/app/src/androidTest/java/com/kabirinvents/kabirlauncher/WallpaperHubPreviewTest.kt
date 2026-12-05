@@ -17,30 +17,40 @@ class WallpaperHubPreviewTest {
 
     @Test
     fun distinguishesSystemWallpaperSampleFromSelectedImage() {
-        val activity = compose.activity
-        val originalStyle = activity.wallpaperStyle
-        try {
-            compose.runOnUiThread {
-                activity.wallpaperStyle = -1
-                activity.setContent { WallpaperHub(activity, {}) }
+        val scenario = compose.activityRule.scenario
+        val originalStyle = compose.runOnIdle { compose.activity.wallpaperStyle }
+        var mountedActivity: MainActivity? = null
+        fun showPreview(style: Int) {
+            scenario.onActivity { current ->
+                current.wallpaperStyle = style
+                // System wallpaper color updates can recreate MainActivity mid-suite.
+                // Restore only the test content if the host was replaced.
+                if (mountedActivity !== current) {
+                    current.setContent { WallpaperHub(current, {}) }
+                    mountedActivity = current
+                }
             }
-            waitForImage("wallpaper_hub_sample")
+        }
+        try {
+            waitForImage("wallpaper_hub_sample") { showPreview(-1) }
             compose.onNodeWithText("System wallpaper").assertIsDisplayed()
             compose.onNodeWithText("Current image unavailable. Showing Dusk as an example.").assertIsDisplayed()
             compose.onNodeWithTag("wallpaper_hub_selected").assertDoesNotExist()
 
             // Update launcher state without changing the emulator or user's system wallpaper.
-            compose.runOnIdle { activity.wallpaperStyle = 0 }
-            waitForImage("wallpaper_hub_selected")
+            waitForImage("wallpaper_hub_selected") { showPreview(0) }
             compose.onNodeWithText("Dusk").assertIsDisplayed()
             compose.onNodeWithTag("wallpaper_hub_sample").assertDoesNotExist()
         } finally {
-            compose.runOnUiThread { activity.wallpaperStyle = originalStyle }
+            scenario.onActivity { it.wallpaperStyle = originalStyle }
         }
     }
 
-    private fun waitForImage(tag: String) {
-        compose.waitUntil(10_000) { compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+    private fun waitForImage(tag: String, updateHost: () -> Unit) {
+        compose.waitUntil(10_000) {
+            updateHost()
+            compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithTag(tag, useUnmergedTree = true).assertIsDisplayed()
     }
 }
