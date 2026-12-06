@@ -29,7 +29,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 
 private enum class IntroPhoto(val image: Int, val title: Int, val caption: Int) {
@@ -142,11 +146,16 @@ private fun IntroPanel(
 private fun ScreenshotPanel(photo: IntroPhoto, modifier: Modifier = Modifier) {
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
         val shape = RoundedCornerShape(23.dp)
-        val imageWidth = minOf(maxWidth, maxHeight * (771f / 1669f), 260.dp)
+        val screenshot = ImageBitmap.imageResource(photo.image)
+        // Crop the top 60 px of the 1080×2400 screenshot, matching the website.
+        val statusBarHeight = screenshot.height / 40
+        val visibleSize = IntSize(screenshot.width, screenshot.height - statusBarHeight)
+        val imageRatio = visibleSize.width.toFloat() / visibleSize.height
+        val imageWidth = minOf(maxWidth, maxHeight * imageRatio, 260.dp)
         Image(
-            painter = painterResource(photo.image),
+            painter = BitmapPainter(screenshot, srcOffset = IntOffset(0, statusBarHeight), srcSize = visibleSize),
             contentDescription = uiString(photo.title),
-            modifier = Modifier.width(imageWidth).aspectRatio(771f / 1669f).clip(shape)
+            modifier = Modifier.width(imageWidth).aspectRatio(imageRatio).clip(shape)
                 .border(BorderStroke(1.dp, Color.White.copy(alpha = .32f)), shape),
             contentScale = ContentScale.Fit
         )
