@@ -5,13 +5,11 @@ import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.ColorFilter
 import android.graphics.Paint
-import android.graphics.PixelFormat
 import android.graphics.Rect
 import android.graphics.RectF
-import android.graphics.drawable.Drawable
 import android.view.View
+import android.widget.FrameLayout
 import android.view.animation.PathInterpolator
 import androidx.compose.ui.geometry.Rect as ComposeRect
 import androidx.compose.ui.geometry.Size
@@ -49,7 +47,8 @@ internal class AppLaunchMotion {
         private set
 
     fun start(source: View, launchBounds: Rect, icon: Bitmap, shape: Shape, launch: (Rect) -> Unit): Boolean {
-        if (!source.isAttachedToWindow || !source.hasWindowFocus()) return false
+        val layer = source as? FrameLayout ?: return false
+        if (!layer.isAttachedToWindow || !layer.isShown) return false
         if (android.os.Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) return false
         if (running) return true
         val origin = Rect(launchBounds)
@@ -72,50 +71,61 @@ internal class AppLaunchMotion {
             is Outline.Rounded -> Path().apply { addRoundRect(outline.roundRect) }
         }.asAndroidPath()
         var scale = 1f
-        val drawBounds = expanded(1.46f)
-        val overlay = object : Drawable() {
-            override fun draw(canvas: Canvas) {
-                if (scale >= 1.05f) drewExpandedFrame = true
+        val area = Rect().also { expanded(1.46f).roundOut(it) }
+        val cue = object : View(source.context) {
+            override fun onDraw(canvas: Canvas) {
+                super.onDraw(canvas)
                 val state = canvas.save()
+                canvas.translate(-area.left.toFloat(), -area.top.toFloat())
                 canvas.scale(scale, scale, cx, cy)
                 canvas.translate(origin.left.toFloat(), origin.top.toFloat())
                 canvas.clipPath(clip)
                 canvas.drawBitmap(icon, null, iconBox, paint)
                 canvas.restoreToCount(state)
+                if (scale >= 1.05f) drewExpandedFrame = true
             }
-            override fun setAlpha(alpha: Int) { paint.alpha = alpha }
-            override fun setColorFilter(colorFilter: ColorFilter?) { paint.colorFilter = colorFilter }
-            @Suppress("DEPRECATION")
-            override fun getOpacity() = PixelFormat.TRANSLUCENT
+        }.apply {
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            elevation = 24f * resources.displayMetrics.density
         }
-        // Invalidate the entire travel area, not only the original icon.
-        val invalidation = Rect()
-        drawBounds.roundOut(invalidation)
-        overlay.bounds = invalidation
+        layer.addView(cue, FrameLayout.LayoutParams(area.width(), area.height()).apply {
+            gravity = android.view.Gravity.TOP or android.view.Gravity.LEFT
+            leftMargin = area.left
+            topMargin = area.top
+        })
         val motion = ValueAnimator.ofFloat(1f, 1.42f).apply {
-            duration = 120L
+            duration = 135L
             interpolator = PathInterpolator(.16f, .7f, .24f, 1f)
             addUpdateListener {
                 scale = it.animatedValue as Float
-                overlay.invalidateSelf()
+                cue.invalidate()
             }
             addListener(object : AnimatorListenerAdapter() {
                 private var cancelled = false
                 override fun onAnimationCancel(animation: Animator) { cancelled = true }
                 override fun onAnimationEnd(animation: Animator) {
-                    animator = null
-                    source.overlay.remove(overlay)
-                    if (!cancelled && source.hasWindowFocus()) {
-                        val next = Rect()
-                        expanded(scale).roundOut(next)
-                        launch(next)
+                    if (cancelled) {
+                        layer.removeView(cue)
+                        animator = null
+                    } else {
+                        // Allow the final invalidation to draw before switching windows.
+                        layer.postOnAnimation {
+                            layer.postOnAnimation {
+                                layer.removeView(cue)
+                                animator = null
+                                if (layer.isAttachedToWindow && layer.isShown) {
+                                    val next = Rect()
+                                    expanded(scale).roundOut(next)
+                                    launch(next)
+                                }
+                            }
+                        }
                     }
                 }
             })
         }
         animator = motion
-        source.overlay.add(overlay)
-        motion.start()
+        layer.postOnAnimation { motion.start() }
         return true
     }
 }

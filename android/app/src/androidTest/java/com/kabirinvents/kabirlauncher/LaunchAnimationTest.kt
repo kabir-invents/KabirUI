@@ -32,8 +32,10 @@ class LaunchAnimationTest {
         val activity = compose.activity
         val target = "com.android.settings"
         org.junit.Assume.assumeTrue(
-            android.os.Build.VERSION.SDK_INT < 26 || android.animation.ValueAnimator.areAnimatorsEnabled()
+            androidx.test.platform.app.InstrumentationRegistry.getArguments().getString("verifyLaunchMotion") == "true"
         )
+        assertTrue("Android animations must be enabled for this test",
+            android.os.Build.VERSION.SDK_INT < 26 || android.animation.ValueAnimator.areAnimatorsEnabled())
         compose.waitUntil(20_000) { activity.apps.any { it.key.startsWith("$target/") } }
         val app = compose.runOnIdle { activity.apps.first { it.key.startsWith("$target/") } }
         compose.runOnUiThread {

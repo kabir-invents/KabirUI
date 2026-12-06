@@ -37,6 +37,7 @@ if [[ -z ${TEST_CLASS:-} && $instrumentation_status == 0 ]]; then
     adb shell screenrecord --size 720x1280 --time-limit 22 /sdcard/kabirui-app-launch.mp4 &
     capture_pid=$!
     adb shell am instrument -w -r \
+        -e verifyLaunchMotion true \
         -e class com.kabirinvents.kabirlauncher.LaunchAnimationTest#realAppLaunchDrawsIconCueBeforeOpeningSettings \
         com.kabirinvents.kabirlauncher.test/androidx.test.runner.AndroidJUnitRunner \
         | tee "$reports/launch-motion-enabled.log" || launch_motion_status=$?
