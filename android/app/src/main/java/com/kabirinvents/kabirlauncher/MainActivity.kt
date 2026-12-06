@@ -1122,7 +1122,8 @@ class MainActivity: AppCompatActivity() {
   return super.dispatchTouchEvent(event)
  }
 
- internal val appLaunchMotion = AppLaunchMotion()
+ internal var lastLaunchThumbnailBounds: android.graphics.Rect? = null
+  private set
  private fun iconScaleOptions(bounds:android.graphics.Rect):Bundle? {
   val source=window.decorView
   val from=android.graphics.Rect(bounds)
@@ -1156,7 +1157,6 @@ class MainActivity: AppCompatActivity() {
   launchNow(a)
  }
  private fun launchNow(a:DeviceApp){
-  if(appLaunchMotion.running)return
   recentApps.remove(a.key)
   recentApps.add(0,a.key)
   while(recentApps.size>5)recentApps.removeAt(recentApps.lastIndex)
@@ -1164,18 +1164,20 @@ class MainActivity: AppCompatActivity() {
   val intent=Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
    .setComponent(ComponentName.unflattenFromString(a.key))
    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
+  lastLaunchThumbnailBounds=null
   val origin=launchIconBounds?.takeIf{(android.os.SystemClock.uptimeMillis()-launchIconBoundsTime) in 0L..450L}
   if(!reducedMotion && origin!=null){
    val custom=appCustomizations[a.key]
    val shape=custom?.shape?.takeIf{it>=0}?:iconConfig.shape
    val icon=if(custom?.iconUri.isNullOrBlank())AppCatalog.getCachedIcon(a.key,iconPack,shape!=0)else null
-   if(icon!=null && appLaunchMotion.start(window.decorView,origin,icon.asAndroidBitmap(),launcherIconShape(shape)){enlarged->
-    runCatching{startActivity(intent,iconScaleOptions(enlarged))}
-     .onFailure{message(uiString(R.string.that_app_isn_t_available_right_now))}
-   }){
-    launchIconBounds=null
-    launchTouchTime=-1000L
-    return
+   if(icon!=null){
+    val options=runCatching{iconThumbnailOptions(window.decorView,origin,icon.asAndroidBitmap(),launcherIconShape(shape))}.getOrNull()
+    if(options!=null && runCatching{startActivity(intent,options.toBundle())}.isSuccess){
+     lastLaunchThumbnailBounds=android.graphics.Rect(origin)
+     launchIconBounds=null
+     launchTouchTime=-1000L
+     return
+    }
    }
   }
   open(intent)

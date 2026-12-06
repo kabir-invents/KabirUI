@@ -34,11 +34,12 @@ if [[ -z ${TEST_CLASS:-} && $instrumentation_status == 0 ]]; then
     for setting in animator_duration_scale transition_animation_scale window_animation_scale; do
         adb shell settings put global "$setting" 1
     done
-    adb shell screenrecord --size 720x1280 --time-limit 22 /sdcard/kabirui-app-launch.mp4 &
+    adb shell am force-stop com.android.settings
+    adb shell screenrecord --size 720x1280 --bit-rate 6000000 --time-limit 30 /sdcard/kabirui-app-launch.mp4 &
     capture_pid=$!
     adb shell am instrument -w -r \
         -e verifyLaunchMotion true \
-        -e class com.kabirinvents.kabirlauncher.LaunchAnimationTest#realAppLaunchDrawsIconCueBeforeOpeningSettings \
+        -e class com.kabirinvents.kabirlauncher.LaunchAnimationTest#realAppLaunchSendsIconThumbnailForColdAndRepeatLaunches \
         com.kabirinvents.kabirlauncher.test/androidx.test.runner.AndroidJUnitRunner \
         | tee "$reports/launch-motion-enabled.log" || launch_motion_status=$?
     # am instrument can exit zero after a reported test failure or assumption skip.

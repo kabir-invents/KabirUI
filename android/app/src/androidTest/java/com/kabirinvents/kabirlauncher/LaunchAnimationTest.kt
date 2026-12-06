@@ -26,7 +26,7 @@ import org.junit.runner.RunWith
 class LaunchAnimationTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
-    @Test fun realAppLaunchDrawsIconCueBeforeOpeningSettings() {
+    @Test fun realAppLaunchSendsIconThumbnailForColdAndRepeatLaunches() {
         val instrumentation = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
         val ui = instrumentation.uiAutomation
         val activity = compose.activity
@@ -55,18 +55,28 @@ class LaunchAnimationTest {
                 }
             }
         }
-        compose.onNodeWithTag("real_launch_icon").performTouchInput { click() }
-        try {
-            val deadline = android.os.SystemClock.uptimeMillis() + 10_000
-            while (ui.rootInActiveWindow?.packageName?.toString() != target &&
-                android.os.SystemClock.uptimeMillis() < deadline) android.os.SystemClock.sleep(100)
-            assertTrue("Settings must open after tapping the icon", ui.rootInActiveWindow?.packageName?.toString() == target)
-            instrumentation.runOnMainSync {
-                assertTrue("The launcher must actually draw an expanded icon frame", activity.appLaunchMotion.drewExpandedFrame)
-                assertFalse(activity.appLaunchMotion.running)
+        repeat(2) { attempt ->
+            compose.onNodeWithTag("real_launch_icon").performTouchInput { click() }
+            try {
+                val deadline = android.os.SystemClock.uptimeMillis() + 10_000
+                while (ui.rootInActiveWindow?.packageName?.toString() != target &&
+                    android.os.SystemClock.uptimeMillis() < deadline) android.os.SystemClock.sleep(100)
+                assertTrue("Settings must open on launch ${attempt + 1}", ui.rootInActiveWindow?.packageName?.toString() == target)
+                instrumentation.runOnMainSync {
+                    val bounds = activity.lastLaunchThumbnailBounds
+                    assertNotNull("Android must receive the real icon thumbnail, not the fallback", bounds)
+                    val px = 44 * activity.resources.displayMetrics.density
+                    assertTrue("The launch should originate at icon size", bounds!!.width() in (px * .65f).toInt()..(px * 1.4f).toInt())
+                }
+                android.os.SystemClock.sleep(950)
+            } finally {
+                ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)
             }
-        } finally {
-            ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)
+            val deadline = android.os.SystemClock.uptimeMillis() + 5_000
+            while (ui.rootInActiveWindow?.packageName?.toString() != activity.packageName &&
+                android.os.SystemClock.uptimeMillis() < deadline) android.os.SystemClock.sleep(100)
+            assertTrue("The launcher must be visible again", ui.rootInActiveWindow?.packageName?.toString() == activity.packageName)
+            android.os.SystemClock.sleep(450)
         }
     }
 
