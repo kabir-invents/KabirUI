@@ -245,6 +245,7 @@ private var searchScrollMemory = 0 to 0
     val focusRequester = remember { FocusRequester() }
     var inputFocused by remember { mutableStateOf(false) }
     val searchFieldShape = RoundedCornerShape(50)
+    val hasQuery = query.isNotEmpty()
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
@@ -467,9 +468,9 @@ private var searchScrollMemory = 0 to 0
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
-                placeholder = { Text(uiString(R.string.search), color = Color.White.copy(alpha = 0.75f)) },
+                placeholder = { Text(uiString(R.string.search), color = Color.White.copy(alpha = if (a.highContrast) .90f else .72f)) },
                 singleLine = true,
-                leadingIcon = { IconSearch(color = Color.White.copy(alpha = 0.85f)) },
+                leadingIcon = { IconSearch(color = Color.White.copy(alpha = if (inputFocused || a.highContrast) .95f else .78f), modifier = Modifier.size(20.dp)) },
                 shape = searchFieldShape,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = {
@@ -488,11 +489,27 @@ private var searchScrollMemory = 0 to 0
                 }),
                 trailingIcon = {
                     IconButton(
-                        onClick = { if (query.isNotEmpty()) query = "" else onBack() },
+                        onClick = {
+                            if (hasQuery) {
+                                query = ""
+                                focusRequester.requestFocus()
+                                keyboard?.show()
+                            } else onBack()
+                        },
                         modifier = Modifier.semantics {
-                            contentDescription = if (query.isNotEmpty()) uiString(R.string.clear_search) else uiString(R.string.close_search)
+                            contentDescription = if (hasQuery) uiString(R.string.clear_search) else uiString(R.string.close_search)
                         }
-                    ) { CloseGlyph(color = Color.White.copy(alpha = 0.85f), size = 14.dp) }
+                    ) {
+                        Box(
+                            modifier = Modifier.size(28.dp).background(
+                                Color.White.copy(alpha = if (hasQuery) .13f else .07f),
+                                CircleShape
+                            ),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            CloseGlyph(color = Color.White.copy(alpha = .9f), size = 14.dp)
+                        }
+                    }
                 },
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = Color.Transparent,
@@ -504,7 +521,7 @@ private var searchScrollMemory = 0 to 0
                     cursorColor = KabirDesign.chromeAccent
                 ),
                 modifier = Modifier
-                    .launcherSearchPill(inputFocused || query.isNotEmpty(), inputFocused, a.highContrast, a.reducedMotion)
+                    .launcherSearchPill(inputFocused || hasQuery, inputFocused, a.highContrast, a.reducedMotion, quickSearch = true)
                     .heightIn(min = if (a.largeTouchTargets) 64.dp else 58.dp)
                     .focusRequester(focusRequester)
                     .onFocusChanged { inputFocused = it.isFocused }

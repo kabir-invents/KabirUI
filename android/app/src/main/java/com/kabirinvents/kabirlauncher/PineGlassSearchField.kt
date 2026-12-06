@@ -21,15 +21,22 @@ internal fun Modifier.launcherSearchPill(
     focused: Boolean,
     highContrast: Boolean,
     reducedMotion: Boolean,
+    quickSearch: Boolean = false,
 ): Modifier {
     val width by animateFloatAsState(
-        targetValue = if (expanded) 1f else .66f,
-        animationSpec = if (reducedMotion) snap() else tween(140, easing = FastOutSlowInEasing),
+        targetValue = if (expanded) 1f else if (quickSearch) .62f else .66f,
+        animationSpec = if (reducedMotion) snap() else tween(if (quickSearch) 165 else 140, easing = FastOutSlowInEasing),
         label = "search_pill_width",
     )
     val shape = RoundedCornerShape(50)
+    val surface = when {
+        quickSearch && focused -> Color(0xFF242426)
+        quickSearch -> Color(0xF02A2A2C)
+        focused -> Color(0xFF242424)
+        else -> Color(0xF0383838)
+    }
     return fillMaxWidth(width)
-        .background(if (focused) Color(0xFF242424) else Color(0xF0383838), shape)
+        .background(surface, shape)
         .border(
             if (highContrast) 2.dp else 1.dp,
             Color.White.copy(alpha = if (highContrast) .85f else if (focused) .34f else .15f),
