@@ -492,7 +492,13 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
     }
     SettingsPage.SEARCH_TYPES->{
                     SettingToggle(uiString(R.string.apps), "Search installed and KabirUI apps", a.searchAppsEnabled) { a.searchAppsEnabled=it;a.save() }
-                    SettingToggle(uiString(R.string.web_suggestions), "Show Google search suggestions as you type", a.searchWebEnabled) { a.searchWebEnabled=it;a.save() }
+                    SettingToggle(uiString(R.string.web_search), uiString(R.string.web_search_result_description), a.searchWebEnabled) { a.searchWebEnabled=it;a.save() }
+                    if (a.searchWebEnabled) {
+                        SettingsChoice(uiString(R.string.web_search_engine), LauncherSearchEngine.entries.map { it.id to it.label }, a.webSearchEngine.id) {
+                            a.webSearchEngine = LauncherSearchEngine.fromId(it)
+                            a.save()
+                        }
+                    }
                     SettingToggle(uiString(R.string.contacts), "Find contacts to call or message", a.searchContactsEnabled) { a.searchContactsEnabled=it;a.save() }
                     if (a.searchContactsEnabled) {
                         val hasPermission = remember(a.accessVersion) {
