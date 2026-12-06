@@ -96,6 +96,7 @@ class MainActivity: AppCompatActivity() {
  var showImportantUpdatePopup by mutableStateOf(false)
  internal var whatsNewBannerDismissed by mutableStateOf(false)
  internal var kofiCardDismissed by mutableStateOf(false)
+ internal var kofiReminderDue by mutableStateOf(false)
  internal val launcherVersionName: String by lazy {
   runCatching { packageManager.getPackageInfo(packageName, 0).versionName }
    .getOrNull()?.takeIf { it.isNotBlank() } ?: KabirUIChangelog.VERSION_NAME
@@ -324,6 +325,8 @@ class MainActivity: AppCompatActivity() {
   state?.getStringArrayList("widget_queue")?.forEach{widgetQueue.add(it)}
   queuedDefaultGoogleMode=state?.getString("queued_default_google_mode")
   pendingDefaultGoogleMode=state?.getString("pending_default_google_mode")
+  setupCelebration=state?.getBoolean("setup_celebration")?:false
+  setupCelebrationWidgets=state?.getStringArrayList("setup_celebration_widgets").orEmpty()
   setupCelebrationAddGoogleSearch=state?.getBoolean("setup_celebration_add_google")?:false
   pendingIconKey=state?.getString("pending_icon_key")
   pendingWallpaperPhotoModeId=state?.getString("pending_wallpaper_photo_mode")
@@ -413,6 +416,7 @@ class MainActivity: AppCompatActivity() {
    legalConsentAccepted=prefs.getString("legal_consent_revision",null)==LEGAL_CONSENT_REVISION
   whatsNewBannerDismissed=!KabirUIChangelog.shouldShowWhatsNewBanner(prefs.getInt("whats_new_banner_dismissed_code",-1),installedVersionCode())
   kofiCardDismissed=prefs.getBoolean("kofi_home_card_dismissed",false)
+  refreshKofiReminder()
   defaultLauncherGatePending=prefs.getBoolean("default_launcher_pending",false) && !isDefaultHome()
   if(isDefaultHome())prefs.edit().putBoolean("default_launcher_pending",false).apply()
   androidx.core.view.WindowCompat.getInsetsController(window,window.decorView).show(androidx.core.view.WindowInsetsCompat.Type.statusBars())
@@ -570,9 +574,27 @@ class MainActivity: AppCompatActivity() {
   prefs.edit().putInt("whats_new_banner_dismissed_code",installedVersionCode()).apply()
   whatsNewBannerDismissed=true
  }
+ private var kofiReminderWake: kotlinx.coroutines.Job? = null
+ private fun refreshKofiReminder(){
+  kofiReminderWake?.cancel()
+  if(!onboarded || kofiCardDismissed){kofiReminderDue=false;return}
+  val now=System.currentTimeMillis()
+  val started=prefs.getLong("kofi_reminder_started_at",0L).takeIf{it>0L}?:now.also{
+   prefs.edit().putLong("kofi_reminder_started_at",it).apply()
+  }
+  kofiReminderDue=isKofiReminderDue(started,now)
+  if(!kofiReminderDue){
+   kofiReminderWake=lifecycleScope.launch{
+    kotlinx.coroutines.delay((KOFI_REMINDER_DELAY_MILLIS-(now-started).coerceAtLeast(0)).coerceAtLeast(1L))
+    refreshKofiReminder()
+   }
+  }
+ }
  fun dismissKofiCard(){
   prefs.edit().putBoolean("kofi_home_card_dismissed",true).apply()
   kofiCardDismissed=true
+  kofiReminderWake?.cancel()
+  kofiReminderDue=false
  }
  fun openKofi(){
   open(Intent(Intent.ACTION_VIEW,android.net.Uri.parse("https://ko-fi.com/Q6L6265ON7")))
@@ -595,12 +617,18 @@ class MainActivity: AppCompatActivity() {
   val defaultHome: Boolean,
  )
  private var lastResumeAccessSnapshot: ResumeAccessSnapshot? = null
+ private var resumeChecks: kotlinx.coroutines.Job? = null
+ private var preferredDisplayChecked=false
 
  override fun onResume() {
   super.onResume()
-  requestSmoothDisplay()
-  window.decorView.post {
-   lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+  resumeChecks?.cancel()
+  resumeChecks=lifecycleScope.launch {
+   // Prioritize the first home frames; refresh non-visual data after the return settles.
+   kotlinx.coroutines.delay(280)
+   if(!preferredDisplayChecked){requestSmoothDisplay();preferredDisplayChecked=true}
+   refreshKofiReminder()
+   kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
     if (rootBoost) {
      val pid = android.os.Process.myPid()
      runCatching { ProcessBuilder("su", "-c", "echo -900 > /proc/$pid/oom_score_adj; renice -n -10 -p $pid").start().waitFor() }
@@ -631,6 +659,7 @@ class MainActivity: AppCompatActivity() {
      if (systemMotionDisabled != nextSystemMotionDisabled) systemMotionDisabled = nextSystemMotionDisabled
      val prevAccess = lastResumeAccessSnapshot
      lastResumeAccessSnapshot = nextAccess
+     if(nextAccess.defaultHome && defaultLauncherGatePending)dismissDefaultLauncherPrompt()
      if (prevAccess != null) {
       if (prevAccess.notificationAccess != nextAccess.notificationAccess) {
        MusicPlaybackRepository.accessChanged()
@@ -643,11 +672,12 @@ class MainActivity: AppCompatActivity() {
    }
   }
  }
+ override fun onPause(){resumeChecks?.cancel();super.onPause()}
   override fun onStart(){super.onStart();widgetHost.startListening();}
   override fun onStop(){widgetHost.stopListening();super.onStop()}
  override fun onDestroy(){unregisterReceiver(receiver);unregisterReceiver(clockReceiver);unregisterReceiver(homeModeReceiver);super.onDestroy()}
  override fun onNewIntent(intent:Intent){super.onNewIntent(intent);setIntent(intent);homeSignal++}
- override fun onSaveInstanceState(outState:Bundle){outState.putString("queued_default_google_mode",queuedDefaultGoogleMode);outState.putString("pending_default_google_mode",pendingDefaultGoogleMode);outState.putBoolean("setup_celebration_add_google",setupCelebrationAddGoogleSearch);outState.putInt("pending_widget_id",pending);outState.putInt("pendingPage",pendingPage);outState.putString("pending_import_widget",pendingImportedWidgetId);outState.putString("pending_import_widget_mode",pendingImportedWidgetMode);outState.putStringArrayList("widget_queue",ArrayList(widgetQueue));outState.putString("pending_icon_key",pendingIconKey);outState.putString("pending_wallpaper_photo_mode",pendingWallpaperPhotoModeId);pendingWallpaperSaveImage?.let{outState.putInt("pending_download_id",it.first);outState.putInt("pending_download_resolution",wallpaperResolutions.indexOf(it.second).coerceAtLeast(0))};super.onSaveInstanceState(outState)}
+ override fun onSaveInstanceState(outState:Bundle){outState.putString("queued_default_google_mode",queuedDefaultGoogleMode);outState.putString("pending_default_google_mode",pendingDefaultGoogleMode);outState.putBoolean("setup_celebration",setupCelebration);outState.putStringArrayList("setup_celebration_widgets",ArrayList(setupCelebrationWidgets));outState.putBoolean("setup_celebration_add_google",setupCelebrationAddGoogleSearch);outState.putInt("pending_widget_id",pending);outState.putInt("pendingPage",pendingPage);outState.putString("pending_import_widget",pendingImportedWidgetId);outState.putString("pending_import_widget_mode",pendingImportedWidgetMode);outState.putStringArrayList("widget_queue",ArrayList(widgetQueue));outState.putString("pending_icon_key",pendingIconKey);outState.putString("pending_wallpaper_photo_mode",pendingWallpaperPhotoModeId);pendingWallpaperSaveImage?.let{outState.putInt("pending_download_id",it.first);outState.putInt("pending_download_resolution",wallpaperResolutions.indexOf(it.second).coerceAtLeast(0))};super.onSaveInstanceState(outState)}
  internal fun updateWallpaperStudioSettings(value: WallpaperStudioSettings) {
   wallpaperStudioSettings=value.normalized()
   prefs.edit().putString("wallpaper_studio",wallpaperStudioSettings.toJson().toString()).apply()
@@ -862,8 +892,8 @@ class MainActivity: AppCompatActivity() {
    lockedApps.add(key);save()
   }
  }
- fun startManualHome(preservePreviousModeWidgets:Boolean=false){clearHomeEditHistory();if(!onboarded)requireDefaultHome();if(!preservePreviousModeWidgets)items.filter{it.kind=="widget"}.forEach{widgetHost.deleteAppWidgetId(it.widgetId)};items.clear();dock.clear();items.add(HomeItem(UUID.randomUUID().toString(),"changelog",page=0,w=columns.coerceIn(1,6),h=1));onboarded=true;locked=false;prefs.edit().putBoolean("initialized_v2",true).apply();save()}
- fun completeOnboarding(){onboarded=true;save()}
+ fun startManualHome(preservePreviousModeWidgets:Boolean=false){clearHomeEditHistory();if(!onboarded)requireDefaultHome();if(!preservePreviousModeWidgets)items.filter{it.kind=="widget"}.forEach{widgetHost.deleteAppWidgetId(it.widgetId)};items.clear();dock.clear();items.add(HomeItem(UUID.randomUUID().toString(),"changelog",page=0,w=columns.coerceIn(1,6),h=1));onboarded=true;locked=false;prefs.edit().putBoolean("initialized_v2",true).apply();refreshKofiReminder();save()}
+ fun completeOnboarding(){onboarded=true;refreshKofiReminder();save()}
   internal fun acceptLegalConsent(){prefs.edit().putString("legal_consent_revision",LEGAL_CONSENT_REVISION).putLong("legal_consent_accepted_at",System.currentTimeMillis()).apply();legalConsentAccepted=true}
  fun isDefaultHome():Boolean=runCatching{
   if(android.os.Build.VERSION.SDK_INT>=29){val roles=getSystemService(android.app.role.RoleManager::class.java);roles?.isRoleHeld(android.app.role.RoleManager.ROLE_HOME)==true}
@@ -935,7 +965,7 @@ class MainActivity: AppCompatActivity() {
   )
   if(!preservePreviousModeWidgets)items.filter{it.kind=="widget"}.forEach{widgetHost.deleteAppWidgetId(it.widgetId)}
   items.clear();items.addAll(workspace.items);dock.clear();dock.addAll(workspace.dock)
-  columns=cols;rows=rws;homePageCount=3;dockSlots=dockCount;locked=false;requireDefaultHome();onboarded=true;prefs.edit().putBoolean("initialized_v2",true).apply();save()
+  columns=cols;rows=rws;homePageCount=3;dockSlots=dockCount;locked=false;if(!onboarded)requireDefaultHome();onboarded=true;prefs.edit().putBoolean("initialized_v2",true).apply();refreshKofiReminder();save()
  }
  private fun isGoogleSearchProvider(info:AppWidgetProviderInfo):Boolean =
   GoogleSearchWidget.matches(info.provider.packageName,info.provider.className,info.label.orEmpty())
@@ -1176,11 +1206,14 @@ class MainActivity: AppCompatActivity() {
      lastLaunchThumbnailBounds=android.graphics.Rect(origin)
      launchIconBounds=null
      launchTouchTime=-1000L
+     homeSignal++
      return
     }
    }
   }
-  open(intent)
+  runCatching{startActivity(intent,appLaunchOptions())}
+   .onSuccess{homeSignal++}
+   .onFailure{message(uiString(R.string.that_app_isn_t_available_right_now))}
  }
  fun searchWeb(query:String){
   val url="https://www.google.com/search?q="+java.net.URLEncoder.encode(query,"UTF-8")

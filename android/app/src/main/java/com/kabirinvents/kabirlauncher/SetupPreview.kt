@@ -184,18 +184,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
    ){
     Text(uiString(R.string.s_continue),fontSize=15.sp,fontWeight=FontWeight.SemiBold)
    }
-   Spacer(Modifier.height(12.dp))
-   PineGlassButton(
-    onClick={a.openKofi()},
-    modifier=Modifier.fillMaxWidth().testTag("all_set_kofi"),
-    variant=PineGlassButtonVariant.Secondary,
-    shape=CircleShape,
-    contentPadding=PaddingValues(horizontal=18.dp,vertical=13.dp),
-   ){
-    HeartGlyph(color=LocalContentColor.current,size=16.dp)
-    Spacer(Modifier.width(8.dp))
-    Text(uiString(R.string.kofi_support_title),fontSize=14.sp,fontWeight=FontWeight.Medium)
-   }
+
   }
  }
 }

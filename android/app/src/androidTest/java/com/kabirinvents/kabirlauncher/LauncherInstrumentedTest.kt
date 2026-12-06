@@ -97,15 +97,40 @@ import org.junit.runner.RunWith
    a.defaultLauncherGatePending=true
    prefs.edit().putBoolean("default_launcher_pending",true).apply()
   }
+  compose.runOnIdle { a.setupCelebration=true }
   compose.onNodeWithText("Set KabirUI as default").assertIsDisplayed()
+  compose.onNodeWithText("All set").assertDoesNotExist()
+  compose.onNodeWithTag("home_item_test-clock",useUnmergedTree=true).assertDoesNotExist()
   compose.onNodeWithText("Do later").performScrollTo().assertIsDisplayed().performClick()
   compose.onNodeWithText("Set KabirUI as default").assertDoesNotExist()
+  compose.onNodeWithText("All set").assertIsDisplayed()
+  compose.onNodeWithTag("all_set_kofi").assertDoesNotExist()
+  compose.onNodeWithTag("all_set_continue").performClick()
   compose.onNodeWithTag("home_item_test-clock",useUnmergedTree=true).assertIsDisplayed()
   compose.runOnIdle {
    Assert.assertTrue(a.onboarded)
    Assert.assertFalse(prefs.getBoolean("default_launcher_pending",true))
    Assert.assertEquals(wasDefault,a.isDefaultHome())
   }
+ }
+ @Test fun returningFromAnAppShowsHomeWithoutReopeningDrawer(){
+  val a=compose.activity
+  val settings=compose.runOnIdle{a.apps.first{it.key.startsWith("com.android.settings/")}}
+  swipeUpToDrawer()
+  compose.onNodeWithTag("app_drawer").assertIsDisplayed()
+  val search=compose.onNodeWithTag("drawer_search",useUnmergedTree=true)
+  search.performClick()
+  search.performTextReplacement(settings.label)
+  val ui=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation
+  compose.onNodeWithTag("drawer_app_${settings.key}",useUnmergedTree=true).performTouchInput{click()}
+  try{
+   val deadline=android.os.SystemClock.uptimeMillis()+10000L
+   while(ui.rootInActiveWindow?.packageName?.toString()!="com.android.settings" &&
+    android.os.SystemClock.uptimeMillis()<deadline)android.os.SystemClock.sleep(50)
+   Assert.assertEquals("com.android.settings",ui.rootInActiveWindow?.packageName?.toString())
+  }finally{ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)}
+  compose.onNodeWithTag("app_drawer").assertDoesNotExist()
+  compose.onNodeWithTag("home_item_test-clock",useUnmergedTree=true).assertIsDisplayed()
  }
  @Test fun homeDockGrowsWithIconSizeAndKeepsItsSlotsSpaced(){
   val dock=compose.onNodeWithTag("home_dock",useUnmergedTree=true)
@@ -150,6 +175,7 @@ import org.junit.runner.RunWith
  @Test fun dismissibleSupportBannerDoesNotMoveHomeItems(){
   val a=compose.activity
   val originalDismissed=compose.runOnIdle { a.kofiCardDismissed }
+  val originalDue=compose.runOnIdle { a.kofiReminderDue }
   val originalUpdateDismissed=compose.runOnIdle { a.updateBannerDismissed }
   val prefs=a.getSharedPreferences("launcher",0)
   val originalPreference=prefs.getBoolean("kofi_home_card_dismissed",false)
@@ -158,7 +184,9 @@ import org.junit.runner.RunWith
    fun bounds(tag:String)=compose.onNodeWithTag(tag,useUnmergedTree=true).fetchSemanticsNode().boundsInRoot
    compose.runOnIdle { a.kofiCardDismissed=true; a.updateBannerDismissed=true }
    val homeBounds=listOf("home_item_test-clock","home_item_test-app-0","home_dock").associateWith(::bounds)
-   compose.runOnIdle { a.kofiCardDismissed=false }
+   compose.runOnIdle { a.kofiCardDismissed=false; a.kofiReminderDue=false }
+   compose.onNodeWithTag("kofi_home_card",useUnmergedTree=true).assertDoesNotExist()
+   compose.runOnIdle { a.kofiReminderDue=true }
    compose.onNodeWithTag("kofi_home_card",useUnmergedTree=true).assertIsDisplayed()
    homeBounds.forEach { (tag,before) -> Assert.assertEquals("$tag must not move when the notice appears",before,bounds(tag)) }
    compose.onNodeWithTag("kofi_home_dismiss",useUnmergedTree=true).performClick()
@@ -168,6 +196,7 @@ import org.junit.runner.RunWith
   } finally {
    compose.runOnIdle {
     a.kofiCardDismissed=originalDismissed
+    a.kofiReminderDue=originalDue
     a.updateBannerDismissed=originalUpdateDismissed
     val editor=prefs.edit()
     if(hadPreference)editor.putBoolean("kofi_home_card_dismissed",originalPreference) else editor.remove("kofi_home_card_dismissed")

@@ -466,3 +466,7 @@ internal fun ChangeLogScreen(a: MainActivity, onBack: () -> Unit) {
         }
     }
 }
+
+internal const val KOFI_REMINDER_DELAY_MILLIS = 3L * 24 * 60 * 60 * 1000
+internal fun isKofiReminderDue(startedAt: Long, now: Long): Boolean =
+    startedAt > 0L && now >= startedAt && now - startedAt >= KOFI_REMINDER_DELAY_MILLIS

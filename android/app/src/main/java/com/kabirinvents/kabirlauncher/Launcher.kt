@@ -479,7 +479,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
         val updateUiVisible = screen == LauncherDestination.HOME && a.onboarded && !editing && !a.defaultLauncherGatePending && !drawerVisible && !searchVisible && !a.setupCelebration
         // One banner at a time so the home grid stays the visual anchor.
         val showUpdateBanner = updateUiVisible && updateRelease != null && !a.updateBannerDismissed
-        val showKofiCard = updateUiVisible && !showUpdateBanner && !a.kofiCardDismissed
+        val showKofiCard = updateUiVisible && !showUpdateBanner && a.kofiReminderDue && !a.kofiCardDismissed
         val showWhatsNewBanner = updateUiVisible && !showUpdateBanner && !showKofiCard && !a.whatsNewBannerDismissed
         val darkAppearance=androidx.compose.foundation.isSystemInDarkTheme()
         val opaquePage=screen !in setOf(LauncherDestination.HOME,LauncherDestination.SEARCH) || !a.onboarded
@@ -575,7 +575,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = .15f), Color.Black.copy(alpha = .40f))))) {
                 PowerBackdrop(
                     a,
-                    animate=a.onboarded && screen==LauncherDestination.HOME && !todayPageActive && !searchVisible && !drawerVisible && !editing,
+                    animate=a.onboarded && !a.defaultLauncherGatePending && !a.setupCelebration && screen==LauncherDestination.HOME && !todayPageActive && !searchVisible && !drawerVisible && !editing,
                     modifier = Modifier.graphicsLayer {
                         translationX = if (!a.reducedMotion && screen == LauncherDestination.HOME) {
                             -((pager.currentPage + pager.currentPageOffsetFraction - 1f) * 14.dp.toPx())
@@ -591,7 +591,11 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                 Column(Modifier.fillMaxSize()) {
 
                     Box(Modifier.weight(1f)) {
-                        if (AppCatalog.isError && a.apps.isEmpty()) {
+                        if (a.onboarded && a.defaultLauncherGatePending) {
+                            DefaultLauncherGate(a)
+                        } else if (a.onboarded && a.setupCelebration) {
+                            SetupCelebration(a)
+                        } else if (AppCatalog.isError && a.apps.isEmpty()) {
                             Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                                 Text(uiString(R.string.apps_couldn_t_load), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                                 Spacer(Modifier.height(8.dp))
@@ -1636,7 +1640,6 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                 screen = LauncherDestination.HOME
                                                 editing = false
                                                 selected = null
-                                                a.requireDefaultHome()
                                             }, onCancel = { openSettings() }) }
                                         }
                                     }
@@ -1653,7 +1656,6 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                     }
                 }
 
-                if(a.setupCelebration)SetupCelebration(a)
                 widgetMenuId?.let { id ->
                     a.items.find{it.id==id}?.let{widget->
                         WidgetManagePopup(a,widget,widgetMenuAnchor,onDismiss={widgetMenuId=null},
@@ -1761,7 +1763,6 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                         onLater = a::deferImportantLauncherUpdate
                     )
                 }
-                if(a.defaultLauncherGatePending && !a.setupCelebration)DefaultLauncherGate(a)
                 var showStartupLoading by remember { mutableStateOf(!startupLoadingShown) }
                 if (showStartupLoading) {
                     StartupLoadingOverlay(onFinished = {
@@ -1777,7 +1778,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
 
 private var startupLoadingShown = false
 
-@Composable private fun Intro(a:MainActivity){HomeSetup(a,onComplete={a.requireDefaultHome()},onCancel={a.startManualHome();a.requireDefaultHome()})}
+@Composable private fun Intro(a:MainActivity){HomeSetup(a,onCancel={a.startManualHome()})}
 
 @Composable internal fun SettingsSection(title: String) {
     Text(title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary,

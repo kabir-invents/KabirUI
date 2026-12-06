@@ -106,4 +106,12 @@ class LauncherChangelogTest {
         assertEquals("important", release.importance)
         assertEquals("important", LauncherRelease.parse(release.toJson().toString()).importance)
     }
+    @org.junit.Test fun supportReminderWaitsThreeFullDays() {
+        val start = 1000L
+        val due = start + KOFI_REMINDER_DELAY_MILLIS
+        org.junit.Assert.assertFalse(isKofiReminderDue(0L,due))
+        org.junit.Assert.assertFalse(isKofiReminderDue(start,start-1))
+        org.junit.Assert.assertFalse(isKofiReminderDue(start,due-1))
+        org.junit.Assert.assertTrue(isKofiReminderDue(start,due))
+    }
 }
