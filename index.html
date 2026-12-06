@@ -389,6 +389,20 @@
     @media (prefers-reduced-motion: no-preference) {
       .drawer-motion .preview-left { opacity: calc(var(--showcase-wing-opacity,1) * var(--drawer-wing,1)); }
     }
+      /* Keep the Android status strip out of the three launcher preview screenshots. */
+    img[src^="assets/kabirui-6-preview-home.webp"],
+    img[src^="assets/kabirui-6-preview-drawer.webp"],
+    img[src^="assets/kabirui-6-preview-search.webp"] {
+      clip-path: inset(2.5% 0 0);
+    }
+    @supports (object-view-box: inset(2.5% 0 0)) {
+      img[src^="assets/kabirui-6-preview-home.webp"],
+      img[src^="assets/kabirui-6-preview-drawer.webp"],
+      img[src^="assets/kabirui-6-preview-search.webp"] {
+        object-view-box: inset(2.5% 0 0);
+        clip-path: none;
+      }
+    }
   </style>
 </head>
 <body class="landing-page">
