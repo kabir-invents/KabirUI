@@ -16,6 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.runtime.*
+import androidx.compose.ui.graphics.asAndroidBitmap
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
@@ -1121,6 +1122,13 @@ class MainActivity: AppCompatActivity() {
   return super.dispatchTouchEvent(event)
  }
 
+ internal val appLaunchMotion = AppLaunchMotion()
+ private fun iconScaleOptions(bounds:android.graphics.Rect):Bundle? {
+  val source=window.decorView
+  val from=android.graphics.Rect(bounds)
+  if(!from.intersect(0,0,source.width,source.height))return null
+  return android.app.ActivityOptions.makeScaleUpAnimation(source,from.left,from.top,from.width(),from.height()).toBundle()
+ }
  internal fun appLaunchOptions(): android.os.Bundle? {
   val now = android.os.SystemClock.uptimeMillis()
   val icon = launchIconBounds?.takeIf { (now - launchIconBoundsTime) in 0L..450L }
@@ -1130,16 +1138,12 @@ class MainActivity: AppCompatActivity() {
   if (reducedMotion) return android.app.ActivityOptions.makeCustomAnimation(this, 0, 0).toBundle()
   if (icon == null && !hasRecentTap) return null
 
-  val source = window.decorView
   val size = (48 * resources.displayMetrics.density).toInt().coerceAtLeast(1)
   val from = icon ?: android.graphics.Rect(
    launchTouchX - size / 2, launchTouchY - size / 2,
    launchTouchX - size / 2 + size, launchTouchY - size / 2 + size,
   )
-  if (!from.intersect(0, 0, source.width, source.height)) return null
-  return android.app.ActivityOptions.makeScaleUpAnimation(
-   source, from.left, from.top, from.width(), from.height(),
-  ).toBundle()
+  return iconScaleOptions(from)
  }
 
  fun launch(a:DeviceApp){
@@ -1152,11 +1156,29 @@ class MainActivity: AppCompatActivity() {
   launchNow(a)
  }
  private fun launchNow(a:DeviceApp){
+  if(appLaunchMotion.running)return
   recentApps.remove(a.key)
   recentApps.add(0,a.key)
   while(recentApps.size>5)recentApps.removeAt(recentApps.lastIndex)
   prefs.edit().putString("recent_apps",JSONArray(recentApps.toList()).toString()).apply()
-  open(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(ComponentName.unflattenFromString(a.key)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED))
+  val intent=Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+   .setComponent(ComponentName.unflattenFromString(a.key))
+   .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
+  val origin=launchIconBounds?.takeIf{(android.os.SystemClock.uptimeMillis()-launchIconBoundsTime) in 0L..450L}
+  if(!reducedMotion && origin!=null){
+   val custom=appCustomizations[a.key]
+   val shape=custom?.shape?.takeIf{it>=0}?:iconConfig.shape
+   val icon=if(custom?.iconUri.isNullOrBlank())AppCatalog.getCachedIcon(a.key,iconPack,shape!=0)else null
+   if(icon!=null && appLaunchMotion.start(window.decorView,origin,icon.asAndroidBitmap(),launcherIconShape(shape)){enlarged->
+    runCatching{startActivity(intent,iconScaleOptions(enlarged))}
+     .onFailure{message(uiString(R.string.that_app_isn_t_available_right_now))}
+   }){
+    launchIconBounds=null
+    launchTouchTime=-1000L
+    return
+   }
+  }
+  open(intent)
  }
  fun searchWeb(query:String){
   val url="https://www.google.com/search?q="+java.net.URLEncoder.encode(query,"UTF-8")

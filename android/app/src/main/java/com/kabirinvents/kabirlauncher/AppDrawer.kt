@@ -1390,6 +1390,7 @@ private fun DrawerAppTile(
 ) {
     val a = androidx.activity.compose.LocalActivity.current as? MainActivity
     var anchor by remember { mutableStateOf(Rect.Zero) }
+    val iconAnchor = remember(app.key) { LaunchIconAnchor() }
     val labelScale = (a?.iconConfig?.textScale ?: 1f).coerceIn(0.85f, 1.3f)
     val cellSizing = if (fillCell) Modifier else Modifier.fillMaxWidth().heightIn(min = if (KabirUiFeatureModules.isVirtualAppKey(app.key)) 86.dp else if (a?.largeTouchTargets == true) 96.dp else 86.dp)
 
@@ -1423,7 +1424,7 @@ private fun DrawerAppTile(
             }
             .onGloballyPositioned { anchor = it.boundsInWindow() }
             .combinedClickable(
-                onClick = onLaunch,
+                onClick = { if(!selecting && !reordering)iconAnchor.capture(a);onLaunch() },
                 onLongClickLabel = if (KabirUiFeatureModules.isVirtualAppKey(app.key)) uiFormat(R.string.manage_label, "label" to label) else uiFormat(R.string.app_options_for_label, "label" to label),
                 onLongClick = { a?.appMenuAnchor = anchor; onHold() }
             )
@@ -1441,7 +1442,7 @@ private fun DrawerAppTile(
         verticalArrangement = Arrangement.Center
     ) {
         Box(contentAlignment = Alignment.TopEnd) {
-            AppIcon(app, a?.round ?: true, Modifier.size(iconSize))
+            AppIcon(app, a?.round ?: true, Modifier.size(iconSize).onGloballyPositioned{iconAnchor.coordinates=it})
             if (selecting) {
                 Surface(
                     Modifier.size(19.dp),
@@ -1483,6 +1484,7 @@ private fun DrawerAppRow(
 ) {
     val a = androidx.activity.compose.LocalActivity.current as? MainActivity
     var anchor by remember { mutableStateOf(Rect.Zero) }
+    val iconAnchor = remember(app.key) { LaunchIconAnchor() }
 
     val animProgress = remember { Animatable(if (reducedMotion || !isOpen) 1f else 0f) }
     LaunchedEffect(isOpen) {
@@ -1511,14 +1513,14 @@ private fun DrawerAppRow(
                 }
             }
             .onGloballyPositioned { anchor = it.boundsInWindow() }
-            .combinedClickable(onClick = onLaunch, onLongClick = { a?.appMenuAnchor = anchor; onHold() })
+            .combinedClickable(onClick = { if(!selecting)iconAnchor.capture(a);onLaunch() }, onLongClick = { a?.appMenuAnchor = anchor; onHold() })
             .semantics { contentDescription = label; if (selecting) this.selected = selected; role = Role.Button }
             .testTag("drawer_app_${app.key}"),
         shape = KabirDesign.shape(KabirDesign.Radii.md),
         color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (a?.highContrast == true) .08f else .04f)
     ) {
         Row(Modifier.padding(horizontal = 10.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
-            AppIcon(app, a?.round ?: true, Modifier.size(iconSize))
+            AppIcon(app, a?.round ?: true, Modifier.size(iconSize).onGloballyPositioned{iconAnchor.coordinates=it})
             Column(Modifier.weight(1f).padding(start = 12.dp)) {
                 Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface)
             }
@@ -1535,17 +1537,18 @@ private fun DrawerShelf(title: String, apps: List<DeviceApp>, labels: (DeviceApp
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
             apps.forEach { app ->
                 var anchor by remember(app.key) { mutableStateOf(Rect.Zero) }
+                val iconAnchor=remember(app.key){LaunchIconAnchor()}
                 Column(
                     Modifier.width(70.dp).heightIn(min = 72.dp)
                         .onGloballyPositioned { anchor = it.boundsInWindow() }
                         .combinedClickable(
-                            onClick = { if (selecting) onToggleSelection(app.key) else onLaunch(app) },
+                            onClick = { if (selecting) onToggleSelection(app.key) else { iconAnchor.capture(a);onLaunch(app) } },
                             onLongClick = { if (selecting) onToggleSelection(app.key) else { a?.appMenuAnchor = anchor; onHold(app) } }
                         ),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    AppIcon(app, true, Modifier.size(iconSize.coerceAtMost(46.dp)))
+                    AppIcon(app, true, Modifier.size(iconSize.coerceAtMost(46.dp)).onGloballyPositioned{iconAnchor.coordinates=it})
                     Text(labels(app), fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface.copy(alpha = .9f), modifier = Modifier.padding(top = 4.dp))
                 }
             }

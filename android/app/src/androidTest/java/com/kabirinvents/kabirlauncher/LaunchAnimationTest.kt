@@ -26,6 +26,48 @@ import org.junit.runner.RunWith
 class LaunchAnimationTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
+    @Test fun realAppLaunchDrawsIconCueBeforeOpeningSettings() {
+        val instrumentation = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
+        val ui = instrumentation.uiAutomation
+        val activity = compose.activity
+        val target = "com.android.settings"
+        org.junit.Assume.assumeTrue(
+            android.os.Build.VERSION.SDK_INT < 26 || android.animation.ValueAnimator.areAnimatorsEnabled()
+        )
+        compose.waitUntil(20_000) { activity.apps.any { it.key.startsWith("$target/") } }
+        val app = compose.runOnIdle { activity.apps.first { it.key.startsWith("$target/") } }
+        compose.runOnUiThread {
+            activity.power = 500
+            activity.systemMotionDisabled = false
+            activity.motionPresetId = MotionPresetCatalog.DEFAULT_ID
+            checkNotNull(AppCatalog.loadIcon(activity, app.key, activity.iconPack, activity.iconConfig.shape != 0))
+            activity.setContent {
+                FocusedTheme(activity) {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        AppTile(app, labels = true, round = false,
+                            modifier = Modifier.size(120.dp, 112.dp).testTag("real_launch_icon"),
+                            iconSizeLimit = 44.dp,
+                            onClick = { activity.launch(app) }
+                        )
+                    }
+                }
+            }
+        }
+        compose.onNodeWithTag("real_launch_icon").performTouchInput { click() }
+        try {
+            val deadline = android.os.SystemClock.uptimeMillis() + 10_000
+            while (ui.rootInActiveWindow?.packageName?.toString() != target &&
+                android.os.SystemClock.uptimeMillis() < deadline) android.os.SystemClock.sleep(100)
+            assertTrue("Settings must open after tapping the icon", ui.rootInActiveWindow?.packageName?.toString() == target)
+            instrumentation.runOnMainSync {
+                assertTrue("The launcher must actually draw an expanded icon frame", activity.appLaunchMotion.drewExpandedFrame)
+                assertFalse(activity.appLaunchMotion.running)
+            }
+        } finally {
+            ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)
+        }
+    }
+
     @Test fun usesIconInsteadOfTileAndConsumesOrigin() {
         val activity = compose.activity
         var captured: Rect? = null

@@ -26,5 +26,30 @@ if ! adb shell pm path com.kabirinvents.kabirlauncher | grep -q '^package:'; the
 fi
 timeout 150s python3 android/scripts/capture_v6_screenshots.py "$reports/screenshots" || true
 
-printf 'Smoke exit: %s; instrumented exit: %s\n' "$smoke_status" "$instrumentation_status"
-(( smoke_status == 0 && instrumentation_status == 0 ))
+launch_motion_status=0
+if [[ -z ${TEST_CLASS:-} && $instrumentation_status == 0 ]]; then
+    # The standard suite runs with motion disabled for deterministic layouts.
+    # Run the real app launch separately with Android's transitions enabled.
+    adb install -r android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+    for setting in animator_duration_scale transition_animation_scale window_animation_scale; do
+        adb shell settings put global "$setting" 1
+    done
+    adb shell screenrecord --size 720x1280 --time-limit 22 /sdcard/kabirui-app-launch.mp4 &
+    capture_pid=$!
+    adb shell am instrument -w -r \
+        -e class com.kabirinvents.kabirlauncher.LaunchAnimationTest#realAppLaunchDrawsIconCueBeforeOpeningSettings \
+        com.kabirinvents.kabirlauncher.test/androidx.test.runner.AndroidJUnitRunner \
+        | tee "$reports/launch-motion-enabled.log" || launch_motion_status=$?
+    # am instrument can exit zero after a reported test failure or assumption skip.
+    grep -Eq 'OK \(1 test\)' "$reports/launch-motion-enabled.log" || launch_motion_status=1
+    if grep -Eq '(INSTRUMENTATION_STATUS_CODE: -[234]|FAILURES!!!)' "$reports/launch-motion-enabled.log"; then
+        launch_motion_status=1
+    fi
+    wait "$capture_pid" || true
+    adb pull /sdcard/kabirui-app-launch.mp4 "$reports/kabirui-app-launch.mp4" || true
+    for setting in animator_duration_scale transition_animation_scale window_animation_scale; do
+        adb shell settings put global "$setting" 0
+    done
+fi
+printf 'Smoke exit: %s; instrumented exit: %s; motion-enabled exit: %s\n' "$smoke_status" "$instrumentation_status" "$launch_motion_status"
+(( smoke_status == 0 && instrumentation_status == 0 && launch_motion_status == 0 ))

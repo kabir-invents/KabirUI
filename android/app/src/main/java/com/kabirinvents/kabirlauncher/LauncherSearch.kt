@@ -115,11 +115,12 @@ import kotlin.math.roundToInt
     val larger=activity?.largeTouchTargets==true
     val appLabel=activity?.appLabel(app)?:app.label
     val openActions:()->Unit={activity?.appMenuAnchor=anchor;onHold(app)}
+    val iconAnchor=remember(app.key){LaunchIconAnchor()}
     Surface(shape = RoundedCornerShape(24.dp), color = KabirDesign.chromeSurface.copy(alpha = if (contrast) .94f else .78f),
         border = BorderStroke(if(contrast)1.5.dp else 1.dp,Color.White.copy(alpha=if(contrast).28f else .10f)),
-        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight=if(larger)68.dp else 52.dp).onGloballyPositioned{anchor=it.boundsInWindow()}.testTag(tag).combinedClickable(onClick = { onLaunch(app) }, onLongClick = openActions)) {
+        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight=if(larger)68.dp else 52.dp).onGloballyPositioned{anchor=it.boundsInWindow()}.testTag(tag).combinedClickable(onClick = { iconAnchor.capture(activity);onLaunch(app) }, onLongClick = openActions)) {
         Row(Modifier.padding(horizontal = if(larger)14.dp else 12.dp, vertical = if(larger)12.dp else 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            AppIcon(app, true, Modifier.size(if(larger)38.dp else 32.dp))
+            AppIcon(app, true, Modifier.size(if(larger)38.dp else 32.dp).onGloballyPositioned{iconAnchor.coordinates=it})
             Text(appLabel, modifier = Modifier.padding(start = if(larger)12.dp else 10.dp).weight(1f), maxLines = 1,color=Color.White,
                 overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleSmall)
             PineGlassIconButton(onClick=openActions,modifier=Modifier.size(44.dp).semantics{contentDescription=uiFormat(R.string.actions_for_applabel, "appLabel" to appLabel)}.testTag("search_app_actions_${app.key}")) {
@@ -601,6 +602,7 @@ private var searchScrollMemory = 0 to 0
                                             ) {
                                                 rowApps.forEach { app ->
                                                     var anchor by remember(app.key) { mutableStateOf(Rect.Zero) }
+                                                    val iconAnchor = remember(app.key) { LaunchIconAnchor() }
                                                     Column(
                                                         horizontalAlignment = Alignment.CenterHorizontally,
                                                         modifier = Modifier
@@ -608,13 +610,14 @@ private var searchScrollMemory = 0 to 0
                                                             .clip(RoundedCornerShape(16.dp))
                                                             .onGloballyPositioned { anchor = it.boundsInWindow() }
                                                             .combinedClickable(
-                                                                onClick = { launch(app) },
+                                                                onClick = { iconAnchor.capture(a);launch(app) },
                                                                 onLongClick = { a.appMenuAnchor = anchor; manage(app) }
                                                             )
                                                             .padding(vertical = 4.dp)
                                                             .testTag("smart_icons_${app.key}")
                                                     ) {
-                                                        AppIcon(app, a.round, Modifier.size(if (columns == 3) 46.dp else 50.dp))
+                                                        AppIcon(app, a.round, Modifier.size(if (columns == 3) 46.dp else 50.dp)
+                                                            .onGloballyPositioned{iconAnchor.coordinates=it})
                                                         Text(
                                                             text = a.appLabel(app),
                                                             fontSize = 12.sp,
