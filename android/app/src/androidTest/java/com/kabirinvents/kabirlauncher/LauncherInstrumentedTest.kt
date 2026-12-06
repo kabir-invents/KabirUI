@@ -39,6 +39,24 @@ import org.junit.runner.RunWith
    a.onboarded=true;a.save()
   }
  }
+ @Test fun defaultLauncherDoLaterDismissesPromptWithoutChangingHomeApp(){
+  val a=compose.activity
+  val prefs=a.getSharedPreferences("launcher",0)
+  val wasDefault=a.isDefaultHome()
+  compose.runOnIdle {
+   a.defaultLauncherGatePending=true
+   prefs.edit().putBoolean("default_launcher_pending",true).apply()
+  }
+  compose.onNodeWithText("Set KabirUI as default").assertIsDisplayed()
+  compose.onNodeWithText("Do later").performScrollTo().assertIsDisplayed().performClick()
+  compose.onNodeWithText("Set KabirUI as default").assertDoesNotExist()
+  compose.onNodeWithTag("home_item_test-clock",useUnmergedTree=true).assertIsDisplayed()
+  compose.runOnIdle {
+   Assert.assertTrue(a.onboarded)
+   Assert.assertFalse(prefs.getBoolean("default_launcher_pending",true))
+   Assert.assertEquals(wasDefault,a.isDefaultHome())
+  }
+ }
  @Test fun homeDockGrowsWithIconSizeAndKeepsItsSlotsSpaced(){
   val dock=compose.onNodeWithTag("home_dock",useUnmergedTree=true)
   fun slot(index:Int)=compose.onNodeWithTag("home_dock_slot_$index",useUnmergedTree=true)

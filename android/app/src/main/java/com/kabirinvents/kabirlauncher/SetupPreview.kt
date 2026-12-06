@@ -208,6 +208,8 @@ internal fun setupPreviewWeatherReading():WeatherReading{
    a.defaultLauncherMessage?.let{Text(uiText(it),fontSize=12.sp,color=MaterialTheme.colorScheme.error,textAlign=androidx.compose.ui.text.style.TextAlign.Center,modifier=Modifier.padding(top=14.dp))}
    Spacer(Modifier.height(22.dp))
    PremiumButton(uiString(R.string.open_default_app_settings),{a.openDefaultHomeSettings()})
+   Spacer(Modifier.height(8.dp))
+   PremiumButton(uiString(R.string.do_later),a::dismissDefaultLauncherPrompt,secondary=true)
   }
  }
 }

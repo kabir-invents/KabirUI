@@ -539,6 +539,8 @@
     <string name="session_length">Session length</string>
     <string name="set_default_launcher">Set default launcher</string>
     <string name="set_kabirui_as_default">Set KabirUI as default</string>
+    <string name="do_later">Do later</string>
+    <string name="default_home_unchanged">Your default Home app hasn’t changed.</string>
     <string name="set_up">Set up</string>
     <string name="set_up_a_fingerprint_or_screen_lock_in_android_settings_firs">Set up a fingerprint or screen lock in Android settings first.</string>
     <string name="set_up_music_access">Set up music access</string>

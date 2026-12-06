@@ -257,8 +257,8 @@ class MainActivity: AppCompatActivity() {
  private var pendingIconKey:String?=null
  private var pendingWallpaperPhotoModeId:String?=null
  private val requestHomeRole=registerForActivityResult(ActivityResultContracts.StartActivityForResult()){
-  if(isDefaultHome()){defaultLauncherGatePending=false;defaultLauncherMessage=null;prefs.edit().putBoolean("default_launcher_pending",false).apply()}
-  else defaultLauncherMessage="KabirUI isn’t your default Home app yet. Choose it in Android’s Home app settings to continue."
+  if(isDefaultHome())dismissDefaultLauncherPrompt()
+  else defaultLauncherMessage=uiString(R.string.default_home_unchanged)
  }
  private val chooseAppIcon=registerForActivityResult(ActivityResultContracts.OpenDocument()){uri->
   val key=pendingIconKey;pendingIconKey=null
@@ -863,6 +863,11 @@ class MainActivity: AppCompatActivity() {
   else packageManager.resolveActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME),android.content.pm.PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName==packageName
  }.getOrDefault(false)
  fun requireDefaultHome(){if(isDefaultHome())return;defaultLauncherGatePending=true;defaultLauncherMessage=null;prefs.edit().putBoolean("default_launcher_pending",true).apply()}
+ internal fun dismissDefaultLauncherPrompt(){
+  defaultLauncherGatePending=false
+  defaultLauncherMessage=null
+  prefs.edit().putBoolean("default_launcher_pending",false).apply()
+ }
  fun openDefaultHomeSettings(){
   val intent=if(android.os.Build.VERSION.SDK_INT>=29){val roles=getSystemService(android.app.role.RoleManager::class.java);if(roles?.isRoleAvailable(android.app.role.RoleManager.ROLE_HOME)==true)roles.createRequestRoleIntent(android.app.role.RoleManager.ROLE_HOME)else Intent(android.provider.Settings.ACTION_HOME_SETTINGS)}else Intent(android.provider.Settings.ACTION_HOME_SETTINGS)
   runCatching{requestHomeRole.launch(intent)}.onFailure{defaultLauncherMessage="Android could not open the Home app chooser. Open your phone's Default apps settings and choose KabirUI."}
