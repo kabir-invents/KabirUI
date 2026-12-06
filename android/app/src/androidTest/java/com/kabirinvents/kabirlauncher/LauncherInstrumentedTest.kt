@@ -287,6 +287,25 @@ import org.junit.runner.RunWith
   }
   compose.waitForIdle();compose.onNodeWithTag("quick_search").assertDoesNotExist()
  }
+ @Test fun blankQuickSearchDoesNotLaunchAnApp(){
+  openQuickSearch()
+  val input=compose.onNodeWithTag("search_input")
+  val before=compose.activity.homeSignal
+  input.performImeAction()
+  input.assertIsFocused()
+  Assert.assertEquals(before,compose.activity.homeSignal)
+ }
+ @Test fun quickSearchAppSuggestionsRespectTheToggle(){
+  val a=compose.activity
+  val old=compose.runOnIdle{a.smartSuggestions}
+  try{
+   compose.runOnIdle{a.smartSuggestions=true}
+   openQuickSearch()
+   compose.onNodeWithTag("smart_icons").assertExists()
+   compose.runOnIdle{a.smartSuggestions=false}
+   compose.onNodeWithTag("smart_icons").assertDoesNotExist()
+  }finally{compose.runOnIdle{a.smartSuggestions=old}}
+ }
  @Test fun searchDismissesFromInputResultsAndEmptySpace(){
   openQuickSearch();dismissFrom("search_input")
   openQuickSearch();compose.onNodeWithTag("search_input").performTextInput("zzzz-no-match")

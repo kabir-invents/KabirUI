@@ -963,7 +963,9 @@ class MainActivity: AppCompatActivity() {
    weatherSource=weatherSource,
    weatherPlace=weatherPlace,
    validKeys=apps.map{it.key}.toSet(),
-   includeChangelog=true
+   includeChangelog=true,
+   placeAllAppsOnHome=!onboarded && !preservePreviousModeWidgets && homeDockVisibilityOverride != true,
+   defaultGoogleSearchHeight=if(setupCelebrationAddGoogleSearch) setupGoogleWidgetHeight(setupCelebrationWidgets,cols,rws) else null
   )
   if(!preservePreviousModeWidgets)items.filter{it.kind=="widget"}.forEach{widgetHost.deleteAppWidgetId(it.widgetId)}
   items.clear();items.addAll(workspace.items);dock.clear();dock.addAll(workspace.dock)
@@ -978,10 +980,15 @@ class MainActivity: AppCompatActivity() {
   })queuedDefaultGoogleMode=activeHomeModeId
   startNextSetupWidget()
  }
+ internal fun setupGoogleWidgetHeight(selectedWidgets:List<String>,cols:Int,rows:Int):Int?{
+  val providers=manager.installedProviders.filter(::isGoogleSearchProvider)
+  if(providers.any{it.provider.flattenToString() in selectedWidgets})return null
+  return providers.firstOrNull()?.let{appWidgetGridSize(this,it,cols,rows).second}
+ }
  private fun homeGoogleSearchSlot(provider:AppWidgetProviderInfo,widgetId:Int):HomeItem?{
   if(items.any{it.kind=="widget" && manager.getAppWidgetInfo(it.widgetId)?.let(::isGoogleSearchProvider)==true})return null
   val (_,height)=appWidgetGridSize(this,provider)
-  return GoogleSearchWidget.bottomSlot(widgetId,height,items,columns,rows)
+  return GoogleSearchWidget.setupSlot(widgetId,height,items,columns,rows)
  }
  private fun startNextSetupWidget(){
   if(pending!=-1)return

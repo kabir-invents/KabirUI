@@ -44,7 +44,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
  )
 }
 
-@Composable internal fun GuidedHomePreview(a:MainActivity,slots:List<String?>,wallpaper:Int,clock:Int?,battery:Int?,search:Boolean,quick:Boolean,placementStyle:Int,clockWidth:Int,clockHeight:Int,batteryWidth:Int,batteryHeight:Int,weather:Boolean=true,weatherWidth:Int=2,weatherHeight:Int=1,weatherPlace:WeatherPlace?=a.weatherPlace,weatherSource:String=a.weatherSource,large:Boolean=false,columns:Int=4,rows:Int=6,dockSlots:Int=4){
+@Composable internal fun GuidedHomePreview(a:MainActivity,slots:List<String?>,wallpaper:Int,clock:Int?,battery:Int?,search:Boolean,quick:Boolean,placementStyle:Int,clockWidth:Int,clockHeight:Int,batteryWidth:Int,batteryHeight:Int,weather:Boolean=true,weatherWidth:Int=2,weatherHeight:Int=1,weatherPlace:WeatherPlace?=a.weatherPlace,weatherSource:String=a.weatherSource,large:Boolean=false,columns:Int=4,rows:Int=6,dockSlots:Int=4,selectedWidgets:List<String> = emptyList()){
  val previewIcons=LocalPreviewIcons.current?:a.iconConfig
  val previewClock=LocalPreviewClock.current?:a.clockConfig
  val previewLabels=LocalPreviewLabels.current?:a.labels
@@ -53,7 +53,11 @@ internal fun setupPreviewWeatherReading():WeatherReading{
  val cols=columns.coerceIn(3,6)
  val rws=rows.coerceIn(4,8)
  val dockCount=dockSlots.coerceIn(3,6)
- val workspace=remember(slots,clock,battery,weather,search,quick,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,weatherWidth,weatherHeight,cols,rws,dockCount){
+ val docklessSetup=!a.onboarded && a.homeDockVisibilityOverride != true
+ val googleHeight=remember(docklessSetup,selectedWidgets,cols,rws,a.accessVersion){
+  if(docklessSetup) a.setupGoogleWidgetHeight(selectedWidgets,cols,rws) else null
+ }
+ val workspace=remember(slots,clock,battery,weather,search,quick,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,weatherWidth,weatherHeight,cols,rws,dockCount,docklessSetup,googleHeight){
   HomeModePresets.buildWorkspace(
    slots=slots,
    columns=cols,
@@ -72,10 +76,13 @@ internal fun setupPreviewWeatherReading():WeatherReading{
    weatherHeight=weatherHeight,
    clockConfig=previewClock,
    weatherSource=weatherSource,
-   weatherPlace=resolvedWeatherPlace
+   weatherPlace=resolvedWeatherPlace,
+   placeAllAppsOnHome=docklessSetup,
+   defaultGoogleSearchHeight=googleHeight
   )
  }
  val layout=workspace.items
+ val googleSlot=googleHeight?.let{GoogleSearchWidget.setupSlot(0,it,layout,cols,rws)}
  val dockKeys=workspace.dock
  var image by remember(wallpaper){mutableStateOf<ImageBitmap?>(null)}
  LaunchedEffect(wallpaper){image=withContext(Dispatchers.IO){runCatching{
@@ -114,7 +121,17 @@ internal fun setupPreviewWeatherReading():WeatherReading{
      }
     }
    }
-   Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(10.dp).height(70.dp).background(Color.White.copy(alpha=.14f),RoundedCornerShape(28.dp)),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceEvenly){
+   googleSlot?.let{slot->
+    Box(Modifier.offset(12.dp,cellHeight*slot.y).size(cellWidth*slot.w,cellHeight*slot.h).padding(horizontal=6.dp),contentAlignment=Alignment.Center){
+     Surface(Modifier.fillMaxWidth().heightIn(max=42.dp),shape=RoundedCornerShape(50),color=Color.Black.copy(alpha=.45f)){
+      Row(Modifier.padding(horizontal=12.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
+       SearchProviderMark(LauncherSearchEngine.GOOGLE)
+       Text("Google",color=Color.White,fontSize=14.sp)
+      }
+     }
+    }
+   }
+   if(!docklessSetup && dockKeys.any{it.isNotBlank()})Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(10.dp).height(70.dp).background(Color.White.copy(alpha=.14f),RoundedCornerShape(28.dp)),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceEvenly){
     dockKeys.take(dockCount).forEach{key->Box(Modifier.weight(1f),contentAlignment=Alignment.Center){a.apps.find{it.key==key}?.let{AppIcon(it,a.round,Modifier.size(if(cols>=5) 48.dp else 56.dp))}}}
    }
   }

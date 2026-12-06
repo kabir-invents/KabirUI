@@ -451,7 +451,8 @@ private var searchScrollMemory = 0 to 0
         a.message(uiString(R.string.copied))
     }
     val visibleApps = remember(a.apps, a.hiddenApps.toList()) { a.apps.filter { it.key !in a.hiddenApps } }
-    val suggestedApps = remember(smartPicks, visibleApps) {
+    val suggestedApps = remember(a.smartSuggestions, a.searchAppsEnabled, smartPicks, visibleApps) {
+        if (!a.smartSuggestions || !a.searchAppsEnabled) return@remember emptyList<DeviceApp>()
         val picked = smartPicks.mapNotNull { key -> visibleApps.find { it.key == key } }
         if (picked.isNotEmpty()) {
             val pickedKeys = picked.map { it.key }.toSet()
@@ -481,7 +482,8 @@ private var searchScrollMemory = 0 to 0
                 leadingIcon = { IconSearch(color = Color.White.copy(alpha = if (inputFocused || a.highContrast) .95f else .78f), modifier = Modifier.size(20.dp)) },
                 shape = searchFieldShape,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = {
+                keyboardActions = KeyboardActions(onSearch = submit@{
+                    if (rawQuery.isBlank()) return@submit
                     keyboard?.hide(); focusManager.clearFocus()
                     when {
                         playCommand && a.searchPlayStoreEnabled && playQuery.isNotBlank() -> a.searchPlayStore(playQuery)

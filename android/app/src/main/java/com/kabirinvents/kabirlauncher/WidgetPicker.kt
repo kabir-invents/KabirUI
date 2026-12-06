@@ -35,7 +35,20 @@ internal object GoogleSearchWidget {
    label.trim().equals("Search", true) || label.trim().equals("Google Search", true)
  }
 
- // Only use a free row on the first page, starting at the bottom. Never repack the home.
+ // A new home may already have two app rows spaced around its Google widget.
+ fun setupSlot(widgetId:Int,height:Int,items:List<HomeItem>,columns:Int,rows:Int):HomeItem? {
+  if(columns<1 || height !in 1..rows || items.any{it.page==0 && it.kind=="search_bar"})return null
+  val fullAppRows=items.filter{it.page==0 && it.kind=="app" && it.w==1 && it.h==1}
+   .groupBy{it.y}.filterValues{row->row.map{it.x}.toSet().size==columns}.keys
+  val between=(1 until rows-height).firstNotNullOfOrNull{y->
+   if(y-1 !in fullAppRows || y+height !in fullAppRows) null
+   else HomeItem("widget$widgetId","widget",y=y,w=columns,h=height,widgetId=widgetId)
+    .takeIf{WorkspaceGrid.fits(it,items,columns,rows)}
+  }
+  return between?:bottomSlot(widgetId,height,items,columns,rows)
+ }
+
+ // Fallback when no full app rows flank a free slot. Never move existing items.
  fun bottomSlot(widgetId:Int,height:Int,items:List<HomeItem>,columns:Int,rows:Int):HomeItem? {
   if(columns<1 || height !in 1..rows || items.any{it.page==0 && it.kind=="search_bar"})return null
   return (rows-height downTo 0).firstNotNullOfOrNull{y->
@@ -53,14 +66,16 @@ internal object WidgetPickerFavorites {
 
 internal fun appWidgetGridSize(
  a:MainActivity,
- info:AppWidgetProviderInfo
+ info:AppWidgetProviderInfo,
+ columns:Int=a.columns,
+ rows:Int=a.rows
 ):Pair<Int,Int>{
  val metrics=a.resources.displayMetrics
  val density=metrics.density
- val cellW=((metrics.widthPixels/density-32)/a.columns).coerceAtLeast(36f)
- val cellH=((metrics.heightPixels/density-200)/a.rows).coerceAtLeast(36f)
- val width=ceil((info.minWidth/density+8)/cellW).toInt().coerceIn(1,a.columns)
- val height=ceil((info.minHeight/density+8)/cellH).toInt().coerceIn(1,a.rows)
+ val cellW=((metrics.widthPixels/density-32)/columns).coerceAtLeast(36f)
+ val cellH=((metrics.heightPixels/density-200)/rows).coerceAtLeast(36f)
+ val width=ceil((info.minWidth/density+8)/cellW).toInt().coerceIn(1,columns)
+ val height=ceil((info.minHeight/density+8)/cellH).toInt().coerceIn(1,rows)
  return width to height
 }
 

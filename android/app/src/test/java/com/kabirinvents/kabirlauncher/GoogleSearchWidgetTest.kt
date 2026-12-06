@@ -38,4 +38,29 @@ class GoogleSearchWidgetTest {
         assertEquals(2, requireNotNull(GoogleSearchWidget.bottomSlot(42, 2, apps, 4, 6)).y)
         assertNull(GoogleSearchWidget.bottomSlot(42, 7, apps, 4, 6))
     }
+    @Test fun firstRunPlacesEightAppsAroundGoogleSearchWithoutADock() {
+        val selected = (1..8).map { "app-$it" }
+        val workspace = HomeModePresets.buildWorkspace(
+            slots = selected, columns = 4, rows = 6, dockSlots = 4,
+            clockStyle = 0, batteryStyle = null, searchBar = false, quickApps = false,
+            clockWidth = 4, clockHeight = 2, batteryWidth = 2, batteryHeight = 1,
+            showWeather = false, weatherWidth = 2, weatherHeight = 1,
+            includeChangelog = false, placeAllAppsOnHome = true, defaultGoogleSearchHeight = 1
+        )
+        val homeApps = workspace.items.filter { it.kind == "app" && it.page == 0 }
+        assertTrue(workspace.dock.isEmpty())
+        assertEquals(selected, homeApps.map { it.key })
+        assertEquals(0, workspace.items.count { it.kind == "widget" })
+        val google = requireNotNull(GoogleSearchWidget.setupSlot(42, 1, workspace.items, 4, 6))
+        assertEquals(4, homeApps.count { it.y == google.y - 1 })
+        assertEquals(4, homeApps.count { it.y == google.y + google.h })
+        assertTrue(workspace.items.none { WorkspaceGrid.overlaps(it, google) })
+    }
+
+    @Test fun setupFallsBackToTheLowestFreeRowWhenThereIsNoSplit() {
+        val items = listOf(HomeItem("clock", "clock", w = 4, h = 2))
+        assertEquals(5, requireNotNull(GoogleSearchWidget.setupSlot(42, 1, items, 4, 6)).y)
+        val filled = (0..5).map { HomeItem("app-$it", "app", x = 0, y = it) }
+        assertNull(GoogleSearchWidget.setupSlot(42, 1, filled, 4, 6))
+    }
 }
