@@ -34,6 +34,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -132,15 +135,13 @@ private fun Morph3DStage(
 }
 
 /**
- * Step 4: Hero ("Meet KabirUI 6")
- * Chrome K morphs in, Data Pixel Arc backdrop, per-letter hero title.
+ * Edge-to-edge Aurora hero with system insets applied only to content and controls.
  */
 @Composable
 internal fun WelcomeScreen(
     a: MainActivity,
-    logoModifier: Modifier = Modifier,
-    titleModifier: Modifier = Modifier,
-    stageModifier: Modifier = Modifier
+    onBack: () -> Unit,
+    onNext: () -> Unit
 ) {
     val title = uiString(R.string.intro_introducing)
     val reduced = a.reducedMotion
@@ -157,7 +158,7 @@ internal fun WelcomeScreen(
             }.getOrNull()
         }
     }
-    Box(Modifier.fillMaxSize().clip(RoundedCornerShape(26.dp)).background(Color(0xFF071518))) {
+    Box(Modifier.fillMaxSize().background(Color(0xFF071518)).testTag("intro_fullscreen_welcome")) {
         aurora?.let { photo ->
             Image(
                 photo, contentDescription = null, contentScale = ContentScale.Crop,
@@ -171,43 +172,55 @@ internal fun WelcomeScreen(
         Box(Modifier.matchParentSize().background(Brush.verticalGradient(
             0f to Color.Black.copy(alpha = .17f), .45f to Color.Black.copy(alpha = .56f), 1f to Color.Black
         )))
-        BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
-            val titleSize = (minOf(44f, maxWidth.value / 8f) / scale).sp
-            val brandSize = (minOf(45f, maxWidth.value / 7.6f) / scale).sp
-            Column(
-                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
+        Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 18.dp, vertical = 8.dp)) {
+            val back = uiString(R.string.back)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                PineGlassIconButton(onClick = onBack,
+                    modifier = Modifier.testTag("intro_welcome_back").semantics { contentDescription = back }) {
+                    Chevron(back = true, color = Color.White)
+                }
+                Text(back, Modifier.padding(start = 10.dp), color = Color.White)
+            }
+            BoxWithConstraints(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+                val titleSize = (minOf(44f, maxWidth.value / 8f) / scale).sp
+                val brandSize = (minOf(45f, maxWidth.value / 7.6f) / scale).sp
                 Column(
-                    Modifier.clearAndSetSemantics { heading(); contentDescription = "$title KabirUI 6" },
-                    horizontalAlignment = Alignment.CenterHorizontally
+                    Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    if (title == "Introducing") {
-                        Row(titleModifier) {
-                            title.forEachIndexed { index, letter ->
-                                Text(letter.toString(), heroReveal(reveal, index, reduced), color = Color.White,
-                                    fontFamily = IntroGeistSans, fontSize = titleSize, lineHeight = titleSize * 1.12f)
+                    Column(
+                        Modifier.clearAndSetSemantics { heading(); contentDescription = "$title KabirUI 6" },
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        if (title == "Introducing") {
+                            Row {
+                                title.forEachIndexed { index, letter ->
+                                    Text(letter.toString(), heroReveal(reveal, index, reduced), color = Color.White,
+                                        fontFamily = IntroGeistSans, fontSize = titleSize, lineHeight = titleSize * 1.12f)
+                                }
+                            }
+                        } else {
+                            Text(title, heroReveal(reveal, 0, reduced), color = Color.White,
+                                fontFamily = IntroGeistSans, fontSize = titleSize, textAlign = TextAlign.Center)
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(heroReveal(reveal, 11, reduced)) { KabirLogo(Modifier.size(52.dp)) }
+                            "abirUI 6".forEachIndexed { index, letter ->
+                                Text(letter.toString(), heroReveal(reveal, index + 12, reduced),
+                                    fontFamily = IntroGeistPixel, fontSize = brandSize,
+                                    style = androidx.compose.ui.text.TextStyle(brush = Brush.verticalGradient(
+                                        listOf(Color.White, Color(0xFFBACBD5), Color(0xFF8997A3))
+                                    )))
                             }
                         }
-                    } else {
-                        Text(title, titleModifier.then(heroReveal(reveal, 0, reduced)), color = Color.White,
-                            fontFamily = IntroGeistSans, fontSize = titleSize, textAlign = TextAlign.Center)
                     }
-                    Row(stageModifier, verticalAlignment = Alignment.CenterVertically) {
-                        Box(logoModifier.then(heroReveal(reveal, 11, reduced))) { KabirLogo(Modifier.size(52.dp)) }
-                        "abirUI 6".forEachIndexed { index, letter ->
-                            Text(letter.toString(), heroReveal(reveal, index + 12, reduced),
-                                fontFamily = IntroGeistPixel, fontSize = brandSize,
-                                style = androidx.compose.ui.text.TextStyle(brush = Brush.verticalGradient(
-                                    listOf(Color.White, Color(0xFFBACBD5), Color(0xFF8997A3))
-                                )))
-                        }
-                    }
+                    IntroCopy(uiString(R.string.intro_hero_copy), heroReveal(reveal, 20, reduced))
                 }
-                IntroCopy(uiString(R.string.intro_hero_copy), heroReveal(reveal, 20, reduced))
             }
+            PremiumButton(stringResource(R.string.action_next), onNext,
+                modifier = Modifier.testTag("intro_welcome_next"))
         }
     }
 }

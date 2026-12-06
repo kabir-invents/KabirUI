@@ -227,6 +227,13 @@ class FocusedUiTest {
   compose.waitUntil(timeoutMillis=10_000){
    compose.onAllNodesWithTag("intro_aurora_backdrop",useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()
   }
+  val hero = compose.onNodeWithTag("intro_fullscreen_welcome", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+  val aurora = compose.onNodeWithTag("intro_aurora_backdrop", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+  val root = compose.onRoot(useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+  org.junit.Assert.assertEquals(root, hero)
+  org.junit.Assert.assertEquals(hero, aurora)
+  compose.onNodeWithTag("intro_welcome_back").assertIsDisplayed()
+  compose.onNodeWithTag("intro_welcome_next").assertIsDisplayed()
   shot("intro-03-welcome")
   click("Next");shot("intro-04-whats-new")
   compose.onNodeWithText("Built-in tools").performScrollTo();shot("intro-05-comparison")

@@ -188,6 +188,13 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
   SetupPage.APPS->{chosen.removeAll{key->apps.none{it.key==key}};val valid=chosen.toSet();for(i in slots.indices)if(slots[i] !in valid)slots[i]=null;while(slots.size<maxOf(8,chosen.size))slots.add(null);slot=slots.indexOfFirst{it==null}.coerceAtLeast(0);go(if(chosen.all{it in slots})SetupPage.WALLPAPER else SetupPage.PLACE)}
   SetupPage.CLOCK->go(SetupPage.BATTERY);SetupPage.BATTERY->go(SetupPage.WEATHER);SetupPage.WEATHER->go(if(clock)SetupPage.CLOCK_OPTIONS else if(weather)SetupPage.PLACE_CITY else SetupPage.EXTRAS);SetupPage.PLACE_CITY->go(SetupPage.EXTRAS);SetupPage.EXTRAS->go(SetupPage.ICONS);SetupPage.REVIEW->finish();else->Unit
  }}
+ if(page==SetupPage.WELCOME){
+  FocusedTheme(a){
+   androidx.activity.compose.BackHandler{back()}
+   WelcomeScreen(a,onBack={back()},onNext={skipAfterLegal=false;next()})
+  }
+  return
+ }
  val compactAppSelection=page==SetupPage.APPS && LocalConfiguration.current.screenWidthDp>=600 && LocalConfiguration.current.screenHeightDp<600
   val setupTitle=when{
    page==SetupPage.LANGUAGE->stringResource(R.string.setup_language_title)
@@ -215,7 +222,6 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
   val applyingSetupLabel=uiString(R.string.applying_setup)
   val setupFooter:(@Composable ()->Unit)?=when {
    page in listOf(SetupPage.CHOICE,SetupPage.PLACE,SetupPage.OPTIMIZE,SetupPage.LEGAL) || compactAppSelection -> null
-   page==SetupPage.WELCOME -> {{PremiumButton(nextLabel,{skipAfterLegal=false;next()})}}
    page==SetupPage.WHATS_NEW -> {{PremiumButton(continueLabel,{next()})}}
    else -> {{PremiumButton(when(page){SetupPage.LANGUAGE->continueLabel;SetupPage.SEARCH_INTRO->uiString(R.string.setup_start_guided);SetupPage.SHOWCASE,SetupPage.HOME_MODES_INTRO,SetupPage.SEARCH_APPEARANCE->startSetupLabel;SetupPage.APPS->arrangeAppsLabel;SetupPage.REVIEW->if(applying)applyingSetupLabel else finishSetupLabel;else->nextLabel},{next()},enabled=!applying && !placing && (page!=SetupPage.APPS || chosen.isNotEmpty()))}}
   }
@@ -245,11 +251,6 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
      if (a.reducedMotion || a.power < 120) snap<androidx.compose.ui.geometry.Rect>()
      else spring<androidx.compose.ui.geometry.Rect>(dampingRatio = 0.84f, stiffness = 220f)
     }
-    val logoMod = Modifier.sharedBounds(
-     rememberSharedContentState(key = "intro_chrome_k"),
-     animatedVisibilityScope = this@AnimatedContent,
-     boundsTransform = morphTransform
-    )
     val titleMod = Modifier.sharedBounds(
      rememberSharedContentState(key = "intro_3d_title"),
      animatedVisibilityScope = this@AnimatedContent,
@@ -269,7 +270,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
     }
    )
    SetupPage.OPTIMIZE->ExperienceTierSetup(a,onContinue={next()})
-   SetupPage.WELCOME->WelcomeScreen(a, logoMod, titleMod, stageMod)
+   SetupPage.WELCOME->Unit // Rendered by the full-screen path above.
    SetupPage.WHATS_NEW->WhatsNewInSix()
    SetupPage.LEGAL->LegalConsentScreen(
     activity = a,
