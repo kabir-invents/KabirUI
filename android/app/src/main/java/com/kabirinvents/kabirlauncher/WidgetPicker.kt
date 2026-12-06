@@ -34,6 +34,15 @@ internal object GoogleSearchWidget {
    receiver.equals("SearchBarWidgetProvider", true) ||
    label.trim().equals("Search", true) || label.trim().equals("Google Search", true)
  }
+
+ // Only use a free row on the first page, starting at the bottom. Never repack the home.
+ fun bottomSlot(widgetId:Int,height:Int,items:List<HomeItem>,columns:Int,rows:Int):HomeItem? {
+  if(columns<1 || height !in 1..rows || items.any{it.page==0 && it.kind=="search_bar"})return null
+  return (rows-height downTo 0).firstNotNullOfOrNull{y->
+   val widget=HomeItem("widget$widgetId","widget",x=0,y=y,w=columns,h=height,page=0,widgetId=widgetId)
+   widget.takeIf{WorkspaceGrid.fits(it,items,columns,rows)}
+  }
+ }
 }
 
 internal object WidgetPickerFavorites {

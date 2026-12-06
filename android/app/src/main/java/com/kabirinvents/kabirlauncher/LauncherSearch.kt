@@ -298,8 +298,14 @@ private var searchScrollMemory = 0 to 0
         }
     }
     LaunchedEffect(requestFocus) {
-        if(requestFocus) focusRequester.requestFocus()
-        else { focusManager.clearFocus(); keyboard?.hide() }
+        if (requestFocus) {
+            focusRequester.requestFocus()
+            withFrameNanos { }
+            if (inputFocused) keyboard?.show()
+        } else if (inputFocused) {
+            focusManager.clearFocus()
+            keyboard?.hide()
+        }
     }
     val hasContactsPermission = remember(a.accessVersion) { androidx.core.content.ContextCompat.checkSelfPermission(context,
         android.Manifest.permission.READ_CONTACTS) == android.content.pm.PackageManager.PERMISSION_GRANTED }

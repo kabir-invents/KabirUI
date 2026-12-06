@@ -261,9 +261,13 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
         // Gesture progress is updated synchronously so overlays follow each input event.
         var searchProgress by remember { mutableFloatStateOf(if(screen == LauncherDestination.SEARCH) 1f else 0f) }
         var searchSettle by remember { mutableStateOf<Job?>(null) }
+        var searchInputReady by remember { mutableStateOf(screen == LauncherDestination.SEARCH) }
         fun settleSearch(open: Boolean) {
             searchSettle?.cancel()
-            if (!open) searchHandoff = ""
+            if (!open) {
+                searchHandoff = ""
+                searchInputReady = false
+            }
             if (open != (searchProgress > .5f)) performLauncherHaptic(launcherHaptic, a, HapticFeedbackType.TextHandleMove)
             screen = if (open) LauncherDestination.SEARCH else LauncherDestination.HOME
             searchSettle = scope.launch {
@@ -271,6 +275,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                 val duration = searchMotion.settleDuration(searchProgress, target)
                 if (duration == 0) searchProgress = target
                 else animate(searchProgress, target, animationSpec = tween(duration, easing = FastOutSlowInEasing)) { value, _ -> searchProgress = value }
+                if (open) searchInputReady = true
             }
         }
         var drawerProgress by remember { mutableFloatStateOf(if(screen == LauncherDestination.DRAWER) 1f else 0f) }
@@ -470,7 +475,6 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
         // Composition observes only boundary changes; graphics layers read every drag frame.
         val drawerVisible by remember { derivedStateOf { drawerProgress > 0f || screen == LauncherDestination.DRAWER } }
         val searchVisible by remember { derivedStateOf { searchProgress > 0f || screen == LauncherDestination.SEARCH } }
-        val searchReady by remember { derivedStateOf { screen == LauncherDestination.SEARCH && searchProgress == 1f } }
         val updateRelease = a.availableLauncherUpdate
         val updateUiVisible = screen == LauncherDestination.HOME && a.onboarded && !editing && !a.defaultLauncherGatePending && !drawerVisible && !searchVisible && !a.setupCelebration
         // One banner at a time so the home grid stays the visual anchor.
@@ -1567,7 +1571,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                         }
                                                     },
                                                     initialQuery = searchHandoff,
-                                                    requestFocus = searchReady && searchHandoff.isNotBlank(),
+                                                    requestFocus = searchInputReady && screen == LauncherDestination.SEARCH,
                                                     modifier = Modifier.weight(1f))
 
                                             }

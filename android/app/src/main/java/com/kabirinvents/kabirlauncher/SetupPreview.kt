@@ -147,7 +147,11 @@ internal fun setupPreviewWeatherReading():WeatherReading{
   scope.launch{
    opacity.animateTo(0f,if(a.reducedMotion)snap()else tween(a.motionDuration(320),easing=LinearEasing))
    a.setupCelebration=false
-   val widgets=a.setupCelebrationWidgets;a.setupCelebrationWidgets=emptyList();a.queueSetupWidgets(widgets)
+   val widgets=a.setupCelebrationWidgets
+   val addGoogleSearch=a.setupCelebrationAddGoogleSearch
+   a.setupCelebrationWidgets=emptyList()
+   a.setupCelebrationAddGoogleSearch=false
+   a.queueSetupWidgets(widgets,addGoogleSearch)
   }
  }
  BackHandler{ finishCelebration() }

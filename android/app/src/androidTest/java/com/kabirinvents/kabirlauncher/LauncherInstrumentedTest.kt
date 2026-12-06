@@ -39,6 +39,56 @@ import org.junit.runner.RunWith
    a.onboarded=true;a.save()
   }
  }
+ @Test fun defaultGoogleSearchDoesNotDisplaceAFilledHome(){
+  val a=compose.activity
+  compose.runOnIdle {
+   a.items.clear()
+   a.items.addAll((0 until a.rows).map{y->HomeItem("existing-$y","app",x=0,y=y)})
+   val original=a.items.toList()
+   a.queueSetupWidgets(emptyList(),addDefaultGoogleSearch=true)
+   Assert.assertEquals(original,a.items.toList())
+  }
+ }
+
+ @Test fun defaultGoogleSearchBindsWhenAvailableAndKeepsExistingItems(){
+  val a=compose.activity
+  val manager=android.appwidget.AppWidgetManager.getInstance(a)
+  val provider=a.providers().firstOrNull{
+   GoogleSearchWidget.matches(it.provider.packageName,it.provider.className,it.label.orEmpty())
+  }
+  Assume.assumeNotNull(provider)
+  val info=requireNotNull(provider)
+  Assume.assumeTrue("Google widget requires interactive provider configuration",info.configure==null)
+  // Exercise the real host and provider in CI, without depending on OEM consent dialog copy.
+  val probe=bindWidgetForTest(info)
+  a.widgetHost.deleteAppWidgetId(probe)
+  val automation=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation
+  automation.adoptShellPermissionIdentity("android.permission.BIND_APPWIDGET")
+  try{
+   compose.runOnIdle {
+    a.items.clear()
+    val original=HomeItem("keep-clock","clock",w=a.columns,h=2)
+    a.items.add(original)
+    a.queueSetupWidgets(emptyList(),addDefaultGoogleSearch=true)
+    val widget=a.items.single{it.kind=="widget"}
+    Assert.assertEquals(info.provider,manager.getAppWidgetInfo(widget.widgetId)?.provider)
+    Assert.assertEquals(0,widget.page)
+    Assert.assertEquals(a.columns,widget.w)
+    Assert.assertEquals(a.rows-widget.h,widget.y)
+    Assert.assertEquals(original,a.items.single{it.kind=="clock"})
+    a.queueSetupWidgets(emptyList(),addDefaultGoogleSearch=true)
+    Assert.assertEquals(1,a.items.count{it.kind=="widget"})
+   }
+  }finally{
+   automation.dropShellPermissionIdentity()
+   compose.runOnIdle{
+    a.items.filter{it.kind=="widget"}.forEach{a.widgetHost.deleteAppWidgetId(it.widgetId)}
+    a.items.removeAll{it.kind=="widget"}
+    a.save()
+   }
+  }
+ }
+
  @Test fun defaultLauncherDoLaterDismissesPromptWithoutChangingHomeApp(){
   val a=compose.activity
   val prefs=a.getSharedPreferences("launcher",0)
@@ -198,10 +248,7 @@ import org.junit.runner.RunWith
   compose.onRoot().performTouchInput{swipe(androidx.compose.ui.geometry.Offset(width*.1f,height*.4f),androidx.compose.ui.geometry.Offset(width*.1f,height*.7f),300)}
   compose.waitForIdle()
   val input=compose.onNodeWithTag("search_input")
-  input.assertIsNotFocused()
-  val idleWidth=input.fetchSemanticsNode().boundsInRoot.width
-  input.performClick().assertIsFocused()
-  Assert.assertTrue("Quick Search grows on tap",input.fetchSemanticsNode().boundsInRoot.width > idleWidth*1.3f)
+  input.assertIsFocused()
  }
  private fun dismissFrom(tag:String){
   val height=compose.onRoot().fetchSemanticsNode().boundsInRoot.height
@@ -359,6 +406,8 @@ import org.junit.runner.RunWith
    moveBy(androidx.compose.ui.geometry.Offset(0f,dragStep));advanceEventTime(50)
   }
   val overlay=compose.onNodeWithTag("quick_search")
+  compose.onNodeWithTag("search_input").assertIsNotFocused()
+  val idleWidth=compose.onNodeWithTag("search_input").fetchSemanticsNode().boundsInRoot.width
   fun progress()=overlay.fetchSemanticsNode().config[QuickSearchGestureProgress]
   val first=progress()
   compose.onRoot().performTouchInput{
@@ -368,8 +417,9 @@ import org.junit.runner.RunWith
   Assert.assertTrue("Search must follow both drag steps before release",first > 0f && second > first && second < 1f)
   compose.onRoot().performTouchInput{up()};compose.waitForIdle()
   val input=compose.onNodeWithTag("search_input")
-  input.assertIsNotFocused().performClick()
-  input.assertIsFocused().performTextInput("zzzz-no-matching-app")
+  input.assertIsFocused()
+  Assert.assertTrue("Quick Search expands on open without a second tap",input.fetchSemanticsNode().boundsInRoot.width > idleWidth*1.3f)
+  input.performTextInput("zzzz-no-matching-app")
   compose.runOnIdle{val a=compose.activity;androidx.core.view.WindowCompat.getInsetsController(a.window,a.window.decorView).hide(androidx.core.view.WindowInsetsCompat.Type.ime())}
   compose.waitForIdle()
   compose.onNodeWithTag("search_results").performScrollToNode(hasTestTag("search_google"))

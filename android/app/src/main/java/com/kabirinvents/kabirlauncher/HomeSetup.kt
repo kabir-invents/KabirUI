@@ -159,7 +159,9 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
    a.wallpaperResolution=resolution
    if(wallpaper!=-1 || creatingMode)a.wallpaperStyle=wallpaper
    if(wallpaper!=PersonalWallpaper.STYLE)a.pendingWallpaperPhotoFile(a.activeHomeModeId).delete()
-   a.setupCelebrationWidgets=selectedWidgets.toList();a.setupCelebration=true
+   a.setupCelebrationWidgets=selectedWidgets.toList()
+   a.setupCelebrationAddGoogleSearch=!a.onboarded && !creatingMode
+   a.setupCelebration=true
    val hasWeatherCity = (weatherSource == "auto" && a.deviceWeatherPlace != null) || weatherPlace != null
    phase="build home layout";a.applyGuidedHome(slots.toList(),if(clock)clockStyle else null,if(battery)batteryStyle else null,searchBar,quickApps,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,preservePreviousModeWidgets=creatingMode,showWeather=weather && hasWeatherCity,weatherWidth=weatherWidth,weatherHeight=weatherHeight,gridColumns=gridColumns,gridRows=gridRows,gridDockSlots=gridDockSlots,chosenPresetName=if(creatingMode) null else chosenPresetName)
    a.save()
