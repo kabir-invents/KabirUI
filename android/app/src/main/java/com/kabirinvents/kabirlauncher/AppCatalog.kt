@@ -57,14 +57,24 @@ object AppCatalog {
 
     fun getCachedIcon(key: String, pack: String = "", unmasked: Boolean = false): ImageBitmap? = iconCache.get(cacheKey(key,pack,unmasked))
 
-    fun loadCustomIcon(context:Context,uri:String):ImageBitmap?=try{
+    private val customIconCache = object : android.util.LruCache<String, ImageBitmap>(8 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: ImageBitmap) = value.width * value.height * 4
+    }
+    fun getCachedCustomIcon(uri: String): ImageBitmap? = customIconCache.get(uri)
+
+    fun loadCustomIcon(context:Context,uri:String):ImageBitmap? {
+        getCachedCustomIcon(uri)?.let { return it }
+        return try{
         val parsed=android.net.Uri.parse(uri)
         val bounds=android.graphics.BitmapFactory.Options().apply{inJustDecodeBounds=true}
         context.contentResolver.openInputStream(parsed)?.use{android.graphics.BitmapFactory.decodeStream(it,null,bounds)}
         val sample=if(bounds.outWidth>0 && bounds.outHeight>0){var value=1;while(bounds.outWidth/value>384 || bounds.outHeight/value>384)value*=2;value}else 1
         val bitmap=context.contentResolver.openInputStream(parsed)?.use{android.graphics.BitmapFactory.decodeStream(it,null,android.graphics.BitmapFactory.Options().apply{inSampleSize=sample;inPreferredConfig=Bitmap.Config.ARGB_8888})}
-        bitmap?.prepareToDraw();bitmap?.asImageBitmap()
-    }catch(_:Exception){null}
+        bitmap?.prepareToDraw()
+        bitmap?.asImageBitmap()?.also { customIconCache.put(uri, it) }
+        }catch(_:Exception){null}
+    }
+
     
     fun loadIcon(context: Context, key: String, pack: String = "", unmasked: Boolean = false): ImageBitmap? {
         val cacheKey = cacheKey(key,pack,unmasked)

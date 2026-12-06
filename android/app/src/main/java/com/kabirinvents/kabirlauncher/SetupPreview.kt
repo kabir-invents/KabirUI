@@ -49,6 +49,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
  val previewClock=LocalPreviewClock.current?:a.clockConfig
  val previewLabels=LocalPreviewLabels.current?:a.labels
  val resolvedWeatherPlace=if(weatherSource=="auto")a.deviceWeatherPlace?:weatherPlace else weatherPlace
+ val previewHasWeather=weather && resolvedWeatherPlace!=null
  val sampleWeather=remember{setupPreviewWeatherReading()}
  val cols=columns.coerceIn(3,6)
  val rws=rows.coerceIn(4,8)
@@ -57,7 +58,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
  val googleHeight=remember(docklessSetup,selectedWidgets,cols,rws,a.accessVersion){
   if(docklessSetup) a.setupGoogleWidgetHeight(selectedWidgets,cols,rws) else null
  }
- val workspace=remember(slots,clock,battery,weather,search,quick,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,weatherWidth,weatherHeight,cols,rws,dockCount,docklessSetup,googleHeight){
+ val workspace=remember(slots,clock,battery,previewHasWeather,search,quick,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,weatherWidth,weatherHeight,cols,rws,dockCount,docklessSetup,googleHeight,previewClock,weatherSource,resolvedWeatherPlace){
   HomeModePresets.buildWorkspace(
    slots=slots,
    columns=cols,
@@ -71,7 +72,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
    clockHeight=clockHeight,
    batteryWidth=batteryWidth,
    batteryHeight=batteryHeight,
-   showWeather=weather,
+   showWeather=previewHasWeather,
    weatherWidth=weatherWidth,
    weatherHeight=weatherHeight,
    clockConfig=previewClock,

@@ -89,11 +89,15 @@ import kotlin.math.roundToInt
     val iconShape = if(custom.shape>=0)custom.shape else config.shape
     val unmasked = iconShape != 0
     var icon by remember(app.key, pack, unmasked) { mutableStateOf(AppCatalog.getCachedIcon(app.key, pack, unmasked)) }
-    var customIcon by remember(app.key,custom.iconUri){mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null)}
+    var customIcon by remember(app.key,custom.iconUri){mutableStateOf(custom.iconUri.takeIf{it.isNotBlank()}?.let(AppCatalog::getCachedCustomIcon))}
     LaunchedEffect(app.key, pack, unmasked) {
         if(icon == null && featureId == null) icon = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { AppCatalog.loadIcon(context, app.key, pack, unmasked) }
     }
-    LaunchedEffect(app.key,custom.iconUri){customIcon=if(custom.iconUri.isBlank())null else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){AppCatalog.loadCustomIcon(context,custom.iconUri)}}
+    LaunchedEffect(app.key,custom.iconUri){
+        if(custom.iconUri.isNotBlank() && customIcon==null){
+            customIcon=kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){AppCatalog.loadCustomIcon(context,custom.iconUri)}
+        }
+    }
     val badges = LocalPreviewBadges.current ?: activity?.badgeConfig ?: BadgeConfig(enabled = false)
     val count = if(badges.enabled) NotificationBadges.counts[app.key.substringBefore('/')] ?: 0 else 0
     val shape = remember(iconShape) { launcherIconShape(iconShape) }

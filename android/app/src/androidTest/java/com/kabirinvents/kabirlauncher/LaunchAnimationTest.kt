@@ -26,6 +26,23 @@ import org.junit.runner.RunWith
 class LaunchAnimationTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
+    @Test fun decodedCustomIconIsAvailableForLaunchWithoutReadingTheFileAgain() {
+        val context = compose.activity
+        val file = java.io.File.createTempFile("launch-icon-", ".png", context.cacheDir)
+        try {
+            val bitmap = android.graphics.Bitmap.createBitmap(20, 40, android.graphics.Bitmap.Config.ARGB_8888)
+            file.outputStream().use { assertTrue(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)) }
+            bitmap.recycle()
+            val uri = android.net.Uri.fromFile(file).toString()
+            val decoded = AppCatalog.loadCustomIcon(context, uri)
+            assertNotNull(decoded)
+            assertTrue(file.delete())
+            org.junit.Assert.assertSame(decoded, AppCatalog.getCachedCustomIcon(uri))
+        } finally {
+            file.delete()
+        }
+    }
+
     @Test fun realAppLaunchSendsIconThumbnailForColdAndRepeatLaunches() {
         val instrumentation = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
         val ui = instrumentation.uiAutomation

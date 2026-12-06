@@ -1208,7 +1208,8 @@ class MainActivity: AppCompatActivity() {
   if(!reducedMotion && origin!=null){
    val custom=appCustomizations[a.key]
    val shape=custom?.shape?.takeIf{it>=0}?:iconConfig.shape
-   val icon=if(custom?.iconUri.isNullOrBlank())AppCatalog.getCachedIcon(a.key,iconPack,shape!=0)else null
+   val icon=custom?.iconUri?.takeIf{it.isNotBlank()}?.let(AppCatalog::getCachedCustomIcon)
+    ?: AppCatalog.getCachedIcon(a.key,iconPack,shape!=0)
    if(icon!=null){
     val options=runCatching{iconThumbnailOptions(window.decorView,origin,icon.asAndroidBitmap(),launcherIconShape(shape))}.getOrNull()
     if(options!=null && runCatching{startActivity(intent,options.toBundle())}.isSuccess){

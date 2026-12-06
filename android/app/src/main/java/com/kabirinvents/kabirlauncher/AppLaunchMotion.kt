@@ -49,7 +49,12 @@ internal fun iconThumbnailOptions(source: View, bounds: Rect, icon: Bitmap, shap
     val thumbnail = Bitmap.createBitmap(bounds.width(), bounds.height(), Bitmap.Config.ARGB_8888)
     Canvas(thumbnail).apply {
         clipPath(clip)
-        drawBitmap(icon, null, RectF(0f, 0f, size.width, size.height),
+        val scale = maxOf(size.width / icon.width, size.height / icon.height)
+        val width = icon.width * scale
+        val height = icon.height * scale
+        val left = (size.width - width) / 2f
+        val top = (size.height - height) / 2f
+        drawBitmap(icon, null, RectF(left, top, left + width, top + height),
             Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
     }
     return ActivityOptions.makeThumbnailScaleUpAnimation(source, thumbnail, bounds.left, bounds.top)
