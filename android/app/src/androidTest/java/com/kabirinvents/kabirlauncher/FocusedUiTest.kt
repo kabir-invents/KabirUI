@@ -355,7 +355,10 @@ class FocusedUiTest {
   compose.onNodeWithTag("intro_photo_search").assertIsDisplayed()
   compose.onNodeWithText("Try gestures").assertDoesNotExist()
   compose.onNodeWithText("Start setup").performClick()
-  compose.onNodeWithText("Choose myself").assertExists()
+  compose.onNodeWithTag("setup_app_suggestions").assertIsDisplayed()
+  compose.onNodeWithTag("page_title").assertTextEquals("Pick your most-used apps")
+  compose.onNodeWithText("Auto (Digital Wellbeing)").assertIsDisplayed()
+  compose.onNodeWithText("Choose myself").assertIsDisplayed()
  }
  @Test fun onboardingCanSkipPhotosWithoutSkippingSetup(){
   openIntroGallery()

@@ -189,6 +189,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
  val compactAppSelection=page==SetupPage.APPS && LocalConfiguration.current.screenWidthDp>=600 && LocalConfiguration.current.screenHeightDp<600
   val setupTitle=when{
    page==SetupPage.LANGUAGE->stringResource(R.string.setup_language_title)
+   page==SetupPage.SUGGEST->uiString(R.string.pick_your_most_used_apps)
    page==SetupPage.WEATHER->uiString(R.string.weather_widget)
    page==SetupPage.PLACE && showPlacementOptions->uiString(R.string.choose_a_layout)
    page==SetupPage.PLACE && !showPlacementOptions->uiString(R.string.arrange_apps)
@@ -201,7 +202,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
    page==SetupPage.WEATHER -> uiString(R.string.setup_weather_description)
    page==SetupPage.PLACE && showPlacementOptions -> uiString(R.string.pick_from_five_preset_layouts)
    page==SetupPage.PLACE && !showPlacementOptions -> uiString(R.string.setup_pick_apps_or_layout)
-   page==SetupPage.SUGGEST -> uiString(R.string.setup_pick_apps_or_layout)
+   page==SetupPage.SUGGEST -> ""
    else -> uiText(page.description)
   }
   val continueLabel=stringResource(R.string.language_continue)
@@ -317,13 +318,11 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
    SetupPage.PLACE_CITY->Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())){
     WeatherLocationEditor(a,weatherSource,weatherPlace,onSelection={mode,city->weatherSource=mode;weatherPlaceJson=city?.toJson()?.toString()},refreshMinutes=weatherRefreshMinutes,onRefresh={weatherRefreshMinutes=it})
    }
-   SetupPage.SUGGEST->Box(Modifier.fillMaxSize()){
-    WaveArcs(a.power,a.reducedMotion,Modifier.fillMaxSize())
-    Column(Modifier.fillMaxSize().padding(vertical=12.dp),verticalArrangement=Arrangement.SpaceEvenly){
-     UsageSuggestions(a,apps,onChoose={suggested->chosen.clear();chosen.addAll(suggested)},onManual={go(SetupPage.APPS)})
-     if(chosen.isNotEmpty())Text(uiFormat(R.string.setup_selected_apps_summary,"count" to chosen.size).let{if(chosen.size==1)it.replace("1 apps ","1 app ") else it},fontSize=13.sp,modifier=Modifier.padding(top=12.dp))
-    }
-   }
+   SetupPage.SUGGEST->UsageSuggestions(
+    a,apps,chosen.toList(),
+    onChoose={suggested->chosen.clear();chosen.addAll(suggested)},
+    onManual={go(SetupPage.APPS)}
+   )
    SetupPage.APPS->Column(Modifier.fillMaxSize()){
        val selectionScroll=rememberLazyListState()
        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){

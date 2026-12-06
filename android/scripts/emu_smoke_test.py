@@ -108,7 +108,7 @@ def has_text(xml: str, label: str) -> bool:
 
 def home_setup_choice(xml: str) -> bool:
     return all(has_text(xml, label) for label in (
-        "Set up your home screen.",
+        "Pick your most-used apps",
         "Auto (Digital Wellbeing)",
         "Choose myself",
     ))
