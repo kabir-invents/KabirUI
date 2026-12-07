@@ -128,7 +128,7 @@ class FocusedUiTest {
   pictureForegroundWindow("qa-studios-widget-picker")
 
   show{SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={})}
-  compose.onNodeWithTag("settings_search_input").performTextReplacement("Motion")
+  compose.onNodeWithTag("settings_search_input").performTextReplacement("animations")
   compose.onNodeWithText(a.getString(R.string.settings_animations)).performClick()
   compose.onNodeWithTag("motion_studio_live_preview").assertIsDisplayed()
   pictureForegroundWindow("qa-studios-motion")
