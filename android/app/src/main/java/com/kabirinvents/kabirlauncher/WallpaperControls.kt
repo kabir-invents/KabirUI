@@ -1,6 +1,5 @@
 package com.kabirinvents.kabirlauncher
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -14,117 +13,111 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-internal enum class WallpaperPage { ROOT, MARKET }
+private data class WallpaperSample(val id: Int, val name: String, val asset: String)
 
-private data class WallpaperHubImage(val bitmap: ImageBitmap, val fromSelection: Boolean)
+private val wallpaperSamples = listOf(
+    WallpaperSample(90, "Aurora Eclipse", "aurora-eclipse"),
+    WallpaperSample(83, "Jade Orbit", "jade-orbit"),
+    WallpaperSample(85, "Glacial Mirror", "glacial-mirror")
+)
 
 @Composable
 internal fun WallpaperHub(a: MainActivity, onBack: () -> Unit) {
-    var page by rememberSaveable { mutableStateOf(WallpaperPage.ROOT) }
-    if (page == WallpaperPage.MARKET) {
-        WallpaperMarketScreen(a, { page = WallpaperPage.ROOT }, { page = WallpaperPage.ROOT })
+    var marketOpen by rememberSaveable { mutableStateOf(false) }
+    var collectionId by rememberSaveable { mutableStateOf<Int?>(null) }
+    fun browse(id: Int? = null) {
+        collectionId = id
+        marketOpen = true
+    }
+    if (marketOpen) {
+        WallpaperMarketScreen(a, onBack = { marketOpen = false }, initialSelection = collectionId, onApplied = { marketOpen = false })
         return
     }
+
     val style = a.wallpaperStyle
-    val preview by key(style, a.wallpaperPhotoRevision, a.activeHomeModeId) {
-        produceState<WallpaperHubImage?>(null) {
+    val selected by key(style, a.wallpaperPhotoRevision, a.activeHomeModeId) {
+        produceState<ImageBitmap?>(null) {
             value = withContext(Dispatchers.IO) {
-                // Android does not expose a reliable bitmap of the system-managed wallpaper
-                // to the launcher. A named catalog sample is not presented as that wallpaper.
-                val selected = runCatching { LauncherWallpapers.selectedPreview(a, style, 240, 480) }.getOrNull()
-                if (selected != null) WallpaperHubImage(selected.asImageBitmap(), true)
-                else runCatching {
-                    WallpaperHubImage(LauncherWallpapers.bitmap(a, 0, 240, 480).asImageBitmap(), false)
+                runCatching { LauncherWallpapers.selectedPreview(a, style, 720, 1050)?.asImageBitmap() }.getOrNull()
+            }
+        }
+    }
+    val collection by produceState(emptyList<Pair<WallpaperSample, ImageBitmap>>(), a) {
+        value = withContext(Dispatchers.IO) {
+            wallpaperSamples.mapNotNull { sample ->
+                runCatching {
+                    a.assets.open("wallpapers/${sample.asset}-720p.webp").use {
+                        android.graphics.BitmapFactory.decodeStream(it)
+                    }?.let { sample to it.asImageBitmap() }
                 }.getOrNull()
             }
         }
     }
+    val sample = collection.firstOrNull()
+    val hero = selected ?: sample?.second
     FocusedTheme(a) {
-        val colors = MaterialTheme.colorScheme
-        val ink = colors.onSurface
-        FocusedPage(uiText("Wallpapers"), "", onBack = onBack) {
-            Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Surface(
-                    modifier = Modifier.fillMaxWidth().testTag("wallpaper_hub_preview"),
-                    shape = RoundedCornerShape(24.dp),
-                    color = colors.surface,
-                    border = BorderStroke(1.dp, ink.copy(alpha = if (a.highContrast) .32f else .13f))
-                ) {
-                    Column(
-                        Modifier.fillMaxWidth().background(
-                            Brush.verticalGradient(listOf(ink.copy(alpha = .09f), ink.copy(alpha = .02f)))
-                        ).padding(20.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        val frame = RoundedCornerShape(22.dp)
-                        Surface(
-                            Modifier.width(114.dp).height(194.dp),
-                            shape = frame,
-                            color = colors.surfaceVariant,
-                            border = BorderStroke(2.dp, ink.copy(alpha = .32f))
-                        ) {
-                            Box(Modifier.fillMaxSize().clip(frame), contentAlignment = Alignment.Center) {
-                                val image = preview
-                                if (image != null) {
-                                    Image(
-                                        image.bitmap,
-                                        null,
-                                        Modifier.fillMaxSize().testTag(if (image.fromSelection) "wallpaper_hub_selected" else "wallpaper_hub_sample"),
-                                        contentScale = ContentScale.Crop
-                                    )
-                                } else {
-                                    Box(
-                                        Modifier.fillMaxSize().background(
-                                            Brush.linearGradient(listOf(ink.copy(alpha = .18f), ink.copy(alpha = .03f)))
-                                        ),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        SettingsNavGlyph(SettingsNavIcon.WALLPAPER, ink.copy(alpha = .64f), Modifier.size(34.dp))
-                                    }
-                                }
+        FocusedPage(uiString(R.string.wallpaper_hub_title), onBack = onBack) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    Surface(Modifier.fillMaxWidth().height((maxWidth * .9f).coerceIn(220.dp, 400.dp))
+                        .testTag("wallpaper_hub_preview"), shape = RoundedCornerShape(22.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant) {
+                        Box(Modifier.fillMaxSize()) {
+                            hero?.let {
+                                Image(it, null, Modifier.fillMaxSize().testTag(
+                                    if (selected != null) "wallpaper_hub_selected" else "wallpaper_hub_sample"), contentScale = ContentScale.Crop)
                             }
-                        }
-                        Text(
-                            if (preview?.fromSelection == true) uiText("KabirUI selection") else if (style == -1) uiText("System wallpaper") else uiText("KabirUI selection"),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                        preview?.let { image ->
-                            Text(
-                                when {
-                                    image.fromSelection -> uiText(LauncherWallpapers.name(style))
-                                    style == -1 -> uiText("Current image unavailable. Showing Dusk as an example.")
-                                    else -> uiText("Saved preview unavailable. Showing Dusk as an example.")
-                                },
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = colors.onSurfaceVariant,
-                                textAlign = TextAlign.Center
-                            )
+                            Column(Modifier.align(Alignment.BottomStart).fillMaxWidth().background(
+                                Brush.verticalGradient(listOf(Color.Transparent,
+                                    Color.Black.copy(alpha = .94f))))
+                                .padding(start = 16.dp, end = 16.dp, top = 32.dp, bottom = 14.dp)) {
+                                Text(if (selected != null) uiText("KabirUI selection")
+                                    else if (sample != null) uiString(R.string.wallpaper_collection_sample)
+                                    else uiText("System wallpaper"),
+                                    color = Color.White, style = MaterialTheme.typography.labelMedium)
+                                val title = if (selected != null) LauncherWallpapers.name(style) else sample?.first?.name
+                                title?.let { Text(uiText(it), color = Color.White,
+                                    style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold) }
+                            }
                         }
                     }
                 }
-                NavigationCard(
-                    title = uiString(R.string.change_wallpaper),
-                    description = uiString(R.string.browse_wallpapers_or_pick_a_photo),
-                    icon = SettingsNavIcon.MARKET,
-                    onClick = { page = WallpaperPage.MARKET }
-                )
+                PineGlassButton(onClick = { browse() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                    Text(uiString(R.string.wallpaper_browse_collection))
+                }
+                PineGlassSecondaryButton(onClick = {
+                    browse()
+                    a.chooseWallpaperPhoto()
+                }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                    Text(uiString(R.string.choose_photo))
+                }
+                if (collection.isNotEmpty()) {
+                    Text(uiString(R.string.wallpaper_from_collection), style = MaterialTheme.typography.titleMedium)
+                    androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        items(collection.size) { index ->
+                            val (entry, bitmap) = collection[index]
+                            Surface(onClick = { browse(entry.id) }, modifier = Modifier.width(136.dp),
+                                shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
+                                Column {
+                                    Image(bitmap, null, Modifier.fillMaxWidth().height(78.dp), contentScale = ContentScale.Crop)
+                                    Text(uiText(entry.name), Modifier.padding(10.dp), style = MaterialTheme.typography.labelMedium)
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

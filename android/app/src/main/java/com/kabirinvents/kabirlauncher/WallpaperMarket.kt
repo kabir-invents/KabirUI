@@ -786,8 +786,8 @@ internal fun WallpaperMarketExamplePreview(a: MainActivity) {
 }
 
 @Composable
-internal fun WallpaperMarketScreen(a: MainActivity, onBack: () -> Unit, onApplied: () -> Unit) {
-    var selected by rememberSaveable { mutableIntStateOf(a.wallpaperStyle) }
+internal fun WallpaperMarketScreen(a: MainActivity, onBack: () -> Unit, initialSelection: Int? = null, onApplied: () -> Unit) {
+    var selected by rememberSaveable { mutableIntStateOf(initialSelection ?: a.wallpaperStyle) }
     var resolution by rememberSaveable { mutableIntStateOf(a.wallpaperResolution) }
     var applying by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }

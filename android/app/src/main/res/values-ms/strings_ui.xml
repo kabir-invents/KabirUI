@@ -2463,4 +2463,14 @@
     <string name="backup_on_device">Sediakan pada peranti ini</string>
     <string name="backup_manual_items">Widget Android yang perlu ditambah semula: %1$d. Berikan kebenaran yang diperlukan dan akses penggunaan dalam Android. Aktifkan semula kunci apl tersembunyi jika digunakan.</string>
     <string name="quick_no_apps">Tiada apl yang sepadan</string>
+    <string name="wallpaper_hub_title">Hab kertas dinding</string>
+    <string name="wallpaper_collection_sample">Sampel koleksi</string>
+    <string name="wallpaper_browse_collection">Semak imbas koleksi</string>
+    <string name="wallpaper_from_collection">Daripada koleksi</string>
+    <string name="widget_picker_add">Tambah</string>
+    <string name="motion_studio_title">Studio gerakan</string>
+    <string name="motion_studio_presets">Pratetap</string>
+    <string name="motion_studio_fine_tune">Pelarasan halus</string>
+    <string name="motion_tuning_expanded">Dikembangkan</string>
+    <string name="motion_tuning_collapsed">Diruntuhkan</string>
 </resources>

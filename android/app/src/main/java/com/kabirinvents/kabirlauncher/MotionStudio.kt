@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package com.kabirinvents.kabirlauncher
 
 import androidx.compose.ui.semantics.*
@@ -10,6 +12,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,6 +20,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -137,6 +141,7 @@ internal object MotionPresetCatalog {
 internal fun MotionStudioScreen(a: MainActivity, back: () -> Unit) {
     val selectedPreset = MotionPresetCatalog.get(a.motionPresetId)
     var previewRun by rememberSaveable { mutableStateOf(0) }
+    var fineTune by rememberSaveable { mutableStateOf(false) }
     val progress = remember { Animatable(1f) }
     val motion = a.overlayMotion(MotionOverlay.DRAWER)
     LaunchedEffect(previewRun, a.reducedMotion) {
@@ -152,7 +157,7 @@ internal fun MotionStudioScreen(a: MainActivity, back: () -> Unit) {
     }
     FocusedTheme(a) {
     val colors = MaterialTheme.colorScheme
-    FocusedPage("Animations", "Choose how pages and controls move.", onBack=back) {
+    FocusedPage(uiString(R.string.motion_studio_title), onBack=back) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom=20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -191,12 +196,35 @@ internal fun MotionStudioScreen(a: MainActivity, back: () -> Unit) {
             }
         }
 
-        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            Text(uiString(R.string.customize), fontSize = 13.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Bold, color = colors.primary)
-            Text(uiString(R.string.adjust_this_motion_style), fontSize = 19.sp, fontWeight = FontWeight.Bold, color = colors.onSurface)
-            Text(uiString(R.string.your_performance_limit_and_android_s_reduced_motion_setting), fontSize = 13.sp, lineHeight = 19.sp, color = colors.onSurfaceVariant)
+        Text(uiString(R.string.motion_studio_presets), style = MaterialTheme.typography.titleMedium)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            MotionPresetCatalog.presets.forEach { preset ->
+                val active = preset.id == selectedPreset.id
+                Surface(
+                    modifier = Modifier.selectable(selected = active, role = Role.RadioButton, onClick = {
+                        a.setMotionPreset(preset.id)
+                        if (!a.reducedMotion) previewRun++
+                    }).testTag("motion_preset_${preset.id}"),
+                    shape = RoundedCornerShape(14.dp),
+                    color = if (active) colors.primaryContainer else colors.surfaceVariant,
+                    contentColor = if (active) colors.onPrimaryContainer else colors.onSurfaceVariant
+                ) {
+                    Box(Modifier.heightIn(min = 48.dp).padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
+                        Text(uiText(preset.name), fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal)
+                    }
+                }
+            }
         }
-        Surface(
+        Text(uiText(selectedPreset.description), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+        PineGlassSecondaryButton(
+            onClick = { fineTune = !fineTune },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("motion_studio_fine_tune")
+                .semantics { stateDescription = uiString(if (fineTune) R.string.motion_tuning_expanded else R.string.motion_tuning_collapsed) }
+        ) {
+            Text(uiString(R.string.motion_studio_fine_tune), Modifier.weight(1f))
+            Text(if (fineTune) "−" else "+")
+        }
+        if (fineTune) Surface(
             shape = RoundedCornerShape(21.dp), color = colors.surfaceVariant.copy(alpha = .52f),
             border = androidx.compose.foundation.BorderStroke(1.dp, colors.outlineVariant.copy(alpha = .45f)),
             modifier = Modifier.fillMaxWidth()
@@ -226,37 +254,6 @@ internal fun MotionStudioScreen(a: MainActivity, back: () -> Unit) {
                 )
                 TextButton(onClick = { a.setMotionTuning(1f, 1f); if (!a.reducedMotion) previewRun++ }, modifier = Modifier.align(Alignment.End).testTag("motion_studio_reset_tuning")) {
                     Text(uiString(R.string.reset_tuning))
-                }
-            }
-        }
-
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(uiString(R.string.n_10_presets), fontSize = 19.sp, fontWeight = FontWeight.Bold, color = colors.onSurface)
-            Text(uiString(R.string.tap_any_look_to_apply_it_right_away), fontSize = 13.sp, color = colors.onSurfaceVariant)
-            Text(uiString(R.string.card_spacing_shows_movement_the_lower_bar_shows_speed), fontSize=13.sp, color = colors.onSurfaceVariant.copy(alpha = .82f))
-        }
-
-        MotionPresetCatalog.presets.forEach { preset ->
-            val active = preset.id == selectedPreset.id
-            Surface(
-                modifier = Modifier.fillMaxWidth()
-                    .selectable(selected = active, role = Role.RadioButton, onClick = { a.setMotionPreset(preset.id); if (!a.reducedMotion) previewRun++ })
-                    .semantics { contentDescription = "${uiText(preset.name)}. ${uiText(preset.description)} ${uiString(R.string.motion_example_label)}: ${uiText(preset.example)}" }
-                    .testTag("motion_preset_${preset.id}"),
-                shape = RoundedCornerShape(22.dp),
-                color = if (active) colors.primary.copy(alpha = .15f) else colors.surfaceVariant.copy(alpha = .55f),
-                border = androidx.compose.foundation.BorderStroke(1.dp, if (active) colors.primary.copy(alpha = .72f) else colors.outlineVariant.copy(alpha = .45f))
-            ) {
-                Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    MotionPresetSample(preset, a.power, a.systemMotionDisabled, Modifier.size(width = 62.dp, height = 54.dp))
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                            Text(uiText(preset.name), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurface)
-                            if (active) Text(uiString(R.string.selected), fontSize=13.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Bold, color = colors.primary)
-                        }
-                        Text(uiText(preset.description), fontSize = 13.sp, lineHeight = 19.sp, color = colors.onSurfaceVariant)
-                        Text("${uiString(R.string.motion_example_label)} · ${uiText(preset.example)}", fontSize=13.sp, lineHeight = 15.sp, color = colors.onSurfaceVariant.copy(alpha = .88f))
-                    }
                 }
             }
         }

@@ -1338,26 +1338,26 @@ internal fun weatherAccent(code:Int)=if(code==0)Color(0xFFFFD64A)else Color(0xFF
     }
 }
 
-@Composable internal fun BuiltInWidgetCard(title: String, subtitle: String, onAdd: () -> Unit, favorite: Boolean? = null, onFavoriteToggle: () -> Unit = {}, sizeLabel: String = "2 × 2", content: @Composable () -> Unit) {
+@Composable internal fun BuiltInWidgetCard(title: String, subtitle: String, onAdd: () -> Unit, favorite: Boolean? = null, onFavoriteToggle: () -> Unit = {}, sizeLabel: String = "2 × 2", compact: Boolean = false, content: @Composable () -> Unit) {
     val colors=MaterialTheme.colorScheme
     Surface(Modifier.fillMaxWidth(),shape=KabirDesign.shape(KabirDesign.Radii.lg),color=colors.surfaceVariant,contentColor=colors.onSurface,border=BorderStroke(1.dp,colors.onSurface.copy(alpha=.08f))) {
-        Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.fillMaxWidth().height(120.dp).clip(KabirDesign.shape(KabirDesign.Radii.sm)).background(KabirDesign.chromeRaised).padding(6.dp)) {
+        Column(Modifier.padding(if(compact) 8.dp else 12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.fillMaxWidth().height(if(compact) 96.dp else 120.dp).clip(KabirDesign.shape(KabirDesign.Radii.sm)).background(KabirDesign.chromeRaised).padding(if(compact) 0.dp else 6.dp), contentAlignment=if(compact) Alignment.Center else Alignment.TopStart) {
                 // Widget art stays faithful to its home-screen appearance in both modes.
                 MaterialTheme(colorScheme=KabirDesign.colors(colors,false,dark=true)){content()}
             }
             Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
                 Column(Modifier.weight(1f)) {
-                    Text(uiText(title),style=MaterialTheme.typography.titleSmall,maxLines=1,overflow=TextOverflow.Ellipsis)
-                    Text(uiText(subtitle),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant,maxLines=1,overflow=TextOverflow.Ellipsis)
+                    Text(uiText(if(compact) title.substringAfter(" · ") else title),style=MaterialTheme.typography.titleSmall,maxLines=1,overflow=TextOverflow.Ellipsis)
+                    Text(if(compact) sizeLabel else uiText(subtitle),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant,maxLines=1,overflow=TextOverflow.Ellipsis)
                 }
                 if(favorite!=null)IconButton(onClick=onFavoriteToggle,modifier=Modifier.testTag("widget_favorite_${title.lowercase().replace(' ', '_')}").semantics { contentDescription=uiFormat(if(favorite)R.string.unsave_title_widget else R.string.save_title_widget,"title" to title) }) {
                     HeartGlyph(color=if(favorite)colors.primary else colors.onSurfaceVariant,size=20.dp)
                 }
             }
             PineGlassSecondaryButton(onClick=onAdd,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).semantics { contentDescription=uiFormat(R.string.add_title_widget, "title" to title) }) {
-                Text(uiString(R.string.add_to_home),modifier=Modifier.weight(1f))
-                Text(sizeLabel,style=MaterialTheme.typography.labelMedium)
+                Text(uiString(if(compact) R.string.widget_picker_add else R.string.add_to_home),modifier=Modifier.weight(1f))
+                if(!compact)Text(sizeLabel,style=MaterialTheme.typography.labelMedium)
             }
         }
     }

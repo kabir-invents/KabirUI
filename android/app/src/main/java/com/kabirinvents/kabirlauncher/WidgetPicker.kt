@@ -152,7 +152,7 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
   }
  }
 
- @Composable fun BatteryPickerCard(style: Int) {
+ @Composable fun BatteryPickerCard(style: Int, compact: Boolean = false) {
   val key = if (style == 0) "battery" else "battery_classic"
   val favoriteKey = WidgetPickerFavorites.builtInKey(key)
   val name = WidgetStyleCatalog.batteryNames[style]
@@ -161,7 +161,8 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
    onAdd={if(a.addBuiltInWidget("battery",2,1,currentPage,style)){recordWidgetUsage(favoriteKey);onBack()}},
    favorite=favoriteKey in favorites,
    onFavoriteToggle={toggleFavorite(favoriteKey)},
-   sizeLabel="2 × 1"
+   sizeLabel="2 × 1",
+   compact=compact
   ) { Box(Modifier.width(132.dp).height(75.dp)) { BatteryChoicePreview(style) } }
  }
 
@@ -183,7 +184,8 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
  FocusedTheme(a){
   BackHandler(onBack=onBack)
   val sheetShape=RoundedCornerShape(topStart=24.dp,topEnd=24.dp)
-  Box(Modifier.fillMaxSize()){
+  BoxWithConstraints(Modifier.fillMaxSize()){
+   val compareSideBySide = maxWidth >= 356.dp && androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.15f
    Box(
     Modifier
      .fillMaxSize()
@@ -195,7 +197,7 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
      .align(Alignment.BottomCenter)
      .widthIn(max=680.dp)
      .fillMaxWidth()
-     .fillMaxHeight(0.72f),
+     .fillMaxHeight(0.88f),
     shape=sheetShape,
     color=MaterialTheme.colorScheme.surface,
     border=BorderStroke(1.dp,MaterialTheme.colorScheme.onSurface.copy(alpha=0.10f))
@@ -341,10 +343,24 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
       }
       if(tab==0||favoritesOnly){
        if(favoritesOnly)item{Text(uiString(R.string.saved_kabirui_widgets),fontSize=13.sp,letterSpacing=0.sp,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurfaceVariant)}
+       val showPine = showBuiltIn("battery","battery power pine glass","${uiString(R.string.battery_2)} · ${uiString(R.string.pine_glass)}")
+       val showClassic = showBuiltIn("battery_classic","battery power classic bar","${uiString(R.string.battery_2)} · ${uiString(R.string.changelog_classic_bar)}")
+       if(showPine && showClassic && compareSideBySide){
+        item("battery_comparison"){
+         Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+          Text(uiString(R.string.battery_2),style=MaterialTheme.typography.titleMedium)
+          Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+           Box(Modifier.weight(1f)){BatteryPickerCard(0,compact=true)}
+           Box(Modifier.weight(1f)){BatteryPickerCard(WidgetStyleCatalog.CLASSIC_BATTERY_STYLE,compact=true)}
+          }
+         }
+        }
+       }else{
+        if(showPine)item("battery_pine"){BatteryPickerCard(0)}
+        if(showClassic)item("battery_classic"){BatteryPickerCard(WidgetStyleCatalog.CLASSIC_BATTERY_STYLE)}
+       }
        if(showBuiltIn("clock","clock weather time",uiString(R.string.clock_and_weather)))item{BuiltInWidgetCard("Clock and weather","Time, date, and local weather",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("clock"));a.addBuiltInWidget("clock",4,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("clock") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("clock"))},sizeLabel="4 × 2"){Clock()}}
        if(showBuiltIn("weather","weather forecast temperature humidity wind rain sunrise sunset",uiString(R.string.weather)))item{BuiltInWidgetCard("Weather","Current temperature, forecast, humidity, and wind",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("weather"));a.addBuiltInWidget("weather",2,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("weather") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("weather"))},sizeLabel="2 × 2"){WeatherWidget(null,WeatherWidgetSettings(),reducedMotion=a.reducedMotion)}}
-       if(showBuiltIn("battery","battery power pine glass","${uiString(R.string.battery_2)} · ${uiString(R.string.pine_glass)}"))item{BatteryPickerCard(0)}
-       if(showBuiltIn("battery_classic","battery power classic bar","${uiString(R.string.battery_2)} · ${uiString(R.string.changelog_classic_bar)}"))item{BatteryPickerCard(WidgetStyleCatalog.CLASSIC_BATTERY_STYLE)}
        if(showBuiltIn("changelog","what's new changelog version release notes kabirui",uiString(R.string.settings_whats_new)))item{BuiltInWidgetCard("What’s new","Current version and release notes",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("changelog"));a.addBuiltInWidget("changelog",4,1,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("changelog") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("changelog"))},sizeLabel="4 × 1"){WhatsNewWidget(a.changelogVersionName)}}
        if(tab==0&&!favoritesOnly&&query.isNotBlank()&&visibleBuiltInCount==0)item{Surface(Modifier.fillMaxWidth().testTag("widget_empty_built_in_search"),shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Text(uiString(R.string.no_widgets_match_your_search),modifier=Modifier.padding(16.dp),fontSize=14.sp)}}
        if(favoritesOnly&&favorites.isEmpty())item{Surface(Modifier.fillMaxWidth().testTag("widget_empty_saved"),shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){Text(uiString(R.string.widget_favorites_empty_title),fontWeight=FontWeight.Medium);Text(uiString(R.string.widget_favorites_empty_message),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)}}}

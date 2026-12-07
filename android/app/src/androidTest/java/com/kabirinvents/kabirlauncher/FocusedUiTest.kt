@@ -99,6 +99,43 @@ class FocusedUiTest {
   }finally{compose.runOnUiThread{a.items.clear();a.items.addAll(oldItems);a.dock.clear();a.dock.addAll(oldDock);a.onboarded=wasOnboarded;a.searchWebEnabled=searchOptions[0];a.searchContactsEnabled=searchOptions[1];a.searchFilesEnabled=searchOptions[2];a.searchPlayStoreEnabled=searchOptions[3]}}
  }
 
+ @Test fun qaCapturePortraitStudios(){
+  val a=compose.activity
+  compose.runOnIdle{
+   a.items.clear()
+   a.locked=false
+   a.wallpaperStyle=-1
+   a.dismissWhatsNewBanner()
+  }
+  show{Launcher(a)}
+  captureSettledQaHome("qa-studios-home")
+  fun editHome(){
+   compose.onRoot().performTouchInput{longClick(center)}
+  }
+  editHome()
+  compose.onNodeWithText(uiString(R.string.settings_wallpapers)).performClick()
+  compose.waitUntil(10000){compose.onAllNodesWithTag("wallpaper_hub_sample",useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()}
+  pictureForegroundWindow("qa-studios-wallpaper-hub")
+  compose.onNodeWithText("Browse collection").performClick()
+  compose.onNodeWithText("Wallpaper Market").assertExists()
+
+  show{Launcher(a)}
+  captureSettledQaHome("qa-studios-home")
+  editHome()
+  compose.onNodeWithText(uiString(R.string.widgets)).performClick()
+  compose.onNodeWithTag("widget_search").performTextReplacement("battery")
+  compose.onNodeWithTag("widget_market_list").performScrollToNode(hasContentDescription("Add Battery · Pine glass widget"))
+  pictureForegroundWindow("qa-studios-widget-picker")
+
+  show{SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={})}
+  compose.onNodeWithTag("settings_search_input").performTextReplacement("Motion")
+  compose.onNodeWithText(a.getString(R.string.settings_animations)).performClick()
+  compose.onNodeWithTag("motion_studio_live_preview").assertIsDisplayed()
+  pictureForegroundWindow("qa-studios-motion")
+  compose.onNodeWithTag("motion_preset_quick").performScrollTo().performClick().assertIsSelected()
+  compose.onNodeWithTag("motion_studio_fine_tune").performScrollTo().performClick()
+  compose.onNodeWithTag("motion_studio_duration_slider").performScrollTo().assertIsDisplayed()
+ }
  @Test fun qaCaptureSettingsAndTools(){
   val a=compose.activity
   fun shot(name:String){compose.waitForIdle();Thread.sleep(130);picture("qa-$name")}
@@ -487,9 +524,9 @@ class FocusedUiTest {
    for (query in listOf("batería", "power")) {
     search.performTextReplacement(query)
     for (name in listOf("Pine glass", "Classic bar")) {
-     val title = "Battery · $name"
-     list.performScrollToNode(hasText(title))
-     compose.onNodeWithText(title).assertIsDisplayed()
+     val result = hasContentDescription(uiFormat(R.string.add_title_widget, "title" to "Battery · $name"))
+     list.performScrollToNode(result)
+     compose.onNode(result).assertIsDisplayed()
     }
    }
    search.performTextReplacement("zzzz")
@@ -813,7 +850,7 @@ class FocusedUiTest {
   try{
    compose.runOnUiThread{a.wallpaperStyle=6}
    show{WallpaperHub(a,{})}
-   compose.onNodeWithText("Change wallpaper").performClick()
+   compose.onNodeWithText("Browse collection").performClick()
    compose.onNodeWithText("Wallpaper Market").assertExists()
    compose.onNodeWithText("Dusk").assertExists()
    picture("wallpaper-market")
