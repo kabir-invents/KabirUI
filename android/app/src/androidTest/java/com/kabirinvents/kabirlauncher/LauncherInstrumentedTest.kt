@@ -300,6 +300,8 @@ import org.junit.runner.RunWith
     androidx.core.view.ViewCompat.getRootWindowInsets(a.window.decorView)?.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())==true
    }}
    compose.waitForIdle()
+   // UiAutomation captures the display, which can lag the Compose semantics after input.
+   android.os.SystemClock.sleep(250)
    val bitmap=checkNotNull(automation.takeScreenshot())
    try{java.io.File(a.getExternalFilesDir(null),"redesign-qa-phone-search-$state.png").outputStream().use{
     check(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))
