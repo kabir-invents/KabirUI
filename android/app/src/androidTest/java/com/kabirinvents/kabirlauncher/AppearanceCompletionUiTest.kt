@@ -86,7 +86,7 @@ class AppearanceCompletionUiTest {
         compose.onNodeWithText("Quick search").performScrollTo().assertIsDisplayed()
         picture("grouped-settings-results")
         compose.onNodeWithText("Quick search").performClick()
-        compose.onNodeWithText("Result types").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(a.getString(R.string.result_types)).performScrollTo().assertIsDisplayed()
         picture("grouped-settings-quick-search")
         compose.runOnIdle { a.onBackPressedDispatcher.onBackPressed() }
         compose.onNodeWithTag("settings_search_input").assertExists()
