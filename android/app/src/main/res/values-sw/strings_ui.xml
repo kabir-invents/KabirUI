@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Funga</string>
     <string name="drawer_category_buttons">Vitufe vya kategoria chini</string>
     <string name="drawer_category_buttons_sub">Onyesha vitufe vya kategoria chini ya droo ya programu</string>
-    <string name="gesture_lock_screen">Funga skrini</string>
-    <string name="enable_lock_accessibility_service">Washa Kugusa mara mbili kufunga ya KabirUI katika mipangilio ya Ufikiaji.</string>
     <string name="lock_app">Funga programu</string>
     <string name="unlock_app">Fungua programu</string>
     <string name="app_lock_prompt_title">Programu imefungwa</string>

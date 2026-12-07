@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">বাদ দিন</string>
     <string name="drawer_category_buttons">নিচের ক্যাটাগরি বোতাম</string>
     <string name="drawer_category_buttons_sub">অ্যাপ ড্রয়ারের নিচে ক্যাটাগরি বোতাম দেখান</string>
-    <string name="gesture_lock_screen">স্ক্রিন লক করুন</string>
-    <string name="enable_lock_accessibility_service">অ্যাক্সেসিবিলিটি সেটিংসে KabirUI ডাবল-ট্যাপ করে লক চালু করুন।</string>
     <string name="lock_app">অ্যাপ লক করুন</string>
     <string name="unlock_app">অ্যাপ আনলক করুন</string>
     <string name="app_lock_prompt_title">অ্যাপ লক করা আছে</string>

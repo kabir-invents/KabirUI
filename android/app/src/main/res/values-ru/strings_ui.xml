@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Закрыть</string>
     <string name="drawer_category_buttons">Нижние кнопки категорий</string>
     <string name="drawer_category_buttons_sub">Показывать кнопки категорий внизу панели приложений</string>
-    <string name="gesture_lock_screen">Заблокировать экран</string>
-    <string name="enable_lock_accessibility_service">Включите двойное нажатие для блокировки KabirUI в настройках Спец. возможностей.</string>
     <string name="lock_app">Заблокировать приложение</string>
     <string name="unlock_app">Разблокировать приложение</string>
     <string name="app_lock_prompt_title">Приложение заблокировано</string>

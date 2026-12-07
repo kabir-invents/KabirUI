@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Sulje</string>
     <string name="drawer_category_buttons">Alareunan kategoriapainikkeet</string>
     <string name="drawer_category_buttons_sub">Näytä kategoriapainikkeet sovellusvalikon alareunassa</string>
-    <string name="gesture_lock_screen">Lukitse näyttö</string>
-    <string name="enable_lock_accessibility_service">Ota KabirUI-kaksoisnapautuslukitus käyttöön Esteettömyys-asetuksissa.</string>
     <string name="lock_app">Lukitse sovellus</string>
     <string name="unlock_app">Poista sovelluksen lukitus</string>
     <string name="app_lock_prompt_title">Sovellus lukittu</string>

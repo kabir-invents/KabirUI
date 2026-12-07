@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">ປິດ</string>
     <string name="drawer_category_buttons">ປຸ່ມໝວດໝູ່ດ້ານລຸ່ມ</string>
     <string name="drawer_category_buttons_sub">ສະແດງປຸ່ມໝວດໝູ່ຢູ່ດ້ານລຸ່ມຂອງລິ້ນຊັກແອັບ</string>
-    <string name="gesture_lock_screen">ລັອກໜ້າຈໍ</string>
-    <string name="enable_lock_accessibility_service">ເປີດໃຊ້ການແຕະສອງເທື່ອເພື່ອລັອກຂອງ KabirUI ໃນການຕັ້ງຄ່າການເຂົ້າເຖິງ.</string>
     <string name="lock_app">ລັອກແອັບ</string>
     <string name="unlock_app">ປົດລັອກແອັບ</string>
     <string name="app_lock_prompt_title">ແອັບຖືກລັອກ</string>

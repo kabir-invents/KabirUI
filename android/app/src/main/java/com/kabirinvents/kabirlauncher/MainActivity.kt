@@ -358,7 +358,7 @@ class MainActivity: AppCompatActivity() {
   webSearchEngine=LauncherSearchEngine.fromId(prefs.getString("web_search_engine",null))
   webFirst=prefs.getBoolean("search_web_first",false)
   searchFrosted=prefs.getBoolean("search_frosted",true)
-  doubleTapAction=prefs.getString("double_tap_action","search")?.takeIf{it in homeGestureActions}?:"search"
+  doubleTapAction=configuredDoubleTapAction(prefs.getString("double_tap_action", null))
   runCatching{val arr=JSONArray(prefs.getString("locked_apps_v1","[]"));repeat(arr.length()){val k=arr.optString(it);if(k.isNotBlank()&&k !in lockedApps)lockedApps.add(k)}}
   swipeDownAction=prefs.getString("swipe_down_action","search")?.takeIf{it in listOf("search","drawer")}?:"search"
   swipeUpAction=prefs.getString("swipe_up_action","drawer")?.takeIf{it in homeSwipeActions}?:"drawer"
@@ -905,11 +905,6 @@ class MainActivity: AppCompatActivity() {
  fun resetAppCustomization(key:String){val old=appCustomizations[key]?.iconUri;appCustomizations.remove(key);save();if(!old.isNullOrBlank())releaseIconIfUnused(old)}
  fun pickAppIcon(key:String){pendingIconKey=key;runCatching{chooseAppIcon.launch(arrayOf("image/*"))}.onFailure{pendingIconKey=null;message(uiString(R.string.couldn_t_open_your_photos_try_again))}}
  fun toggleHideApp(key:String){if(hiddenApps.contains(key))hiddenApps.remove(key) else hiddenApps.add(key);save()}
- fun lockPhoneScreen(){
-  if(KabirLockAccessibilityService.lockScreen())return
-  message(uiString(R.string.enable_lock_accessibility_service))
-  open(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS))
- }
  fun toggleLockApp(key:String){
   if(lockedApps.contains(key)){
    authenticateLauncherAction(uiString(R.string.app_lock_prompt_title),uiString(R.string.app_lock_remove_sub)){ok->
@@ -1414,5 +1409,10 @@ class MainActivity: AppCompatActivity() {
  private fun cancelWidget(startNext: Boolean = true){if(pending!=-1)runCatching{widgetHost.deleteAppWidgetId(pending)};pending=-1;pendingDefaultGoogleMode=null;pendingImportedWidgetId=null;pendingImportedWidgetMode=null;if(startNext)startNextSetupWidget()}
 }
 
-internal val homeGestureActions=listOf("search","drawer","settings","lock","edit","none")
+internal val homeGestureActions=listOf("search","drawer","settings","edit","none")
+internal fun configuredDoubleTapAction(value: String?): String = when (value) {
+ "lock" -> "none"
+ in homeGestureActions -> value ?: "search"
+ else -> "search"
+}
 

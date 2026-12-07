@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Закрыць</string>
     <string name="drawer_category_buttons">Ніжнія кнопкі катэгорый</string>
     <string name="drawer_category_buttons_sub">Паказваць кнопкі катэгорый унізе скрыні праграм</string>
-    <string name="gesture_lock_screen">Заблакіраваць экран</string>
-    <string name="enable_lock_accessibility_service">Уключыце падвойны націск KabirUI для блакіроўкі ў наладах спецыяльных магчымасцей.</string>
     <string name="lock_app">Заблакіраваць праграму</string>
     <string name="unlock_app">Разблакіраваць праграму</string>
     <string name="app_lock_prompt_title">Праграма заблакіравана</string>

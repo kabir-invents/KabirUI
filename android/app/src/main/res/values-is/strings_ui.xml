@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Loka</string>
     <string name="drawer_category_buttons">Neðri flokkahnappar</string>
     <string name="drawer_category_buttons_sub">Sýna flokkahnappa neðst í forritaskúffunni</string>
-    <string name="gesture_lock_screen">Læsa skjá</string>
-    <string name="enable_lock_accessibility_service">Virkjaðu KabirUI tvípikk til að læsa í Aðgengisstillingum.</string>
     <string name="lock_app">Læsa forriti</string>
     <string name="unlock_app">Opna forrit</string>
     <string name="app_lock_prompt_title">Forrit læst</string>

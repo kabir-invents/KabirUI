@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">بند کریں</string>
     <string name="drawer_category_buttons">نیچے کی زمرہ بٹن</string>
     <string name="drawer_category_buttons_sub">ایپ دراز کے نیچے زمرہ کے بٹن دکھائیں</string>
-    <string name="gesture_lock_screen">اسکرین لاک کریں</string>
-    <string name="enable_lock_accessibility_service">رسائی کی ترتیبات میں KabirUI ڈبل ٹیپ لاک فعال کریں۔</string>
     <string name="lock_app">ایپ لاک کریں</string>
     <string name="unlock_app">ایپ ان لاک کریں</string>
     <string name="app_lock_prompt_title">ایپ لاک ہے</string>

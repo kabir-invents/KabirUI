@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">閉じる</string>
     <string name="drawer_category_buttons">下部のカテゴリボタン</string>
     <string name="drawer_category_buttons_sub">アプリドロワーの下部にカテゴリボタンを表示する</string>
-    <string name="gesture_lock_screen">画面をロック</string>
-    <string name="enable_lock_accessibility_service">ユーザー補助設定で「KabirUI ダブルタップでロック」を有効にしてください。</string>
     <string name="lock_app">アプリをロック</string>
     <string name="unlock_app">アプリのロックを解除</string>
     <string name="app_lock_prompt_title">アプリはロックされています</string>

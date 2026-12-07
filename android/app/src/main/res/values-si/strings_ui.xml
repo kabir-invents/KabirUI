@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">ඉවත් කරන්න</string>
     <string name="drawer_category_buttons">පහළ ප්‍රවර්ග බොත්තම්</string>
     <string name="drawer_category_buttons_sub">යෙදුම් ලාච්චුවේ පහළින් ප්‍රවර්ග බොත්තම් පෙන්වන්න</string>
-    <string name="gesture_lock_screen">තිරය අගුළු දමන්න</string>
-    <string name="enable_lock_accessibility_service">ප්‍රවේශ්‍යතා සැකසීම් තුළ KabirUI දෙවරක් තට්ටු කර අගුළු දැමීම සබල කරන්න.</string>
     <string name="lock_app">යෙදුම අගුළු දමන්න</string>
     <string name="unlock_app">යෙදුම අගුළු හරින්න</string>
     <string name="app_lock_prompt_title">යෙදුම අගුළු දමා ඇත</string>

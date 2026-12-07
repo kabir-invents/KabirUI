@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">סגור</string>
     <string name="drawer_category_buttons">כפתורי קטגוריות בתחתית</string>
     <string name="drawer_category_buttons_sub">הצג כפתורי קטגוריות בתחתית מגירת האפליקציות</string>
-    <string name="gesture_lock_screen">נעל מסך</string>
-    <string name="enable_lock_accessibility_service">הפעל הקשה כפולה לנעילה של KabirUI בהגדרות הנגישות.</string>
     <string name="lock_app">נעל אפליקציה</string>
     <string name="unlock_app">בטל נעילת אפליקציה</string>
     <string name="app_lock_prompt_title">האפליקציה נעולה</string>

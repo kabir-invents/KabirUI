@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Maak toe</string>
     <string name="drawer_category_buttons">Onderste kategorieknoppies</string>
     <string name="drawer_category_buttons_sub">Wys kategorieknoppies onderaan die toepassingslaai</string>
-    <string name="gesture_lock_screen">Sluit skerm</string>
-    <string name="enable_lock_accessibility_service">Aktiveer KabirUI Dubbeltik om te sluit in Toeganklikheid-instellings.</string>
     <string name="lock_app">Sluit toep</string>
     <string name="unlock_app">Ontsluit toep</string>
     <string name="app_lock_prompt_title">Toep gesluit</string>

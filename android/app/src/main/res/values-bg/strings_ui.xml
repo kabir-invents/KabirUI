@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Затвори</string>
     <string name="drawer_category_buttons">Долни бутони за категории</string>
     <string name="drawer_category_buttons_sub">Показване на бутоните за категории в долната част на чекмеджето с приложения</string>
-    <string name="gesture_lock_screen">Заключване на екрана</string>
-    <string name="enable_lock_accessibility_service">Активирайте двойното докосване на KabirUI за заключване в настройките за достъпност.</string>
     <string name="lock_app">Заключване на приложение</string>
     <string name="unlock_app">Отключване на приложение</string>
     <string name="app_lock_prompt_title">Приложението е заключено</string>

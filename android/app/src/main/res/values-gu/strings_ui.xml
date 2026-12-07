@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">બંધ કરો</string>
     <string name="drawer_category_buttons">નીચેના કેટેગરી બટનો</string>
     <string name="drawer_category_buttons_sub">એપ્લિકેશન ડ્રોઅરના તળિયે કેટેગરી બટનો બતાવો</string>
-    <string name="gesture_lock_screen">સ્ક્રીન લૉક કરો</string>
-    <string name="enable_lock_accessibility_service">ઍક્સેસિબિલિટી સેટિંગ્સમાં KabirUI ડબલ-ટૅપ લૉક ચાલુ કરો.</string>
     <string name="lock_app">ઍપ લૉક કરો</string>
     <string name="unlock_app">ઍપ અનલૉક કરો</string>
     <string name="app_lock_prompt_title">ઍપ લૉક છે</string>

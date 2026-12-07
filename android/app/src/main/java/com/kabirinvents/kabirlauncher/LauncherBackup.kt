@@ -500,8 +500,9 @@ internal object LauncherBackup {
                 "string" -> value as? String ?: fail("A saved setting has the wrong type.")
                 else -> fail("A saved setting type is unsupported.")
             }
-            validateSharedValue(key, parsedValue)
-            parsed[key] = parsedValue
+            val compatibleValue = if (key == "double_tap_action" && parsedValue == "lock") configuredDoubleTapAction("lock") else parsedValue
+            validateSharedValue(key, compatibleValue)
+            parsed[key] = compatibleValue
         }
         return parsed
     }
@@ -523,7 +524,7 @@ internal object LauncherBackup {
             "recent_app_count" -> if ((value as Int) !in 1..5) fail("The recent apps setting is invalid.")
             "power" -> if ((value as Int) !in 1..1000) fail("The performance setting is invalid.")
             "accessibility_text_scale" -> if ((value as Float).let { !it.isFinite() || it !in .85f..1.35f }) fail("The text size setting is invalid.")
-            "double_tap_action" -> if ((value as String) !in setOf("search", "drawer", "settings", "edit", "none")) fail("A gesture setting is invalid.")
+            "double_tap_action" -> if ((value as String) !in homeGestureActions) fail("A gesture setting is invalid.")
             "swipe_down_action" -> if ((value as String) !in setOf("search", "drawer")) fail("A gesture setting is invalid.")
             "swipe_up_action" -> if ((value as String) !in homeSwipeActions) fail("A gesture setting is invalid.")
             KabirUiFeatureModules.PREF_KEY -> {
@@ -661,7 +662,8 @@ internal object LauncherBackup {
     private fun encodeSharedSettings(prefs: SharedPreferences): JSONObject = JSONObject().apply {
         sharedTypes.forEach { (key, expectedType) ->
             if (key == AppDrawerStore.PREF_KEY) return@forEach
-            val value = prefs.all[key] ?: return@forEach
+            val savedValue = prefs.all[key] ?: return@forEach
+            val value = if (key == "double_tap_action" && savedValue == "lock") configuredDoubleTapAction("lock") else savedValue
             val type = when (value) { is String -> "string"; is Boolean -> "boolean"; is Int -> "int"; is Float -> "float"; else -> fail("A saved setting cannot be included in a backup.") }
             if (type != expectedType) fail("A saved setting has an unsupported type.")
             validateSharedValue(key, value)

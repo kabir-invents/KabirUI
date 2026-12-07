@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Đóng</string>
     <string name="drawer_category_buttons">Nút danh mục ở dưới cùng</string>
     <string name="drawer_category_buttons_sub">Hiển thị nút danh mục ở cuối ngăn kéo ứng dụng</string>
-    <string name="gesture_lock_screen">Khóa màn hình</string>
-    <string name="enable_lock_accessibility_service">Bật Chạm hai lần để khóa của KabirUI trong cài đặt Trợ năng.</string>
     <string name="lock_app">Khóa ứng dụng</string>
     <string name="unlock_app">Mở khóa ứng dụng</string>
     <string name="app_lock_prompt_title">Ứng dụng đã khóa</string>

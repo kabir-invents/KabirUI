@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Vala</string>
     <string name="drawer_category_buttons">Izinkinobho zesigaba zezansi</string>
     <string name="drawer_category_buttons_sub">Bonisa izinkinobho zesigaba ezansi kwe-app drawer</string>
-    <string name="gesture_lock_screen">Khiya isikrini</string>
-    <string name="enable_lock_accessibility_service">Nika amandla i-KabirUI Thepha kabili ukuze ukhiye kuzilungiselelo Zokufinyeleleka.</string>
     <string name="lock_app">Khiya uhlelo lokusebenza</string>
     <string name="unlock_app">Vula uhlelo lokusebenza</string>
     <string name="app_lock_prompt_title">Uhlelo lokusebenza lukhiyiwe</string>

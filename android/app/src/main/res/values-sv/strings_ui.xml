@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Stäng</string>
     <string name="drawer_category_buttons">Nedre kategoriknappar</string>
     <string name="drawer_category_buttons_sub">Visa kategoriknappar längst ned i applådan</string>
-    <string name="gesture_lock_screen">Lås skärmen</string>
-    <string name="enable_lock_accessibility_service">Aktivera KabirUI Dubbeltryck för att låsa i Tillgänglighetsinställningar.</string>
     <string name="lock_app">Lås app</string>
     <string name="unlock_app">Lås upp app</string>
     <string name="app_lock_prompt_title">Appen är låst</string>

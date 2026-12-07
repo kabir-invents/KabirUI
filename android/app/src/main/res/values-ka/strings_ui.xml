@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">დახურვა</string>
     <string name="drawer_category_buttons">ქვედა კატეგორიის ღილაკები</string>
     <string name="drawer_category_buttons_sub">კატეგორიის ღილაკების ჩვენება აპების უჯრის ბოლოში</string>
-    <string name="gesture_lock_screen">ეკრანის დაბლოკვა</string>
-    <string name="enable_lock_accessibility_service">ჩართეთ KabirUI ორმაგი შეხებით დაბლოკვა ხელმისაწვდომობის პარამეტრებში.</string>
     <string name="lock_app">აპის დაბლოკვა</string>
     <string name="unlock_app">აპის განბლოკვა</string>
     <string name="app_lock_prompt_title">აპი დაბლოკილია</string>

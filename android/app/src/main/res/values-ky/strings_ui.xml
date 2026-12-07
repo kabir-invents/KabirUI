@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Жабуу</string>
     <string name="drawer_category_buttons">Төмөнкү категория баскычтары</string>
     <string name="drawer_category_buttons_sub">Колдонмолор суурмасынын астында категория баскычтарын көрсөтүү</string>
-    <string name="gesture_lock_screen">Экранды кулпулоо</string>
-    <string name="enable_lock_accessibility_service">Атайын мүмкүнчүлүктөр жөндөөлөрүнөн KabirUI эки жолу басып кулпулоону күйгүзүңүз.</string>
     <string name="lock_app">Колдонмону кулпулоо</string>
     <string name="unlock_app">Колдонмону ачуу</string>
     <string name="app_lock_prompt_title">Колдонмо кулпуланган</string>

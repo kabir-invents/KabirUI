@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Zamknij</string>
     <string name="drawer_category_buttons">Dolne przyciski kategorii</string>
     <string name="drawer_category_buttons_sub">Pokaż przyciski kategorii na dole szuflady aplikacji</string>
-    <string name="gesture_lock_screen">Zablokuj ekran</string>
-    <string name="enable_lock_accessibility_service">Włącz dwukrotne stuknięcie KabirUI w ustawieniach Ułatwień dostępu.</string>
     <string name="lock_app">Zablokuj aplikację</string>
     <string name="unlock_app">Odblokuj aplikację</string>
     <string name="app_lock_prompt_title">Aplikacja zablokowana</string>

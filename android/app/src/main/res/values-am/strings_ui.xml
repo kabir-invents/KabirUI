@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">ዝጋ</string>
     <string name="drawer_category_buttons">የታችኛው ምድብ አዝራሮች</string>
     <string name="drawer_category_buttons_sub">በመተግበሪያ መሳቢያው ግርጌ ላይ የምድብ አዝራሮችን አሳይ</string>
-    <string name="gesture_lock_screen">ማያ ገጽ ቆልፍ</string>
-    <string name="enable_lock_accessibility_service">በተደራሽነት ቅንብሮች ውስጥ KabirUI ሁለቴ መታ አድርጎ መቆለፍን ያንቁ።</string>
     <string name="lock_app">መተግበሪያ ቆልፍ</string>
     <string name="unlock_app">መተግበሪያ ክፈት</string>
     <string name="app_lock_prompt_title">መተግበሪያ ተቆልፏል</string>

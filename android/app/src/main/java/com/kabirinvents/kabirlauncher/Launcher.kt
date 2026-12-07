@@ -782,7 +782,6 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                             "search"->settleSearch(true)
                                                             "drawer"->settleDrawer(true)
                                                             "settings"->openSettings()
-                                                            "lock"->a.lockPhoneScreen()
                                                             "edit"->if(!a.locked){
                                                                 editing=true
                                                                 performLauncherHaptic(launcherHaptic, a, HapticFeedbackType.LongPress)

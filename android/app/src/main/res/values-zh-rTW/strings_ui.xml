@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">關閉</string>
     <string name="drawer_category_buttons">底部分類按鈕</string>
     <string name="drawer_category_buttons_sub">在應用程式抽屜底部顯示分類按鈕</string>
-    <string name="gesture_lock_screen">鎖定螢幕</string>
-    <string name="enable_lock_accessibility_service">請在無障礙設定中啟用 KabirUI 雙擊鎖定螢幕。</string>
     <string name="lock_app">鎖定應用程式</string>
     <string name="unlock_app">解鎖應用程式</string>
     <string name="app_lock_prompt_title">應用程式已鎖定</string>

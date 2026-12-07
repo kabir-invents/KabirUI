@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">ပိတ်ပါ</string>
     <string name="drawer_category_buttons">အောက်ခြေ အမျိုးအစား ခလုတ်များ</string>
     <string name="drawer_category_buttons_sub">အက်ပ်အံဆွဲ၏ အောက်ခြေတွင် အမျိုးအစားခလုတ်များကို ပြသပါ</string>
-    <string name="gesture_lock_screen">မျက်နှာပြင်ကို လော့ခ်ချပါ</string>
-    <string name="enable_lock_accessibility_service">သုံးစွဲနိုင်မှု ဆက်တင်များတွင် KabirUI နှစ်ချက်ထိ၍ လော့ခ်ချခြင်းကို ဖွင့်ပါ။</string>
     <string name="lock_app">အက်ပ်ကို လော့ခ်ချပါ</string>
     <string name="unlock_app">အက်ပ်ကို လော့ခ်ဖွင့်ပါ</string>
     <string name="app_lock_prompt_title">အက်ပ်ကို လော့ခ်ချထားသည်</string>

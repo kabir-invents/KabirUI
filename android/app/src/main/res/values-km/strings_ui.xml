@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">បិទ</string>
     <string name="drawer_category_buttons">ប៊ូតុងប្រភេទខាងក្រោម</string>
     <string name="drawer_category_buttons_sub">បង្ហាញប៊ូតុងប្រភេទនៅផ្នែកខាងក្រោមនៃថតកម្មវិធី</string>
-    <string name="gesture_lock_screen">ចាក់សោអេក្រង់</string>
-    <string name="enable_lock_accessibility_service">បើក KabirUI ចុចពីរដងដើម្បីចាក់សោ ក្នុងការកំណត់ភាពងាយស្រួល។</string>
     <string name="lock_app">ចាក់សោកម្មវិធី</string>
     <string name="unlock_app">ដោះសោកម្មវិធី</string>
     <string name="app_lock_prompt_title">កម្មវិធីត្រូវបានចាក់សោ</string>

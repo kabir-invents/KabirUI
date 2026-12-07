@@ -245,7 +245,7 @@ private fun applyStudioConfig(id: String, raw: String, a: MainActivity): Boolean
             true
         }
         "gesture_studio" -> {
-            a.doubleTapAction = json.optString("double", "search").takeIf { it in setOf("search", "drawer", "settings", "edit", "none") } ?: "search"
+            a.doubleTapAction = configuredDoubleTapAction(json.optString("double"))
             a.swipeDownAction = json.optString("down", "search").takeIf { it in setOf("search", "drawer") } ?: "search"
             a.swipeUpAction = json.optString("up", "drawer").takeIf { it in setOf("search", "drawer", "none") } ?: "drawer"
             a.save()

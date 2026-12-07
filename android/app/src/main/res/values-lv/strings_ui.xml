@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Aizvērt</string>
     <string name="drawer_category_buttons">Apakšējās kategoriju pogas</string>
     <string name="drawer_category_buttons_sub">Rādīt kategoriju pogas lietotņu atvilktnes apakšā</string>
-    <string name="gesture_lock_screen">Bloķēt ekrānu</string>
-    <string name="enable_lock_accessibility_service">Pieejamības iestatījumos ieslēdziet KabirUI dubultskāriena bloķēšanu.</string>
     <string name="lock_app">Bloķēt lietotni</string>
     <string name="unlock_app">Atbloķēt lietotni</string>
     <string name="app_lock_prompt_title">Lietotne bloķēta</string>

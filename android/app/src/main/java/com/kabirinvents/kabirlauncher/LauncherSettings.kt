@@ -548,7 +548,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
     }
     SettingsPage.FILES->{FileSearchSettings(a)}
     SettingsPage.GESTURES->{
-                    SettingsChoice("Double tap empty space",listOf("search" to "Quick search","drawer" to "App drawer","settings" to "Settings","lock" to uiString(R.string.gesture_lock_screen),"edit" to "Edit home","none" to "Off"),a.doubleTapAction){a.doubleTapAction=it;a.save()}
+                    SettingsChoice("Double tap empty space",listOf("search" to "Quick search","drawer" to "App drawer","settings" to "Settings","edit" to "Edit home","none" to "Off"),a.doubleTapAction){a.doubleTapAction=it;a.save()}
                     SettingsChoice("Swipe down on home",listOf("search" to "Quick search","drawer" to "App drawer"),a.swipeDownAction){a.swipeDownAction=it;a.save()}
                     SettingsChoice("Swipe up on home",listOf("drawer" to "App drawer","search" to "Quick search","none" to "Off"),a.swipeUpAction){a.swipeUpAction=it;a.save()}
                     Text(uiString(R.string.long_press_an_empty_area_on_the_home_screen_to_edit_it),fontSize=13.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=6.dp))

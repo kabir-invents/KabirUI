@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">닫기</string>
     <string name="drawer_category_buttons">하단 카테고리 버튼</string>
     <string name="drawer_category_buttons_sub">앱 서랍 하단에 카테고리 버튼 표시</string>
-    <string name="gesture_lock_screen">화면 잠금</string>
-    <string name="enable_lock_accessibility_service">접근성 설정에서 KabirUI 두 번 탭하여 화면 잠금을 켜세요.</string>
     <string name="lock_app">앱 잠금</string>
     <string name="unlock_app">앱 잠금 해제</string>
     <string name="app_lock_prompt_title">앱 잠김</string>

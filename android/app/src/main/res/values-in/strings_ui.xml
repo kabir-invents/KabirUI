@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Tutup</string>
     <string name="drawer_category_buttons">Tombol kategori bawah</string>
     <string name="drawer_category_buttons_sub">Tampilkan tombol kategori di bagian bawah laci aplikasi</string>
-    <string name="gesture_lock_screen">Kunci layar</string>
-    <string name="enable_lock_accessibility_service">Aktifkan Ketuk dua kali untuk mengunci KabirUI di setelan Aksesibilitas.</string>
     <string name="lock_app">Kunci aplikasi</string>
     <string name="unlock_app">Buka kunci aplikasi</string>
     <string name="app_lock_prompt_title">Aplikasi dikunci</string>

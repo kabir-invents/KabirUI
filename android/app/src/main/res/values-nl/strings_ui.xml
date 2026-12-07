@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Sluiten</string>
     <string name="drawer_category_buttons">Onderste categorieknoppen</string>
     <string name="drawer_category_buttons_sub">Categorieknoppen onderaan de app-lade tonen</string>
-    <string name="gesture_lock_screen">Scherm vergrendelen</string>
-    <string name="enable_lock_accessibility_service">Schakel KabirUI Dubbeltikken om te vergrendelen in bij Toegankelijkheidsinstellingen.</string>
     <string name="lock_app">App vergrendelen</string>
     <string name="unlock_app">App ontgrendelen</string>
     <string name="app_lock_prompt_title">App vergrendeld</string>

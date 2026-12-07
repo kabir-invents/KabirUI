@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Descarta</string>
     <string name="drawer_category_buttons">Botons de categoria inferiors</string>
     <string name="drawer_category_buttons_sub">Mostra els botons de categoria a la part inferior del calaix d\'aplicacions</string>
-    <string name="gesture_lock_screen">Bloqueja la pantalla</string>
-    <string name="enable_lock_accessibility_service">Activa el doble toc per bloquejar de KabirUI a la configuració d\'Accessibilitat.</string>
     <string name="lock_app">Bloqueja l\'aplicació</string>
     <string name="unlock_app">Desbloqueja l\'aplicació</string>
     <string name="app_lock_prompt_title">Aplicació bloquejada</string>

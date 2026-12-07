@@ -2326,8 +2326,6 @@
     <string name="kofi_dismiss">Serrar</string>
     <string name="drawer_category_buttons">Buttuns da categoria giusum</string>
     <string name="drawer_category_buttons_sub">Mussar ils buttuns da categoria giusum en il tiradur d\'applicaziuns</string>
-    <string name="gesture_lock_screen">Bloccar il visur</string>
-    <string name="enable_lock_accessibility_service">Activescha il clic dubel da KabirUI per bloccar en ils parameters d\'accessibilitad.</string>
     <string name="lock_app">Bloccar l\'applicaziun</string>
     <string name="unlock_app">Debloccar l\'applicaziun</string>
     <string name="app_lock_prompt_title">Applicaziun bloccada</string>

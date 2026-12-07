@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Chiudi</string>
     <string name="drawer_category_buttons">Pulsanti categoria in basso</string>
     <string name="drawer_category_buttons_sub">Mostra i pulsanti delle categorie nella parte inferiore del cassetto app</string>
-    <string name="gesture_lock_screen">Blocca schermo</string>
-    <string name="enable_lock_accessibility_service">Attiva il doppio tocco per bloccare di KabirUI nelle impostazioni di Accessibilità.</string>
     <string name="lock_app">Blocca app</string>
     <string name="unlock_app">Sblocca app</string>
     <string name="app_lock_prompt_title">App bloccata</string>

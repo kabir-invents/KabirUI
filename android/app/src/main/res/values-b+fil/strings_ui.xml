@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Isara</string>
     <string name="drawer_category_buttons">Mga button ng kategorya sa ibaba</string>
     <string name="drawer_category_buttons_sub">Ipakita ang mga button ng kategorya sa ibaba ng app drawer</string>
-    <string name="gesture_lock_screen">I-lock ang screen</string>
-    <string name="enable_lock_accessibility_service">I-enable ang KabirUI Double-tap to lock sa mga setting ng Accessibility.</string>
     <string name="lock_app">I-lock ang app</string>
     <string name="unlock_app">I-unlock ang app</string>
     <string name="app_lock_prompt_title">Naka-lock ang app</string>

@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">மூடு</string>
     <string name="drawer_category_buttons">கீழ் வகை பொத்தான்கள்</string>
     <string name="drawer_category_buttons_sub">பயன்பாட்டு டிராயரின் கீழே வகை பொத்தான்களைக் காட்டு</string>
-    <string name="gesture_lock_screen">திரையைப் பூட்டு</string>
-    <string name="enable_lock_accessibility_service">அணுகல்தன்மை அமைப்புகளில் KabirUI இரட்டைத் தட்டல் பூட்டை இயக்கவும்.</string>
     <string name="lock_app">பயன்பாட்டைப் பூட்டு</string>
     <string name="unlock_app">பயன்பாட்டைத் திற</string>
     <string name="app_lock_prompt_title">பயன்பாடு பூட்டப்பட்டுள்ளது</string>

@@ -2421,8 +2421,6 @@
     <string name="kofi_dismiss">Dismiss</string>
     <string name="drawer_category_buttons">Bottom category buttons</string>
     <string name="drawer_category_buttons_sub">Show category buttons at the bottom of the app drawer</string>
-    <string name="gesture_lock_screen">Lock screen</string>
-    <string name="enable_lock_accessibility_service">Enable KabirUI Double-tap to lock in Accessibility settings.</string>
     <string name="lock_app">Lock app</string>
     <string name="unlock_app">Unlock app</string>
     <string name="app_lock_prompt_title">App locked</string>

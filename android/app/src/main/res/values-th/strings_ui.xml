@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">ปิด</string>
     <string name="drawer_category_buttons">ปุ่มหมวดหมู่ด้านล่าง</string>
     <string name="drawer_category_buttons_sub">แสดงปุ่มหมวดหมู่ที่ด้านล่างของลิ้นชักแอป</string>
-    <string name="gesture_lock_screen">ล็อกหน้าจอ</string>
-    <string name="enable_lock_accessibility_service">เปิดใช้การแตะสองครั้งเพื่อล็อกของ KabirUI ในการตั้งค่าการเข้าถึง</string>
     <string name="lock_app">ล็อกแอป</string>
     <string name="unlock_app">ปลดล็อกแอป</string>
     <string name="app_lock_prompt_title">แอปถูกล็อกอยู่</string>

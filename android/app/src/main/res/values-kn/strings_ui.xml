@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">ಮುಚ್ಚಿ</string>
     <string name="drawer_category_buttons">ಕೆಳಗಿನ ವರ್ಗ ಬಟನ್‌ಗಳು</string>
     <string name="drawer_category_buttons_sub">ಆ್ಯಪ್ ಡ್ರಾಯರ್ ಕೆಳಭಾಗದಲ್ಲಿ ವರ್ಗ ಬಟನ್‌ಗಳನ್ನು ತೋರಿಸಿ</string>
-    <string name="gesture_lock_screen">ಪರದೆ ಲಾಕ್ ಮಾಡಿ</string>
-    <string name="enable_lock_accessibility_service">ಪ್ರವೇಶಿಸುವಿಕೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ KabirUI ಡಬಲ್-ಟ್ಯಾಪ್ ಲಾಕ್ ಸಕ್ರಿಯಗೊಳಿಸಿ.</string>
     <string name="lock_app">ಆ್ಯಪ್ ಲಾಕ್ ಮಾಡಿ</string>
     <string name="unlock_app">ಆ್ಯಪ್ ಅನ್‌ಲಾಕ್ ಮಾಡಿ</string>
     <string name="app_lock_prompt_title">ಆ್ಯಪ್ ಲಾಕ್ ಆಗಿದೆ</string>

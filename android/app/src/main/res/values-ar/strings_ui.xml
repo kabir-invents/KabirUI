@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">إغلاق</string>
     <string name="drawer_category_buttons">أزرار الفئات السفلية</string>
     <string name="drawer_category_buttons_sub">إظهار أزرار الفئات في أسفل درج التطبيقات</string>
-    <string name="gesture_lock_screen">قفل الشاشة</string>
-    <string name="enable_lock_accessibility_service">فعّل النقر المزدوج للقفل من KabirUI في إعدادات إمكانية الوصول.</string>
     <string name="lock_app">قفل التطبيق</string>
     <string name="unlock_app">إلغاء قفل التطبيق</string>
     <string name="app_lock_prompt_title">التطبيق مقفل</string>

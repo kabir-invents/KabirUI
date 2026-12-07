@@ -2414,8 +2414,6 @@
     <string name="kofi_dismiss">Fermer</string>
     <string name="drawer_category_buttons">Boutons de catégorie en bas</string>
     <string name="drawer_category_buttons_sub">Afficher les boutons de catégorie en bas du tiroir d\'applications</string>
-    <string name="gesture_lock_screen">Verrouiller l\'écran</string>
-    <string name="enable_lock_accessibility_service">Activez le double appui pour verrouiller KabirUI dans les paramètres d\'Accessibilité.</string>
     <string name="lock_app">Verrouiller l\'application</string>
     <string name="unlock_app">Déverrouiller l\'application</string>
     <string name="app_lock_prompt_title">Application verrouillée</string>
