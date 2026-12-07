@@ -318,7 +318,11 @@ import org.junit.runner.RunWith
     compose.onAllNodesWithTag("startup_loading_screen",useUnmergedTree=true).fetchSemanticsNodes().isEmpty() &&
      compose.onAllNodesWithTag("home_quick_search").fetchSemanticsNodes().isNotEmpty()
    }
-   compose.onNodeWithTag("home_quick_search").assertIsDisplayed().performTouchInput { click() }
+   compose.waitUntil(10000){
+    automation.dismissPixelLauncherAnr()
+    automation.rootInActiveWindow?.packageName?.toString()==a.packageName
+   }
+   compose.onNodeWithTag("home_quick_search").assertIsDisplayed().performClick()
    compose.waitUntil(10000){compose.onAllNodes(hasTestTag("search_input") and isFocused()).fetchSemanticsNodes().isNotEmpty()}
    val input=compose.onNodeWithTag("search_input")
    capture("01-idle")
