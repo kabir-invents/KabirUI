@@ -71,6 +71,27 @@ class AppearanceCompletionUiTest {
             }
         } }
     }
+    @Test fun groupedSettingsAtPhoneWidth(){
+        val a = compose.activity
+        compose.runOnUiThread { resetSettingsNavigationState(a) }
+        show(dark = true) { SettingsScreen(a, {}, {}, {}, {}) }
+        val density = a.resources.displayMetrics.density
+        val back = compose.onNodeWithContentDescription("Back").assertHasClickAction()
+        Assert.assertTrue(back.fetchSemanticsNode().boundsInRoot.height >= 48f * density - 1f)
+        val home = compose.onNodeWithText("Home screen").performScrollTo().assertHasClickAction()
+        Assert.assertTrue(home.fetchSemanticsNode().boundsInRoot.height >= 48f * density - 1f)
+        compose.onNodeWithTag("settings_home_hero").assertDoesNotExist()
+        picture("grouped-settings-topics")
+        compose.onNodeWithTag("settings_search_input").performTextReplacement("search")
+        compose.onNodeWithText("Quick search").performScrollTo().assertIsDisplayed()
+        picture("grouped-settings-results")
+        compose.onNodeWithText("Quick search").performClick()
+        compose.onNodeWithText("Result types").performScrollTo().assertIsDisplayed()
+        picture("grouped-settings-quick-search")
+        compose.runOnIdle { a.onBackPressedDispatcher.onBackPressed() }
+        compose.onNodeWithTag("settings_search_input").assertExists()
+    }
+
     @Test fun settingsTopicsNavigateAndSearchKeepsResultsOnly(){
         val a = compose.activity
         compose.runOnUiThread { resetSettingsNavigationState(a) }

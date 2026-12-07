@@ -134,6 +134,7 @@ internal fun OptionalFeatureSettingRow(
     modifier: Modifier = Modifier,
     switchModifier: Modifier = Modifier,
     enabled: Boolean = true,
+    grouped: Boolean = false,
     onOpen: () -> Unit,
     onChange: (Boolean) -> Unit
 ) {
@@ -141,19 +142,19 @@ internal fun OptionalFeatureSettingRow(
     val colors = MaterialTheme.colorScheme
     val highContrast = activity?.highContrast == true
     val largeTouchTargets = activity?.largeTouchTargets == true
-    val shape = KabirDesign.shape(KabirDesign.Radii.md)
+    val shape = if (grouped) androidx.compose.ui.graphics.RectangleShape else KabirDesign.shape(KabirDesign.Radii.md)
 
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .padding(bottom = 6.dp)
+            .padding(bottom = if (grouped) 0.dp else 6.dp)
             .defaultMinSize(minHeight = if (largeTouchTargets) 76.dp else 68.dp)
             .clip(shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onOpen),
         shape = shape,
         contentColor = colors.onSurface,
-        color = colors.surfaceVariant,
-        border = BorderStroke(
+        color = if (grouped) colors.surface else colors.surfaceVariant,
+        border = if (grouped) null else BorderStroke(
             if (highContrast) 1.5.dp else 1.dp,
             colors.onSurface.copy(alpha = if (highContrast) .24f else .06f)
         )

@@ -73,7 +73,7 @@ internal fun WallpaperHub(a: MainActivity, onBack: () -> Unit) {
     }
     val hero = selected ?: aurora
     FocusedTheme(a) {
-        FocusedPage(uiString(R.string.wallpaper_hub_title), onBack = onBack) {
+        FocusedPage(uiString(R.string.wallpaper_hub_title), onBack = onBack, plainBack = true) {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 BoxWithConstraints(Modifier.fillMaxWidth()) {

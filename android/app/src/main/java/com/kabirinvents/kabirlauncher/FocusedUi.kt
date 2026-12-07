@@ -88,7 +88,7 @@ internal fun performLauncherHaptic(
 }
 
 /** A single header, bounded content area, and an optional sticky action. */
-@Composable internal fun FocusedPage(title:String, subtitle:String="", onBack:()->Unit, embedded:Boolean=false, footer:(@Composable ()->Unit)?=null, compactTitle:Boolean=false, subtitleAnnotated:AnnotatedString?=null, backdrop:(@Composable BoxScope.()->Unit)?=null, content:@Composable ColumnScope.()->Unit) {
+@Composable internal fun FocusedPage(title:String, subtitle:String="", onBack:()->Unit, embedded:Boolean=false, footer:(@Composable ()->Unit)?=null, compactTitle:Boolean=false, subtitleAnnotated:AnnotatedString?=null, backdrop:(@Composable BoxScope.()->Unit)?=null, plainBack:Boolean=false, content:@Composable ColumnScope.()->Unit) {
  val configuration=LocalConfiguration.current
  val compactHeight=configuration.screenHeightDp<=420
  val compactHeader=compactHeight||compactTitle
@@ -102,10 +102,24 @@ internal fun performLauncherHaptic(
    Column(Modifier.fillMaxSize().then(if(embedded)Modifier else Modifier.systemBarsPadding()).imePadding().padding(horizontal=if(compactHeight)14.dp else 18.dp)) {
    if(!embedded)Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.TopCenter) {
     Row(Modifier.then(frameModifier).fillMaxWidth().padding(top=if(compactHeader)2.dp else 6.dp,bottom=if(compactHeader)2.dp else 8.dp),verticalAlignment=Alignment.CenterVertically) {
-     PineGlassIconButton(onClick=onBack,modifier=Modifier.semantics{contentDescription=uiString(R.string.back)}) {
+     val backLabel = uiString(R.string.back)
+     if (plainBack) {
+      val backInk = MaterialTheme.colorScheme.onSurface
+      IconButton(onClick=onBack,modifier=Modifier.size(48.dp).semantics{contentDescription=backLabel}) {
+       Canvas(Modifier.size(24.dp)) {
+        val direction = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Ltr) 1 else -1
+        val tip = Offset(center.x - direction * 6.dp.toPx(), center.y)
+        val tail = Offset(center.x + direction * 7.dp.toPx(), center.y)
+        val ink = backInk
+        drawLine(ink, tip, tail, 2.dp.toPx(), StrokeCap.Round)
+        drawLine(ink, tip, tip + Offset(direction * 5.dp.toPx(), -5.dp.toPx()), 2.dp.toPx(), StrokeCap.Round)
+        drawLine(ink, tip, tip + Offset(direction * 5.dp.toPx(), 5.dp.toPx()), 2.dp.toPx(), StrokeCap.Round)
+       }
+      }
+     } else PineGlassIconButton(onClick=onBack,modifier=Modifier.semantics{contentDescription=backLabel}) {
       Chevron(true, color=LocalContentColor.current)
      }
-     Text(if(inlineTitle&&title.isNotBlank())uiText(title) else uiString(R.string.back),modifier=Modifier.then(if(inlineTitle)Modifier.testTag("page_title")else Modifier).padding(start=if(compactHeader)8.dp else 10.dp),fontSize=if(inlineTitle)18.sp else 14.sp,fontWeight=if(inlineTitle)FontWeight.SemiBold else FontWeight.Normal,letterSpacing=0.sp,color=MaterialTheme.colorScheme.onSurfaceVariant,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+     if (!plainBack || inlineTitle) Text(if(inlineTitle&&title.isNotBlank())uiText(title) else uiString(R.string.back),modifier=Modifier.then(if(inlineTitle)Modifier.testTag("page_title")else Modifier).padding(start=if(compactHeader)8.dp else 10.dp),fontSize=if(inlineTitle)18.sp else 14.sp,fontWeight=if(inlineTitle)FontWeight.SemiBold else FontWeight.Normal,letterSpacing=0.sp,color=MaterialTheme.colorScheme.onSurfaceVariant,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
     }
    }
     Box(Modifier.fillMaxWidth().weight(1f),contentAlignment=Alignment.TopCenter) {

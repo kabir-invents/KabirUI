@@ -157,7 +157,7 @@ internal fun MotionStudioScreen(a: MainActivity, back: () -> Unit) {
     }
     FocusedTheme(a) {
     val colors = MaterialTheme.colorScheme
-    FocusedPage(uiString(R.string.motion_studio_title), onBack=back) {
+    FocusedPage(uiString(R.string.motion_studio_title), onBack=back, plainBack=true) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom=20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)

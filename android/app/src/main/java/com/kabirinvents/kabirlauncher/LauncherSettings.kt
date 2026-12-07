@@ -165,7 +165,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
  if(nativeStyle!=null){val id=nativeStyle!!;KabirFeatureProfileStudio(a,id,back={nativeStyle=null},onFineTune={nativeStyle=null;page=KabirUiFeatureModules.settingsPageFor(id)?:SettingsPage.ROOT});return}
  if(page==SettingsPage.MOTION){MotionStudioScreen(a,back={if(initialPage==SettingsPage.MOTION)back()else page=SettingsPage.ROOT});return}
  if(page==SettingsPage.ICONS){IconSettingsScreen(a,onBack={if(initialPage==SettingsPage.ICONS)back()else page=SettingsPage.ROOT},draftPreview=true);return}
- FocusedTheme(a){val colors=MaterialTheme.colorScheme;val accents=KabirDesign.monochromeAccents;FocusedPage(settingsPageTitle(page),"",onBack={goBack()}){
+ FocusedTheme(a){val colors=MaterialTheme.colorScheme;val accents=KabirDesign.monochromeAccents;FocusedPage(settingsPageTitle(page),"",onBack={goBack()},plainBack=true){
    val scrollState = remember(page) {
     ScrollState(SettingsNavigationState.scrollPositions[page] ?: 0)
    }
@@ -235,18 +235,18 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
       Text(stringResource(R.string.settings_no_results_hint),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=6.dp))
       TextButton(onClick={settingsQuery=""}){Text(stringResource(R.string.settings_clear_search))}
      }
-     @Composable fun ResultRow(entry: RootSettingsEntry, inGroup: Boolean) {
+     @Composable fun ResultRow(entry: RootSettingsEntry) {
        val optionalFeatureId = entry.optionalFeatureId
        if (optionalFeatureId == null) {
-        if (inGroup) SettingsHubRow(a, entry.title, entry.subtitle, entry.icon, entry.onClick)
-        else NavigationCard(entry.title, entry.subtitle, icon = entry.icon, onClick = entry.onClick)
+        SettingsHubRow(a, entry.title, entry.subtitle, entry.icon, entry.onClick)
        } else {
         OptionalFeatureSettingRow(
          title = entry.title,
          description = entry.subtitle,
          icon = entry.icon,
          value = a.isKabirUiModuleInstalled(optionalFeatureId),
-         modifier = Modifier.then(if (inGroup) Modifier.padding(horizontal = 8.dp) else Modifier).testTag("settings_optional_feature_row_$optionalFeatureId"),
+         grouped = true,
+         modifier = Modifier.testTag("settings_optional_feature_row_$optionalFeatureId"),
          switchModifier = Modifier.testTag("settings_optional_feature_toggle_$optionalFeatureId"),
          enabled = !rootFeatureDisabling,
          onOpen = entry.onClick
@@ -272,13 +272,18 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
        }
        SettingsTaskGroup(label) {
         items.forEachIndexed { index, entry ->
-         if (index > 0) HorizontalDivider(Modifier.padding(horizontal = 14.dp), color = colors.onSurface.copy(alpha = .10f))
-         ResultRow(entry, inGroup = true)
+         if (index > 0) SettingsRowDivider()
+         ResultRow(entry)
         }
        }
       }
-     } else {
-      filtered.forEach { ResultRow(it, inGroup = false) }
+     } else if (filtered.isNotEmpty()) {
+      SettingsTaskGroup("") {
+       filtered.forEachIndexed { index, entry ->
+        if (index > 0) SettingsRowDivider()
+        ResultRow(entry)
+       }
+      }
      }
      if (q.isBlank()) {
       PineGlassSecondaryButton(
@@ -411,7 +416,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
        status=a.backupStatus?:uiString(R.string.working),
        modifier=Modifier.fillMaxWidth().height(230.dp).clip(RoundedCornerShape(22.dp))
       )
-     }else a.backupStatus?.let{Text(uiText(it),fontSize=13.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=12.dp))}
+     }else a.backupStatus?.let{Text(uiText(it),fontSize=13.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=12.dp).semantics{liveRegion=LiveRegionMode.Polite})}
      Text(uiString(R.string.android_widgets_usage_access_and_hidden_app_lock_arent_inclu),fontSize=13.sp,lineHeight=18.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=16.dp))
      a.backupReview?.let{review->
       AlertDialog(
@@ -501,9 +506,13 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
      SearchAppearancePreviews(a.searchFrosted){a.searchFrosted=it;a.save()}
      Spacer(Modifier.height(16.dp))
 
-     NavigationCard(uiString(R.string.result_types),"Choose what shows up in search"){page=SettingsPage.SEARCH_TYPES}
-     NavigationCard(uiString(R.string.recent_apps),"Number of recent apps and display style"){page=SettingsPage.RECENTS}
-     NavigationCard(uiString(R.string.files),"Folders included in file search"){page=SettingsPage.FILES}
+     SettingsTaskGroup("") {
+      SettingsHubRow(a, uiString(R.string.result_types), "Choose what shows up in search", SettingsNavIcon.SEARCH) { page=SettingsPage.SEARCH_TYPES }
+      SettingsRowDivider()
+      SettingsHubRow(a, uiString(R.string.recent_apps), "Number of recent apps and display style", SettingsNavIcon.DRAWER) { page=SettingsPage.RECENTS }
+      SettingsRowDivider()
+      SettingsHubRow(a, uiString(R.string.files), "Folders included in file search", SettingsNavIcon.FOLDER) { page=SettingsPage.FILES }
+     }
     }
     SettingsPage.SEARCH_TYPES->{
                     SettingToggle(uiString(R.string.apps), "Search installed and KabirUI apps", a.searchAppsEnabled) { a.searchAppsEnabled=it;a.save() }
@@ -566,8 +575,11 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
     SettingsPage.LAUNCHER->{
      PremiumButton(uiString(R.string.set_default_launcher),{a.open(Intent(Settings.ACTION_HOME_SETTINGS))})
      Spacer(Modifier.height(12.dp))
-     NavigationCard(uiString(R.string.run_home_setup),"Choose apps and arrange your home screen"){onSetup()}
-     NavigationCard(uiString(R.string.replay_intro),"View the welcome walkthrough again"){onIntro()}
+     SettingsTaskGroup("") {
+      SettingsHubRow(a, uiString(R.string.run_home_setup), "Choose apps and arrange your home screen", SettingsNavIcon.HOME, onSetup)
+      SettingsRowDivider()
+      SettingsHubRow(a, uiString(R.string.replay_intro), "View the welcome walkthrough again", SettingsNavIcon.LAUNCHER, onIntro)
+     }
      Text(kabirBrandStyledText("KabirUI ${KabirUIChangelog.displayVersion(a.launcherVersionName)}"),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)
     }
     SettingsPage.ABOUT->{

@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -67,6 +68,14 @@ internal fun SettingsTaskGroup(title: String, content: @Composable ColumnScope.(
             Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), content = content)
         }
     }
+}
+
+@Composable
+internal fun SettingsRowDivider() {
+    HorizontalDivider(
+        Modifier.padding(start = 62.dp, end = 14.dp),
+        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .48f),
+    )
 }
 
 @Composable

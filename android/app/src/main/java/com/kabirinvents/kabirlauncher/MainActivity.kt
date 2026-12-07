@@ -779,7 +779,6 @@ class MainActivity: AppCompatActivity() {
   backupStatus=null
   runCatching{createLauncherBackupDocument.launch("KabirUI backup.zip")}.onFailure{error->
    backupStatus=error.message?:"KabirUI couldn’t open the backup location."
-   message(backupStatus!!)
   }
  }
  internal fun chooseBackupToRestore(){if(!backupBusy){backupStatus=null;restoreLauncherBackupDocument.launch(arrayOf("application/zip","application/octet-stream","*/*"))}}
@@ -795,8 +794,7 @@ class MainActivity: AppCompatActivity() {
    result.onSuccess{summary->
     backupStatus=if(summary.appWidgetPlacementsSkipped>0)"Backup created. ${summary.appWidgetPlacementsSkipped} app widget placements will need to be added again after transfer." else "Backup created and ready to transfer."
     if (homeModes.any { it.isPrivate }) backupStatus += "\n" + uiString(R.string.private_home_backup_skipped)
-    message(backupStatus!!)
-   }.onFailure{error->backupStatus=error.message?:"KabirUI couldn’t create the backup.";message(backupStatus!!)}
+    }.onFailure{error->backupStatus=error.message?:"KabirUI couldn’t create the backup."}
   }
  }
  internal fun dismissBackupReview(){
