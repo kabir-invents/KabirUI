@@ -42,6 +42,8 @@ class MainActivity: AppCompatActivity() {
  internal var pendingScheduledModeId by mutableStateOf<String?>(null)
  internal var homeInteractionActive by mutableStateOf(true)
  internal var backupBusy by mutableStateOf(false)
+ internal var backupReview by mutableStateOf<LauncherBackup.ParsedBackup?>(null)
+  private set
  internal var backupStatus by mutableStateOf<String?>(null)
  val apps get()=AppCatalog.apps
  val items=mutableStateListOf<HomeItem>()
@@ -308,7 +310,7 @@ class MainActivity: AppCompatActivity() {
   if(uri!=null)writeLauncherBackup(uri)
  }
  private val restoreLauncherBackupDocument=registerForActivityResult(ActivityResultContracts.OpenDocument()){uri->
-  if(uri!=null)restoreLauncherBackup(uri)
+  if(uri!=null)reviewLauncherBackup(uri)
  }
  val requestContactsPermission=registerForActivityResult(ActivityResultContracts.RequestPermission()){accessVersion++;save()}
  val chooseFileFolder=registerForActivityResult(ActivityResultContracts.OpenDocumentTree()){uri->
@@ -677,7 +679,7 @@ class MainActivity: AppCompatActivity() {
  override fun onPause(){resumeChecks?.cancel();super.onPause()}
   override fun onStart(){super.onStart();widgetHost.startListening();}
   override fun onStop(){widgetHost.stopListening();super.onStop()}
- override fun onDestroy(){unregisterReceiver(receiver);unregisterReceiver(clockReceiver);unregisterReceiver(homeModeReceiver);super.onDestroy()}
+ override fun onDestroy(){dismissBackupReview();unregisterReceiver(receiver);unregisterReceiver(clockReceiver);unregisterReceiver(homeModeReceiver);super.onDestroy()}
  override fun onNewIntent(intent:Intent){super.onNewIntent(intent);setIntent(intent);homeSignal++}
  override fun onSaveInstanceState(outState:Bundle){outState.putString("queued_default_google_mode",queuedDefaultGoogleMode);outState.putString("pending_default_google_mode",pendingDefaultGoogleMode);outState.putBoolean("setup_celebration",setupCelebration);outState.putStringArrayList("setup_celebration_widgets",ArrayList(setupCelebrationWidgets));outState.putBoolean("setup_celebration_add_google",setupCelebrationAddGoogleSearch);outState.putInt("pending_widget_id",pending);outState.putInt("pendingPage",pendingPage);outState.putString("pending_import_widget",pendingImportedWidgetId);outState.putString("pending_import_widget_mode",pendingImportedWidgetMode);outState.putStringArrayList("widget_queue",ArrayList(widgetQueue));outState.putString("pending_icon_key",pendingIconKey);outState.putString("pending_wallpaper_photo_mode",pendingWallpaperPhotoModeId);pendingWallpaperSaveImage?.let{outState.putInt("pending_download_id",it.first);outState.putInt("pending_download_resolution",wallpaperResolutions.indexOf(it.second).coerceAtLeast(0))};super.onSaveInstanceState(outState)}
  internal fun updateWallpaperStudioSettings(value: WallpaperStudioSettings) {
@@ -797,12 +799,36 @@ class MainActivity: AppCompatActivity() {
    }.onFailure{error->backupStatus=error.message?:"KabirUI couldn’t create the backup.";message(backupStatus!!)}
   }
  }
- private fun restoreLauncherBackup(source:android.net.Uri){
+ internal fun dismissBackupReview(){
+  backupReview?.stageDirectory?.deleteRecursively()
+  backupReview=null
+ }
+ internal fun reviewLauncherBackup(source:android.net.Uri){
+  if(backupBusy || backupReview!=null)return
+  if(homeModes.any{it.isPrivate}){message(uiString(R.string.private_home_restore_blocked));return}
+  backupBusy=true
+  backupStatus=getString(R.string.backup_reading)
+  lifecycleScope.launch{
+   var staged:LauncherBackup.ParsedBackup?=null
+   try{
+    withContext(kotlinx.coroutines.Dispatchers.IO){staged=LauncherBackup.readAndValidate(this@MainActivity,source)}
+    backupReview=staged
+    staged=null
+    backupStatus=null
+   }catch(e:kotlinx.coroutines.CancellationException){throw e}
+   catch(e:Exception){backupStatus=e.localizedMessage;message(backupStatus?:getString(R.string.restore_backup))}
+   finally{staged?.stageDirectory?.deleteRecursively();backupBusy=false}
+  }
+ }
+ internal fun restoreReviewedBackup(){
+  val reviewed=backupReview?:return
   if(backupBusy)return
   if(homeModes.any { it.isPrivate }) {
+   dismissBackupReview()
    message(uiString(R.string.private_home_restore_blocked))
    return
   }
+  backupReview=null
   save()
   val oldModes=homeModes
   val oldWidgetIds=oldModes.flatMap{homeModeRepository.widgetIds(it)}.toSet()
@@ -810,7 +836,7 @@ class MainActivity: AppCompatActivity() {
   backupBusy=true;backupStatus="Restoring your backup…"
   lifecycleScope.launch{
    val result=runCatching{kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){
-    val summary=LauncherBackup.restore(this@MainActivity,prefs,source)
+    val summary=LauncherBackup.restore(this@MainActivity,prefs,reviewed)
     val active=homeModeRepository.activeMode()?:error("The active home mode could not be opened.")
     homeModeRepository.restoreWallpaper(active)
     summary

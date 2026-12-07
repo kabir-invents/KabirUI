@@ -136,7 +136,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
  }
  var nativeStyle by rememberSaveable {mutableStateOf<String?>(null)}
  var openedFromFeatures by rememberSaveable { mutableStateOf(false) }
- var confirmBackupRestore by rememberSaveable{mutableStateOf(false)}
+
  var confirmGoogleNewsDisable by rememberSaveable{mutableStateOf(false)}
  var googleNewsDisabling by remember{mutableStateOf(false)}
  var pendingRootFeatureDisable by rememberSaveable{mutableStateOf<String?>(null)}
@@ -403,7 +403,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
      Spacer(Modifier.height(16.dp))
      PremiumButton(uiString(R.string.create_backup),{a.chooseBackupDestination()},enabled=!a.backupBusy)
      Spacer(Modifier.height(10.dp))
-     PremiumButton(uiString(R.string.restore_from_backup),{confirmBackupRestore=true},enabled=!a.backupBusy,secondary=true)
+     PremiumButton(uiString(R.string.restore_from_backup),{a.chooseBackupToRestore()},enabled=!a.backupBusy,secondary=true)
      if(a.backupBusy){
       Spacer(Modifier.height(16.dp))
       KabirLoadingOverlay(
@@ -413,13 +413,28 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
       )
      }else a.backupStatus?.let{Text(uiText(it),fontSize=13.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=12.dp))}
      Text(uiString(R.string.android_widgets_usage_access_and_hidden_app_lock_arent_inclu),fontSize=13.sp,lineHeight=18.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=16.dp))
-     if(confirmBackupRestore)AlertDialog(
-      onDismissRequest={confirmBackupRestore=false},
-      title={Text(uiString(R.string.restore_backup))},
-      text={Text(uiString(R.string.backup_replace_launcher_data))},
-      confirmButton={PineGlassButton(onClick={confirmBackupRestore=false;a.chooseBackupToRestore()}){Text(uiString(R.string.choose_backup))}},
-      dismissButton={PineGlassSecondaryButton(onClick={confirmBackupRestore=false}){Text(uiString(R.string.cancel))}}
-     )
+     a.backupReview?.let{review->
+      AlertDialog(
+       onDismissRequest=a::dismissBackupReview,title={Text(uiString(R.string.restore_backup))},
+       text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)){
+        Text(stringResource(R.string.backup_replaces_current))
+        Surface(shape=RoundedCornerShape(16.dp),color=colors.secondaryContainer){
+         Column(Modifier.fillMaxWidth().padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+          Text(stringResource(R.string.backup_in_file),fontWeight=FontWeight.SemiBold)
+          Text(review.modes.joinToString { it.name },style=MaterialTheme.typography.titleSmall)
+          Text(stringResource(R.string.backup_contents,review.schedules.size,review.modes.count{it.wallpaperAsset!=null},
+           review.modes.sumOf{it.icons.size},review.sharedSettings.size),style=MaterialTheme.typography.bodySmall)
+         }
+        }
+        Column(verticalArrangement=Arrangement.spacedBy(4.dp)){
+         Text(stringResource(R.string.backup_on_device),fontWeight=FontWeight.SemiBold)
+         Text(stringResource(R.string.backup_manual_items,review.widgetPlacementsSkipped),style=MaterialTheme.typography.bodySmall)
+        }
+       }},
+       confirmButton={PineGlassButton(onClick=a::restoreReviewedBackup){Text(uiString(R.string.restore_from_backup))}},
+       dismissButton={PineGlassSecondaryButton(onClick=a::dismissBackupReview){Text(uiString(R.string.cancel))}}
+      )
+     }
     }
     SettingsPage.TODAY->{
      Column(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(12.dp)) {

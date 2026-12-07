@@ -175,9 +175,8 @@ internal object LauncherBackup {
     fun restore(
         context: Context,
         prefs: SharedPreferences,
-        source: Uri
+        parsed: ParsedBackup
     ): LauncherBackupSummary {
-        val parsed = readAndValidate(context, source)
         val token = UUID.randomUUID().toString()
         val iconRoot = File(context.filesDir, "launcher_backup_icons").apply { mkdirs() }
         val iconStage = File(iconRoot, ".stage-$token")
@@ -298,7 +297,7 @@ internal object LauncherBackup {
         }
     }
 
-    private data class ModeRow(
+    internal data class ModeRow(
         val id: String,
         val name: String,
         val snapshot: JSONObject,
@@ -307,20 +306,20 @@ internal object LauncherBackup {
         val sourceWallpaperAsset: String? = null
     )
 
-    private data class ParsedBackup(
+    internal data class ParsedBackup(
         val stageDirectory: File,
         val assets: Map<String, File>,
         val modes: List<ModeRow>,
         val activeModeId: String,
         val schedules: List<ModeSchedule>,
         val sharedSettings: Map<String, Any>,
-        var widgetPlacementsSkipped: Int
+        val widgetPlacementsSkipped: Int
     )
 
     private data class WallpaperSwap(val target: File, val temporary: File?, val backup: File, var backedUp: Boolean = false, var installed: Boolean = false)
     private class ByteCounter(var value: Long = 0L)
 
-    private fun readAndValidate(context: Context, source: Uri): ParsedBackup {
+    internal fun readAndValidate(context: Context, source: Uri): ParsedBackup {
         val stage = File(context.cacheDir, "launcher-backup-${UUID.randomUUID()}").apply { mkdirs() }
         val files = linkedMapOf<String, File>()
         val seen = mutableSetOf<String>()

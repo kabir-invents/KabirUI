@@ -85,31 +85,40 @@ internal fun setupPreviewWeatherReading():WeatherReading{
  val layout=workspace.items
  val googleSlot=googleHeight?.let{GoogleSearchWidget.setupSlot(0,it,layout,cols,rws)}
  val dockKeys=workspace.dock
- var image by remember(wallpaper){mutableStateOf<ImageBitmap?>(null)}
- LaunchedEffect(wallpaper){image=withContext(Dispatchers.IO){runCatching{
-  when{
-   wallpaper==PersonalWallpaper.STYLE->LauncherWallpapers.bitmap(a,wallpaper,480,800).asImageBitmap()
-   wallpaper>0->{if(RemoteWallpapers.entries.isEmpty())RemoteWallpapers.restoreCache(a);if(RemoteWallpapers.entries.none{it.id==wallpaper})RemoteWallpapers.loadCatalog(a);RemoteWallpapers.preview(a,wallpaper)?.asImageBitmap()}
-   wallpaper==0->LauncherWallpapers.bitmap(a,wallpaper,480,800).asImageBitmap()
-   a.wallpaperStyle==PersonalWallpaper.STYLE->LauncherWallpapers.bitmap(a,a.wallpaperStyle,480,800).asImageBitmap()
-   a.wallpaperStyle>0->{if(RemoteWallpapers.entries.isEmpty())RemoteWallpapers.restoreCache(a);if(RemoteWallpapers.entries.none{it.id==a.wallpaperStyle})RemoteWallpapers.loadCatalog(a);RemoteWallpapers.preview(a,a.wallpaperStyle)?.asImageBitmap()}
-   a.wallpaperStyle==0->LauncherWallpapers.bitmap(a,a.wallpaperStyle,480,800).asImageBitmap()
-   else->null
+ val currentStyle = a.wallpaperStyle
+ val metrics = a.resources.displayMetrics
+ val width = if(large) metrics.widthPixels.coerceIn(1,1440) else 480
+ val height = if(large) metrics.heightPixels.coerceIn(1,2560) else 800
+ val image by key(wallpaper,currentStyle,a.wallpaperPhotoRevision,width,height){
+  produceState<ImageBitmap?>(null){
+   value=withContext(Dispatchers.IO){runCatching{
+    when {
+     wallpaper==-1 -> LauncherWallpapers.selectedPreview(a,currentStyle,width,height)
+     wallpaper==PersonalWallpaper.STYLE -> LauncherWallpapers.bitmap(a,wallpaper,width,height)
+     wallpaper==0 -> LauncherWallpapers.selectedPreview(a,0,width,height)
+     else -> {
+      if(RemoteWallpapers.entries.isEmpty())RemoteWallpapers.restoreCache(a)
+      if(RemoteWallpapers.entries.none{it.id==wallpaper})RemoteWallpapers.loadCatalog(a)
+      RemoteWallpapers.preview(a,wallpaper)
+     }
+    }?.asImageBitmap()
+   }.getOrNull()}
   }
- }.getOrNull()}}
+ }
  val now=remember{Date()}
  var expanded by remember{mutableStateOf(false)}
  val configuration=LocalConfiguration.current
- val portraitRatio=(configuration.screenWidthDp.toFloat()/configuration.screenHeightDp.coerceAtLeast(1)).coerceIn(.45f, if(large) .56f else .7f)
- val previewHeight=configuration.screenHeightDp.dp*(if(large).52f else .25f)
- @Composable fun Preview(height:androidx.compose.ui.unit.Dp){
+ val portraitRatio=(configuration.screenWidthDp.toFloat()/configuration.screenHeightDp.coerceAtLeast(1)).coerceIn(.45f, .7f)
+ val previewHeight=configuration.screenHeightDp.dp*.25f
+ @Composable fun Preview(frame:Modifier){
  Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.Center){
- BoxWithConstraints(Modifier.height(height).aspectRatio(portraitRatio).clip(RoundedCornerShape(22.dp)).background(KabirDesign.chromeRaised).clickable{expanded=true},contentAlignment=Alignment.Center){
+ BoxWithConstraints(frame.then(if(large && wallpaper==-1 && currentStyle==-1) Modifier else Modifier.background(KabirDesign.chromeRaised)),contentAlignment=Alignment.Center){
   val fullWidth=configuration.screenWidthDp.dp;val previewScale=maxWidth/fullWidth;val fullHeight=maxHeight/previewScale
   Box(Modifier.requiredSize(fullWidth,fullHeight).graphicsLayer{scaleX=previewScale;scaleY=previewScale}){
    image?.let{Image(it,contentDescription=null,modifier=Modifier.fillMaxSize(),contentScale=androidx.compose.ui.layout.ContentScale.Crop)}
    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha=.25f)))
-   val cellWidth=(fullWidth-24.dp)/cols;val cellHeight=(fullHeight-92.dp)/rws
+   BoxWithConstraints(Modifier.fillMaxSize().then(if(large)Modifier.systemBarsPadding().padding(bottom=62.dp) else Modifier)){
+   val cellWidth=(maxWidth-24.dp)/cols;val cellHeight=((maxHeight-if(large && docklessSetup)0.dp else 92.dp)/rws).coerceAtLeast(1.dp)
    layout.filter{it.page==0}.forEach{item->
     Box(Modifier.offset(12.dp+cellWidth*item.x,cellHeight*item.y).size(cellWidth*item.w,cellHeight*item.h),contentAlignment=Alignment.Center){
      when(item.kind){
@@ -139,15 +148,18 @@ internal fun setupPreviewWeatherReading():WeatherReading{
  }
  }
  }
+ }
+ if(large){ Preview(Modifier.fillMaxSize());return }
+ fun frame(height:Dp)=Modifier.height(height).aspectRatio(portraitRatio).clip(RoundedCornerShape(22.dp)).clickable{expanded=true}
  Column(Modifier.fillMaxWidth(),horizontalAlignment=Alignment.CenterHorizontally){
-  Preview(if(large)previewHeight.coerceIn(280.dp,460.dp) else previewHeight.coerceIn(120.dp,190.dp))
+  Preview(frame(previewHeight.coerceIn(120.dp,190.dp)))
   Row(Modifier.fillMaxWidth().padding(top=6.dp),verticalAlignment=Alignment.CenterVertically){Text(uiString(R.string.home_screen_preview),fontSize=11.sp,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.weight(1f));TextButton(onClick={expanded=true},contentPadding=PaddingValues(horizontal=8.dp,vertical=0.dp)){Text(uiString(R.string.see_larger),fontSize=12.sp)}}
  }
  if(expanded)Dialog(onDismissRequest={expanded=false},properties=DialogProperties(usePlatformDefaultWidth=false)){
   Surface(Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.background){
    Column(Modifier.fillMaxSize().systemBarsPadding().padding(16.dp),horizontalAlignment=Alignment.CenterHorizontally){
     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text(uiString(R.string.your_home),fontSize=20.sp);TextButton(onClick={expanded=false}){Text(uiString(R.string.done))}}
-    Box(Modifier.weight(1f),contentAlignment=Alignment.Center){Preview((configuration.screenHeightDp-140).coerceAtLeast(300).dp)}
+    Box(Modifier.weight(1f),contentAlignment=Alignment.Center){Preview(frame((configuration.screenHeightDp-140).coerceAtLeast(300).dp))}
    }
   }
  }

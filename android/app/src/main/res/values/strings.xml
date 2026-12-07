@@ -2461,4 +2461,13 @@
     <string name="settings_show_home_dock">Show dock</string>
     <string name="settings_show_home_dock_sub">Keep a row of favorite apps at the bottom. Turning it off keeps your choices.</string>
     <string name="google_search_home_widget">Google Search</string>
+    <string name="setup_make_changes">Make changes</string>
+    <string name="quick_installed_apps">Installed apps</string>
+    <string name="backup_reading">Reading backup…</string>
+    <string name="backup_replaces_current">This will replace your current home layouts and launcher settings.</string>
+    <string name="backup_in_file">Restore from this file</string>
+    <string name="backup_contents">Schedules: %1$d · Saved wallpapers: %2$d · Custom icon images: %3$d · Shared settings: %4$d</string>
+    <string name="backup_on_device">Set up on this device</string>
+    <string name="backup_manual_items">Android widget placements to add again: %1$d. Grant any required permissions and Usage Access in Android. Enable the hidden app lock again if you use it.</string>
+    <string name="quick_no_apps">No matching apps</string>
 </resources>

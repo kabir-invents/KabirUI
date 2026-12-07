@@ -2456,4 +2456,13 @@
     <string name="setup_optional_choose_layout">Pilihan: Pilih reka letak</string>
     <string name="setup_pick_apps_or_layout">Pilih kedudukan aplikasi atau gunakan reka letak pratetap.</string>
     <string name="setup_use_layout">Gunakan reka letak ini</string>
+    <string name="setup_make_changes">Buat perubahan</string>
+    <string name="quick_installed_apps">Apl dipasang</string>
+    <string name="backup_reading">Membaca sandaran…</string>
+    <string name="backup_replaces_current">Susun atur skrin utama dan tetapan pelancar semasa akan digantikan.</string>
+    <string name="backup_in_file">Pulihkan daripada fail ini</string>
+    <string name="backup_contents">Jadual: %1$d · Kertas dinding disimpan: %2$d · Imej ikon tersuai: %3$d · Tetapan dikongsi: %4$d</string>
+    <string name="backup_on_device">Sediakan pada peranti ini</string>
+    <string name="backup_manual_items">Widget Android yang perlu ditambah semula: %1$d. Berikan kebenaran yang diperlukan dan akses penggunaan dalam Android. Aktifkan semula kunci apl tersembunyi jika digunakan.</string>
+    <string name="quick_no_apps">Tiada apl yang sepadan</string>
 </resources>

@@ -287,6 +287,46 @@ import org.junit.runner.RunWith
   }
   compose.waitForIdle();compose.onNodeWithTag("quick_search").assertDoesNotExist()
  }
+ @Test fun quickSearchPhoneWithKeyboard(){
+  val a=compose.activity
+  val automation=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation
+  fun shell(command:String)=android.os.ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command)).bufferedReader().use{it.readText().trim()}
+  val keyboardPref=shell("settings get secure show_ime_with_hard_keyboard")
+  val original=listOf(a.searchAppsEnabled,a.searchWebEnabled,a.searchPlayStoreEnabled,a.webFirst)
+  fun capture(state:String){
+   compose.onNodeWithTag("search_input").assertIsFocused()
+   compose.waitUntil(10000){compose.runOnIdle{
+    androidx.core.view.ViewCompat.getRootWindowInsets(a.window.decorView)?.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())==true
+   }}
+   compose.waitForIdle()
+   val bitmap=checkNotNull(automation.takeScreenshot())
+   try{java.io.File(a.getExternalFilesDir(null),"redesign-qa-phone-search-$state.png").outputStream().use{
+    check(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))
+   }}finally{bitmap.recycle()}
+  }
+  try{
+   shell("settings put secure show_ime_with_hard_keyboard 1")
+   compose.runOnIdle{a.searchAppsEnabled=true;a.searchWebEnabled=true;a.searchPlayStoreEnabled=true;a.webFirst=false}
+   openQuickSearch()
+   val input=compose.onNodeWithTag("search_input")
+   capture("01-idle")
+   val target=a.apps.firstOrNull{it.label=="Settings" && it.key !in a.hiddenApps}?:a.apps.first{it.label.length>1 && it.key !in a.hiddenApps}
+   input.performTextInput(target.label.take(1))
+   capture("02-typing")
+   input.performTextReplacement(target.label)
+   compose.onNodeWithTag("search_results").performScrollToNode(hasTestTag("search_app_${target.key}"))
+   compose.onNodeWithTag("search_app_${target.key}").assertIsDisplayed()
+   capture("03-matches")
+   input.performTextReplacement("lunar atlas")
+   compose.onNodeWithTag("search_apps").assertDoesNotExist()
+   compose.onNodeWithTag("search_google").assertIsDisplayed()
+   compose.onNodeWithTag("search_play_store").assertIsDisplayed()
+   capture("04-no-local-match")
+  }finally{
+   compose.runOnIdle{a.searchAppsEnabled=original[0];a.searchWebEnabled=original[1];a.searchPlayStoreEnabled=original[2];a.webFirst=original[3]}
+   shell(if(keyboardPref=="null")"settings delete secure show_ime_with_hard_keyboard" else "settings put secure show_ime_with_hard_keyboard $keyboardPref")
+  }
+ }
  @Test fun blankQuickSearchDoesNotLaunchAnApp(){
   openQuickSearch()
   val input=compose.onNodeWithTag("search_input")

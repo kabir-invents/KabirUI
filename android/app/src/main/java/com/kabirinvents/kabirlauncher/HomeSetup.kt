@@ -172,6 +172,39 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
   }
  }}
  @Composable fun preview(){CompositionLocalProvider(LocalPreviewIcons provides icons,LocalPreviewClock provides clockConfig,LocalPreviewPack provides pack,LocalPreviewLabels provides labels,LocalPreviewBadges provides badges){GuidedHomePreview(a,slots.toList(),wallpaper,if(clock)clockStyle else null,if(battery)batteryStyle else null,searchBar,quickApps,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,weather=weather,weatherWidth=weatherWidth,weatherHeight=weatherHeight,weatherPlace=weatherPlace,weatherSource=weatherSource,large=page==SetupPage.REVIEW,columns=gridColumns,rows=gridRows,dockSlots=gridDockSlots,selectedWidgets=selectedWidgets.toList())}}
+ if(page==SetupPage.REVIEW){
+  FocusedTheme(a){
+   Box(Modifier.fillMaxSize().testTag("setup_review")){
+    preview()
+    Surface(Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top=6.dp),
+     shape=CircleShape,color=Color(0xF0172927)){
+     Row(Modifier.padding(horizontal=12.dp,vertical=5.dp),verticalAlignment=Alignment.CenterVertically,
+      horizontalArrangement=Arrangement.spacedBy(8.dp)){
+      val signature by produceState<ImageBitmap?>(null){
+       value=withContext(Dispatchers.IO){runCatching{a.assets.open("wallpapers/aurora.webp").use{
+        android.graphics.BitmapFactory.decodeStream(it,null,android.graphics.BitmapFactory.Options().apply{inSampleSize=8})
+       }?.asImageBitmap()}.getOrNull()}
+      }
+      signature?.let{Image(it,null,Modifier.size(22.dp).clip(CircleShape),contentScale=androidx.compose.ui.layout.ContentScale.Crop)}
+      Text(uiString(R.string.home_screen_preview),fontSize=12.sp,color=Color.White)
+     }
+    }
+    Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+     .background(Brush.verticalGradient(listOf(Color.Transparent,Color.Black.copy(alpha=.94f))))
+     .navigationBarsPadding().padding(start=20.dp,end=20.dp,top=26.dp,bottom=12.dp),
+     horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(6.dp)){
+     if(a.onboarded && !creatingMode)Text(uiString(R.string.this_will_replace_your_current_home_screen_layout),color=Color.White,fontSize=13.sp)
+     applyError?.let{Text(it,color=Color.White)}
+     Row(horizontalArrangement=Arrangement.spacedBy(10.dp),verticalAlignment=Alignment.CenterVertically){
+      PineGlassSecondaryButton(onClick={back()},enabled=!applying){Text(stringResource(R.string.setup_make_changes))}
+      PineGlassButton(onClick={finish()},enabled=!applying && validModeName,modifier=Modifier.testTag("setup_apply")){Text(uiString(R.string.apply))}
+     }
+    }
+    if(applying)KabirLoadingOverlay(a=a,status=uiString(R.string.applying_setup),modifier=Modifier.fillMaxSize())
+   }
+  }
+  return
+ }
  if(page==SetupPage.ICONS){editorStates.SaveableStateProvider("icons"){IconSettingsScreen(a,onBack={back()},preview={preview()},onContinue={go(SetupPage.WALLPAPER)},config=icons,badges=badges,pack=pack,labels=labels,onConfig={iconJson=it.toJson().toString()},onBadges={badgeJson=it.toJson().toString()},onPack={pack=it},onLabels={labels=it})};return}
  if(page==SetupPage.CLOCK_OPTIONS){editorStates.SaveableStateProvider("clock"){ClockSettings(a,onBack={back()},onContinue={go(if(weather || clockConfig.showWeather)SetupPage.PLACE_CITY else SetupPage.EXTRAS)},config=clockConfig,onConfigChange={clockJson=it.toJson().toString()},source=weatherSource,place=weatherPlace)};return}
   if(page==SetupPage.WALLPAPER){WallpaperMarketContent(a,wallpaper,{wallpaper=it},{id,res->wallpaper=id;resolution=wallpaperResolutions.indexOf(res).coerceAtLeast(0)},onBack={back()},onPickPhoto={a.chooseWallpaperPhoto()},resolution=resolution,onResolution={resolution=it},footer={PremiumButton(uiString(R.string.s_continue),{go(SetupPage.REVIEW)})});return}
@@ -186,7 +219,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
    SetupPage.LANGUAGE->go(SetupPage.WELCOME);SetupPage.OPTIMIZE->go(SetupPage.WELCOME);SetupPage.WELCOME->go(SetupPage.WHATS_NEW);SetupPage.WHATS_NEW->go(if(a.legalConsentAccepted)SetupPage.HOME_FEATURE else SetupPage.LEGAL);SetupPage.LEGAL->go(SetupPage.HOME_FEATURE);SetupPage.HOME_FEATURE->go(SetupPage.SUGGEST);SetupPage.PHILOSOPHY->go(SetupPage.SUGGEST);SetupPage.SEARCH_INTRO->go(SetupPage.SUGGEST);SetupPage.SHOWCASE,SetupPage.HOME_MODES_INTRO,SetupPage.SEARCH_APPEARANCE->go(SetupPage.SUGGEST)
   SetupPage.SUGGEST->go(SetupPage.APPS)
   SetupPage.APPS->{chosen.removeAll{key->apps.none{it.key==key}};val valid=chosen.toSet();for(i in slots.indices)if(slots[i] !in valid)slots[i]=null;while(slots.size<maxOf(8,chosen.size))slots.add(null);slot=slots.indexOfFirst{it==null}.coerceAtLeast(0);go(if(chosen.all{it in slots})SetupPage.WALLPAPER else SetupPage.PLACE)}
-  SetupPage.CLOCK->go(SetupPage.BATTERY);SetupPage.BATTERY->go(SetupPage.WEATHER);SetupPage.WEATHER->go(if(clock)SetupPage.CLOCK_OPTIONS else if(weather)SetupPage.PLACE_CITY else SetupPage.EXTRAS);SetupPage.PLACE_CITY->go(SetupPage.EXTRAS);SetupPage.EXTRAS->go(SetupPage.ICONS);SetupPage.REVIEW->finish();else->Unit
+  SetupPage.CLOCK->go(SetupPage.BATTERY);SetupPage.BATTERY->go(SetupPage.WEATHER);SetupPage.WEATHER->go(if(clock)SetupPage.CLOCK_OPTIONS else if(weather)SetupPage.PLACE_CITY else SetupPage.EXTRAS);SetupPage.PLACE_CITY->go(SetupPage.EXTRAS);SetupPage.EXTRAS->go(SetupPage.ICONS);else->Unit
  }}
  if(page==SetupPage.WELCOME){
   FocusedTheme(a){
@@ -218,12 +251,11 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
   val nextLabel=stringResource(R.string.action_next)
   val startSetupLabel=uiString(R.string.start_setup)
   val arrangeAppsLabel=uiString(R.string.arrange_apps)
-  val finishSetupLabel=uiString(R.string.finish_setup)
   val applyingSetupLabel=uiString(R.string.applying_setup)
   val setupFooter:(@Composable ()->Unit)?=when {
    page in listOf(SetupPage.CHOICE,SetupPage.PLACE,SetupPage.OPTIMIZE,SetupPage.LEGAL) || compactAppSelection -> null
    page==SetupPage.WHATS_NEW -> {{PremiumButton(continueLabel,{next()})}}
-   else -> {{PremiumButton(when(page){SetupPage.LANGUAGE->continueLabel;SetupPage.SEARCH_INTRO->uiString(R.string.setup_start_guided);SetupPage.SHOWCASE,SetupPage.HOME_MODES_INTRO,SetupPage.SEARCH_APPEARANCE->startSetupLabel;SetupPage.APPS->arrangeAppsLabel;SetupPage.REVIEW->if(applying)applyingSetupLabel else finishSetupLabel;else->nextLabel},{next()},enabled=!applying && !placing && (page!=SetupPage.APPS || chosen.isNotEmpty()))}}
+   else -> {{PremiumButton(when(page){SetupPage.LANGUAGE->continueLabel;SetupPage.SEARCH_INTRO->uiString(R.string.setup_start_guided);SetupPage.SHOWCASE,SetupPage.HOME_MODES_INTRO,SetupPage.SEARCH_APPEARANCE->startSetupLabel;SetupPage.APPS->arrangeAppsLabel;else->nextLabel},{next()},enabled=!applying && !placing && (page!=SetupPage.APPS || chosen.isNotEmpty()))}}
   }
   FocusedTheme(a){Box(Modifier.fillMaxSize()){CompositionLocalProvider(LocalPreviewClock provides clockConfig){FocusedPage(setupTitle,setupDescription,onBack={back()},footer=setupFooter){
   @OptIn(ExperimentalSharedTransitionApi::class)
@@ -499,23 +531,6 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
        }
        Text(uiFormat(R.string.setup_widgets_selected_count,"count" to selectedWidgets.size),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)
 
-   }
-   SetupPage.REVIEW->Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical=8.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
-    preview()
-    Text(
-     chosenPresetName?.let {
-      uiFormat(R.string.setup_mode_review_summary, "name" to it, "cols" to gridColumns, "rows" to gridRows, "count" to slots.count { it != null })
-     } ?: uiFormat(R.string.setup_grid_review_summary, "cols" to gridColumns, "rows" to gridRows, "count" to slots.count { it != null }),
-     fontSize=15.sp,fontWeight=FontWeight.Medium,modifier=Modifier.padding(vertical=8.dp)
-    )
-    Text(if(clock)uiFormat(R.string.setup_clock_style_name,"name" to uiText(clockNames[clockStyle])) else uiString(R.string.setup_no_clock),fontSize=14.sp)
-    Text(if(battery)uiFormat(R.string.setup_battery_style_name,"name" to uiText(batteryNames[batteryStyle])) else uiString(R.string.setup_no_battery_widget),fontSize=14.sp,modifier=Modifier.padding(top=8.dp))
-    Text(if(weather)uiFormat(R.string.setup_weather_widget_size,"width" to weatherWidth,"height" to weatherHeight) else uiString(R.string.setup_no_weather_widget),fontSize=14.sp,modifier=Modifier.padding(top=8.dp))
-    Text(if(wallpaper==-1)uiString(R.string.setup_keep_current_wallpaper) else uiFormat(R.string.setup_wallpaper_name,"name" to LauncherWallpapers.name(wallpaper)),fontSize=14.sp,modifier=Modifier.padding(top=8.dp))
-    if(selectedWidgets.isNotEmpty())Text(uiFormat(R.string.setup_app_widgets_selected_count,"count" to selectedWidgets.size).let{if(selectedWidgets.size==1)it.replace("1 app widgets ","1 app widget ") else it},fontSize=14.sp,modifier=Modifier.padding(top=8.dp))
-    Text(uiFormat(R.string.setup_whats_new_page,"version" to KabirUIChangelog.displayVersion(a.changelogVersionName)),fontSize=14.sp,modifier=Modifier.padding(top=8.dp))
-    if(a.onboarded)Text(uiString(R.string.this_will_replace_your_current_home_screen_layout),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(top=16.dp))
-    applyError?.let{Text(uiText(it),color=MaterialTheme.colorScheme.error,modifier=Modifier.padding(top=12.dp))}
    }
    else->Unit
     }

@@ -117,11 +117,11 @@ import kotlin.math.roundToInt
     val openActions:()->Unit={activity?.appMenuAnchor=anchor;onHold(app)}
     val iconAnchor=remember(app.key){LaunchIconAnchor()}
     Surface(shape = RoundedCornerShape(14.dp), color = if (contrast) Color(0xFF222224) else Color(0xE51B1B1D),
-        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight=if(larger)68.dp else 52.dp).onGloballyPositioned{anchor=it.boundsInWindow()}.testTag(tag).combinedClickable(onClick = { iconAnchor.capture(activity);onLaunch(app) }, onLongClick = openActions)) {
+        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight=if(larger)68.dp else 60.dp).onGloballyPositioned{anchor=it.boundsInWindow()}.testTag(tag).combinedClickable(onClick = { iconAnchor.capture(activity);onLaunch(app) }, onLongClick = openActions)) {
         Row(Modifier.padding(start = if(larger)14.dp else 12.dp, end = 6.dp, top = 2.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-            AppIcon(app, true, Modifier.size(if(larger)38.dp else 32.dp).onGloballyPositioned{iconAnchor.coordinates=it})
+            AppIcon(app, true, Modifier.size(if(larger)48.dp else 42.dp).onGloballyPositioned{iconAnchor.coordinates=it})
             Text(appLabel, modifier = Modifier.padding(start = if(larger)12.dp else 10.dp).weight(1f), maxLines = 1,color=Color.White,
-                overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleSmall)
+                overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium, fontWeight=FontWeight.SemiBold)
             IconButton(onClick=openActions,modifier=Modifier.size(48.dp).semantics{contentDescription=uiFormat(R.string.actions_for_applabel, "appLabel" to appLabel)}.testTag("search_app_actions_${app.key}")) {
                 MoreVertGlyph(color=Color.White.copy(alpha=if(contrast).92f else .72f),size=18.dp)
             }
@@ -210,6 +210,25 @@ import kotlin.math.roundToInt
                 Text(uiText(title), color = Color.White, style = MaterialTheme.typography.titleSmall)
                 Text(uiText(subtitle), maxLines = 1, overflow = TextOverflow.Ellipsis, color = Color.White.copy(alpha = if (contrast) .94f else .78f), style=MaterialTheme.typography.bodySmall)
             }
+        }
+    }
+}
+
+@Composable private fun SearchDestination(title:String, query:String, engine:LauncherSearchEngine?, onClick:()->Unit){
+    val web = engine != null
+    val shape = RoundedCornerShape(if(web) 18.dp else 12.dp)
+    Surface(onClick=onClick, shape=shape,
+        color=if(web) Color(0xFF233C33) else Color(0xF01A201E),
+        border=BorderStroke(1.dp,if(web) Color(0xFF4D695A) else Color(0xFF46504A)),
+        modifier=Modifier.fillMaxWidth().testTag(if(web) "search_google" else "search_play_store")){
+        Row(Modifier.heightIn(min=if(web) 62.dp else 48.dp).padding(horizontal=14.dp, vertical=8.dp),
+            horizontalArrangement=Arrangement.spacedBy(12.dp),verticalAlignment=Alignment.CenterVertically){
+            Box(Modifier.size(if(web) 36.dp else 28.dp),contentAlignment=Alignment.Center){SearchProviderMark(engine)}
+            if(web)Column(Modifier.weight(1f)){
+                Text(title,color=Color.White,style=MaterialTheme.typography.titleSmall)
+                Text(query,color=Color(0xFFD0DFD3),maxLines=1,overflow=TextOverflow.Ellipsis,style=MaterialTheme.typography.bodySmall)
+            }else Text(title,Modifier.weight(1f),color=Color.White,style=MaterialTheme.typography.labelLarge)
+            Text(if(web) "↗" else "›",Modifier.clearAndSetSemantics{},color=Color(0xFFBBCFC2),fontSize=19.sp)
         }
     }
 }
@@ -708,7 +727,7 @@ private var searchScrollMemory = 0 to 0
                             }
                         }
                         item("google") {
-                            SearchAction(searchWebLabel, webQuery, "search_google", icon = { SearchProviderMark(webEngine) }) { a.searchWeb(webQuery) }
+                            SearchDestination(searchWebLabel, webQuery, webEngine) { a.searchWeb(webQuery) }
                         }
                     }
                 }
@@ -716,8 +735,12 @@ private var searchScrollMemory = 0 to 0
                 val storeQuery = if (playCommand) playQuery else webQuery
                 fun addStoreResult() {
                     if (a.searchPlayStoreEnabled && storeQuery.isNotBlank()) item("play_store") {
-                        SearchAction(uiString(R.string.search_play_store), storeQuery, "search_play_store", icon = { SearchProviderMark() }) { a.searchPlayStore(storeQuery) }
+                        SearchDestination(uiString(R.string.search_play_store), storeQuery, null) { a.searchPlayStore(storeQuery) }
                     }
+                }
+                if(a.searchAppsEnabled && matchingApps.isEmpty() && !playCommand && !webCommand &&
+                    (a.searchWebEnabled || a.searchPlayStoreEnabled)){
+                    item("no_matching_apps"){SearchSectionHeading(uiString(R.string.quick_no_apps))}
                 }
                 if (playCommand) addStoreResult()
                 if(calculatorResult!=null) item("calculation") {
@@ -726,7 +749,7 @@ private var searchScrollMemory = 0 to 0
                 if (showWebFirst) addWebResults()
                 if (a.searchAppsEnabled && matchingApps.isNotEmpty()) {
                     item("apps_heading") {
-                        SearchSectionHeading(uiString(R.string.apps), Modifier.testTag("search_apps"))
+                        SearchSectionHeading(uiString(R.string.quick_installed_apps), Modifier.testTag("search_apps"))
                     }
                     items(matchingApps, key = { "app_${it.key}" }) { app ->
                         SearchAppRow(app, "search_app_${app.key}", { found -> launch(found) }, ::manage)

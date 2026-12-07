@@ -212,6 +212,29 @@ class FocusedUiTest {
   compose.onNodeWithText("Search cities").assertExists()
   shot("weather-editor")
  }
+ @Test fun backupReviewDescribesSelectedFileBeforeRestore(){
+  val a=compose.activity
+  val original=compose.runOnIdle{a.save();a.homeModes}
+  val fixture=original.first{!it.isPrivate}.copy(name="Travel layout")
+  val file=File.createTempFile("review-", ".zip",a.cacheDir)
+  try{
+   val uri=android.net.Uri.fromFile(file)
+   LauncherBackup.export(a,a.getSharedPreferences("launcher",0),listOf(fixture),fixture.id,emptyList(),uri)
+   show{SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={},initialPage=SettingsPage.BACKUP)}
+   compose.runOnIdle{a.reviewLauncherBackup(uri)}
+   compose.waitUntil(10000){a.backupReview!=null}
+   compose.onNodeWithText("Travel layout").assertIsDisplayed()
+   compose.onNodeWithText("Set up on this device").assertIsDisplayed()
+   pictureForegroundWindow("qa-review-backup")
+   val stage=checkNotNull(a.backupReview).stageDirectory
+   compose.onNodeWithText("Cancel").performClick()
+   compose.runOnIdle{
+    Assert.assertNull(a.backupReview)
+    Assert.assertFalse(stage.exists())
+    Assert.assertEquals(original,a.homeModes)
+   }
+  }finally{file.delete()}
+ }
  @Test fun qaCaptureOnboarding(){
   val a=compose.activity
   val finished=mutableStateOf(false)
@@ -269,8 +292,13 @@ class FocusedUiTest {
    val vals=titles.fetchSemanticsNodes().flatMap{it.config[androidx.compose.ui.semantics.SemanticsProperties.Text]}.map{it.text}
    val name=vals.firstOrNull{it in setOf("Clock settings","Weather city","Other widgets","Icon style","Wallpapers","Review setup")} ?: vals.getOrNull(1) ?: "details"
    shot("setup-%02d-%s".format(7+i,name.lowercase().replace(Regex("[^a-z0-9]+"),"-")))
-   if(has("Finish setup")){
-    click("Finish setup")
+   if(compose.onAllNodesWithTag("setup_apply").fetchSemanticsNodes().isNotEmpty()){
+    Assert.assertEquals(compose.onRoot().fetchSemanticsNode().boundsInRoot,compose.onNodeWithTag("setup_review").fetchSemanticsNode().boundsInRoot)
+    compose.onNodeWithText("Make changes").performClick()
+    compose.onNodeWithText("Continue").performClick()
+    compose.onNodeWithTag("setup_apply").assertIsDisplayed()
+    pictureForegroundWindow("qa-review-final-home")
+    compose.onNodeWithTag("setup_apply").performClick()
     compose.waitUntil(timeoutMillis=30_000){finished.value}
     check(compose.runOnIdle{a.setupCelebration}){"Setup completed without its confirmation screen"}
     // Render the same completion composable that Launcher mounts in the

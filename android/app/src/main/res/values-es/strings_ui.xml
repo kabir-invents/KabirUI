@@ -2456,4 +2456,13 @@
     <string name="setup_optional_choose_layout">Opcional: elige un diseño</string>
     <string name="setup_pick_apps_or_layout">Elige dónde colocar tus aplicaciones o usa un diseño predefinido.</string>
     <string name="setup_use_layout">Usar este diseño</string>
+    <string name="setup_make_changes">Hacer cambios</string>
+    <string name="quick_installed_apps">Aplicaciones instaladas</string>
+    <string name="backup_reading">Leyendo la copia…</string>
+    <string name="backup_replaces_current">Se reemplazarán los diseños de inicio y los ajustes actuales del lanzador.</string>
+    <string name="backup_in_file">Restaurar desde este archivo</string>
+    <string name="backup_contents">Horarios: %1$d · Fondos guardados: %2$d · Iconos personalizados: %3$d · Ajustes compartidos: %4$d</string>
+    <string name="backup_on_device">Configurar en este dispositivo</string>
+    <string name="backup_manual_items">Widgets de Android que debes volver a añadir: %1$d. Concede los permisos necesarios y el acceso de uso en Android. Vuelve a activar el bloqueo de aplicaciones ocultas si lo usas.</string>
+    <string name="quick_no_apps">No hay aplicaciones coincidentes</string>
 </resources>
