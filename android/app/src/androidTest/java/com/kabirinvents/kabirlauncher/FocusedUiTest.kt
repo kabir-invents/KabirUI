@@ -451,7 +451,7 @@ class FocusedUiTest {
   val context = compose.activity.applicationContext
   val original = KabirLanguages.activeLanguageTags(context)
   try {
-   compose.runOnUiThread { KabirLanguages.apply(context, "es") }
+   compose.runOnUiThread { KabirLanguages.apply(context, "es-ES") }
    compose.waitForIdle()
    show { WidgetsScreen(compose.activity, 0, onBack = {}) }
    val search = compose.onNodeWithTag("widget_search")
