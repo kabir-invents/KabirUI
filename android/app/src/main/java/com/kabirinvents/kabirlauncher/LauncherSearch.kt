@@ -72,6 +72,7 @@ import kotlinx.coroutines.Job
 import androidx.core.graphics.drawable.toBitmap
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.conflate
 import java.text.SimpleDateFormat
@@ -323,11 +324,14 @@ private var searchScrollMemory = 0 to 0
             LauncherShortcutPlatform.setPinned(context, shortcut.packageName, shortcut.id, !wasFavorite || remainsOnHome)
         }
     }
-    LaunchedEffect(requestFocus) {
+    val windowInfo = androidx.compose.ui.platform.LocalWindowInfo.current
+    LaunchedEffect(requestFocus, windowInfo) {
         if (requestFocus) {
+            snapshotFlow { windowInfo.isWindowFocused }.first { it }
+            withFrameNanos { }
             focusRequester.requestFocus()
             withFrameNanos { }
-            if (inputFocused) keyboard?.show()
+            keyboard?.show()
         } else if (inputFocused) {
             focusManager.clearFocus()
             keyboard?.hide()

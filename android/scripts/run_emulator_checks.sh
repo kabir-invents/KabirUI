@@ -27,7 +27,7 @@ fi
 timeout 150s python3 android/scripts/capture_v6_screenshots.py "$reports/screenshots" || true
 
 launch_motion_status=0
-if [[ -z ${TEST_CLASS:-} && $instrumentation_status == 0 ]]; then
+if [[ -z ${TEST_CLASS:-} && -f android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk ]]; then
     # The standard suite runs with motion disabled for deterministic layouts.
     # Run the real app launch separately with Android's transitions enabled.
     adb install -r android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk

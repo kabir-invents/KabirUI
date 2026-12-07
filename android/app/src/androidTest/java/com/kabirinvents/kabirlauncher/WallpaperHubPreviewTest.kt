@@ -5,7 +5,6 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -34,8 +33,8 @@ class WallpaperHubPreviewTest {
         }
         try {
             waitForImage("wallpaper_hub_sample") { showPreview(-1) }
-            compose.onNodeWithText("Collection sample").assertIsDisplayed()
-            compose.onAllNodesWithText("Aurora Eclipse")[0].assertIsDisplayed()
+            compose.onNodeWithText("Aurora preview").assertIsDisplayed()
+            compose.onNodeWithText("Aurora").assertIsDisplayed()
             compose.onNodeWithTag("wallpaper_hub_selected").assertDoesNotExist()
 
             // Update launcher state without changing the emulator or user's system wallpaper.

@@ -115,7 +115,8 @@ class FocusedUiTest {
   editHome()
   compose.onNodeWithText(uiString(R.string.settings_wallpapers)).performClick()
   compose.waitUntil(10000){compose.onAllNodesWithTag("wallpaper_hub_sample",useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()}
-  pictureForegroundWindow("qa-studios-wallpaper-hub")
+  compose.onNodeWithText("Aurora preview").assertIsDisplayed()
+  picture("qa-studios-wallpaper-hub")
   compose.onNodeWithText("Browse collection").performClick()
   compose.onNodeWithText("Wallpaper Market").assertExists()
 
@@ -251,7 +252,7 @@ class FocusedUiTest {
  }
  @Test fun backupReviewDescribesSelectedFileBeforeRestore(){
   val a=compose.activity
-  val original=compose.runOnIdle{a.save();a.homeModes}
+  val original=compose.runOnIdle{a.power=PerformanceScore.MIN;a.save();a.homeModes}
   val fixture=original.first{!it.isPrivate}.copy(name="Travel layout")
   val file=File.createTempFile("review-", ".zip",a.cacheDir)
   try{
@@ -270,6 +271,10 @@ class FocusedUiTest {
     Assert.assertFalse(stage.exists())
     Assert.assertEquals(original,a.homeModes)
    }
+   compose.runOnIdle{a.reviewLauncherBackup(uri)}
+   compose.waitUntil(10000){a.backupReview!=null}
+   compose.onAllNodesWithText("Restore a backup").onLast().performClick()
+   compose.waitUntil(30000){a.homeModeRepository.modes().any{it.name=="Travel layout"}}
   }finally{file.delete()}
  }
  @Test fun qaCaptureOnboarding(){

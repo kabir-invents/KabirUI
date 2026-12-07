@@ -293,6 +293,7 @@ import org.junit.runner.RunWith
   fun shell(command:String)=android.os.ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command)).bufferedReader().use{it.readText().trim()}
   val keyboardPref=shell("settings get secure show_ime_with_hard_keyboard")
   val original=listOf(a.searchAppsEnabled,a.searchWebEnabled,a.searchPlayStoreEnabled,a.webFirst)
+  val oldSwipeDown=a.swipeDownAction
   fun capture(state:String){
    compose.onNodeWithTag("search_input").assertIsFocused()
    compose.waitUntil(10000){compose.runOnIdle{
@@ -306,8 +307,16 @@ import org.junit.runner.RunWith
   }
   try{
    shell("settings put secure show_ime_with_hard_keyboard 1")
-   compose.runOnIdle{a.searchAppsEnabled=true;a.searchWebEnabled=true;a.searchPlayStoreEnabled=true;a.webFirst=false}
-   openQuickSearch()
+   compose.runOnIdle{
+    a.searchAppsEnabled=true;a.searchWebEnabled=true;a.searchPlayStoreEnabled=true;a.webFirst=false
+    a.swipeDownAction="search"
+   }
+   val home = compose.onRoot()
+   home.performTouchInput { swipe(
+    androidx.compose.ui.geometry.Offset(width*.1f,height*.42f),
+    androidx.compose.ui.geometry.Offset(width*.1f,height*.76f),350)
+   }
+   compose.waitUntil(10000){compose.onAllNodes(hasTestTag("search_input") and isFocused()).fetchSemanticsNodes().isNotEmpty()}
    val input=compose.onNodeWithTag("search_input")
    capture("01-idle")
    val target=a.apps.firstOrNull{it.label=="Settings" && it.key !in a.hiddenApps}?:a.apps.first{it.label.length>1 && it.key !in a.hiddenApps}
@@ -323,7 +332,7 @@ import org.junit.runner.RunWith
    compose.onNodeWithTag("search_play_store").assertIsDisplayed()
    capture("04-no-local-match")
   }finally{
-   compose.runOnIdle{a.searchAppsEnabled=original[0];a.searchWebEnabled=original[1];a.searchPlayStoreEnabled=original[2];a.webFirst=original[3]}
+   compose.runOnIdle{a.searchAppsEnabled=original[0];a.searchWebEnabled=original[1];a.searchPlayStoreEnabled=original[2];a.webFirst=original[3];a.swipeDownAction=oldSwipeDown}
    shell(if(keyboardPref=="null")"settings delete secure show_ime_with_hard_keyboard" else "settings put secure show_ime_with_hard_keyboard $keyboardPref")
   }
  }

@@ -64,8 +64,14 @@ internal fun WallpaperHub(a: MainActivity, onBack: () -> Unit) {
             }
         }
     }
-    val sample = collection.firstOrNull()
-    val hero = selected ?: sample?.second
+    // Decode a small bundled image on the first composition, independently of the collection.
+    val aurora = remember(a.applicationContext) {
+        a.assets.open("wallpapers/aurora.webp").use {
+            val options = android.graphics.BitmapFactory.Options().apply { inSampleSize = 2 }
+            checkNotNull(android.graphics.BitmapFactory.decodeStream(it, null, options)).asImageBitmap()
+        }
+    }
+    val hero = selected ?: aurora
     FocusedTheme(a) {
         FocusedPage(uiString(R.string.wallpaper_hub_title), onBack = onBack) {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 20.dp),
@@ -75,19 +81,16 @@ internal fun WallpaperHub(a: MainActivity, onBack: () -> Unit) {
                         .testTag("wallpaper_hub_preview"), shape = RoundedCornerShape(22.dp),
                         color = MaterialTheme.colorScheme.surfaceVariant) {
                         Box(Modifier.fillMaxSize()) {
-                            hero?.let {
-                                Image(it, null, Modifier.fillMaxSize().testTag(
+                            Image(hero, null, Modifier.fillMaxSize().testTag(
                                     if (selected != null) "wallpaper_hub_selected" else "wallpaper_hub_sample"), contentScale = ContentScale.Crop)
-                            }
                             Column(Modifier.align(Alignment.BottomStart).fillMaxWidth().background(
                                 Brush.verticalGradient(listOf(Color.Transparent,
                                     Color.Black.copy(alpha = .94f))))
                                 .padding(start = 16.dp, end = 16.dp, top = 32.dp, bottom = 14.dp)) {
                                 Text(if (selected != null) uiText("KabirUI selection")
-                                    else if (sample != null) uiString(R.string.wallpaper_collection_sample)
-                                    else uiText("System wallpaper"),
+                                    else uiString(R.string.wallpaper_aurora_preview),
                                     color = Color.White, style = MaterialTheme.typography.labelMedium)
-                                val title = if (selected != null) LauncherWallpapers.name(style) else sample?.first?.name
+                                val title = if (selected != null) LauncherWallpapers.name(style) else "Aurora"
                                 title?.let { Text(uiText(it), color = Color.White,
                                     style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold) }
                             }
