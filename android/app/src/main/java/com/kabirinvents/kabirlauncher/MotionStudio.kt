@@ -186,7 +186,7 @@ internal fun MotionStudioScreen(a: MainActivity, back: () -> Unit) {
                     }
                         Text(uiText(selectedPreset.name), Modifier.clip(CircleShape).background(colors.primary.copy(alpha = .15f)).padding(horizontal = 11.dp, vertical = 7.dp), fontSize = 13.sp, color = colors.primary)
                 }
-                MotionDrawerExample(progress.value, motion, Modifier.fillMaxWidth().height(150.dp))
+                MotionDrawerExample(progress.value, motion, Modifier.fillMaxWidth().height(180.dp))
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(uiText(selectedPreset.example), Modifier.weight(1f).padding(end = 10.dp), fontSize = 13.sp, lineHeight = 19.sp, color = colors.onSurfaceVariant)
                     PineGlassButton(onClick = { previewRun++ }, enabled = !a.reducedMotion, modifier = Modifier.testTag("motion_studio_preview_button")) {
@@ -284,29 +284,34 @@ private fun MotionDrawerExample(progress: Float, motion: OverlayMotion, modifier
     Canvas(modifier.clip(RoundedCornerShape(20.dp)).background(canvas).semantics {
         contentDescription = uiString(R.string.app_drawer_preview_the_selected_preset_controls_the_drawer_m)
     }) {
-        val w = size.width
-        val h = size.height
-        drawRoundRect(KabirDesign.chromeRaised, Offset(w * .06f, h * .12f), Size(w * .88f, h * .76f), CornerRadius(h * .09f))
-        drawRoundRect(Color(0xFF303030), Offset(w * .12f, h * .20f), Size(w * .76f, h * .11f), CornerRadius(h * .04f))
+        val h = size.height * .88f
+        val w = h * .52f
+        val x = (size.width - w) / 2f
+        val y = (size.height - h) / 2f
+        drawRoundRect(Color(0xFF556660), Offset(x, y), Size(w, h), CornerRadius(w * .15f))
+        val edge = w * .024f
+        drawRoundRect(Color(0xFF182D28), Offset(x + edge, y + edge),
+            Size(w - edge * 2, h - edge * 2), CornerRadius(w * .13f))
+        drawCircle(Color(0xFF050A08), w * .024f, Offset(x + w / 2f, y + h * .065f))
         val iconColors = KabirDesign.monochromeAccents
-        iconColors.forEachIndexed { index, color ->
-            val x = w * (.20f + index * .20f)
-            drawCircle(color.copy(alpha = 1f - progress * .72f), h * .045f, Offset(x, h * .64f))
-            drawRoundRect(previewInk.copy(alpha = (1f - progress * .65f) * .55f), Offset(x - w * .045f, h * .72f), Size(w * .09f, h * .025f), CornerRadius(h * .02f))
+        iconColors.take(3).forEachIndexed { index, color ->
+            drawCircle(color.copy(alpha = 1f - progress * .72f), w * .068f,
+                Offset(x + w * (.26f + index * .24f), y + h * .79f))
         }
-        val panelScale = motion.scale(progress)
-        val panelLeft = (w - w * .88f * panelScale) / 2f
-        val panelTop = h * .08f + motion.offset(progress, h * .22f)
-        drawRoundRect(KabirDesign.chromeSurface.copy(alpha = .98f * progress), Offset(panelLeft, panelTop), Size(w * .88f * panelScale, h * .84f * panelScale), CornerRadius(h * .08f))
-        drawRoundRect(primary.copy(alpha = .36f * progress), Offset(panelLeft + w * .07f, panelTop + h * .08f), Size(w * .74f * panelScale, h * .12f), CornerRadius(h * .04f))
-        for (index in 0..5) {
-            val col = index % 3
-            val row = index / 3
-            val cx = panelLeft + w * (.18f + col * .26f) * panelScale
-            val cy = panelTop + h * (.34f + row * .25f) * panelScale
-            drawCircle(iconColors[index % iconColors.size].copy(alpha = progress), h * .045f, Offset(cx, cy))
-            drawRoundRect(previewInk.copy(alpha = .42f * progress), Offset(cx - w * .045f, cy + h * .065f), Size(w * .09f, h * .022f), CornerRadius(h * .02f))
+        val scale = motion.scale(progress)
+        val left = x + (w - w * .88f * scale) / 2f
+        val top = y + h * .24f + motion.offset(progress, h * .16f)
+        drawRoundRect(KabirDesign.chromeSurface.copy(alpha = .98f * progress), Offset(left, top),
+            Size(w * .88f * scale, h * .67f * scale), CornerRadius(w * .11f))
+        drawRoundRect(primary.copy(alpha = .38f * progress), Offset(left + w * .1f * scale, top + h * .075f * scale),
+            Size(w * .68f * scale, h * .064f * scale), CornerRadius(w * .075f))
+        for (index in 0..8) {
+            val cx = left + w * (.20f + (index % 3) * .24f) * scale
+            val cy = top + h * (.25f + (index / 3) * .14f) * scale
+            drawCircle(iconColors[index % iconColors.size].copy(alpha = progress), w * .068f * scale, Offset(cx, cy))
         }
+        drawRoundRect(previewInk.copy(alpha = .75f), Offset(x + w * .34f, y + h * .95f),
+            Size(w * .32f, h * .012f), CornerRadius(h * .01f))
     }
 }
 
