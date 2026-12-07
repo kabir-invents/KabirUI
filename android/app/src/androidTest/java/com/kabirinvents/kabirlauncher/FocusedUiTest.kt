@@ -447,6 +447,29 @@ class FocusedUiTest {
    Assert.assertEquals("Study",a.drawerConfig.customCategories.single().name)
   }finally{compose.runOnUiThread{a.drawerConfigChanged{original}}}
  }
+ @Test fun spanishWidgetSearchFindsBothBatteryStylesAndEnglishKeywords(){
+  val context = compose.activity.applicationContext
+  val original = KabirLanguages.activeLanguageTags(context)
+  try {
+   compose.runOnUiThread { KabirLanguages.apply(context, "es") }
+   compose.waitForIdle()
+   show { WidgetsScreen(compose.activity, 0, onBack = {}) }
+   val search = compose.onNodeWithTag("widget_search")
+   val list = compose.onNodeWithTag("widget_market_list")
+   for (query in listOf("batería", "power")) {
+    search.performTextReplacement(query)
+    for (name in listOf("Pine glass", "Classic bar")) {
+     val title = "Battery · $name"
+     list.performScrollToNode(hasText(title))
+     compose.onNodeWithText(title).assertIsDisplayed()
+    }
+   }
+   search.performTextReplacement("zzzz")
+   compose.onNodeWithTag("widget_empty_built_in_search").assertIsDisplayed()
+  } finally {
+   compose.runOnUiThread { KabirLanguages.apply(context, original) }
+  }
+ }
  @Test fun widgetMarketOffersQuickAppsAndSearchBuiltIns(){
   val original=compose.activity.items.toList()
   try{
