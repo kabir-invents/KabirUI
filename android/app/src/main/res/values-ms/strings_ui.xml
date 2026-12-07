@@ -2435,4 +2435,25 @@
     <string name="intro_did_you_like_copy">Mari sediakan aplikasi, widget, dan hiasan latar anda.</string>
     <string name="intro_did_you_like_yes">Ya, mari sediakan</string>
     <string name="intro_did_you_like_no">Langkau ke persediaan</string>
+    <string name="backup_launcher_data">Simpan reka letak skrin utama, kertas dinding, ikon tersuai, kategori aplikasi dan tetapan dalam fail sandaran.</string>
+    <string name="backup_replace_launcher_data">Fail sandaran akan menggantikan reka letak skrin utama dan tetapan anda. Anda perlu menambah semula widget Android dan memberikan semula kebenaran.</string>
+    <string name="backup_restored_launcher_data">Sandaran dipulihkan. Reka letak skrin utama dan tetapan anda sedia digunakan.</string>
+    <string name="changelog_at_a_glance">Sepintas lalu</string>
+    <string name="changelog_classic_bar">Bar Klasik</string>
+    <string name="changelog_pine_glass">Pine Glass</string>
+    <string name="changelog_visual_battery">Dua gaya penunjuk bateri</string>
+    <string name="changelog_visual_battery_sub">Pilih penunjuk bulat atau bar mendatar klasik.</string>
+    <string name="changelog_visual_drawer_sub">Buka Semua aplikasi dan gunakan bar carian di bahagian bawah.</string>
+    <string name="changelog_visual_look">Penampilan baharu</string>
+    <string name="changelog_visual_look_sub">Ikon segi empat berbucu bulat, dok yang lebih ringkas dan lebih banyak ruang untuk kertas dinding anda.</string>
+    <string name="default_home_unchanged">Aplikasi skrin utama lalai anda tidak berubah.</string>
+    <string name="do_later">Buat kemudian</string>
+    <string name="drawer_layout_and_categories_description">Pilih cara aplikasi dipaparkan dan disusun.</string>
+    <string name="google_search_home_widget">Carian Google</string>
+    <string name="settings_show_home_dock">Papar dok</string>
+    <string name="settings_show_home_dock_sub">Kekalkan satu baris aplikasi kegemaran di bahagian bawah. Pilihan anda disimpan walaupun baris ini disembunyikan.</string>
+    <string name="setup_custom_home_layout">Cipta reka letak skrin utama sendiri</string>
+    <string name="setup_optional_choose_layout">Pilihan: Pilih reka letak</string>
+    <string name="setup_pick_apps_or_layout">Pilih kedudukan aplikasi atau gunakan reka letak pratetap.</string>
+    <string name="setup_use_layout">Gunakan reka letak ini</string>
 </resources>

@@ -2435,4 +2435,25 @@
     <string name="intro_did_you_like_copy">Configuremos tus apps, widgets y fondo de pantalla.</string>
     <string name="intro_did_you_like_yes">Sí, vamos a configurarlo</string>
     <string name="intro_did_you_like_no">Ir a la configuración</string>
+    <string name="backup_launcher_data">Guarda el diseño de inicio, los fondos, los iconos personalizados, las categorías de aplicaciones y los ajustes en un archivo de copia de seguridad.</string>
+    <string name="backup_replace_launcher_data">La copia de seguridad sustituirá el diseño de tu pantalla de inicio y tus ajustes. Tendrás que volver a añadir los widgets de Android y conceder los permisos.</string>
+    <string name="backup_restored_launcher_data">Se ha restaurado la copia de seguridad. El diseño de tu pantalla de inicio y tus ajustes ya están listos.</string>
+    <string name="changelog_at_a_glance">De un vistazo</string>
+    <string name="changelog_classic_bar">Barra clásica</string>
+    <string name="changelog_pine_glass">Pine Glass</string>
+    <string name="changelog_visual_battery">Dos estilos de indicador de batería</string>
+    <string name="changelog_visual_battery_sub">Elige entre un indicador circular y una barra horizontal clásica.</string>
+    <string name="changelog_visual_drawer_sub">Abre Todas las aplicaciones y busca desde la barra inferior.</string>
+    <string name="changelog_visual_look">Un aspecto renovado</string>
+    <string name="changelog_visual_look_sub">Iconos cuadrados con esquinas redondeadas, un dock más limpio y más espacio para el fondo de pantalla.</string>
+    <string name="default_home_unchanged">Tu aplicación de inicio predeterminada no ha cambiado.</string>
+    <string name="do_later">Más tarde</string>
+    <string name="drawer_layout_and_categories_description">Elige cómo se muestran y se organizan las aplicaciones.</string>
+    <string name="google_search_home_widget">Búsqueda de Google</string>
+    <string name="settings_show_home_dock">Mostrar el dock</string>
+    <string name="settings_show_home_dock_sub">Mantén una fila de aplicaciones favoritas en la parte inferior. Si la ocultas, se guardarán tus preferencias.</string>
+    <string name="setup_custom_home_layout">Crea tu propio diseño de inicio</string>
+    <string name="setup_optional_choose_layout">Opcional: elige un diseño</string>
+    <string name="setup_pick_apps_or_layout">Elige dónde colocar tus aplicaciones o usa un diseño predefinido.</string>
+    <string name="setup_use_layout">Usar este diseño</string>
 </resources>
