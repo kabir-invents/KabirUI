@@ -3,7 +3,11 @@ name: KabirUI Launch Motion Capture
 on:
   push:
     branches: [qa/visual-discovery-6]
-    paths: [.github/workflows/launch-motion-capture.yml]
+    paths:
+      - .github/workflows/launch-motion-capture.yml
+      - launch-motion-capture.sh
+      - android/app/src/main/java/com/kabirinvents/kabirlauncher/PhotoLauncherIntro.kt
+      - android/app/src/androidTest/java/com/kabirinvents/kabirlauncher/LaunchAnimationTest.kt
   workflow_dispatch:
 
 permissions:
