@@ -74,6 +74,59 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
+      - name: Build and verify unsigned release bundle
+        if: github.event_name == 'push' && github.ref_name == 'qa/visual-discovery-6'
+        run: |
+          bash android/gradlew -p android :app:bundleRelease
+          bundle=android/app/build/outputs/bundle/release/app-release.aab
+          bundletool="$RUNNER_TEMP/bundletool.jar"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar \
+            --output "$bundletool"
+          out="$RUNNER_TEMP/kabir-unsigned-release"
+          mkdir -p "$out"
+          java -jar "$bundletool" validate --bundle="$bundle"
+          java -jar "$bundletool" dump manifest --bundle="$bundle" --module=base > "$out/AndroidManifest.xml"
+          python3 - "$bundle" "$out/AndroidManifest.xml" <<'PYTHON'
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          bundle, manifest = sys.argv[1:]
+          with ZipFile(bundle) as archive:
+              assert not any(re.fullmatch(r'META-INF/(?:SIG-[^/]+|[^/]+\.(?:SF|RSA|DSA|EC))', name, re.I)
+                             for name in archive.namelist()), 'The release AAB is signed'
+          root = ET.parse(manifest).getroot()
+          android = '{http://schemas.android.com/apk/res/android}'
+          config = Path('android/app/build.gradle.kts').read_text()
+          for attribute, pattern in [('versionCode', r'versionCode\s*=\s*(\d+)'),
+                                     ('versionName', r'versionName\s*=\s*"([^"]+)"')]:
+              assert root.get(android + attribute) == re.search(pattern, config)[1], attribute
+          assert root.get('package') == 'com.kabirinvents.kabirlauncher'
+          xml = ET.tostring(root, encoding='unicode')
+          for retired in ('BIND_ACCESSIBILITY_SERVICE', 'android.accessibilityservice', 'KabirLockAccessibilityService'):
+              assert retired not in xml, f'Unexpected bundled declaration: {retired}'
+          assert any(service.get(android + 'name', '').endswith('.LauncherNotificationService')
+                     and service.get(android + 'permission') == 'android.permission.BIND_NOTIFICATION_LISTENER_SERVICE'
+                     for service in root.findall('./application/service')), 'Notification listener missing'
+          print('Verified unsigned AAB:', root.get('package'), root.get(android + 'versionName'),
+                'version code', root.get(android + 'versionCode'),
+                '| no lock accessibility service or permission | notification listener retained')
+          PYTHON
+          cp "$bundle" "$out/KabirUI-unsigned.aab"
+          cd "$out"
+          sha256sum KabirUI-unsigned.aab | tee SHA256SUMS
+
+      - name: Save verified unsigned release bundle
+        if: github.event_name == 'push' && github.ref_name == 'qa/visual-discovery-6'
+        uses: actions/upload-artifact@v4
+        with:
+          name: KabirUI-unsigned-release-bundle
+          path: ${{ runner.temp }}/kabir-unsigned-release/
+          if-no-files-found: error
+
       - name: Boot Emulator and Run Smoke + Instrumented Tests
         uses: reactivecircus/android-emulator-runner@v2
         env:
