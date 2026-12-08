@@ -117,8 +117,18 @@ class FocusedUiTest {
   compose.waitUntil(10000){compose.onAllNodesWithTag("wallpaper_hub_sample",useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()}
   compose.onNodeWithText("Aurora preview").assertIsDisplayed()
   picture("qa-studios-wallpaper-hub")
+  RemoteWallpapers.restoreCache(a)
   compose.onNodeWithText("Browse collection").performClick()
   compose.onNodeWithText("Wallpaper Market").assertExists()
+  val gallery = compose.onNodeWithTag("wallpaper_catalog_grid")
+  gallery.performScrollToNode(hasTestTag("wallpaper_tile_83"))
+  compose.onNodeWithTag("wallpaper_tile_83").assertIsDisplayed()
+  Thread.sleep(500)
+  picture("qa-studios-wallpaper-collection")
+  compose.onNodeWithTag("wallpaper_tile_83").performClick()
+  compose.onNodeWithTag("wallpaper_market_detail_scroll").assertIsDisplayed()
+  Thread.sleep(500)
+  picture("qa-studios-wallpaper-detail")
 
   show{Launcher(a)}
   captureSettledQaHome("qa-studios-home")
