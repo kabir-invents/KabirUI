@@ -81,7 +81,8 @@ def select_raw(capture_dir, raw):
     excluded = []
     digests = set()
     items = []
-    for path in sorted(capture_dir.glob("*.png")):
+    paths = sorted(capture_dir.glob("*.png"), key=lambda path: (not path.name.startswith("redesign-qa-"), path.name))
+    for path in paths:
         name = path.stem.removeprefix("redesign-qa-")
         if name == path.stem and name not in {
             "completion-grouped-settings-results", "completion-changelog-battery-false",
