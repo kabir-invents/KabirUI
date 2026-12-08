@@ -220,14 +220,21 @@ class FocusedUiTest {
    a.updateIcons(a.iconConfig.copy(shape=oldShape))
   }
   show{SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={},initialPage=SettingsPage.BACKUP)}
-  compose.onNodeWithText("Restore a backup").performScrollTo().performClick()
   val ui = InstrumentationRegistry.getInstrumentation().uiAutomation
   val chooser = android.os.ParcelFileDescriptor.AutoCloseInputStream(
    ui.executeShellCommand("cmd package resolve-activity --brief -a android.intent.action.OPEN_DOCUMENT -c android.intent.category.OPENABLE -t '*/*'")
   ).bufferedReader().use { it.readLines().last().substringBefore('/') }
   Assert.assertTrue("Expected a separate Android document picker, resolved $chooser", chooser.contains('.') && chooser != a.packageName)
+  compose.waitUntil(12_000) {
+   ui.dismissPixelLauncherAnr()
+   ui.rootInActiveWindow?.packageName?.toString() == a.packageName
+  }
+  compose.onNodeWithText("Restore a backup").performScrollTo().performClick()
   try {
-   compose.waitUntil(10_000) { ui.rootInActiveWindow?.packageName?.toString() == chooser }
+   compose.waitUntil(15_000) {
+    ui.dismissPixelLauncherAnr()
+    ui.rootInActiveWindow?.packageName?.toString() == chooser
+   }
    android.util.Log.i("KabirBackupQa", "Restore entry opened Android document picker: $chooser")
    println("Restore entry opened Android document picker: $chooser")
    val screenshot = checkNotNull(ui.takeScreenshot())
