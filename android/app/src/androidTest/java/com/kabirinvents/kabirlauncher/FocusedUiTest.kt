@@ -1019,16 +1019,19 @@ class FocusedUiTest {
  @Test fun wallpaperMarketDetailsOwnResolutionAndReturnToGallery(){
   val a=compose.activity
   RemoteWallpapers.restoreCache(a)
-  val wallpaper=RemoteWallpapers.entries.firstOrNull{it.id>0}?:error("No remote wallpapers are available")
-  val resolutionIndex=wallpaperResolutions.indices.firstOrNull{RemoteWallpapers.hasResolution(wallpaper.id,it)}?:error("No available resolution for ${wallpaper.name}")
+  val wallpaper=RemoteWallpapers.entries.single{it.slug=="jade-orbit"}
+  val availableResolutions=wallpaperResolutions.indices.filter{RemoteWallpapers.hasResolution(wallpaper.id,it)}
+  val resolutionIndex=availableResolutions.last()
   val selected=mutableIntStateOf(-1)
-  val resolution=mutableIntStateOf(resolutionIndex)
+  val resolution=mutableIntStateOf(availableResolutions.first())
+  Assert.assertNotEquals("The bundled wallpaper must offer two distinct resolutions",resolutionIndex,resolution.intValue)
   show{WallpaperMarketContent(a,selected.intValue,{selected.intValue=it},{id,_->selected.intValue=id},resolution=resolution.intValue,onResolution={resolution.intValue=it},footer={PremiumButton("Continue",{})})}
   val compactLandscape=compose.activity.resources.configuration.screenWidthDp>=600 && compose.activity.resources.configuration.screenHeightDp<600
-  val wallpaperTile=compose.onNodeWithTag("wallpaper_tile_${wallpaper.id}")
-  compose.waitUntil(10000){compose.onAllNodesWithTag("wallpaper_tile_${wallpaper.id}").fetchSemanticsNodes().isNotEmpty()}
-  wallpaperTile.assertHasClickAction()
-  wallpaperTile.performScrollTo().performTouchInput{click()}
+  compose.onNodeWithText("All",ignoreCase=true).performClick()
+  val tileTag="wallpaper_tile_${wallpaper.id}"
+  val gallery=compose.onNodeWithTag("wallpaper_catalog_grid")
+  gallery.performScrollToNode(hasTestTag(tileTag))
+  compose.onNodeWithTag(tileTag).assertIsDisplayed().performClick()
   compose.waitUntil(5000){compose.onAllNodesWithText("Resolution").fetchSemanticsNodes().isNotEmpty()}
   val resolutionLink=compose.onNodeWithText("Resolution")
   if(compactLandscape)resolutionLink.assertIsDisplayed().performClick()else resolutionLink.performScrollTo().performClick()
@@ -1044,7 +1047,9 @@ class FocusedUiTest {
   compose.onNodeWithContentDescription("Back").performClick()
   val apply=compose.onNodeWithTag("wallpaper_apply_selected").assert(hasAnyAncestor(hasTestTag("wallpaper_selected_preview")))
   if(compactLandscape)apply.assertIsDisplayed().performClick()else apply.performScrollTo().performClick()
+  gallery.assertIsDisplayed()
   compose.onNodeWithText("Selected").assertExists()
+  Assert.assertEquals(wallpaper.id,selected.intValue)
   picture("wallpaper-market")
  }
  @Test fun wallpaperCatalogRemainsVisibleOnShortWideDisplays(){
