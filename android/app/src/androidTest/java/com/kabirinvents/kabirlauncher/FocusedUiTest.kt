@@ -136,6 +136,7 @@ class FocusedUiTest {
   compose.onNodeWithTag("motion_preset_quick").performScrollTo().performClick().assertIsSelected()
   compose.onNodeWithTag("motion_studio_fine_tune").performScrollTo().performClick()
   compose.onNodeWithTag("motion_studio_duration_slider").performScrollTo().assertIsDisplayed()
+  picture("qa-studios-motion-fine-tune")
  }
  @Test fun qaCaptureSettingsAndTools(){
   val a=compose.activity
@@ -372,6 +373,8 @@ class FocusedUiTest {
     }
     compose.onNodeWithText("All set").assertIsDisplayed()
     shot("setup-30-all-set")
+    show{FocusedTheme(a){DefaultLauncherGate(a)}}
+    shot("setup-31-default-launcher")
     return
    }
    if(has("Next")) click("Next") else if(has("Continue")) click("Continue") else break
@@ -381,7 +384,9 @@ class FocusedUiTest {
  @Test fun qaCaptureLiveLauncher(){
   val a=compose.activity
   val apps=a.apps.filter{it.key !in a.hiddenApps}
-  val wallpaper=LauncherWallpapers.bitmap(a,0,1080,2400).asImageBitmap()
+  val wallpaper=a.assets.open("wallpapers/aurora.webp").use {
+   checkNotNull(android.graphics.BitmapFactory.decodeStream(it)).asImageBitmap()
+  }
   compose.runOnIdle {
    a.onboarded=true;a.defaultLauncherGatePending=false;a.legalConsentAccepted=true;a.dismissWhatsNewBanner()
    a.items.clear()
@@ -395,6 +400,15 @@ class FocusedUiTest {
   show{Box(Modifier.fillMaxSize()){Image(wallpaper,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop);Launcher(a)}}
   fun shot(name:String){compose.waitForIdle();Thread.sleep(400);picture("qa-"+name)}
   captureSettledQaHome("qa-home-01-default")
+  compose.runOnIdle {
+   val index = a.items.indexOfFirst { it.id == "qa-battery" }
+   a.items[index] = a.items[index].copy(style=WidgetStyleCatalog.CLASSIC_BATTERY_STYLE)
+  }
+  shot("home-battery-classic")
+  compose.runOnIdle {
+   val index = a.items.indexOfFirst { it.id == "qa-battery" }
+   a.items[index] = a.items[index].copy(style=0)
+  }
   compose.runOnIdle{a.iconConfig=a.iconConfig.copy(scale=1.3f);a.dock.add(apps[4].key)}
   shot("home-02-largest-five-apps")
   compose.runOnIdle{a.iconConfig=IconConfig();a.dock.removeAt(4)}
