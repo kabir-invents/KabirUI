@@ -223,7 +223,7 @@ class FocusedUiTest {
   compose.onNodeWithText("Restore a backup").performScrollTo().performClick()
   val ui = InstrumentationRegistry.getInstrumentation().uiAutomation
   val chooser = android.os.ParcelFileDescriptor.AutoCloseInputStream(
-   ui.executeShellCommand("cmd package resolve-activity --brief -a android.intent.action.OPEN_DOCUMENT -c android.intent.category.OPENABLE -t */*")
+   ui.executeShellCommand("cmd package resolve-activity --brief -a android.intent.action.OPEN_DOCUMENT -c android.intent.category.OPENABLE -t '*/*'")
   ).bufferedReader().use { it.readLines().last().substringBefore('/') }
   Assert.assertTrue("Expected a separate Android document picker, resolved $chooser", chooser.contains('.') && chooser != a.packageName)
   try {
