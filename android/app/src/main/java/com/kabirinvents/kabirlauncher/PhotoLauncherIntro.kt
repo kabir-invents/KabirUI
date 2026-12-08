@@ -147,8 +147,8 @@ private fun ScreenshotPanel(photo: IntroPhoto, modifier: Modifier = Modifier) {
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
         val shape = RoundedCornerShape(23.dp)
         val screenshot = ImageBitmap.imageResource(photo.image)
-        // Leave a margin beyond the status icons in the bundled 1080 × 2400 photos.
-        val statusBarHeight = screenshot.height / 25
+        // Crop the bundled screenshots to match the website previews.
+        val statusBarHeight = screenshot.height / 40
         val visibleSize = IntSize(screenshot.width, screenshot.height - statusBarHeight)
         val imageRatio = visibleSize.width.toFloat() / visibleSize.height
         val imageWidth = minOf(maxWidth, maxHeight * imageRatio, 260.dp)

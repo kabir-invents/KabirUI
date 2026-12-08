@@ -13,6 +13,9 @@ adb push assets/aurora.webp /sdcard/Download/aurora.webp || true
 args=()
 if [[ -n ${TEST_CLASS:-} ]]; then
     args+=("-Pandroid.testInstrumentationRunnerArguments.class=$TEST_CLASS")
+else
+    # This method runs below with Android animations enabled.
+    args+=("-Pandroid.testInstrumentationRunnerArguments.notClass=com.kabirinvents.kabirlauncher.LaunchAnimationTest#realAppLaunchSendsIconThumbnailForColdAndRepeatLaunches")
 fi
 bash ./android/gradlew -p android :app:connectedDebugAndroidTest "${args[@]}" 2>&1 | tee "$reports/instrumented.log" || instrumentation_status=$?
 

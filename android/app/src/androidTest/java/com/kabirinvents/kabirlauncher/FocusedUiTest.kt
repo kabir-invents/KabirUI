@@ -221,8 +221,22 @@ class FocusedUiTest {
   }
   show{SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={},initialPage=SettingsPage.BACKUP)}
   compose.onNodeWithText("Restore a backup").performScrollTo().performClick()
-  compose.onNodeWithText("Choose backup").assertIsDisplayed()
-  pictureForegroundWindow("qa-glass-backup-dialog")
+  val ui = InstrumentationRegistry.getInstrumentation().uiAutomation
+  val chooser = android.os.ParcelFileDescriptor.AutoCloseInputStream(
+   ui.executeShellCommand("cmd package resolve-activity --brief -a android.intent.action.OPEN_DOCUMENT -c android.intent.category.OPENABLE -t */*")
+  ).bufferedReader().use { it.readLines().last().substringBefore('/') }
+  Assert.assertTrue("Expected a separate Android document picker, resolved $chooser", chooser.contains('.') && chooser != a.packageName)
+  try {
+   compose.waitUntil(10_000) { ui.rootInActiveWindow?.packageName?.toString() == chooser }
+   android.util.Log.i("KabirBackupQa", "Restore entry opened Android document picker: $chooser")
+   println("Restore entry opened Android document picker: $chooser")
+   val screenshot = checkNotNull(ui.takeScreenshot())
+   try { savePicture("qa-glass-backup-chooser", screenshot) } finally { screenshot.recycle() }
+  } finally {
+   ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)
+  }
+  compose.waitUntil(10_000) { ui.rootInActiveWindow?.packageName?.toString() == a.packageName }
+  compose.onNodeWithText("Restore a backup").assertIsDisplayed()
  }
  @Test fun qaCapturePineGlassDestinations(){
   val a=compose.activity
