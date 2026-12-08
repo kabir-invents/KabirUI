@@ -125,6 +125,14 @@ class FocusedUiTest {
   editHome()
   compose.onNodeWithText(uiString(R.string.widgets)).performClick()
   compose.onNodeWithTag("widget_search").performTextReplacement("battery")
+  compose.runOnIdle {
+   androidx.core.view.WindowInsetsControllerCompat(a.window, a.window.decorView)
+    .hide(androidx.core.view.WindowInsetsCompat.Type.ime())
+  }
+  compose.waitUntil(10_000) { compose.runOnIdle {
+   androidx.core.view.ViewCompat.getRootWindowInsets(a.window.decorView)
+    ?.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime()) == false
+  } }
   compose.onNodeWithTag("widget_market_list").performScrollToNode(hasContentDescription("Add Battery · Pine glass widget"))
   pictureForegroundWindow("qa-studios-widget-picker")
 
@@ -393,6 +401,7 @@ class FocusedUiTest {
    a.items.add(HomeItem("qa-clock","clock",x=0,y=0,w=4,h=2))
    a.items.add(HomeItem("qa-battery","battery",x=0,y=2,w=2,h=1))
    a.items.add(HomeItem("qa-weather","weather",x=2,y=2,w=2,h=1))
+   a.widgetWeather["qa-weather"] = setupPreviewWeatherReading()
    apps.drop(5).take(8).forEachIndexed{i,app->a.items.add(HomeItem("qa-app-$i","app",key=app.key,x=i%4,y=3+i/4))}
    a.dock.clear();a.dock.addAll(apps.take(4).map{it.key})
    a.iconConfig=IconConfig()
@@ -429,7 +438,7 @@ class FocusedUiTest {
   compose.onNodeWithTag("drawer_category_all").assertIsSelected()
   shot("home-03-drawer")
   for (tab in listOf("communication","media","games","utilities","all")){
-   compose.onNodeWithTag("drawer_category_$tab").performClick().assertIsSelected()
+   compose.onNodeWithTag("drawer_category_$tab").performScrollTo().performClick().assertIsSelected()
    if(tab!="all") shot("home-drawer-$tab")
   }
   compose.onNodeWithTag("drawer_search",useUnmergedTree=true).performTextInput("cal")
