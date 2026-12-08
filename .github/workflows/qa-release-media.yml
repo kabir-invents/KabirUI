@@ -1,0 +1,56 @@
+name: Package KabirUI 6 release media
+
+on:
+  push:
+    branches: [qa/visual-discovery-6]
+    paths:
+      - .github/workflows/qa-release-media.yml
+      - android/scripts/package_release_media.py
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      CAPTURE_SHA: e6604f2ed8ab114849b06864d78bbbc5ca1b36ec
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: kabirui-6-combined-screens
+          run-id: 48035624735
+          github-token: ${{ github.token }}
+          path: capture-input
+      - name: Package real emulator screenshots and listing images
+        run: |
+          python3 -m venv "$RUNNER_TEMP/kabir-media"
+          "$RUNNER_TEMP/kabir-media/bin/pip" -q install Pillow
+          "$RUNNER_TEMP/kabir-media/bin/python" android/scripts/package_release_media.py capture-input release-media "$CAPTURE_SHA"
+      - name: Record preview for visual review
+        run: |
+          python3 - <<'PYTHON'
+          from base64 import b64encode
+          from pathlib import Path
+          data = b64encode(Path('release-media/preview/KabirUI-6-store-preview.jpg').read_bytes()).decode()
+          for offset in range(0, len(data), 4000):
+              print(f'MEDIA_PREVIEW {offset} {data[offset:offset + 4000]}')
+          PYTHON
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KabirUI-6-code26-raw-captures
+          path: release-media/raw/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KabirUI-6-code26-Play-assets
+          path: release-media/play/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KabirUI-6-code26-asset-preview
+          path: release-media/preview/
+          if-no-files-found: error
