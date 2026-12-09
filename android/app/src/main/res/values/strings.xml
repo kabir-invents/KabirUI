@@ -138,16 +138,6 @@
     <string name="add_folder">Add folder</string>
     <string name="add_schedule">Add schedule</string>
     <string name="add_title_widget">Add $title widget</string>
-    <string name="quick_card_title">Quick Card</string>
-    <string name="quick_card_wallet_badge">Wallet</string>
-    <string name="quick_card_picker_subtitle">Open Google Wallet from Home</string>
-    <string name="quick_card_open_wallet">Open Google Wallet</string>
-    <string name="quick_card_checking_wallet">Checking for Google Wallet…</string>
-    <string name="quick_card_wallet_missing">Install or enable Google Wallet to use Quick Card.</string>
-    <string name="quick_card_handoff">Quick Card opens Google Wallet. Wallet handles payment.</string>
-    <string name="quick_card_default_home">Make KabirUI your default launcher to see the shortcuts Wallet shares.</string>
-    <string name="quick_card_default_home_action">Choose default launcher</string>
-    <string name="quick_card_no_shortcuts">Wallet hasn’t shared any shortcuts. You can still open the app.</string>
     <string name="add_to_home">Add to home</string>
     <string name="shortcut_add_named_to_home">Add $name to home screen</string>
     <string name="shortcut_already_on_home">This shortcut is already on your home screen.</string>

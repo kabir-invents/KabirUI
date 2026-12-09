@@ -187,7 +187,6 @@ import kotlin.math.roundToInt
   "clock"->uiString(R.string.clock)
   "battery"->uiString(R.string.battery_3)
   "weather"->uiString(R.string.weather_2)
-  QUICK_CARD_KIND->uiString(R.string.quick_card_title)
   else->optimizedWidgetTemplates.firstOrNull{it.kind==widget.kind}?.title?.let{uiText(it).lowercase()}?:uiString(R.string.app).lowercase()
  }
  Popup(popupPositionProvider=position,onDismissRequest={close()},properties=PopupProperties(focusable=true,dismissOnBackPress=true,dismissOnClickOutside=true)){

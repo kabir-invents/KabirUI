@@ -933,25 +933,6 @@ class MainActivity: AppCompatActivity() {
  fun addApp(app:DeviceApp,page:Int){place(HomeItem(UUID.randomUUID().toString(),"app",app.key,page=page),page)}
  private fun vacantForLayout(item:HomeItem,page:Int):HomeItem?=if(freePlacementEnabled)FreeWorkspace.place(item,items,columns,rows,page)else WorkspaceGrid.vacant(item,items,columns,rows,page)
  fun addBuiltInWidget(kind:String,w:Int,h:Int,page:Int,style:Int=0):Boolean{if(kind in KabirUiFeatureModules.retiredWidgetKinds)return false;val settings=when(kind){"clock"->ClockWidgetSettings(clockConfig,weatherSource,weatherPlace).toJson().toString();"weather"->WeatherWidgetSettings(weatherPlace,clockConfig.fahrenheit,source=weatherSource).toJson().toString();else->""};val slot=vacantForLayout(HomeItem(UUID.randomUUID().toString(),kind,w=w,h=h,page=page,style=WidgetStyleCatalog.normalize(kind,style),settingsJson=settings),page);if(slot!=null){val before=captureHomeEdit();items.add(slot);save();recordHomeEdit(before);message(uiString(R.string.widget_added));return true};message(uiString(R.string.there_s_no_room_for_that_move_or_remove_something_first));return false}
- internal fun addQuickCard(shortcutId: String?, page: Int): Boolean {
-  if (locked) {
-   message(uiString(R.string.unlock_your_home_screen_to_make_changes))
-   return false
-  }
-  val candidate = HomeItem(UUID.randomUUID().toString(), QUICK_CARD_KIND, page = page, w = 2, h = 1)
-  val slot = vacantForLayout(candidate, page)
-  if (slot == null) {
-   message(uiString(R.string.there_s_no_room_for_that_move_or_remove_something_first))
-   return false
-  }
-  val before = captureHomeEdit()
-  if (shortcutId != null) attachQuickCardChoice(slot.id, shortcutId)
-  items.add(slot)
-  save()
-  recordHomeEdit(before)
-  message(uiString(R.string.widget_added))
-  return true
- }
  internal fun addOptimizedWidget(kind:String,w:Int,h:Int):HomeItem?{
   if(optimizedWidgetTemplates.none{it.kind==kind})return null
   val settings=when(kind){"weather"->WeatherWidgetSettings(weatherPlace,clockConfig.fahrenheit,source=weatherSource).toJson().toString();else->""}

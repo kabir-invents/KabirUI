@@ -592,7 +592,7 @@ internal object LauncherBackup {
             val id = item.optString("id")
             val kind = item.optString("kind")
             if (id.isBlank() || id.length > 128 || !ids.add(id)) fail("A home screen item ID is invalid.")
-            if (kind !in KabirUiFeatureModules.retiredWidgetKinds + setOf(QUICK_CARD_KIND, "search_bar", "quick_apps", "app", "app_shortcut", "folder", "clock", "battery", "weather", "music", "timer", "countdown", "quick_note", "changelog", "widget", "import_widget")) fail("A home screen item type is not supported.")
+            if (kind !in KabirUiFeatureModules.retiredWidgetKinds + setOf("search_bar", "quick_apps", "app", "app_shortcut", "folder", "clock", "battery", "weather", "music", "timer", "countdown", "quick_note", "changelog", "widget", "import_widget")) fail("A home screen item type is not supported.")
             if (kind == "widget") continue
             if (item.optString("key").length > 512 || item.optString("title").length > 120 || item.optString("settingsJson").length > 64 * 1024) fail("A home screen item is too large.")
             if (kind == "app_shortcut" && (item.optString("key").isBlank() || item.optString("settingsJson").isBlank() || item.optString("title").isBlank())) fail("A saved app shortcut is incomplete.")

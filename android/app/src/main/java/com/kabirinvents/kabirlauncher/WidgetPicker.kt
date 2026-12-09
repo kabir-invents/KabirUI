@@ -9,7 +9,6 @@ import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.shape.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.*
@@ -100,7 +99,6 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
  var apps by remember{mutableStateOf<List<StudioApp>>(emptyList())}
  var refresh by remember{mutableIntStateOf(0)}
  var favoritesOnly by remember{mutableStateOf(false)}
- var quickCardSetup by rememberSaveable { mutableStateOf(false) }
  val favoritePrefs=remember{a.getSharedPreferences("widget_studio",android.content.Context.MODE_PRIVATE)}
  var favorites by remember {
   val retiredKeys = KabirUiFeatureModules.retiredWidgetKinds.map(WidgetPickerFavorites::builtInKey).toSet()
@@ -176,17 +174,6 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
   "weather" to {
    BuiltInWidgetCard("Weather","Current temperature, forecast, humidity, and wind",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("weather"));a.addBuiltInWidget("weather",2,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("weather") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("weather"))},sizeLabel="2 × 2"){WeatherWidget(null,WeatherWidgetSettings(),reducedMotion=a.reducedMotion)}
   },
-  QUICK_CARD_KIND to {
-   val key = WidgetPickerFavorites.builtInKey(QUICK_CARD_KIND)
-   Box(Modifier.testTag("quick_card_widget")) {
-    BuiltInWidgetCard("Quick Card", "Open Google Wallet from Home",
-     onAdd = { quickCardSetup = true }, favorite = key in favorites,
-     onFavoriteToggle = { toggleFavorite(key) }, sizeLabel = "2 × 1"
-    ) { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-     QuickCardTile(modifier = Modifier.size(144.dp, 68.dp))
-    } }
-   }
-  },
   "battery" to { BatteryPickerCard(0) },
   "battery_classic" to { BatteryPickerCard(WidgetStyleCatalog.CLASSIC_BATTERY_STYLE) },
   "changelog" to {
@@ -196,13 +183,6 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
 
  FocusedTheme(a){
   BackHandler(onBack=onBack)
-  if (quickCardSetup) QuickCardConfiguration(a, onDismiss = { quickCardSetup = false }) { shortcutId ->
-   if (a.addQuickCard(shortcutId, currentPage)) {
-    recordWidgetUsage(WidgetPickerFavorites.builtInKey(QUICK_CARD_KIND))
-    quickCardSetup = false
-    onBack()
-   }
-  }
   val sheetShape=RoundedCornerShape(topStart=24.dp,topEnd=24.dp)
   BoxWithConstraints(Modifier.fillMaxSize()){
    val compareSideBySide = maxWidth >= 356.dp && androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.15f
@@ -381,9 +361,6 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
        }
        if(showBuiltIn("clock","clock weather time",uiString(R.string.clock_and_weather)))item{BuiltInWidgetCard("Clock and weather","Time, date, and local weather",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("clock"));a.addBuiltInWidget("clock",4,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("clock") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("clock"))},sizeLabel="4 × 2"){Clock()}}
        if(showBuiltIn("weather","weather forecast temperature humidity wind rain sunrise sunset",uiString(R.string.weather)))item{BuiltInWidgetCard("Weather","Current temperature, forecast, humidity, and wind",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("weather"));a.addBuiltInWidget("weather",2,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("weather") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("weather"))},sizeLabel="2 × 2"){WeatherWidget(null,WeatherWidgetSettings(),reducedMotion=a.reducedMotion)}}
-       if (showBuiltIn(QUICK_CARD_KIND, "quick card wallet google", uiString(R.string.quick_card_title))) {
-        item(QUICK_CARD_KIND) { builtInWidgetsMap.getValue(QUICK_CARD_KIND).invoke() }
-       }
        if(showBuiltIn("changelog","what's new changelog version release notes kabirui",uiString(R.string.settings_whats_new)))item{BuiltInWidgetCard("What’s new","Current version and release notes",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("changelog"));a.addBuiltInWidget("changelog",4,1,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("changelog") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("changelog"))},sizeLabel="4 × 1"){WhatsNewWidget(a.changelogVersionName)}}
        if(tab==0&&!favoritesOnly&&query.isNotBlank()&&visibleBuiltInCount==0)item{Surface(Modifier.fillMaxWidth().testTag("widget_empty_built_in_search"),shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Text(uiString(R.string.no_widgets_match_your_search),modifier=Modifier.padding(16.dp),fontSize=14.sp)}}
        if(favoritesOnly&&favorites.isEmpty())item{Surface(Modifier.fillMaxWidth().testTag("widget_empty_saved"),shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){Text(uiString(R.string.widget_favorites_empty_title),fontWeight=FontWeight.Medium);Text(uiString(R.string.widget_favorites_empty_message),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)}}}
