@@ -58,7 +58,7 @@
       "name": "Is KabirUI free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The current release is free on Google Play. KabirUI 6 is still in development."
+        "text": "Yes. KabirUI is free. Version 5.2.0 is on Google Play while we prepare 6.0.0."
       }
     },
     {
@@ -486,10 +486,9 @@
           </span>
         </h1>
         <p class="hero-sub">A free, open-source Android launcher</p>
-        <p class="drawer-kicker">6.0.0 DEVELOPMENT PREVIEW</p>
         <div class="hero-actions">
           <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.kabirinvents.kabirlauncher" target="_blank" rel="noopener">
-            Get the current release on Google Play
+            Google Play
             <svg class="link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17 17 7M7 7h10v10"></path>
             </svg>
@@ -539,7 +538,7 @@
     <section class="version-compare" id="compare-versions" aria-labelledby="compare-versions-title">
       <div class="section-head">
         <h2 id="compare-versions-title">5.2.0 vs 6.0.0</h2>
-        <p>Compare the current 5.2.0 release with the 6.0.0 development preview. KabirUI 6 is not on Google Play yet.</p>
+        <p>What’s changed from 5.2.0 to 6.0.0. Google Play still serves 5.2.0 while we prepare KabirUI 6 for release.</p>
       </div>
 
       <div class="compare-frame">
@@ -554,13 +553,13 @@
           <tbody>
             <tr>
               <th scope="row">Stability</th>
-              <td>Shipped with rough edges in everyday use.</td>
-              <td>The December 6 preview passed 165 unit tests and targeted Android emulator checks. December 5 snapshot: about 13 hours 30 minutes of combined <a href="https://github.com/kabir-invents/KabirUI/actions">workflow runtime</a> across 87 completed attempts, including failures, cancellations and reruns.</td>
+              <td>The current Google Play release.</td>
+              <td>Build 26 passed <a href="https://github.com/kabir-invents/KabirUI/actions/runs/48050051816">168 unit tests and 107 Android emulator tests</a>, plus <a href="https://github.com/kabir-invents/KabirUI/actions/runs/48050051842">visual checks</a>.</td>
             </tr>
             <tr>
               <th scope="row">Setup &amp; launch</th>
               <td>Earlier setup and launch experience.</td>
-              <td>Frosted Aurora runs through setup. Pick apps fullscreen, preview your layout, and select KabirUI as your default launcher or do it later.</td>
+              <td>Pick apps full-screen, preview your widgets at their actual sizes, and set KabirUI as default now or later.</td>
             </tr>
             <tr>
               <th scope="row">Widgets</th>
@@ -570,7 +569,7 @@
             <tr>
               <th scope="row">Quick Search</th>
               <td>Basic app matches, with no results shown when nothing matched.</td>
-              <td>Quick Search opens with the search field ready to type. App and device results are grouped separately from web actions.</td>
+              <td>Quick Search opens ready to type. Apps and device results are separate from web and Play Store actions. You can choose your web search engine.</td>
             </tr>
             <tr>
               <th scope="row">App drawer</th>
@@ -581,6 +580,16 @@
               <th scope="row">Built-in tools</th>
               <td>Included Music, Timer, Countdown and Quick Note widgets.</td>
               <td>Removed those four widgets to focus on the core launcher.</td>
+            </tr>
+            <tr>
+              <th scope="row">Home &amp; settings</th>
+              <td>Previous home layout and settings navigation.</td>
+              <td>The dock is optional and off by default. Settings groups controls by topic.</td>
+            </tr>
+            <tr>
+              <th scope="row">Source code</th>
+              <td>Released before KabirUI went open source.</td>
+              <td>The <a href="https://github.com/kabir-invents/KabirUI/tree/4446534a3f47826fd799b7fd12dfd2a247a97499/android">Android source</a> is public under Apache 2.0.</td>
             </tr>
           </tbody>
         </table>
@@ -629,7 +638,7 @@
           <img src="assets/kabirui-6-preview-setup.webp" loading="lazy" alt="KabirUI 6 app picker with a frosted Aurora backdrop" width="1080" height="2400">
         </div>
         <div class="ui-card-desc">
-          <h3>Guided Aurora setup</h3>
+          <h3>Guided setup</h3>
           <p>Choose your favourite apps on a full screen, preview your widgets, and finish even if you want to set the default launcher later.</p>
         </div>
       </section>
@@ -648,49 +657,63 @@
     <section class="features-section" id="whats-new" aria-labelledby="whats-new-title">
       <div class="section-head">
         <h2 id="whats-new-title">In version 6.0.0</h2>
-        <p>Guided Aurora setup, an optional dock, refreshed widgets, and a simpler drawer and Quick Search.</p>
+        <p>KabirUI’s first open-source release brings Aurora, easier setup, and better ways to find your apps.</p>
       </div>
 
       <div class="ui-showcase-grid release-grid">
         <article class="ui-card-3d">
           <div class="ui-card-desc">
-            <h3>Clear face clock</h3>
+            <h3>Clear Face clock</h3>
             <p>A clean clock face with adjustable time format, colour, and layout.</p>
           </div>
         </article>
 
         <article class="ui-card-3d">
           <div class="ui-card-desc">
-            <h3>Dynamic Battery &amp; Charging</h3>
+            <h3>Pine Glass and Classic Bar</h3>
             <p>Choose the Pine Glass ring or Classic Bar. Both show battery level and charging, with colour moving from red through white to green.</p>
           </div>
         </article>
 
         <article class="ui-card-3d">
           <div class="ui-card-desc">
-            <h3>Multi-tone Dynamic Weather</h3>
+            <h3>Weather widget</h3>
             <p>See current conditions with multi-tone icons. Setup previews the real 2 × 1 layout before you add it.</p>
           </div>
         </article>
 
         <article class="ui-card-3d">
           <div class="ui-card-desc">
-            <h3>New Fonts: Inter, Geist &amp; More</h3>
-            <p>Added Inter, Plus Jakarta Sans, Space Grotesk, and Geist Pixel alongside existing typefaces for crisp, SF-inspired typography.</p>
+            <h3>More fonts</h3>
+            <p>Choose Inter, Plus Jakarta Sans, Space Grotesk, or Geist Pixel alongside the existing typefaces.</p>
           </div>
         </article>
 
         <article class="ui-card-3d">
           <div class="ui-card-desc">
-            <h3>Streamlined Built-in Widgets</h3>
-            <p>Focused the widget suite by permanently retiring legacy Music, Timer, Countdown, and Quick Note widgets for a cleaner, faster home screen.</p>
+            <h3>Guided setup and optional dock</h3>
+            <p>Choose apps full-screen, preview your widgets, and set KabirUI as default whenever you’re ready. Add a dock only if you want one.</p>
           </div>
         </article>
 
         <article class="ui-card-3d">
           <div class="ui-card-desc">
-            <h3>Refined Drawer &amp; Quick Search</h3>
-            <p>Both search pills expand for typing. Use Quick Search for apps and device results, or filter the All Apps grid from the drawer.</p>
+            <h3>App Drawer and Quick Search</h3>
+            <p>Tap either search pill to expand it. Filter the All Apps grid, or use Quick Search for apps, settings, and optional web or Play Store actions.</p>
+          </div>
+        </article>
+
+        <article class="ui-card-3d">
+          <div class="ui-card-desc">
+            <h3>Settings by topic</h3>
+            <p>Go straight to Home, Apps &amp; Search, or Wallpaper &amp; Style. See visual highlights in the changelog before reading the full notes.</p>
+          </div>
+        </article>
+
+        <article class="ui-card-3d">
+          <div class="ui-card-desc">
+            <h3>Open source and tested</h3>
+            <p>Browse the <a href="https://github.com/kabir-invents/KabirUI/tree/4446534a3f47826fd799b7fd12dfd2a247a97499/android">Android source</a> on GitHub. Build 26 passed unit, emulator, and visual checks.</p>
           </div>
         </article>
       </div>
@@ -705,7 +728,7 @@
         <article class="ui-card-3d">
           <div class="ui-card-desc">
             <h3>Is KabirUI free?</h3>
-            <p>Yes. The current release is free on Google Play. KabirUI 6 is still in development.</p>
+            <p>Yes. KabirUI is free. Version 5.2.0 is on Google Play while we prepare 6.0.0.</p>
           </div>
         </article>
 
