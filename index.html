@@ -151,37 +151,20 @@
       width: 100%;
       height: auto;
     }
-    .hero-play-badge:focus-visible, .launch-kofi-link:focus-visible {
+    .hero-play-badge:focus-visible, .hero-kofi-action a:focus-visible {
       outline: 2px solid #dbeafe;
       outline-offset: 3px;
     }
-    .support-card.launch-contribute {
-      display: grid;
-      justify-items: start;
-      gap: 10px;
-      box-sizing: border-box;
-      width: min(22rem, calc(100% - 2rem));
-      margin: 0 auto 2rem;
-      padding: 1.25rem;
-      border: 1px solid #ffffff27;
-      border-radius: 18px;
-      text-align: left;
-    }
-    .launch-contribute :is(h2, p) { margin: 0; }
-    .launch-contribute h2 { font-size: 1.25rem; }
-    .launch-contribute p { line-height: 1.5; }
-    .launch-kofi-link {
+    .hero-kofi-action {
       display: inline-flex;
       align-items: center;
-      min-height: 44px;
-      padding: 0 16px;
-      margin-top: 2px;
-      border-radius: 999px;
-      color: #101725;
-      background: #a7c9ff;
-      font-size: .9rem;
-      font-weight: 700;
-      text-decoration: none;
+      min-height: 48px;
+    }
+    .hero-kofi-action .btn-container {
+      margin: 0;
+    }
+    .hero-kofi-action a.kofi-button {
+      white-space: nowrap;
     }
     .support-links {
       display: flex;
@@ -192,7 +175,7 @@
     .support-card-kofi {
       margin-top: 24px;
     }
-    .support-card-kofi a.kofi-button {
+    :is(.support-card-kofi, .hero-kofi-action) a.kofi-button {
       border-radius: 999px !important;
       min-height: 48px !important;
       padding: 0 20px !important;
@@ -548,19 +531,13 @@
               <path d="M12 5v14m-6-6 6 6 6-6"></path>
             </svg>
           </a>
+          <div class="hero-kofi-action">
+            <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'Q6L6265ON7');kofiwidget2.draw();</script>
+            <noscript><a class="hero-explore" href="https://ko-fi.com/Q6L6265ON7" target="_blank" rel="noopener noreferrer">Support me on Ko-fi</a></noscript>
+          </div>
         </div>
       </div>
     </section>
-
-    <aside class="support-card launch-contribute" aria-labelledby="launch-contribute-title">
-      <div class="support-card-brand">
-        <img src="https://kabirinvents.com/avatar.jpg" alt="" width="512" height="512" loading="lazy">
-      </div>
-      <h2 id="launch-contribute-title">Contribute</h2>
-      <p>Donations are optional. Ko-fi handles them on its own website.</p>
-      <a class="launch-kofi-link" href="https://ko-fi.com/Q6L6265ON7" target="_blank" rel="noopener noreferrer">Support me on Ko-fi</a>
-      <span class="support-card-note">Opens Ko-fi in a new tab</span>
-    </aside>
 
     <section class="preview-section" aria-label="A closer look at KabirUI 6">
       <div class="hero-stage">
@@ -832,7 +809,7 @@
         <h3 id="support-card-title">Contribute</h3>
         <p>Donations are optional. Ko-fi handles them on its own website.</p>
         <div class="support-card-kofi">
-          <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'Q6L6265ON7');kofiwidget2.draw();</script>
+          <script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'Q6L6265ON7');kofiwidget2.draw();</script>
         </div>
         <span class="support-card-note">Opens Ko-fi in a new tab</span>
       </div>
