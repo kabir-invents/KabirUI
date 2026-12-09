@@ -137,6 +137,52 @@
     .ui-card-phone {
       background: #000000 !important;
     }
+    .hero-play-badge {
+      display: inline-flex;
+      flex: 0 0 auto;
+      width: 180px;
+      max-width: 100%;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+    }
+    .hero-play-badge img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .hero-play-badge:focus-visible, .launch-kofi-link:focus-visible {
+      outline: 2px solid #dbeafe;
+      outline-offset: 3px;
+    }
+    .support-card.launch-contribute {
+      display: grid;
+      justify-items: start;
+      gap: 10px;
+      box-sizing: border-box;
+      width: min(22rem, calc(100% - 2rem));
+      margin: 0 auto 2rem;
+      padding: 1.25rem;
+      border: 1px solid #ffffff27;
+      border-radius: 18px;
+      text-align: left;
+    }
+    .launch-contribute :is(h2, p) { margin: 0; }
+    .launch-contribute h2 { font-size: 1.25rem; }
+    .launch-contribute p { line-height: 1.5; }
+    .launch-kofi-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 16px;
+      margin-top: 2px;
+      border-radius: 999px;
+      color: #101725;
+      background: #a7c9ff;
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
     .support-links {
       display: flex;
       flex-wrap: wrap;
@@ -487,11 +533,8 @@
         </h1>
         <p class="hero-sub">A free, open-source Android launcher</p>
         <div class="hero-actions">
-          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.kabirinvents.kabirlauncher" target="_blank" rel="noopener">
-            Google Play
-            <svg class="link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7M7 7h10v10"></path>
-            </svg>
+          <a class="hero-play-badge" href="https://play.google.com/store/apps/details?id=com.kabirinvents.kabirlauncher" target="_blank" rel="noopener noreferrer">
+            <img src="assets/google-play-badge-en.png" width="646" height="250" alt="Get it on Google Play">
           </a>
           <a class="hero-explore" href="https://github.com/kabir-invents/KabirUI/tree/staging/android" target="_blank" rel="noopener noreferrer">
             <svg class="link-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -508,6 +551,16 @@
         </div>
       </div>
     </section>
+
+    <aside class="support-card launch-contribute" aria-labelledby="launch-contribute-title">
+      <div class="support-card-brand">
+        <img src="https://kabirinvents.com/avatar.jpg" alt="" width="512" height="512" loading="lazy">
+      </div>
+      <h2 id="launch-contribute-title">Contribute</h2>
+      <p>Donations are optional. Ko-fi handles them on its own website.</p>
+      <a class="launch-kofi-link" href="https://ko-fi.com/Q6L6265ON7" target="_blank" rel="noopener noreferrer">Support me on Ko-fi</a>
+      <span class="support-card-note">Opens Ko-fi in a new tab</span>
+    </aside>
 
     <section class="preview-section" aria-label="A closer look at KabirUI 6">
       <div class="hero-stage">
