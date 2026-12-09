@@ -910,11 +910,11 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                                 liveGridPreview=null
                                                                 activeDragId=null
                                                                 lastHoveredCell=null
-                                                                if(!cancel && drag.getDistance()<viewConfiguration.touchSlop && pageSlideTarget==null && item.kind in (listOf("clock","battery","weather","changelog","widget"))){
+                                                                if(!cancel && drag.getDistance()<viewConfiguration.touchSlop && pageSlideTarget==null && item.kind in (listOf("clock","battery","weather","changelog","widget",QUICK_CARD_KIND))){
                                                                     var opened=false
                                                                     if(item.kind in (listOf("clock","battery","weather"))) {widgetSettingsId=item.id;screen=LauncherDestination.WIDGET_SETTINGS;editing=false;selected=null;opened=true}
                                                                     else if(item.kind=="changelog"){changelogReturnScreen=LauncherDestination.HOME;screen=LauncherDestination.CHANGELOG;editing=false;selected=null;opened=true}
-                                                                    else {editing=false;selected=null;opened=a.editWidget(item.widgetId)}
+                                                                    else if(item.kind=="widget"){editing=false;selected=null;opened=a.editWidget(item.widgetId)}
                                                                     drag=Offset.Zero;dragging=false;edge=0;dragEdge=0;dragSourcePage=null
                                                                     if(opened)return
                                                                     widgetMenuAnchor=itemBounds;widgetMenuId=item.id
@@ -1039,6 +1039,17 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                                     }
                                                                     "weather" -> {val settings=a.weatherWidgetSettings(item);WeatherWidget(a.widgetWeather[item.id],settings.copy(place=if(settings.source=="auto")a.deviceWeatherPlace?:settings.place else settings.place), a.widgetWeatherError[item.id]?:false,a.reducedMotion,Modifier.fillMaxSize().clickable { if(editing)selected=item.id else a.openWeatherApp() })}
                                                                     "changelog" -> WhatsNewWidget(a.changelogVersionName,Modifier.fillMaxSize()){changelogReturnScreen=LauncherDestination.HOME;screen=LauncherDestination.CHANGELOG}
+                                                                    QUICK_CARD_KIND -> {
+                                                                        val label = uiString(R.string.quick_card_open_wallet)
+                                                                        HomeQuickCard(a, item, Modifier.fillMaxSize().testTag("home_quick_card")
+                                                                            .semantics { contentDescription = label }
+                                                                            .clickable(role = Role.Button) {
+                                                                                if (editing) {
+                                                                                    selected = item.id
+                                                                                    selectedItemBounds = itemBounds
+                                                                                } else a.launchQuickCard(item.id)
+                                                                            })
+                                                                    }
                                                                     "search_bar" -> Box(Modifier.fillMaxSize().testTag("home_quick_search").clickable { if (editing) selected = item.id else settleSearch(true) }) { SearchWidget() }
                                                                     "quick_apps" -> Box(Modifier.fillMaxSize().clickable { if (editing) selected = item.id }) { QuickAppsWidget(a) }
                                                                     "import_widget" -> {

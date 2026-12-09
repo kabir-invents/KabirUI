@@ -811,6 +811,8 @@ private fun englishStringIdPart7(english: String): Int? = when (english) {
     "Gold" -> R.string.gold
     "Google News" -> R.string.google_news
     "Google News beside home" -> R.string.google_news_beside_home
+    "Quick Card" -> R.string.quick_card_title
+    "Open Google Wallet from Home" -> R.string.quick_card_picker_subtitle
     "Google search suggestion" -> R.string.google_search_suggestion
     "Got it" -> R.string.got_it
     "Grid" -> R.string.grid

@@ -626,6 +626,50 @@ class FocusedUiTest {
    compose.onAllNodesWithText("What’s new").onFirst().assertExists()
   }finally{compose.runOnUiThread{val a=compose.activity;a.items.clear();a.items.addAll(original);a.save()}}
  }
+ @Test fun quickCardPickerFindsTheCompactWidget() {
+  show { WidgetsScreen(compose.activity, 0, onBack = {}) }
+  compose.onNodeWithTag("widget_search").performTextReplacement("wallet")
+  compose.onNodeWithTag("widget_market_list").performScrollToNode(hasText("Quick Card"))
+  compose.onNodeWithContentDescription("Add Quick Card widget").performClick()
+  compose.onNodeWithTag("quick_card_confirm").assertIsDisplayed()
+ }
+
+ @Test fun quickCardSelectsPublishedShortcutAndAddsTwoByOneWithoutExportingId() {
+  val a = compose.activity
+  val original = a.items.toList()
+  val locked = a.locked
+  val wallet = QuickCardWallet(true, shortcuts = listOf(QuickCardShortcut("fixture-only-id", "Wallet fixture", null)))
+  try {
+   compose.runOnUiThread { a.items.clear(); a.locked = false }
+   show { QuickCardSetup(wallet, onDismiss = {}, onAdd = { a.addQuickCard(it, 0) }, onDefaultHome = {}) }
+   compose.onNodeWithText("Wallet fixture").performClick()
+   compose.onNodeWithTag("quick_card_confirm").performClick()
+   compose.runOnIdle {
+    val tile = a.items.single()
+    Assert.assertEquals(QUICK_CARD_KIND, tile.kind)
+    Assert.assertEquals(2, tile.w)
+    Assert.assertEquals(1, tile.h)
+    val serialized = LauncherWorkspaceStore.encodeWorkspace(a.items)
+    Assert.assertFalse(serialized.contains("fixture-only-id"))
+    Assert.assertEquals("fixture-only-id", a.getSharedPreferences("quick_card_shortcuts", 0).getString(tile.id, null))
+    LauncherBackup.validateWorkspace(org.json.JSONObject().put(LauncherWorkspaceStore.WORKSPACE_PREF_KEY, serialized))
+    a.getSharedPreferences("quick_card_shortcuts", 0).edit().remove(tile.id).apply()
+   }
+  } finally {
+   compose.runOnUiThread { a.items.clear(); a.items.addAll(original); a.locked = locked; a.clearHomeEditHistory(); a.save() }
+  }
+ }
+
+ @Test fun quickCardMissingWalletDisablesAddAndNoShortcutOffersAppFallback() {
+  var wallet by mutableStateOf(QuickCardWallet(false))
+  val opened = java.util.concurrent.atomic.AtomicBoolean(false)
+  show { QuickCardSetup(wallet, onDismiss = {}, onAdd = { id -> opened.set(id == null) }, onDefaultHome = {}) }
+  compose.onNodeWithTag("quick_card_confirm").assertIsNotEnabled()
+  compose.runOnUiThread { wallet = QuickCardWallet(true) }
+  compose.onNodeWithText("Open Google Wallet").assertIsDisplayed()
+  compose.onNodeWithTag("quick_card_confirm").assertIsEnabled().performClick()
+  Assert.assertTrue(opened.get())
+ }
  @Test fun productivityWidgetsCanBeAddedAndKeepTheirIndividualSettings(){
   val a=compose.activity;val original=a.items.toList()
   try{
