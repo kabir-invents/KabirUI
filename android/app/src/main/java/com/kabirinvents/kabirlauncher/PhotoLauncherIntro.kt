@@ -53,7 +53,6 @@ internal fun PhotoLauncherIntro(a: MainActivity, onStartSetup: () -> Unit) {
     }
 
     IntroPanel(
-        label = uiString(R.string.intro_gallery_label),
         title = uiString(photo.title),
         caption = uiString(photo.caption),
         tag = "intro_photo_gallery",
@@ -106,7 +105,6 @@ internal fun PhotoLauncherIntro(a: MainActivity, onStartSetup: () -> Unit) {
 
 @Composable
 private fun IntroPanel(
-    label: String,
     title: String,
     caption: String,
     tag: String,
@@ -128,7 +126,6 @@ private fun IntroPanel(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Column {
-                    IntroLabel(label)
                     IntroTitle(title)
                     IntroCopy(caption)
                 }

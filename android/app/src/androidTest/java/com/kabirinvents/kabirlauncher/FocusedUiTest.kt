@@ -369,9 +369,13 @@ class FocusedUiTest {
   if(legal.isNotEmpty()){
    click("I agree to the Privacy Policy");click("I agree to the Terms of Use");shot("intro-06-legal-enabled");click("Agree and continue")
   }
-  compose.onNodeWithTag("intro_photo_home").assertIsDisplayed()
-  shot("intro-07-photo-home");click("Continue");shot("intro-08-photo-drawer")
-  click("Continue");shot("intro-09-photo-search");click("Start setup");shot("setup-01-choice")
+  fun checkGalleryPage(photo: String) {
+   compose.onNodeWithTag("intro_photo_$photo").assertIsDisplayed()
+   compose.onNodeWithText("FIRST LOOK", substring = true, useUnmergedTree = true).assertDoesNotExist()
+  }
+  checkGalleryPage("home");shot("intro-07-photo-home");click("Continue")
+  checkGalleryPage("drawer");shot("intro-08-photo-drawer");click("Continue")
+  checkGalleryPage("search");shot("intro-09-photo-search");click("Start setup");shot("setup-01-choice")
   click("Choose myself");shot("setup-02-pick-apps")
   val list=compose.onNodeWithTag("setup_app_selection_list")
   if(!compose.onNodeWithText("Arrange apps").fetchSemanticsNode().config.contains(SemanticsActions.OnClick) || compose.onAllNodes(hasText("Arrange apps") and isEnabled()).fetchSemanticsNodes().isEmpty()){

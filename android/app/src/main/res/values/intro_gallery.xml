@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="intro_gallery_label">KABIRUI 6 / FIRST LOOK</string>
     <string name="intro_gallery_count">$page of $total</string>
     <string name="intro_gallery_home">Make it yours</string>
     <string name="intro_gallery_home_copy">Put your apps, widgets, and wallpaper on one clean home screen.</string>
