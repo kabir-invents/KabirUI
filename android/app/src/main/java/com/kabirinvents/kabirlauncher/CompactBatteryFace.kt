@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
@@ -42,12 +43,12 @@ internal fun compactBatteryBand(percent: Int, charging: Boolean) = when {
     else -> CompactBatteryBand.HIGH
 }
 
-private val compactTrack = Color(0xFF1C232C)
+private val compactTrack = widgetFaceSurface
 
 private fun CompactBatteryBand.fill() = when (this) {
     CompactBatteryBand.UNKNOWN, CompactBatteryBand.MIDDLE -> Color(0xFF556271)
     CompactBatteryBand.LOW -> Color(0xFFAD3237)
-    CompactBatteryBand.HIGH -> Color(0xFF008052)
+    CompactBatteryBand.HIGH -> Color(0xFF14533E)
     CompactBatteryBand.CHARGING -> Color(0xFF087C4A)
 }
 
@@ -93,10 +94,10 @@ internal fun CompactBatteryFace(
         val h = availableHeight
         val fontScale = LocalDensity.current.fontScale
         val showCaption = showStatus && status != null &&
-            availableHeight >= 80.dp && h >= 44.dp
-        val textSize = minOf(w.value * if (boltVisible) .20f else .26f, h.value * if (showCaption) .48f else .64f, 42f) / fontScale
+            availableHeight >= 106.dp && w >= 105.dp
+        val textSize = minOf(w.value * if (boltVisible) .20f else .26f, h.value * if (showCaption) .40f else .48f, 74f) / fontScale
         val gap = minOf(5.dp, h * .08f)
-        val shape = RoundedCornerShape(minOf(26.dp, minOf(w, h) * .20f))
+        val shape = RoundedCornerShape(minOf(24.dp, minOf(w, h) * .16f))
 
         @Composable fun Rating() {
             Row(
@@ -131,12 +132,15 @@ internal fun CompactBatteryFace(
                 .semantics { contentDescription = description }
                 .testTag("battery_solid_fill"),
             shape = shape,
-            color = compactTrack
+            color = compactTrack.copy(alpha = surfaceAlpha.coerceIn(.35f, 1f))
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Canvas(Modifier.matchParentSize()) {
                     val fraction = if (battery < 0) 0f else level().coerceIn(0f, 1f)
-                    if (fraction > 0f) drawRect(fill, size = Size(size.width * fraction, size.height))
+                    if (fraction > 0f) {
+                        val height = size.height * fraction
+                        drawRect(fill, topLeft = Offset(0f, size.height - height), size = Size(size.width, height))
+                    }
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Rating()

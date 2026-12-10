@@ -167,6 +167,23 @@ class WidgetStyleRenderingTest {
                 assertEquals(tile.fetchSemanticsNode().boundsInRoot, fill.fetchSemanticsNode().boundsInRoot)
             }
             if (item.kind == "changelog") compose.onNodeWithTag("whats_new_widget").assertIsDisplayed()
+            if (item.kind == "weather") {
+                compose.onNodeWithText("22°", useUnmergedTree = true).assertIsDisplayed()
+                val forecast = compose.onNodeWithTag("weather_forecast_row", useUnmergedTree = true)
+                val metrics = compose.onNodeWithTag("weather_metrics_row", useUnmergedTree = true)
+                if (w == 3 && h == 3) {
+                    forecast.assertIsDisplayed()
+                    metrics.assertIsDisplayed()
+                    for (metric in listOf("54%", "11 km/h", "10%")) {
+                        val value = compose.onNodeWithText(metric, useUnmergedTree = true).assertIsDisplayed()
+                        check(value.fetchSemanticsNode().boundsInRoot.bottom <=
+                            tile.fetchSemanticsNode().boundsInRoot.bottom - 12f) { "Clipped $metric" }
+                    }
+                } else {
+                    forecast.assertDoesNotExist()
+                    metrics.assertDoesNotExist()
+                }
+            }
             val bitmap = tile.captureToImage().asAndroidBitmap()
             File(output, "${w}x${h}-${item.key}.png").outputStream().use {
                 check(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it))

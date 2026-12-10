@@ -228,51 +228,62 @@ internal fun WhatsNewWidget(
     onClick: () -> Unit = {}
 ) {
     val version = KabirUIChangelog.displayVersion(versionName)
-    val label = uiString(R.string.view_release_notes)
-    Box(
-        modifier
-            .fillMaxSize()
-            .clip(RoundedCornerShape(26.dp))
-            .then(if (interactive) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+    val label = uiString(R.string.release_notes)
+    WidgetFaceFrame(
+        modifier.then(if (interactive) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
             .semantics { contentDescription = "KabirUI $version. $label" }
             .testTag("whats_new_widget")
     ) {
-        WidgetFrame(glass = true, glassAlpha = 0.56f) {
-            val widgetWidth = maxWidth
-            val widgetHeight = maxHeight
-            if (widgetWidth < 128.dp) {
-                Column(
-                    Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Image(
-                        painter = painterResource(R.drawable.kabirui_submark), contentDescription = null,
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier.size(minOf(38.dp, widgetWidth * .60f, widgetHeight * .52f))
-                    )
-                    Text(version, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
-                        color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        val w = maxWidth
+        val h = maxHeight
+        val mode = widgetFaceShape(w.value, h.value)
+        val inset = minOf(w * .11f, 24.dp)
+        @Composable fun Mark(side: androidx.compose.ui.unit.Dp) {
+            Image(painterResource(R.drawable.kabirui_submark), contentDescription = null,
+                contentScale = ContentScale.Fit, modifier = Modifier.size(side))
+        }
+        @Composable fun Copy(size: Float) {
+            WidgetFaceText("KabirUI $version", size, weight = FontWeight.SemiBold)
+            WidgetFaceText(label, (size * .61f).coerceIn(9f, 16f), color = widgetFaceSecondary)
+        }
+        when (mode) {
+            WidgetFaceShape.MINI -> Column(
+                Modifier.fillMaxSize().padding(horizontal = 5.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
+            ) {
+                Mark(minOf(w * .46f, h * .43f, 36.dp))
+                WidgetFaceText(label, minOf(10f, w.value * .12f), align = androidx.compose.ui.text.style.TextAlign.Center,
+                    color = widgetFaceSecondary, lines = 2)
+            }
+            WidgetFaceShape.WIDE -> Row(
+                Modifier.fillMaxSize().padding(horizontal = inset),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(9.dp)
+            ) {
+                Mark(minOf(40.dp, w * .22f, h * .55f))
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Copy(minOf(w.value * .11f, h.value * .29f, 26f))
                 }
-            } else {
-                Row(
-                    Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Image(
-                        painter = painterResource(R.drawable.kabirui_submark), contentDescription = null,
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier.size(minOf(34.dp, widgetHeight * .85f))
-                    )
-                    Column(Modifier.weight(1f)) {
-                        Text(kabirBrandStyledText("KabirUI $version"), fontSize = 15.sp,
-                            fontWeight = FontWeight.SemiBold, color = Color.White, maxLines = 1,
-                            overflow = TextOverflow.Ellipsis)
-                        if (widgetHeight >= 40.dp) Text(
-                            if (widgetWidth >= 160.dp) label else uiString(R.string.release_notes), fontSize = 12.sp,
-                            color = Color.White.copy(alpha = 0.72f), maxLines = 1,
-                            overflow = TextOverflow.Ellipsis)
+            }
+            else -> Column(
+                Modifier.fillMaxSize().padding(horizontal = inset),
+                verticalArrangement = Arrangement.spacedBy(minOf(9.dp, h * .045f), Alignment.CenterVertically)
+            ) {
+                Mark(minOf(63.dp, w * .42f, h * .26f))
+                val headline = minOf(w.value * .155f, h.value * .21f, 38f)
+                if (mode != WidgetFaceShape.DETAIL) Copy(headline)
+                else {
+                    WidgetFaceText("KabirUI $version", headline, weight = FontWeight.SemiBold)
+                    if (versionName == KabirUIChangelog.VERSION_NAME) {
+                        WidgetFaceText(uiString(R.string.intro_gallery_drawer), 15f, weight = FontWeight.Medium)
+                        WidgetFaceText(uiString(R.string.settings_quick_search), 14f, color = widgetFaceSecondary)
                     }
-                    if (widgetWidth >= 160.dp) Chevron()
+                    HorizontalDivider(color = widgetFaceLine)
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.weight(1f)) { WidgetFaceText(label, 15f, weight = FontWeight.Medium) }
+                        Chevron()
+                    }
                 }
             }
         }
