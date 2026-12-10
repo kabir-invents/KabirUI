@@ -11,6 +11,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.platform.LocalDensity
@@ -25,6 +26,8 @@ import androidx.compose.ui.unit.*
 import androidx.core.graphics.drawable.toBitmap
 import kotlinx.coroutines.*
 import kotlin.math.ceil
+import kotlin.math.floor
+import java.util.Date
 
 private data class StudioWidget(val info:AppWidgetProviderInfo,val title:String)
 private data class StudioApp(val key:String,val name:String,val icon:ImageBitmap?,val widgets:List<StudioWidget>)
@@ -67,11 +70,20 @@ internal object WidgetPickerFavorites {
  fun toggle(current:Set<String>,key:String):Set<String> = if(key in current)current-key else current+key
 }
 
+internal const val WIDGET_STORE_DEFAULT_SPAN = 2
+
+internal fun preferredWidgetStoreSpan(minimum: Int, suggestedMaximum: Int, grid: Int, resizable: Boolean): Int {
+ val minSpan = minimum.coerceIn(1, grid)
+ if (!resizable) return minSpan
+ return WIDGET_STORE_DEFAULT_SPAN.coerceIn(minSpan, suggestedMaximum.coerceIn(minSpan, grid))
+}
+
 internal fun appWidgetGridSize(
  a:MainActivity,
  info:AppWidgetProviderInfo,
  columns:Int=a.columns,
- rows:Int=a.rows
+ rows:Int=a.rows,
+ preferStoreDefault:Boolean=false
 ):Pair<Int,Int>{
  val metrics=a.resources.displayMetrics
  val density=metrics.density
@@ -79,7 +91,15 @@ internal fun appWidgetGridSize(
  val cellH=((metrics.heightPixels/density-200)/rows).coerceAtLeast(36f)
  val width=ceil((info.minWidth/density+8)/cellW).toInt().coerceIn(1,columns)
  val height=ceil((info.minHeight/density+8)/cellH).toInt().coerceIn(1,rows)
- return width to height
+ if (!preferStoreDefault) return width to height
+ val canResizeX = info.resizeMode and AppWidgetProviderInfo.RESIZE_HORIZONTAL != 0
+ val canResizeY = info.resizeMode and AppWidgetProviderInfo.RESIZE_VERTICAL != 0
+ val maxWidth = if (android.os.Build.VERSION.SDK_INT >= 31 && info.maxResizeWidth > 0)
+  floor((info.maxResizeWidth/density+8)/cellW).toInt() else columns
+ val maxHeight = if (android.os.Build.VERSION.SDK_INT >= 31 && info.maxResizeHeight > 0)
+  floor((info.maxResizeHeight/density+8)/cellH).toInt() else rows
+ return preferredWidgetStoreSpan(width, maxWidth, columns, canResizeX) to
+  preferredWidgetStoreSpan(height, maxHeight, rows, canResizeY)
 }
 
 @Composable
@@ -89,8 +109,8 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
   modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)
    .semantics{contentDescription=uiFormat(R.string.add_title_widget,"title" to title)}
  ){
-  Text(uiString(R.string.add_to_home),modifier=Modifier.weight(1f))
-  Text(sizeLabel,style=MaterialTheme.typography.labelMedium)
+  Text(uiString(R.string.widget_picker_add),modifier=Modifier.weight(1f),maxLines=1)
+  Text(sizeLabel,style=MaterialTheme.typography.labelSmall,maxLines=1)
  }
 }
 
@@ -102,7 +122,7 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
  var apps by remember{mutableStateOf<List<StudioApp>>(emptyList())}
  var refresh by remember{mutableIntStateOf(0)}
  var favoritesOnly by remember{mutableStateOf(false)}
- var openBatteryPreview by remember(query, tab, favoritesOnly){mutableStateOf<String?>(null)}
+ var openStorePreview by remember(query, tab, favoritesOnly){mutableStateOf<String?>(null)}
  val retiredBatteryKey = WidgetPickerFavorites.builtInKey("battery_thin")
  val favoritePrefs=remember{a.getSharedPreferences("widget_studio",android.content.Context.MODE_PRIVATE)}
  var favorites by remember {
@@ -157,54 +177,38 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
   }
  }
 
- fun batteryPickerKey(style: Int) = when (style) {
-  WidgetStyleCatalog.CLASSIC_BATTERY_STYLE -> "battery_classic"
-  WidgetStyleCatalog.SOLID_BATTERY_STYLE -> "battery_solid"
-  else -> "battery"
- }
-
- @Composable fun BatteryPickerCard(style: Int, recent: Boolean = false) {
-  val key = batteryPickerKey(style)
-  val previewKey = if (recent) "recent:$key" else key
-  val favoriteKey = WidgetPickerFavorites.builtInKey(key)
-  BatteryPickerPreview(
-   style = style,
-   tag = if (recent) "widget_battery_recent_$style" else "widget_battery_preview_$style",
-   open = openBatteryPreview == previewKey,
+ @Composable fun BuiltInPickerTile(widget: StoreWidget, recent: Boolean = false) {
+  val selectionKey = if (recent) "recent:${widget.key}" else widget.key
+  val favoriteKey = WidgetPickerFavorites.builtInKey(widget.key)
+  val label = uiText(widget.title)
+  val description = if (widget.kind == "battery") "${uiString(R.string.battery_2)} · $label" else label
+  val tag = if (recent) "widget_recent_${widget.key}" else widget.tag
+  WidgetStoreTile(
+   name = label,
+   title = description,
+   tag = tag,
+   open = openStorePreview == selectionKey,
    favorite = favoriteKey in favorites,
-   onToggle = { openBatteryPreview = if (openBatteryPreview == previewKey) null else previewKey },
+   onToggle = { openStorePreview = if (openStorePreview == selectionKey) null else selectionKey },
    onFavorite = { toggleFavorite(favoriteKey) },
    onAdd = {
-    if (a.addBuiltInWidget("battery", 2, 2, currentPage, style)) {
+    if (a.addBuiltInWidget(widget.kind, WIDGET_STORE_DEFAULT_SPAN, WIDGET_STORE_DEFAULT_SPAN, currentPage, widget.style)) {
      recordWidgetUsage(favoriteKey)
      onBack()
     }
-   }
-  )
+   },
+   battery = widget.kind == "battery",
+   pine = widget.kind == "battery" && widget.style == 0,
+  ) { WidgetStorePreviewFace(widget, a.changelogVersionName) }
  }
-
- // Map of all available built-in widgets
- val builtInWidgetsMap: Map<String, @Composable () -> Unit> = mapOf(
-  "clock" to {
-   BuiltInWidgetCard("Clock and weather","Time, date, and local weather",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("clock"));a.addBuiltInWidget("clock",4,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("clock") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("clock"))},sizeLabel="4 × 2"){Clock()}
-  },
-  "weather" to {
-   BuiltInWidgetCard("Weather","Current temperature, forecast, humidity, and wind",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("weather"));a.addBuiltInWidget("weather",2,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("weather") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("weather"))},sizeLabel="2 × 2"){WeatherWidget(null,WeatherWidgetSettings(),reducedMotion=a.reducedMotion)}
-  },
-  "battery" to { BatteryPickerCard(0, recent = true) },
-  "battery_classic" to { BatteryPickerCard(WidgetStyleCatalog.CLASSIC_BATTERY_STYLE, recent = true) },
-  "battery_solid" to { BatteryPickerCard(WidgetStyleCatalog.SOLID_BATTERY_STYLE, recent = true) },
-  "changelog" to {
-   BuiltInWidgetCard("What’s new","Current version and release notes",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("changelog"));a.addBuiltInWidget("changelog",4,1,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("changelog") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("changelog"))},sizeLabel="4 × 1"){WhatsNewWidget(a.changelogVersionName)}
-  }
- )
 
  FocusedTheme(a){
   BackHandler(onBack=onBack)
-  BackHandler(enabled = openBatteryPreview != null) { openBatteryPreview = null }
+  BackHandler(enabled = openStorePreview != null) { openStorePreview = null }
   val sheetShape=RoundedCornerShape(topStart=24.dp,topEnd=24.dp)
   BoxWithConstraints(Modifier.fillMaxSize()){
-   val batteryColumns = if (maxWidth >= 284.dp && LocalDensity.current.fontScale <= 1.35f) 2 else 1
+   val storeColumns = if (maxWidth >= 284.dp && LocalDensity.current.fontScale <= 1.35f) 2 else 1
+   val appCardWidth = if (storeColumns == 2) minOf(156.dp, (minOf(maxWidth, 680.dp) - 44.dp) / 2) else minOf(216.dp, maxWidth - 32.dp)
    Box(
     Modifier
      .fillMaxSize()
@@ -265,9 +269,8 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
           items(recentKeys, key = { it }) { key ->
            if (key.startsWith("builtin:")) {
             val kind = key.removePrefix("builtin:")
-            val builder = builtInWidgetsMap[kind]
-            if (builder != null) {
-             Box(Modifier.width(240.dp)) { builder() }
+            storeWidgets.firstOrNull { it.key == kind }?.let { widget ->
+             Box(Modifier.width(136.dp)) { BuiltInPickerTile(widget, recent = true) }
             }
            } else if (key.startsWith("app:")) {
             val providerStr = key.removePrefix("app:")
@@ -276,11 +279,11 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
             if (widgetAndApp != null) {
              val (widget, app) = widgetAndApp
              val favoriteKey = WidgetPickerFavorites.appWidgetKey(widget.info.provider.flattenToString())
-             val (spanW, spanH) = appWidgetGridSize(a, widget.info)
+             val (spanW, spanH) = appWidgetGridSize(a, widget.info, preferStoreDefault = importWidgetId == null)
              val sizeLabel = "$spanW × $spanH"
-             Surface(Modifier.width(240.dp), shape = KabirDesign.shape(KabirDesign.Radii.lg), color = MaterialTheme.colorScheme.surfaceVariant, border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = .08f))) {
+             Surface(Modifier.width(appCardWidth), shape = KabirDesign.shape(KabirDesign.Radii.lg), color = MaterialTheme.colorScheme.surfaceVariant, border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = .08f))) {
               Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-               AppWidgetPreview(a, widget.info, compact = true)
+               AppWidgetPreview(a, widget.info, compact = true, square = true)
                Text(widget.title, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(app.name, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -289,8 +292,10 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
                 }
                }
                AppWidgetGalleryAdd(widget.title, sizeLabel) {
-                recordWidgetUsage(favoriteKey)
-                if (a.addWidget(widget.info, currentPage, importWidgetId)) onBack()
+                if (a.addWidget(widget.info, currentPage, importWidgetId, fromWidgetStore = true)) {
+                 recordWidgetUsage(favoriteKey)
+                 onBack()
+                }
                }
               }
              }
@@ -309,17 +314,17 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
        item("google_search_widget") {
         val info = googleSearch.info
         val title = uiString(R.string.google_search_home_widget)
-        val (width, height) = appWidgetGridSize(a, info)
+        val (width, height) = appWidgetGridSize(a, info, preferStoreDefault = true)
         Surface(
-         Modifier.fillMaxWidth().testTag("google_search_widget"),
+         Modifier.width(appCardWidth).testTag("google_search_widget"),
          shape = KabirDesign.shape(KabirDesign.Radii.lg),
          color = MaterialTheme.colorScheme.surfaceVariant,
         ) {
          Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
           Text(title, style = MaterialTheme.typography.titleMedium)
-          AppWidgetPreview(a, info, compact = true)
+          AppWidgetPreview(a, info, compact = true, square = true)
           AppWidgetGalleryAdd(title, "$width × $height") {
-           if (a.addWidget(info, currentPage)) {
+           if (a.addWidget(info, currentPage, fromWidgetStore = true)) {
             recordWidgetUsage(WidgetPickerFavorites.appWidgetKey(info.provider.flattenToString()))
             onBack()
            }
@@ -340,11 +345,11 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
          LazyRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
           items(app.widgets,key={"${it.info.provider.flattenToString()}|${it.info.profile.hashCode()}"}){widget->
            val favoriteKey=WidgetPickerFavorites.appWidgetKey(widget.info.provider.flattenToString())
-           val (spanW,spanH)=appWidgetGridSize(a,widget.info)
+           val (spanW,spanH)=appWidgetGridSize(a,widget.info,preferStoreDefault=importWidgetId==null)
            val sizeLabel="$spanW × $spanH"
-           Surface(Modifier.width(240.dp),shape=KabirDesign.shape(KabirDesign.Radii.lg),color=MaterialTheme.colorScheme.surfaceVariant,border=BorderStroke(1.dp,MaterialTheme.colorScheme.onSurface.copy(alpha=.08f))){
+           Surface(Modifier.width(appCardWidth),shape=KabirDesign.shape(KabirDesign.Radii.lg),color=MaterialTheme.colorScheme.surfaceVariant,border=BorderStroke(1.dp,MaterialTheme.colorScheme.onSurface.copy(alpha=.08f))){
             Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-             AppWidgetPreview(a,widget.info,compact=true)
+             AppWidgetPreview(a,widget.info,compact=true,square=true)
              Text(widget.title,fontSize=14.sp,fontWeight=FontWeight.Medium,maxLines=1,overflow=TextOverflow.Ellipsis)
              Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
               Text(app.name,fontSize=11.sp,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.weight(1f),maxLines=1,overflow=TextOverflow.Ellipsis)
@@ -352,7 +357,7 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
                HeartGlyph(color=if(favoriteKey in favorites)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,size=20.dp)
               }
              }
-             AppWidgetGalleryAdd(widget.title,sizeLabel){recordWidgetUsage(favoriteKey);if(a.addWidget(widget.info,currentPage,importWidgetId))onBack()}
+             AppWidgetGalleryAdd(widget.title,sizeLabel){if(a.addWidget(widget.info,currentPage,importWidgetId,fromWidgetStore=true)){recordWidgetUsage(favoriteKey);onBack()}}
             }
            }
           }
@@ -362,19 +367,15 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
       }
       if(tab==0||favoritesOnly){
        if(favoritesOnly)item{Text(uiString(R.string.saved_kabirui_widgets),fontSize=13.sp,letterSpacing=0.sp,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurfaceVariant)}
-       val visibleBatteryStyles = WidgetStyleCatalog.pickerBatteryStyles.filter { style ->
-        val name = WidgetStyleCatalog.batteryNames[style]
-        showBuiltIn(batteryPickerKey(style), "battery power $name", "${uiString(R.string.battery_2)} · ${uiText(name)}")
-       }
-       items(visibleBatteryStyles.chunked(batteryColumns), key = { "battery_row_${it.first()}" }) { row ->
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-         row.forEach { style -> Box(Modifier.weight(1f)) { BatteryPickerCard(style) } }
-         repeat(batteryColumns - row.size) { Spacer(Modifier.weight(1f)) }
+        val visibleWidgets = storeWidgets.filter {
+         showBuiltIn(it.key, it.searchTerms + " " + it.title, uiText(it.title))
         }
-       }
-       if(showBuiltIn("clock","clock weather time",uiString(R.string.clock_and_weather)))item{BuiltInWidgetCard("Clock and weather","Time, date, and local weather",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("clock"));a.addBuiltInWidget("clock",4,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("clock") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("clock"))},sizeLabel="4 × 2"){Clock()}}
-       if(showBuiltIn("weather","weather forecast temperature humidity wind rain sunrise sunset",uiString(R.string.weather)))item{BuiltInWidgetCard("Weather","Current temperature, forecast, humidity, and wind",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("weather"));a.addBuiltInWidget("weather",2,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("weather") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("weather"))},sizeLabel="2 × 2"){WeatherWidget(null,WeatherWidgetSettings(),reducedMotion=a.reducedMotion)}}
-       if(showBuiltIn("changelog","what's new changelog version release notes kabirui",uiString(R.string.settings_whats_new)))item{BuiltInWidgetCard("What’s new","Current version and release notes",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("changelog"));a.addBuiltInWidget("changelog",4,1,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("changelog") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("changelog"))},sizeLabel="4 × 1"){WhatsNewWidget(a.changelogVersionName)}}
+        items(visibleWidgets.chunked(storeColumns), key = { "builtin_row_${it.first().key}" }) { row ->
+         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+          row.forEach { widget -> Box(Modifier.weight(1f)) { BuiltInPickerTile(widget) } }
+          repeat(storeColumns - row.size) { Spacer(Modifier.weight(1f)) }
+         }
+        }
        if(tab==0&&!favoritesOnly&&query.isNotBlank()&&visibleBuiltInCount==0)item{Surface(Modifier.fillMaxWidth().testTag("widget_empty_built_in_search"),shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Text(uiString(R.string.no_widgets_match_your_search),modifier=Modifier.padding(16.dp),fontSize=14.sp)}}
        if(favoritesOnly&&favorites.isEmpty())item{Surface(Modifier.fillMaxWidth().testTag("widget_empty_saved"),shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){Text(uiString(R.string.widget_favorites_empty_title),fontWeight=FontWeight.Medium);Text(uiString(R.string.widget_favorites_empty_message),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)}}}
        else if(favoritesOnly&&!loading&&!failed&&query.isNotBlank()&&visibleBuiltInCount==0&&filtered.isEmpty())item{Surface(Modifier.fillMaxWidth().testTag("widget_empty_saved_search"),shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Text(uiString(R.string.no_widgets_match_your_search),modifier=Modifier.padding(16.dp),fontSize=14.sp)}}
@@ -386,71 +387,80 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
  }
 }
 
-/** Leave the widget face alone until it is selected; draw actions within the same bounds. */
-@Composable
-private fun BatteryPickerPreview(
- style: Int,
- tag: String,
- open: Boolean,
- favorite: Boolean,
- onToggle: () -> Unit,
- onFavorite: () -> Unit,
- onAdd: () -> Unit
+internal data class StoreWidget(
+ val key: String, val kind: String, val style: Int, val title: String, val searchTerms: String,
 ) {
- val name = uiText(WidgetStyleCatalog.batteryNames[style])
- val title = "${uiString(R.string.battery_2)} · $name"
- val previewDescription = uiFormat(R.string.widget_preview_accessibility, "label" to title)
- val colors = MaterialTheme.colorScheme
- val pine = style == 0
- val solid = style == WidgetStyleCatalog.SOLID_BATTERY_STYLE
- val shape = when {
-  pine -> RoundedCornerShape(26.dp)
-  solid -> RoundedCornerShape(26)
-  else -> RoundedCornerShape(16.dp)
+ val tag = if (kind == "battery") "widget_battery_preview_$style" else "widget_store_preview_$key"
+}
+
+internal val storeWidgets: List<StoreWidget> = WidgetStyleCatalog.pickerBatteryStyles.map { style ->
+ val key = when (style) {
+  WidgetStyleCatalog.CLASSIC_BATTERY_STYLE -> "battery_classic"
+  WidgetStyleCatalog.SOLID_BATTERY_STYLE -> "battery_solid"
+  else -> "battery"
  }
+ StoreWidget(key, "battery", style, WidgetStyleCatalog.batteryNames[style], "battery power")
+} + listOf(
+ StoreWidget("clock", "clock", 0, "Clock and weather", "clock weather time"),
+ StoreWidget("weather", "weather", 0, "Weather", "weather forecast temperature humidity wind rain sunrise sunset"),
+ StoreWidget("changelog", "changelog", 0, "What’s new", "what's new changelog version release notes kabirui"),
+)
+
+@Composable internal fun WidgetStorePreviewFace(widget: StoreWidget, versionName: String) {
+ val colors = MaterialTheme.colorScheme
+ MaterialTheme(colorScheme = KabirDesign.colors(colors, false, dark = true)) {
+  val place = remember { WeatherPlace("Singapore", 1.29, 103.85) }
+  val reading = remember { setupPreviewWeatherReading() }
+  when (widget.kind) {
+   "battery" -> BatteryChoicePreview(widget.style)
+   "clock" -> ClockStyleFace(widget.style, Date(1_792_000_000_000L), BATTERY_PREVIEW_PERCENT,
+    configOverride = ClockConfig(), weatherOverride = reading, placeOverride = place, instanceScoped = true)
+   "weather" -> WeatherWidget(reading, WeatherWidgetSettings(place = place), reducedMotion = true)
+   "changelog" -> WhatsNewWidget(versionName, interactive = false)
+  }
+ }
+}
+
+/** Actions stay inside the selected face, without shifting the surrounding tiles. */
+@Composable private fun WidgetStoreTile(
+ name: String, title: String, tag: String, open: Boolean, favorite: Boolean,
+ onToggle: () -> Unit, onFavorite: () -> Unit, onAdd: () -> Unit,
+ battery: Boolean, pine: Boolean, content: @Composable () -> Unit,
+) {
+ val previewDescription = uiFormat(R.string.widget_preview_accessibility, "label" to title)
+ val shape = RoundedCornerShape(if (pine) 26.dp else 22.dp)
  Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-  BoxWithConstraints(
-   Modifier.widthIn(max = 136.dp).fillMaxWidth().aspectRatio(1f),
+  Box(
+   Modifier.widthIn(max = 136.dp).fillMaxWidth().aspectRatio(1f).clipToBounds().testTag(tag)
+    .clickable(role = Role.Button, onClick = onToggle)
+    .semantics { contentDescription = if (battery) "$previewDescription, $BATTERY_PREVIEW_PERCENT%" else previewDescription },
    contentAlignment = Alignment.Center
   ) {
-   val height = if (solid) solidBatteryHeight(maxWidth, maxHeight) else maxHeight
-   Box(
-    Modifier.fillMaxWidth().height(height).testTag(tag)
-     .clickable(role = Role.Button, onClick = onToggle)
-     .semantics { contentDescription = "$previewDescription, $BATTERY_PREVIEW_PERCENT%" },
-    contentAlignment = Alignment.Center
-   ) {
-    Box(Modifier.matchParentSize().clearAndSetSemantics {}) {
-     MaterialTheme(colorScheme = KabirDesign.colors(colors, false, dark = true)) {
-      BatteryChoicePreview(style)
-     }
-    }
-    if (open) {
-     Column(
-      Modifier.matchParentSize().padding(if (pine) 3.dp else 0.dp).clip(shape)
-       .background(Color(0xF51A1A1D)).border(1.dp, Color.White.copy(alpha = .16f), shape)
-       .padding(horizontal = 4.dp).testTag("${tag}_overlay"),
-      verticalArrangement = Arrangement.Center,
-      horizontalAlignment = Alignment.CenterHorizontally
-     ) {
-      Text(name, color = Color.White, fontWeight = FontWeight.SemiBold,
-       fontSize = 12.sp, lineHeight = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-      val actionHeight = if (solid) 34.dp else 46.dp
-      Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-       IconButton(
-        onClick = onFavorite,
-        modifier = Modifier.size(actionHeight).semantics {
-         contentDescription = uiFormat(if (favorite) R.string.unsave_title_widget else R.string.save_title_widget, "title" to title)
-        }
-       ) { HeartGlyph(color = if (favorite) Color.White else Color(0xFF9A9AA2), size = 15.dp) }
-       TextButton(
-        onClick = onAdd,
-        modifier = Modifier.height(actionHeight).testTag("${tag}_add")
-         .semantics { contentDescription = uiFormat(R.string.add_title_widget, "title" to title) },
-        colors = ButtonDefaults.textButtonColors(containerColor = Color.White, contentColor = Color.Black),
-        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp)
-       ) { Text(uiString(R.string.widget_picker_add), fontSize = 12.sp, maxLines = 1) }
-      }
+   Box(Modifier.matchParentSize().clearAndSetSemantics {}) { content() }
+   if (open) {
+    Column(
+     Modifier.matchParentSize().padding(if (pine) 3.dp else 0.dp).clip(shape)
+      .background(Color(0xF51A1A1D)).border(1.dp, Color.White.copy(alpha = .16f), shape)
+      .padding(horizontal = 4.dp).testTag("${tag}_overlay"),
+     verticalArrangement = Arrangement.Center,
+     horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+     Text(name, color = Color.White, fontWeight = FontWeight.SemiBold,
+      fontSize = 12.sp, lineHeight = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+     Row(verticalAlignment = Alignment.CenterVertically) {
+      IconButton(
+       onClick = onFavorite,
+       modifier = Modifier.size(48.dp).semantics {
+        contentDescription = uiFormat(if (favorite) R.string.unsave_title_widget else R.string.save_title_widget, "title" to title)
+       }
+      ) { HeartGlyph(color = if (favorite) Color.White else Color(0xFF9A9AA2), size = 15.dp) }
+      TextButton(
+       onClick = onAdd,
+       modifier = Modifier.height(48.dp).testTag("${tag}_add")
+        .semantics { contentDescription = uiFormat(R.string.add_title_widget, "title" to title) },
+       colors = ButtonDefaults.textButtonColors(containerColor = Color.White, contentColor = Color.Black),
+       contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp)
+      ) { Text(uiString(R.string.widget_picker_add), fontSize = 12.sp, maxLines = 1) }
      }
     }
    }

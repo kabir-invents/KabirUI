@@ -48,6 +48,9 @@ if [[ "${GITHUB_REF_NAME:-}" == qa/visual-discovery-6 ]]; then
   method=captureBatteryPreviewsFromOneByOneThroughThreeByThree
   timeout 120s adb shell am instrument -w -e class "$pkg.WidgetStyleRenderingTest#$method" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$out/$method.txt" || status=1
   grep -q 'OK (1 test)' "$out/$method.txt" || status=1
+  method=captureAllBuiltInStoreWidgetsAtNineSizes
+  timeout 220s adb shell am instrument -w -e class "$pkg.WidgetStyleRenderingTest#$method" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$out/$method.txt" || status=1
+  grep -q 'OK (1 test)' "$out/$method.txt" || status=1
   method=groupedSettingsAtPhoneWidth
   timeout 120s adb shell am instrument -w -e class "$pkg.AppearanceCompletionUiTest#$method" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$out/$method.txt" || status=1
   grep -q 'OK (1 test)' "$out/$method.txt" || status=1

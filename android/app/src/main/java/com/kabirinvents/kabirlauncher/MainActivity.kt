@@ -262,6 +262,7 @@ class MainActivity: AppCompatActivity() {
  private var pendingPage=0
  private var pendingImportedWidgetId: String? = null
  private var pendingImportedWidgetMode: String? = null
+ private var pendingWidgetStoreDefault = false
  private var pendingIconKey:String?=null
  private var pendingWallpaperPhotoModeId:String?=null
  private val requestHomeRole=registerForActivityResult(ActivityResultContracts.StartActivityForResult()){
@@ -337,6 +338,7 @@ class MainActivity: AppCompatActivity() {
   pending=state?.getInt("pending_widget_id",state.getInt("pending",-1))?:-1;pendingPage=state?.getInt("pendingPage",0)?:0
   pendingImportedWidgetId = state?.getString("pending_import_widget")
   pendingImportedWidgetMode = state?.getString("pending_import_widget_mode")
+  pendingWidgetStoreDefault = state?.getBoolean("pending_widget_store_default") ?: false
   recentAppCount=prefs.getInt("recent_app_count",3).coerceIn(1,5);recentAppsAsIcons=prefs.getBoolean("recent_apps_as_icons",false)
   todayNewsTopic=prefs.getString("today_news_topic","For you")?.takeIf{it in googleNewsTopics}?: "For you"
   val savedNewsInterests=prefs.getStringSet("today_news_interests",null)
@@ -681,7 +683,7 @@ class MainActivity: AppCompatActivity() {
   override fun onStop(){widgetHost.stopListening();super.onStop()}
  override fun onDestroy(){dismissBackupReview();unregisterReceiver(receiver);unregisterReceiver(clockReceiver);unregisterReceiver(homeModeReceiver);super.onDestroy()}
  override fun onNewIntent(intent:Intent){super.onNewIntent(intent);setIntent(intent);homeSignal++}
- override fun onSaveInstanceState(outState:Bundle){outState.putString("queued_default_google_mode",queuedDefaultGoogleMode);outState.putString("pending_default_google_mode",pendingDefaultGoogleMode);outState.putBoolean("setup_celebration",setupCelebration);outState.putStringArrayList("setup_celebration_widgets",ArrayList(setupCelebrationWidgets));outState.putBoolean("setup_celebration_add_google",setupCelebrationAddGoogleSearch);outState.putInt("pending_widget_id",pending);outState.putInt("pendingPage",pendingPage);outState.putString("pending_import_widget",pendingImportedWidgetId);outState.putString("pending_import_widget_mode",pendingImportedWidgetMode);outState.putStringArrayList("widget_queue",ArrayList(widgetQueue));outState.putString("pending_icon_key",pendingIconKey);outState.putString("pending_wallpaper_photo_mode",pendingWallpaperPhotoModeId);pendingWallpaperSaveImage?.let{outState.putInt("pending_download_id",it.first);outState.putInt("pending_download_resolution",wallpaperResolutions.indexOf(it.second).coerceAtLeast(0))};super.onSaveInstanceState(outState)}
+ override fun onSaveInstanceState(outState:Bundle){outState.putString("queued_default_google_mode",queuedDefaultGoogleMode);outState.putString("pending_default_google_mode",pendingDefaultGoogleMode);outState.putBoolean("setup_celebration",setupCelebration);outState.putStringArrayList("setup_celebration_widgets",ArrayList(setupCelebrationWidgets));outState.putBoolean("setup_celebration_add_google",setupCelebrationAddGoogleSearch);outState.putInt("pending_widget_id",pending);outState.putInt("pendingPage",pendingPage);outState.putString("pending_import_widget",pendingImportedWidgetId);outState.putString("pending_import_widget_mode",pendingImportedWidgetMode);outState.putBoolean("pending_widget_store_default",pendingWidgetStoreDefault);outState.putStringArrayList("widget_queue",ArrayList(widgetQueue));outState.putString("pending_icon_key",pendingIconKey);outState.putString("pending_wallpaper_photo_mode",pendingWallpaperPhotoModeId);pendingWallpaperSaveImage?.let{outState.putInt("pending_download_id",it.first);outState.putInt("pending_download_resolution",wallpaperResolutions.indexOf(it.second).coerceAtLeast(0))};super.onSaveInstanceState(outState)}
  internal fun updateWallpaperStudioSettings(value: WallpaperStudioSettings) {
   wallpaperStudioSettings=value.normalized()
   prefs.edit().putString("wallpaper_studio",wallpaperStudioSettings.toJson().toString()).apply()
@@ -1326,7 +1328,7 @@ class MainActivity: AppCompatActivity() {
   if(info?.configure==null)return false
   return runCatching{widgetHost.startAppWidgetConfigureActivityForResult(this,id,0,REQUEST_EDIT_APP_WIDGET,widgetConfigureOptions());true}.getOrElse{message(uiString(R.string.couldn_t_open_the_widget_settings));true}
  }
- fun addWidget(provider: AppWidgetProviderInfo, page: Int, importWidgetId: String? = null, defaultGoogle:Boolean=false): Boolean {
+ fun addWidget(provider: AppWidgetProviderInfo, page: Int, importWidgetId: String? = null, defaultGoogle:Boolean=false, fromWidgetStore:Boolean=false): Boolean {
   if (pending != -1) cancelWidget(startNext = false)
   if (importWidgetId != null) {
    val slot = items.firstOrNull { it.id == importWidgetId && it.kind == "import_widget" } ?: return false
@@ -1340,6 +1342,7 @@ class MainActivity: AppCompatActivity() {
   pendingDefaultGoogleMode = activeHomeModeId.takeIf { defaultGoogle }
   pendingImportedWidgetId = importWidgetId
   pendingImportedWidgetMode = importWidgetId?.let { activeHomeModeId }
+  pendingWidgetStoreDefault = fromWidgetStore && importWidgetId == null && !defaultGoogle
   return try {
    pending = widgetHost.allocateAppWidgetId()
    if (manager.bindAppWidgetIdIfAllowed(pending, provider.profile, provider.provider, null)) configureWidget()
@@ -1380,11 +1383,13 @@ class MainActivity: AppCompatActivity() {
   pendingDefaultGoogleMode=null
   val importedId = pendingImportedWidgetId
   val importedMode = pendingImportedWidgetMode
+  val storeDefault = pendingWidgetStoreDefault
+  pendingWidgetStoreDefault = false
   pendingImportedWidgetId = null
   pendingImportedWidgetMode = null
   val provider=if(id>=0)manager.getAppWidgetInfo(id)else null
   if(provider==null){if(id>=0)widgetHost.deleteAppWidgetId(id);message(uiString(R.string.this_widget_is_no_longer_available));startNextSetupWidget();return}
-  val (width,height)=appWidgetGridSize(this,provider)
+  val (width,height)=appWidgetGridSize(this,provider,preferStoreDefault=storeDefault)
   if (importedId != null) {
    val index = items.indexOfFirst { it.id == importedId && it.kind == "import_widget" }
    val placeholder = items.getOrNull(index)
@@ -1404,7 +1409,7 @@ class MainActivity: AppCompatActivity() {
   }else vacantForLayout(HomeItem("widget$id","widget",widgetId=id,w=width,h=height),pendingPage)
   if(slot!=null){val before=captureHomeEdit();items.add(slot);save();recordHomeEdit(before)}else{widgetHost.deleteAppWidgetId(id);message(uiString(R.string.there_s_no_room_for_that_move_or_remove_something_first))};startNextSetupWidget()
  }
- private fun cancelWidget(startNext: Boolean = true){if(pending!=-1)runCatching{widgetHost.deleteAppWidgetId(pending)};pending=-1;pendingDefaultGoogleMode=null;pendingImportedWidgetId=null;pendingImportedWidgetMode=null;if(startNext)startNextSetupWidget()}
+ private fun cancelWidget(startNext: Boolean = true){if(pending!=-1)runCatching{widgetHost.deleteAppWidgetId(pending)};pending=-1;pendingDefaultGoogleMode=null;pendingImportedWidgetId=null;pendingImportedWidgetMode=null;pendingWidgetStoreDefault=false;if(startNext)startNextSetupWidget()}
 }
 
 internal val homeGestureActions=listOf("search","drawer","settings","edit","none")

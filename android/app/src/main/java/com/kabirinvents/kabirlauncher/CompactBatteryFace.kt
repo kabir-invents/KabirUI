@@ -58,8 +58,6 @@ private fun opaqueWhiteInkBackground(color: Color): Color {
     return background
 }
 
-internal fun solidBatteryHeight(width: Dp, availableHeight: Dp) = minOf(availableHeight, width / 2.5f, 56.dp)
-
 @Composable
 internal fun CompactBatteryFace(
     battery: Int,
@@ -92,14 +90,13 @@ internal fun CompactBatteryFace(
     BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         val w = maxWidth
         val availableHeight = if (constraints.hasBoundedHeight) maxHeight else 72.dp
-        // Keep the painted meter slim even in a tall grid cell or picker card.
-        val h = solidBatteryHeight(w, availableHeight)
+        val h = availableHeight
         val fontScale = LocalDensity.current.fontScale
         val showCaption = showStatus && status != null &&
             availableHeight >= 80.dp && h >= 44.dp
         val textSize = minOf(w.value * if (boltVisible) .20f else .26f, h.value * if (showCaption) .48f else .64f, 42f) / fontScale
         val gap = minOf(5.dp, h * .08f)
-        val shape = RoundedCornerShape(26)
+        val shape = RoundedCornerShape(minOf(26.dp, minOf(w, h) * .20f))
 
         @Composable fun Rating() {
             Row(

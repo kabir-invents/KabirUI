@@ -143,6 +143,14 @@ class FocusedUiTest {
    androidx.core.view.ViewCompat.getRootWindowInsets(a.window.decorView)
     ?.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime()) == false
   } }
+  compose.onNodeWithTag("widget_search").performTextReplacement("")
+  compose.onNodeWithTag("widget_market_list").performScrollToNode(hasTestTag("widget_battery_preview_0"))
+  pictureForegroundWindow("qa-studios-widget-store-full")
+  compose.onNodeWithTag("widget_search").performTextReplacement("battery")
+  compose.runOnIdle {
+   androidx.core.view.WindowInsetsControllerCompat(a.window, a.window.decorView)
+    .hide(androidx.core.view.WindowInsetsCompat.Type.ime())
+  }
   val solidPreview = "widget_battery_preview_${WidgetStyleCatalog.SOLID_BATTERY_STYLE}"
   compose.onNodeWithTag("widget_market_list").performScrollToNode(hasTestTag(solidPreview))
   val pineTile = compose.onNodeWithTag("widget_battery_preview_0").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
@@ -540,7 +548,8 @@ class FocusedUiTest {
    val classic=compose.onNodeWithTag("setup_widget_${kind}_style_${WidgetStyleCatalog.CLASSIC_BATTERY_STYLE}")
    if(clock)classic.assertDoesNotExist() else {
     classic.assertExists()
-    compose.onNodeWithTag("battery_classic_charging",useUnmergedTree=true).assertExists()
+    compose.onNodeWithTag("battery_classic_charging",useUnmergedTree=true).assertDoesNotExist()
+    compose.onAllNodesWithText("88%",useUnmergedTree=true).onFirst().assertExists()
    }
    compose.onNodeWithTag("setup_widget_${kind}_group_all").assertDoesNotExist()
    picture("setup-widget-default-$kind")
@@ -613,16 +622,22 @@ class FocusedUiTest {
    show{WidgetsScreen(compose.activity,0,onBack={})}
    val widgetList=compose.onNodeWithTag("widget_market_list")
    compose.onNodeWithTag("widget_tab_built_in").performClick()
-   widgetList.performScrollToNode(hasContentDescription("Add Clock and weather widget"))
-   compose.onNodeWithContentDescription("Add Clock and weather widget").performClick()
-   Assert.assertTrue(compose.activity.items.any{it.kind=="clock"})
-   show{WidgetsScreen(compose.activity,0,onBack={})}
-   compose.onNodeWithTag("widget_tab_built_in").performClick()
-   widgetList.performScrollToNode(hasContentDescription("Add Weather widget"))
-   compose.onNodeWithContentDescription("Add Weather widget").performClick()
-   Assert.assertTrue(compose.activity.items.any{it.kind=="weather"})
-   show{WidgetsScreen(compose.activity,0,onBack={})}
-   compose.onNodeWithTag("widget_tab_built_in").performClick()
+   for (kind in listOf("clock", "weather", "changelog")) {
+    show{WidgetsScreen(compose.activity,0,onBack={})}
+    compose.onNodeWithTag("widget_tab_built_in").performClick()
+    val tag = "widget_store_preview_$kind"
+    widgetList.performScrollToNode(hasTestTag(tag))
+    val tile = compose.onNodeWithTag(tag).assertIsDisplayed()
+    val bounds = tile.fetchSemanticsNode().boundsInRoot
+    Assert.assertEquals(bounds.width, bounds.height, 1f)
+    compose.onNodeWithTag("${tag}_add").assertDoesNotExist()
+    tile.performClick()
+    Assert.assertEquals(bounds, tile.fetchSemanticsNode().boundsInRoot)
+    compose.onNodeWithTag("${tag}_add").assertIsDisplayed().performClick()
+    Assert.assertTrue("$kind should be placed at 2 × 2", compose.runOnIdle {
+     compose.activity.items.any { it.kind == kind && it.w == 2 && it.h == 2 }
+    })
+   }
    compose.runOnUiThread{compose.activity.items.clear();compose.activity.save()}
    WidgetStyleCatalog.pickerBatteryStyles.forEach{style->
     val name=WidgetStyleCatalog.batteryNames[style]
@@ -644,10 +659,6 @@ class FocusedUiTest {
      compose.activity.items.any { it.kind == "battery" && it.style == style && it.w == 2 && it.h == 2 }
     })
    }
-   show{WidgetsScreen(compose.activity,0,onBack={})}
-   compose.onNodeWithTag("widget_tab_built_in").performClick()
-   widgetList.performScrollToNode(hasText("What’s new"))
-   compose.onAllNodesWithText("What’s new").onFirst().assertExists()
   }finally{compose.runOnUiThread{val a=compose.activity;a.items.clear();a.items.addAll(original);a.save()}}
  }
  @Test fun productivityWidgetsCanBeAddedAndKeepTheirIndividualSettings(){

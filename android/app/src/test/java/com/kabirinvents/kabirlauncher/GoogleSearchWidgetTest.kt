@@ -63,4 +63,12 @@ class GoogleSearchWidgetTest {
         val filled = (0..5).map { HomeItem("app-$it", "app", x = 0, y = it) }
         assertNull(GoogleSearchWidget.setupSlot(42, 1, filled, 4, 6))
     }
+
+    @Test fun storeDefaultsToTwoWhenTheProviderAllowsIt() {
+        assertEquals(2, preferredWidgetStoreSpan(1, 4, 4, resizable = true))
+        assertEquals(2, preferredWidgetStoreSpan(2, 4, 4, resizable = true))
+        assertEquals(3, preferredWidgetStoreSpan(3, 4, 4, resizable = true))
+        assertEquals(1, preferredWidgetStoreSpan(1, 1, 4, resizable = true))
+        assertEquals(1, preferredWidgetStoreSpan(1, 4, 4, resizable = false))
+    }
 }

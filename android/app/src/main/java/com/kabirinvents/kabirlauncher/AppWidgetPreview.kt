@@ -18,7 +18,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.graphics.drawable.toBitmap
 import kotlinx.coroutines.*
 
-@Composable internal fun AppWidgetPreview(a:MainActivity,info:AppWidgetProviderInfo,compact:Boolean=false){
+@Composable internal fun AppWidgetPreview(a:MainActivity,info:AppWidgetProviderInfo,compact:Boolean=false,square:Boolean=false){
  var preview by remember(info.provider){mutableStateOf<ImageBitmap?>(null)}
  var loaded by remember(info.provider){mutableStateOf(false)}
  var layoutFailed by remember(info.provider){mutableStateOf(false)}
@@ -30,7 +30,7 @@ import kotlinx.coroutines.*
   }}.getOrNull()};loaded=true
  }
  Column{
-  Box(Modifier.fillMaxWidth().height(if(compact)112.dp else 160.dp).clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface),contentAlignment=Alignment.Center){
+  Box(Modifier.fillMaxWidth().then(if(square)Modifier.aspectRatio(1f)else Modifier.height(if(compact)112.dp else 160.dp)).clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface),contentAlignment=Alignment.Center){
    if(preview!=null)Image(preview!!,contentDescription=uiFormat(R.string.widget_preview_accessibility, "label" to info.loadLabel(a.packageManager).toString()),modifier=Modifier.fillMaxSize().padding(10.dp),contentScale=ContentScale.Fit)
    else if(!loaded)CircularProgressIndicator(Modifier.size(24.dp),strokeWidth=2.dp)
    else if(previewLayout!=0 && !layoutFailed)AndroidView(modifier=Modifier.fillMaxSize().padding(10.dp),factory={context->

@@ -135,6 +135,47 @@ class WidgetStyleRenderingTest {
         assertEquals(27, saved)
     }
 
+    @Test fun captureAllBuiltInStoreWidgetsAtNineSizes() {
+        val activity = compose.activity
+        val widget = mutableStateOf(storeWidgets.first())
+        val span = mutableStateOf(1 to 1)
+        compose.runOnUiThread {
+            activity.systemMotionDisabled = true
+            activity.setContent {
+                val item = widget.value
+                val (w, h) = span.value
+                FocusedTheme(activity) {
+                    key(item.key, w, h) {
+                        Box(
+                            Modifier.requiredSize((88 * w - 8).dp, (88 * h - 8).dp)
+                                .background(Color(0xFF0B1010)).testTag("store_size_capture")
+                        ) { WidgetStorePreviewFace(item, activity.changelogVersionName) }
+                    }
+                }
+            }
+        }
+        val output = File(activity.getExternalFilesDir(null), "widget-store-sizes").apply { mkdirs() }
+        val tile = compose.onNodeWithTag("store_size_capture")
+        assertEquals(6, storeWidgets.size)
+        var saved = 0
+        for (w in 1..3) for (h in 1..3) for (item in storeWidgets) {
+            compose.runOnIdle { widget.value = item; span.value = w to h }
+            compose.waitForIdle()
+            if (item.kind == "battery") compose.onNodeWithText("88%", useUnmergedTree = true).assertIsDisplayed()
+            if (item.style == WidgetStyleCatalog.SOLID_BATTERY_STYLE) {
+                val fill = compose.onNodeWithTag("battery_solid_fill", useUnmergedTree = true).assertIsDisplayed()
+                assertEquals(tile.fetchSemanticsNode().boundsInRoot, fill.fetchSemanticsNode().boundsInRoot)
+            }
+            if (item.kind == "changelog") compose.onNodeWithTag("whats_new_widget").assertIsDisplayed()
+            val bitmap = tile.captureToImage().asAndroidBitmap()
+            File(output, "${w}x${h}-${item.key}.png").outputStream().use {
+                check(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it))
+            }
+            saved++
+        }
+        assertEquals(54, saved)
+    }
+
     private data class RenderCase(val kind: String, val style: Int, val widthCells: Int, val heightCells: Int)
 
     @Test fun everyNewClockAndBatteryStyleRendersFromOneByOneThroughFourByFour() {

@@ -224,45 +224,53 @@ internal fun KofiHomeBanner(onOpen: () -> Unit, onDismiss: () -> Unit) {
 internal fun WhatsNewWidget(
     versionName: String = KabirUIChangelog.VERSION_NAME,
     modifier: Modifier = Modifier,
+    interactive: Boolean = true,
     onClick: () -> Unit = {}
 ) {
+    val version = KabirUIChangelog.displayVersion(versionName)
+    val label = uiString(R.string.view_release_notes)
     Box(
         modifier
             .fillMaxSize()
             .clip(RoundedCornerShape(26.dp))
-            .clickable(onClick = onClick)
+            .then(if (interactive) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+            .semantics { contentDescription = "KabirUI $version. $label" }
             .testTag("whats_new_widget")
     ) {
         WidgetFrame(glass = true, glassAlpha = 0.56f) {
-            Row(
-                Modifier.fillMaxSize(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Image(
-                    painter = androidx.compose.ui.res.painterResource(R.drawable.kabirui_submark),
-                    contentDescription = "KabirUI",
-                    contentScale = androidx.compose.ui.layout.ContentScale.Fit,
-                    modifier = Modifier.size(34.dp)
-                )
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        kabirBrandStyledText("KabirUI ${KabirUIChangelog.displayVersion(versionName)}"),
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = Color.White,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+            if (maxWidth < 128.dp) {
+                Column(
+                    Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.kabirui_submark), contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.size(minOf(38.dp, maxWidth * .60f, maxHeight * .52f))
                     )
-                    Text(
-                        uiString(R.string.view_release_notes),
-                        fontSize = 12.sp,
-                        color = Color.White.copy(alpha = 0.72f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
+                    Text(version, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                        color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                Chevron()
+            } else {
+                Row(
+                    Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.kabirui_submark), contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.size(minOf(34.dp, maxHeight * .85f))
+                    )
+                    Column(Modifier.weight(1f)) {
+                        Text(kabirBrandStyledText("KabirUI $version"), fontSize = 15.sp,
+                            fontWeight = FontWeight.SemiBold, color = Color.White, maxLines = 1,
+                            overflow = TextOverflow.Ellipsis)
+                        if (maxHeight >= 40.dp) Text(label, fontSize = 12.sp,
+                            color = Color.White.copy(alpha = 0.72f), maxLines = 1,
+                            overflow = TextOverflow.Ellipsis)
+                    }
+                    if (maxWidth >= 160.dp) Chevron()
+                }
             }
         }
     }
