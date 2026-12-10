@@ -238,7 +238,9 @@ internal fun WhatsNewWidget(
             .testTag("whats_new_widget")
     ) {
         WidgetFrame(glass = true, glassAlpha = 0.56f) {
-            if (maxWidth < 128.dp) {
+            val widgetWidth = maxWidth
+            val widgetHeight = maxHeight
+            if (widgetWidth < 128.dp) {
                 Column(
                     Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -246,7 +248,7 @@ internal fun WhatsNewWidget(
                     Image(
                         painter = painterResource(R.drawable.kabirui_submark), contentDescription = null,
                         contentScale = ContentScale.Fit,
-                        modifier = Modifier.size(minOf(38.dp, maxWidth * .60f, maxHeight * .52f))
+                        modifier = Modifier.size(minOf(38.dp, widgetWidth * .60f, widgetHeight * .52f))
                     )
                     Text(version, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
                         color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -259,17 +261,17 @@ internal fun WhatsNewWidget(
                     Image(
                         painter = painterResource(R.drawable.kabirui_submark), contentDescription = null,
                         contentScale = ContentScale.Fit,
-                        modifier = Modifier.size(minOf(34.dp, maxHeight * .85f))
+                        modifier = Modifier.size(minOf(34.dp, widgetHeight * .85f))
                     )
                     Column(Modifier.weight(1f)) {
                         Text(kabirBrandStyledText("KabirUI $version"), fontSize = 15.sp,
                             fontWeight = FontWeight.SemiBold, color = Color.White, maxLines = 1,
                             overflow = TextOverflow.Ellipsis)
-                        if (maxHeight >= 40.dp) Text(label, fontSize = 12.sp,
+                        if (widgetHeight >= 40.dp) Text(label, fontSize = 12.sp,
                             color = Color.White.copy(alpha = 0.72f), maxLines = 1,
                             overflow = TextOverflow.Ellipsis)
                     }
-                    if (maxWidth >= 160.dp) Chevron()
+                    if (widgetWidth >= 160.dp) Chevron()
                 }
             }
         }
