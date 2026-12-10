@@ -267,7 +267,8 @@ internal fun WhatsNewWidget(
                         Text(kabirBrandStyledText("KabirUI $version"), fontSize = 15.sp,
                             fontWeight = FontWeight.SemiBold, color = Color.White, maxLines = 1,
                             overflow = TextOverflow.Ellipsis)
-                        if (widgetHeight >= 40.dp) Text(label, fontSize = 12.sp,
+                        if (widgetHeight >= 40.dp) Text(
+                            if (widgetWidth >= 160.dp) label else uiString(R.string.release_notes), fontSize = 12.sp,
                             color = Color.White.copy(alpha = 0.72f), maxLines = 1,
                             overflow = TextOverflow.Ellipsis)
                     }

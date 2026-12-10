@@ -806,8 +806,9 @@ internal const val BATTERY_PREVIEW_PERCENT = 88
                                     fontFamily = font,
                                     fontWeight = FontWeight.SemiBold,
                                     fontSize = 12.sp,
+                                    lineHeight = 14.sp,
                                     color = Color.White,
-                                    maxLines = 1,
+                                    maxLines = 2,
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 if (hasRange) {
@@ -996,7 +997,7 @@ internal const val BATTERY_PREVIEW_PERCENT = 88
                             }
                         }
                         else -> {
-                            val compactDetail = height < 175.dp
+                            val compactDetail = height < 225.dp
                             Column(
                                 Modifier.fillMaxSize().semantics {
                                     contentDescription = listOfNotNull(

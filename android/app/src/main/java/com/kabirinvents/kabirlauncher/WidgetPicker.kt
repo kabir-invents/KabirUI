@@ -368,7 +368,14 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
       if(tab==0||favoritesOnly){
        if(favoritesOnly)item{Text(uiString(R.string.saved_kabirui_widgets),fontSize=13.sp,letterSpacing=0.sp,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurfaceVariant)}
         val visibleWidgets = storeWidgets.filter {
-         showBuiltIn(it.key, it.searchTerms + " " + it.title, uiText(it.title))
+         val label = when (it.kind) {
+          "battery" -> "${uiString(R.string.battery_2)} · ${uiText(it.title)}"
+          "clock" -> uiString(R.string.clock_and_weather)
+          "weather" -> uiString(R.string.weather)
+          "changelog" -> uiString(R.string.settings_whats_new)
+          else -> uiText(it.title)
+         }
+         showBuiltIn(it.key, it.searchTerms + " " + it.title, label)
         }
         items(visibleWidgets.chunked(storeColumns), key = { "builtin_row_${it.first().key}" }) { row ->
          Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {

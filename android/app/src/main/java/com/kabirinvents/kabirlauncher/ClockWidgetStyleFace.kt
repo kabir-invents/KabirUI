@@ -240,12 +240,13 @@ private fun DotMatrixClockCanvas(text: String, activeColor: Color, dimColor: Col
                 else -> Arrangement.Center
             }
             val canShowDetails = width >= 86.dp && height >= 38.dp
-            val dateText = date.takeIf { canShowDetails && config.showDate }
+            val dateText = (if (width < 180.dp && config.dateFormat == 0) shortDate else date)
+                .takeIf { canShowDetails && config.showDate }
             val reading = weather.takeIf { canShowDetails && config.showWeather }
             val temperature = reading?.temperature(config.fahrenheit)
             val condition = reading?.condition?.takeIf { config.showCondition }
             val showPrimary = dateText != null || temperature != null
-            val caption = if (canShowDetails) listOfNotNull(
+            val caption = if (canShowDetails && height >= 80.dp) listOfNotNull(
                 condition,
                 place?.name?.takeIf { config.showLocation && it.isNotBlank() },
                 "$battery%".takeIf { config.showBattery && battery >= 0 },
