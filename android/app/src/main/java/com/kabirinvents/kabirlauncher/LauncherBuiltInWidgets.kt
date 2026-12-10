@@ -550,7 +550,7 @@ internal const val BATTERY_PREVIEW_PERCENT = 88
                         level = level(),
                         color = fillColor(),
                         size = minOf(height * 0.84f, 88.dp),
-                        label = pctLabel,
+                        label = "",
                         reducedMotion = reducedMotion,
                         charging = charging && showChargingIndicator
                     )

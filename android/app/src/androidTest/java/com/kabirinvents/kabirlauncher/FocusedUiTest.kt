@@ -145,7 +145,12 @@ class FocusedUiTest {
   } }
   val solidPreview = "widget_battery_preview_${WidgetStyleCatalog.SOLID_BATTERY_STYLE}"
   compose.onNodeWithTag("widget_market_list").performScrollToNode(hasTestTag(solidPreview))
-  compose.onNodeWithTag(solidPreview).assertIsDisplayed()
+  val pineTile = compose.onNodeWithTag("widget_battery_preview_0").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+  val classicTile = compose.onNodeWithTag("widget_battery_preview_${WidgetStyleCatalog.CLASSIC_BATTERY_STYLE}")
+   .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+  val solidTile = compose.onNodeWithTag(solidPreview).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+  Assert.assertTrue("First row should hold two battery widgets", pineTile.left < classicTile.left && pineTile.top == classicTile.top)
+  Assert.assertTrue("Solid Fill should start on the next row", solidTile.top >= pineTile.bottom)
   pictureForegroundWindow("qa-studios-widget-picker")
   compose.onNodeWithTag(solidPreview).performClick()
   compose.onNodeWithTag("${solidPreview}_add").assertIsDisplayed()
@@ -635,7 +640,9 @@ class FocusedUiTest {
     Assert.assertEquals(before, compose.runOnIdle { compose.activity.items.count { it.kind == "battery" } })
     compose.onNodeWithTag("${tag}_overlay", useUnmergedTree = true).assertIsDisplayed()
     compose.onNodeWithTag("${tag}_add").assertIsDisplayed().performClick()
-    Assert.assertTrue("Missing battery style $name",compose.activity.items.any{it.kind=="battery"&&it.style==style})
+    Assert.assertTrue("${name} should be added at 2 × 2", compose.runOnIdle {
+     compose.activity.items.any { it.kind == "battery" && it.style == style && it.w == 2 && it.h == 2 }
+    })
    }
    show{WidgetsScreen(compose.activity,0,onBack={})}
    compose.onNodeWithTag("widget_tab_built_in").performClick()

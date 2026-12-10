@@ -13,6 +13,7 @@ import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.*
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -174,7 +175,7 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
    onToggle = { openBatteryPreview = if (openBatteryPreview == previewKey) null else previewKey },
    onFavorite = { toggleFavorite(favoriteKey) },
    onAdd = {
-    if (a.addBuiltInWidget("battery", 2, 1, currentPage, style)) {
+    if (a.addBuiltInWidget("battery", 2, 2, currentPage, style)) {
      recordWidgetUsage(favoriteKey)
      onBack()
     }
@@ -203,6 +204,7 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
   BackHandler(enabled = openBatteryPreview != null) { openBatteryPreview = null }
   val sheetShape=RoundedCornerShape(topStart=24.dp,topEnd=24.dp)
   BoxWithConstraints(Modifier.fillMaxSize()){
+   val batteryColumns = if (maxWidth >= 284.dp && LocalDensity.current.fontScale <= 1.35f) 2 else 1
    Box(
     Modifier
      .fillMaxSize()
@@ -364,7 +366,12 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
         val name = WidgetStyleCatalog.batteryNames[style]
         showBuiltIn(batteryPickerKey(style), "battery power $name", "${uiString(R.string.battery_2)} · ${uiText(name)}")
        }
-       items(visibleBatteryStyles, key = { batteryPickerKey(it) }) { style -> BatteryPickerCard(style) }
+       items(visibleBatteryStyles.chunked(batteryColumns), key = { "battery_row_${it.first()}" }) { row ->
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+         row.forEach { style -> Box(Modifier.weight(1f)) { BatteryPickerCard(style) } }
+         repeat(batteryColumns - row.size) { Spacer(Modifier.weight(1f)) }
+        }
+       }
        if(showBuiltIn("clock","clock weather time",uiString(R.string.clock_and_weather)))item{BuiltInWidgetCard("Clock and weather","Time, date, and local weather",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("clock"));a.addBuiltInWidget("clock",4,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("clock") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("clock"))},sizeLabel="4 × 2"){Clock()}}
        if(showBuiltIn("weather","weather forecast temperature humidity wind rain sunrise sunset",uiString(R.string.weather)))item{BuiltInWidgetCard("Weather","Current temperature, forecast, humidity, and wind",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("weather"));a.addBuiltInWidget("weather",2,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("weather") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("weather"))},sizeLabel="2 × 2"){WeatherWidget(null,WeatherWidgetSettings(),reducedMotion=a.reducedMotion)}}
        if(showBuiltIn("changelog","what's new changelog version release notes kabirui",uiString(R.string.settings_whats_new)))item{BuiltInWidgetCard("What’s new","Current version and release notes",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("changelog"));a.addBuiltInWidget("changelog",4,1,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("changelog") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("changelog"))},sizeLabel="4 × 1"){WhatsNewWidget(a.changelogVersionName)}}
@@ -402,8 +409,11 @@ private fun BatteryPickerPreview(
   else -> RoundedCornerShape(16.dp)
  }
  Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-  BoxWithConstraints(Modifier.widthIn(max = 248.dp).fillMaxWidth(), contentAlignment = Alignment.Center) {
-   val height = if (solid) solidBatteryHeight(maxWidth, 88.dp) else 88.dp
+  BoxWithConstraints(
+   Modifier.widthIn(max = 136.dp).fillMaxWidth().aspectRatio(1f),
+   contentAlignment = Alignment.Center
+  ) {
+   val height = if (solid) solidBatteryHeight(maxWidth, maxHeight) else maxHeight
    Box(
     Modifier.fillMaxWidth().height(height).testTag(tag)
      .clickable(role = Role.Button, onClick = onToggle)
@@ -416,28 +426,31 @@ private fun BatteryPickerPreview(
      }
     }
     if (open) {
-     Row(
+     Column(
       Modifier.matchParentSize().padding(if (pine) 3.dp else 0.dp).clip(shape)
-       .background(Color(0xF21A1A1D)).border(1.dp, Color.White.copy(alpha = .16f), shape)
-       .padding(horizontal = 8.dp).testTag("${tag}_overlay"),
-      verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(6.dp)
+       .background(Color(0xF51A1A1D)).border(1.dp, Color.White.copy(alpha = .16f), shape)
+       .padding(horizontal = 4.dp).testTag("${tag}_overlay"),
+      verticalArrangement = Arrangement.Center,
+      horizontalAlignment = Alignment.CenterHorizontally
      ) {
-      Text(name, modifier = Modifier.weight(1f).padding(start = 4.dp), color = Color.White,
-       fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-      IconButton(
-       onClick = onFavorite,
-       modifier = Modifier.size(48.dp).semantics {
-        contentDescription = uiFormat(if (favorite) R.string.unsave_title_widget else R.string.save_title_widget, "title" to title)
-       }
-      ) { HeartGlyph(color = if (favorite) Color.White else Color(0xFF9A9AA2), size = 18.dp) }
-      TextButton(
-       onClick = onAdd,
-       modifier = Modifier.heightIn(min = 48.dp).testTag("${tag}_add")
-        .semantics { contentDescription = uiFormat(R.string.add_title_widget, "title" to title) },
-       colors = ButtonDefaults.textButtonColors(containerColor = Color.White, contentColor = Color.Black),
-       contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp)
-      ) { Text(uiString(R.string.widget_picker_add), maxLines = 1, overflow = TextOverflow.Ellipsis) }
+      Text(name, color = Color.White, fontWeight = FontWeight.SemiBold,
+       fontSize = 12.sp, lineHeight = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      val actionHeight = if (solid) 34.dp else 46.dp
+      Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+       IconButton(
+        onClick = onFavorite,
+        modifier = Modifier.size(actionHeight).semantics {
+         contentDescription = uiFormat(if (favorite) R.string.unsave_title_widget else R.string.save_title_widget, "title" to title)
+        }
+       ) { HeartGlyph(color = if (favorite) Color.White else Color(0xFF9A9AA2), size = 15.dp) }
+       TextButton(
+        onClick = onAdd,
+        modifier = Modifier.height(actionHeight).testTag("${tag}_add")
+         .semantics { contentDescription = uiFormat(R.string.add_title_widget, "title" to title) },
+        colors = ButtonDefaults.textButtonColors(containerColor = Color.White, contentColor = Color.Black),
+        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp)
+       ) { Text(uiString(R.string.widget_picker_add), fontSize = 12.sp, maxLines = 1) }
+      }
      }
     }
    }
