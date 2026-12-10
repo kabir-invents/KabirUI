@@ -260,7 +260,8 @@ class WidgetStyleRenderingTest {
             savedCount++
         }
 
-        listOf(2 to 1, 2 to 2, 4 to 2, 4 to 4).forEach { (w, h) ->
+        val weatherSizes = listOf(2 to 1, 2 to 2, 4 to 2, 4 to 4)
+        weatherSizes.forEach { (w, h) ->
             compose.runOnUiThread { selectedWeatherSize.value = w to h }
             compose.waitUntil(15_000) { compose.onAllNodesWithTag("bw_capture").fetchSemanticsNodes().isNotEmpty() }
             compose.waitForIdle()
@@ -277,6 +278,6 @@ class WidgetStyleRenderingTest {
             savedCount++
         }
 
-        assertEquals(63, savedCount)
+        assertEquals(WidgetStyleCatalog.batteryNames.size + weatherSizes.size, savedCount)
     }
 }
