@@ -43,13 +43,32 @@ import org.junit.runner.RunWith
   val a=compose.activity
   val shell=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation
   shell.adoptShellPermissionIdentity("android.permission.BIND_APPWIDGET")
+  val originalItems=compose.runOnIdle { a.items.toList() }
+  val originalDock=compose.runOnIdle { a.dock.toList() }
+  val pages=a.homePageCount
   try {
    compose.runOnIdle {
-    val before=a.items.toList()
-    a.queueSetupWidgets(emptyList())
-    Assert.assertEquals(before,a.items.toList())
+    a.onboarded=false
+    a.applyGuidedHome(a.apps.take(4).map { it.key },0,0,false,false,
+     gridColumns=a.columns,gridRows=a.rows,gridDockSlots=a.dockSlots)
+    a.setupCelebrationWidgets=emptyList()
+    a.setupCelebration=true
+    a.setContent { FocusedTheme(a){ SetupCelebration(a) } }
    }
-  } finally { shell.dropShellPermissionIdentity() }
+   val before=compose.runOnIdle { a.items.toList() }
+   Assert.assertFalse(before.any{it.kind=="widget" || it.kind=="search_bar"})
+   compose.onNodeWithTag("all_set_continue").performClick()
+   compose.waitUntil(10_000){!a.setupCelebration}
+   compose.runOnIdle { Assert.assertEquals(before,a.items.toList()) }
+  } finally {
+   shell.dropShellPermissionIdentity()
+   compose.runOnIdle {
+    a.items.clear();a.items.addAll(originalItems)
+    a.dock.clear();a.dock.addAll(originalDock)
+    a.onboarded=true;a.setupCelebration=false;a.homePageCount=pages
+    a.dismissDefaultLauncherPrompt();a.save()
+   }
+  }
  }
 
  @Test fun clockDefaultsUpdateExistingClocksWithoutReplacingCustomFields(){
@@ -364,6 +383,7 @@ import org.junit.runner.RunWith
   val original=listOf(a.searchAppsEnabled,a.searchWebEnabled,a.searchPlayStoreEnabled,a.webFirst)
   val originalItems=compose.runOnIdle{a.items.toList()}
   fun capture(state:String){
+   compose.onNodeWithTag("home_quick_search",useUnmergedTree=true).assertDoesNotExist()
    compose.onNodeWithTag("search_input").assertIsFocused()
    compose.waitUntil(10000){compose.runOnIdle{
     androidx.core.view.ViewCompat.getRootWindowInsets(a.window.decorView)?.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())==true

@@ -377,7 +377,9 @@ class FocusedUiTest {
   checkGalleryPage("home");shot("intro-07-photo-home");click("Continue")
   checkGalleryPage("drawer");shot("intro-08-photo-drawer");click("Continue")
   checkGalleryPage("search");shot("intro-09-photo-search");click("Start setup");shot("setup-01-choice")
-  click("Choose myself");shot("setup-02-pick-apps")
+  click("Choose myself")
+  compose.waitUntil(10_000) { compose.onAllNodesWithTag("setup_aurora_backdrop",useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty() }
+  shot("setup-02-pick-apps")
   val list=compose.onNodeWithTag("setup_app_selection_list")
   if(!compose.onNodeWithText("Arrange apps").fetchSemanticsNode().config.contains(SemanticsActions.OnClick) || compose.onAllNodes(hasText("Arrange apps") and isEnabled()).fetchSemanticsNodes().isEmpty()){
    val name=a.apps.first{it.label.isNotBlank()}.label
@@ -396,6 +398,7 @@ class FocusedUiTest {
    .assertTextEquals("88%").assertIsDisplayed()
    .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { check(it(gaugeLayout)) }
   check(!gaugeLayout.single().isLineEllipsized(0)) { "Setup clips the Pine Glass percentage" }
+  compose.onNodeWithTag("setup_aurora_backdrop",useUnmergedTree=true).assertIsDisplayed()
   shot("setup-06-battery");click("Next")
   shot("setup-07-weather");click("Next")
   for(i in 1..20){

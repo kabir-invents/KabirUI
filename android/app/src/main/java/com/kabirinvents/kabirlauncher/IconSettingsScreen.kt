@@ -18,7 +18,7 @@ import kotlinx.coroutines.*
 
 
 internal enum class IconPage(val title:String) { ROOT("Icons"), SHAPE("Icon shape"), SIZE("Icon size"), LABELS("App labels"), PACK("Icon pack"), BADGES("Notification badges") }
-@Composable internal fun IconSettingsScreen(a:MainActivity,onBack:()->Unit,preview:(@Composable ()->Unit)?=null,onContinue:(()->Unit)?=null,config:IconConfig=a.iconConfig,badges:BadgeConfig=a.badgeConfig,pack:String=a.iconPack,labels:Boolean=a.labels,onConfig:(IconConfig)->Unit={a.updateIcons(it)},onBadges:(BadgeConfig)->Unit={a.updateBadges(it)},onPack:(String)->Unit={a.iconPack=it;a.save()},onLabels:(Boolean)->Unit={a.labels=it;a.save()},draftPreview:Boolean=false) {
+@Composable internal fun IconSettingsScreen(a:MainActivity,onBack:()->Unit,preview:(@Composable ()->Unit)?=null,onContinue:(()->Unit)?=null,config:IconConfig=a.iconConfig,badges:BadgeConfig=a.badgeConfig,pack:String=a.iconPack,labels:Boolean=a.labels,onConfig:(IconConfig)->Unit={a.updateIcons(it)},onBadges:(BadgeConfig)->Unit={a.updateBadges(it)},onPack:(String)->Unit={a.iconPack=it;a.save()},onLabels:(Boolean)->Unit={a.labels=it;a.save()},draftPreview:Boolean=false,backdrop:(@Composable BoxScope.()->Unit)?=null) {
  var page by rememberSaveable{mutableStateOf(if(onContinue!=null)IconPage.SHAPE else IconPage.ROOT)}
  val pages=listOf(IconPage.SHAPE,IconPage.SIZE,IconPage.LABELS,IconPage.PACK,IconPage.BADGES)
  var draftConfig by remember(config,draftPreview){mutableStateOf(config)}
@@ -47,7 +47,7 @@ internal enum class IconPage(val title:String) { ROOT("Icons"), SHAPE("Icon shap
  LaunchedEffect(a.accessVersion){loading=true;try{packs=withContext(Dispatchers.IO){IconPacks.installed(a)};failed=false}catch(e:CancellationException){throw e}catch(_:Exception){failed=true}finally{loading=false}}
  val granted=remember(a.accessVersion){NotificationManagerCompat.getEnabledListenerPackages(a).contains(a.packageName)}
  fun back(){if(onContinue!=null){val i=pages.indexOf(page);if(i>0)page=pages[i-1]else onBack()}else if(page!=IconPage.ROOT)page=IconPage.ROOT else onBack()}
- FocusedTheme(a){FocusedPage(page.title,if(page==IconPage.ROOT)"Customize icon shape, size, labels, and badges."else "",onBack={back()},footer=pageFooter){
+ FocusedTheme(a){FocusedPage(page.title,if(page==IconPage.ROOT)"Customize icon shape, size, labels, and badges."else "",onBack={back()},backdrop=backdrop,footer=pageFooter){
   if(page!=IconPage.ROOT||draftPreview){
    CompositionLocalProvider(LocalPreviewIcons provides shownConfig,LocalPreviewPack provides shownPack,LocalPreviewLabels provides shownLabels,LocalPreviewBadges provides shownBadges){
     if(preview!=null)preview()else CompactPreview{Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly){a.apps.take(4).forEach{AppIcon(it,a.round,Modifier.size(48.dp))}}}

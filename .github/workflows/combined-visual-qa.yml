@@ -22,6 +22,14 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Build app and screenshot tests
         run: bash ./android/gradlew -p android :app:assembleDebug :app:assembleDebugAndroidTest
+      - uses: actions/setup-node@v4
+        if: github.ref_name == 'qa/visual-discovery-6'
+        with:
+          node-version: '22'
+      - name: Prepare pinned Android QA tool
+        if: github.ref_name == 'qa/visual-discovery-6'
+        run: |
+          npm exec --yes --package=agent-device@0.21.48 -- sh -c 'dirname "$(command -v agent-device)" >> "$GITHUB_PATH"'
       - name: Capture app screens
         uses: reactivecircus/android-emulator-runner@v2
         with:

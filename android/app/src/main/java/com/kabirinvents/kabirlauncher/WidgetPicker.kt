@@ -252,7 +252,15 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
       keyboardOptions=KeyboardOptions(imeAction=ImeAction.Done),
       placeholder={Text(uiString(R.string.search_apps_and_widgets))},
       leadingIcon={IconSearch(color=MaterialTheme.colorScheme.onSurfaceVariant)},
-      trailingIcon={if(query.isNotBlank())PineGlassIconButton(onClick={query=""},modifier=Modifier.semantics{contentDescription=uiString(R.string.clear_search)}){CloseGlyph(color=MaterialTheme.colorScheme.onSurfaceVariant,size=14.dp)}},
+      trailingIcon={
+       val target = if (a.largeTouchTargets) 60.dp else 48.dp
+       Box(Modifier.size(target), contentAlignment=Alignment.Center) {
+        if (query.isNotBlank()) IconButton(onClick={query=""}, modifier=Modifier.fillMaxSize()
+         .semantics { contentDescription=uiString(R.string.clear_search) }) {
+         CloseGlyph(color=MaterialTheme.colorScheme.onSurfaceVariant,size=16.dp)
+        }
+       }
+      },
       shape=KabirDesign.shape(KabirDesign.Radii.field),
       modifier=Modifier.fillMaxWidth().padding(bottom=8.dp).testTag("widget_search")
      )

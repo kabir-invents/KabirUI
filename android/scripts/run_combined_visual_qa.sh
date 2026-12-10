@@ -8,8 +8,18 @@ adb install -r -t "$base/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 pkg=com.kabirinvents.kabirlauncher
 status=0
 if [[ "${GITHUB_REF_NAME:-}" == qa/visual-discovery-6 ]]; then
-  adb shell wm size 1080x2340
   adb shell wm density 480
+  adb shell wm size 960x2130
+  agent-device --version
+  prior_font=$(adb shell settings get system font_scale | tr -d '\r')
+  adb shell settings put system font_scale 1.3
+  timeout 150s bash android/scripts/dogfood_phone.sh intro "$out" || status=1
+  if [[ $prior_font == null ]]; then
+    adb shell settings delete system font_scale
+  else
+    adb shell settings put system font_scale "$prior_font"
+  fi
+  adb shell wm size 1080x2340
   # Keep the system inset while suppressing status-bar glyphs on release captures.
   adb shell cmd statusbar send-disable-flag clock system-icons notification-icons
   git rev-parse HEAD > "$out/source-sha.txt"
@@ -61,6 +71,8 @@ if [[ "${GITHUB_REF_NAME:-}" == qa/visual-discovery-6 ]]; then
   timeout 120s adb shell am instrument -w -e class "$pkg.AppearanceCompletionUiTest#$method" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$out/$method.txt" || status=1
   grep -q 'OK (1 test)' "$out/$method.txt" || status=1
   adb shell cmd statusbar send-disable-flag none
+  adb shell wm size 960x2130
+  timeout 150s bash android/scripts/dogfood_phone.sh launcher "$out" || status=1
   adb shell wm size reset
   adb shell wm density reset
 fi

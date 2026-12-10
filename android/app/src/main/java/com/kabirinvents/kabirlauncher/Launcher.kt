@@ -1039,7 +1039,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                                     }
                                                                     "weather" -> {val settings=a.weatherWidgetSettings(item);WeatherWidget(a.widgetWeather[item.id],settings.copy(place=if(settings.source=="auto")a.deviceWeatherPlace?:settings.place else settings.place), a.widgetWeatherError[item.id]?:false,a.reducedMotion,Modifier.fillMaxSize().clickable { if(editing)selected=item.id else a.openWeatherApp() })}
                                                                     "changelog" -> WhatsNewWidget(a.changelogVersionName,Modifier.fillMaxSize()){changelogReturnScreen=LauncherDestination.HOME;screen=LauncherDestination.CHANGELOG}
-                                                                    "search_bar" -> Box(Modifier.fillMaxSize().testTag("home_quick_search").clickable { if (editing) selected = item.id else settleSearch(true) }) { SearchWidget() }
+                                                                    "search_bar" -> if (!searchVisible) Box(Modifier.fillMaxSize().testTag("home_quick_search").clickable { if (editing) selected = item.id else settleSearch(true) }) { SearchWidget() }
                                                                     "quick_apps" -> Box(Modifier.fillMaxSize().clickable { if (editing) selected = item.id }) { QuickAppsWidget(a) }
                                                                     "import_widget" -> {
                                                                         Surface(

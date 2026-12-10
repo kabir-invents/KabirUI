@@ -15,6 +15,7 @@ import androidx.compose.runtime.saveable.*
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
@@ -70,6 +71,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
  val validModeName = !creatingMode || (modeName.isNotBlank() && a.homeModes.none { it.name.equals(modeName.trim(), true) } && a.homeModes.size < HomeModeRepository.MAX_MODES)
  var setupLanguage by remember{mutableStateOf(KabirLanguages.currentOption(a))}
  val editorStates=rememberSaveableStateHolder()
+ val setupBackdrop: @Composable BoxScope.() -> Unit = { SetupAuroraBackdrop(a) }
  val history=rememberSaveable(saver=listSaver<SnapshotStateList<String>,String>(save={it.toList()},restore={it.toMutableStateList()})){mutableStateListOf<String>()}
  fun go(next:SetupPage){if(history.lastOrNull()?.let{restoreSetupPage(it)}!=page)history.add(page.name);page=next}
  val apps=remember(a.apps,a.hiddenApps.toList()){a.apps.filter{it.key !in a.hiddenApps}}
@@ -208,9 +210,9 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
   }
   return
  }
- if(page==SetupPage.ICONS){editorStates.SaveableStateProvider("icons"){IconSettingsScreen(a,onBack={back()},preview={preview()},onContinue={go(SetupPage.WALLPAPER)},config=icons,badges=badges,pack=pack,labels=labels,onConfig={iconJson=it.toJson().toString()},onBadges={badgeJson=it.toJson().toString()},onPack={pack=it},onLabels={labels=it})};return}
- if(page==SetupPage.CLOCK_OPTIONS){editorStates.SaveableStateProvider("clock"){ClockSettings(a,onBack={back()},onContinue={go(if(weather || clockConfig.showWeather)SetupPage.PLACE_CITY else SetupPage.EXTRAS)},config=clockConfig,onConfigChange={clockJson=it.toJson().toString()},source=weatherSource,place=weatherPlace)};return}
-  if(page==SetupPage.WALLPAPER){WallpaperMarketContent(a,wallpaper,{wallpaper=it},{id,res->wallpaper=id;resolution=wallpaperResolutions.indexOf(res).coerceAtLeast(0)},onBack={back()},onPickPhoto={a.chooseWallpaperPhoto()},resolution=resolution,onResolution={resolution=it},footer={PremiumButton(uiString(R.string.s_continue),{go(SetupPage.REVIEW)})});return}
+ if(page==SetupPage.ICONS){editorStates.SaveableStateProvider("icons"){IconSettingsScreen(a,onBack={back()},preview={preview()},onContinue={go(SetupPage.WALLPAPER)},config=icons,badges=badges,pack=pack,labels=labels,onConfig={iconJson=it.toJson().toString()},onBadges={badgeJson=it.toJson().toString()},onPack={pack=it},onLabels={labels=it},backdrop=setupBackdrop)};return}
+ if(page==SetupPage.CLOCK_OPTIONS){editorStates.SaveableStateProvider("clock"){ClockSettings(a,onBack={back()},onContinue={go(if(weather || clockConfig.showWeather)SetupPage.PLACE_CITY else SetupPage.EXTRAS)},config=clockConfig,onConfigChange={clockJson=it.toJson().toString()},source=weatherSource,place=weatherPlace,backdrop=setupBackdrop)};return}
+  if(page==SetupPage.WALLPAPER){WallpaperMarketContent(a,wallpaper,{wallpaper=it},{id,res->wallpaper=id;resolution=wallpaperResolutions.indexOf(res).coerceAtLeast(0)},onBack={back()},onPickPhoto={a.chooseWallpaperPhoto()},resolution=resolution,onResolution={resolution=it},backdrop=setupBackdrop,footer={PremiumButton(uiString(R.string.s_continue),{go(SetupPage.REVIEW)})});return}
   if(page==SetupPage.HOME_FEATURE){
    FocusedTheme(a){
     androidx.activity.compose.BackHandler{back()}
@@ -260,7 +262,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
    page==SetupPage.WHATS_NEW -> {{PremiumButton(continueLabel,{next()})}}
    else -> {{PremiumButton(when(page){SetupPage.LANGUAGE->continueLabel;SetupPage.SEARCH_INTRO->uiString(R.string.setup_start_guided);SetupPage.SHOWCASE,SetupPage.HOME_MODES_INTRO,SetupPage.SEARCH_APPEARANCE->startSetupLabel;SetupPage.APPS->arrangeAppsLabel;else->nextLabel},{next()},enabled=!applying && !placing && (page!=SetupPage.APPS || chosen.isNotEmpty()))}}
   }
-  FocusedTheme(a){Box(Modifier.fillMaxSize()){CompositionLocalProvider(LocalPreviewClock provides clockConfig){FocusedPage(setupTitle,setupDescription,onBack={back()},footer=setupFooter){
+  FocusedTheme(a){Box(Modifier.fillMaxSize()){CompositionLocalProvider(LocalPreviewClock provides clockConfig){FocusedPage(setupTitle,setupDescription,onBack={back()},footer=setupFooter,backdrop=setupBackdrop){
   @OptIn(ExperimentalSharedTransitionApi::class)
   SharedTransitionLayout {
    AnimatedContent(
@@ -610,6 +612,22 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
   }
  }
 }
+@Composable private fun SetupAuroraBackdrop(a: MainActivity) {
+ val photo by produceState<ImageBitmap?>(null, a) {
+  value = withContext(Dispatchers.IO) {
+   a.assets.open("wallpapers/aurora.webp").use { stream ->
+    val options = android.graphics.BitmapFactory.Options().apply { inSampleSize = 32 }
+    android.graphics.BitmapFactory.decodeStream(stream, null, options)?.asImageBitmap()
+   }
+  }
+ }
+ photo?.let {
+  Image(it, contentDescription = null, contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+   alpha = if (a.highContrast) .13f else .34f,
+   modifier = Modifier.fillMaxSize().clipToBounds().blur(14.dp).testTag("setup_aurora_backdrop"))
+ }
+}
+
 @Composable private fun SetupSlotsPreview(a:MainActivity,slots:List<String?>,active:Int,progress:()->Float,modifier:Modifier,columns:Int=4,dockSlots:Int=4){
  val cols=columns.coerceIn(3,5)
  val dockCount=dockSlots.coerceIn(3,5)
