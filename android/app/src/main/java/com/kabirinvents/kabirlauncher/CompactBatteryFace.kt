@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
@@ -17,7 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
@@ -30,6 +28,7 @@ import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -45,11 +44,11 @@ internal fun compactBatteryBand(percent: Int, charging: Boolean) = when {
 
 private val compactTrack = Color(0xFF1C232C)
 
-private fun CompactBatteryBand.fill(solid: Boolean) = when (this) {
-    CompactBatteryBand.UNKNOWN, CompactBatteryBand.MIDDLE -> if (solid) Color(0xFF556271) else Color(0xFFAAB7C3)
-    CompactBatteryBand.LOW -> if (solid) Color(0xFFAD3237) else Color(0xFFF87171)
-    CompactBatteryBand.HIGH -> if (solid) Color(0xFF008052) else Color(0xFF28D783)
-    CompactBatteryBand.CHARGING -> if (solid) Color(0xFF087C4A) else Color(0xFF34E996)
+private fun CompactBatteryBand.fill() = when (this) {
+    CompactBatteryBand.UNKNOWN, CompactBatteryBand.MIDDLE -> Color(0xFF556271)
+    CompactBatteryBand.LOW -> Color(0xFFAD3237)
+    CompactBatteryBand.HIGH -> Color(0xFF008052)
+    CompactBatteryBand.CHARGING -> Color(0xFF087C4A)
 }
 
 private fun opaqueWhiteInkBackground(color: Color): Color {
@@ -59,9 +58,10 @@ private fun opaqueWhiteInkBackground(color: Color): Color {
     return background
 }
 
+internal fun solidBatteryHeight(width: Dp, availableHeight: Dp) = minOf(availableHeight, width / 2.5f, 56.dp)
+
 @Composable
 internal fun CompactBatteryFace(
-    style: Int,
     battery: Int,
     charging: Boolean,
     level: () -> Float,
@@ -72,11 +72,10 @@ internal fun CompactBatteryFace(
     surfaceAlpha: Float,
     showChargingIndicator: Boolean
 ) {
-    val solid = style == WidgetStyleCatalog.SOLID_BATTERY_STYLE
     val band = compactBatteryBand(battery, charging)
-    val fill = remember(band, solid, accent, surfaceAlpha) {
-        val base = if (charging) band.fill(solid) else accent ?: band.fill(solid)
-        if (solid) lerp(compactTrack, opaqueWhiteInkBackground(base), surfaceAlpha.coerceIn(.6f, 1f)) else base
+    val fill = remember(band, accent, surfaceAlpha) {
+        val base = if (charging) band.fill() else accent ?: band.fill()
+        lerp(compactTrack, opaqueWhiteInkBackground(base), surfaceAlpha.coerceIn(.6f, 1f))
     }
     val label = if (battery < 0) uiString(R.string.battery_trio_unavailable) else "$battery%"
     val description = if (battery < 0) uiString(R.string.battery_level_unavailable)
@@ -94,17 +93,12 @@ internal fun CompactBatteryFace(
         val w = maxWidth
         val availableHeight = if (constraints.hasBoundedHeight) maxHeight else 72.dp
         // Keep the painted meter slim even in a tall grid cell or picker card.
-        val h = if (solid) minOf(availableHeight, w / 2.5f, 56.dp) else minOf(availableHeight, 76.dp)
+        val h = solidBatteryHeight(w, availableHeight)
         val fontScale = LocalDensity.current.fontScale
         val showCaption = showStatus && status != null &&
-            (if (solid) availableHeight >= 80.dp && h >= 44.dp else h >= 70.dp)
-        val textSize = if (solid) {
-            minOf(w.value * if (boltVisible) .20f else .26f, h.value * if (showCaption) .48f else .64f, 42f) / fontScale
-        } else {
-            minOf(w.value * if (boltVisible) .18f else .22f, h.value * .55f, 42f) / fontScale
-        }
+            availableHeight >= 80.dp && h >= 44.dp
+        val textSize = minOf(w.value * if (boltVisible) .20f else .26f, h.value * if (showCaption) .48f else .64f, 42f) / fontScale
         val gap = minOf(5.dp, h * .08f)
-        val barHeight = minOf(5.dp, h * .09f)
         val shape = RoundedCornerShape(26)
 
         @Composable fun Rating() {
@@ -138,33 +132,17 @@ internal fun CompactBatteryFace(
         Surface(
             Modifier.fillMaxWidth().height(h)
                 .semantics { contentDescription = description }
-                .testTag(if (solid) "battery_solid_fill" else "battery_thin_meter"),
+                .testTag("battery_solid_fill"),
             shape = shape,
-            color = if (solid) compactTrack else Color(0xFF131B22).copy(alpha = surfaceAlpha.coerceIn(.92f, 1f))
+            color = compactTrack
         ) {
-            if (solid) {
-                Box(contentAlignment = Alignment.Center) {
-                    Canvas(Modifier.matchParentSize()) {
-                        val fraction = if (battery < 0) 0f else level().coerceIn(0f, 1f)
-                        if (fraction > 0f) drawRect(fill, size = Size(size.width * fraction, size.height))
-                    }
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Rating()
-                        Status()
-                    }
+            Box(contentAlignment = Alignment.Center) {
+                Canvas(Modifier.matchParentSize()) {
+                    val fraction = if (battery < 0) 0f else level().coerceIn(0f, 1f)
+                    if (fraction > 0f) drawRect(fill, size = Size(size.width * fraction, size.height))
                 }
-            } else {
-                Column(
-                    Modifier.padding(horizontal = minOf(w * .09f, 14.dp)),
-                    verticalArrangement = Arrangement.spacedBy(gap, Alignment.CenterVertically),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    if (showPercentage || boltVisible) Rating()
-                    Canvas(Modifier.fillMaxWidth().height(barHeight).clip(RoundedCornerShape(50))) {
-                        drawRect(Color(0xFF384650))
-                        val fraction = if (battery < 0) 0f else level().coerceIn(0f, 1f)
-                        if (fraction > 0f) drawRect(fill, size = Size(size.width * fraction, size.height))
-                    }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Rating()
                     Status()
                 }
             }

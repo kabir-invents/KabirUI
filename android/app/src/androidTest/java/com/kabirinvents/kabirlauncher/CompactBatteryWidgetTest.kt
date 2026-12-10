@@ -24,37 +24,28 @@ import org.junit.runner.RunWith
 class CompactBatteryWidgetTest {
     @get:Rule val compose = createComposeRule()
 
-    @Test fun compactStylesRenderChargeReadingsAndUnknownSeparately() {
-        val style = mutableIntStateOf(WidgetStyleCatalog.SOLID_BATTERY_STYLE)
+    @Test fun solidFillRendersChargeReadingsAndUnknownSeparately() {
         val percent = mutableIntStateOf(0)
         val charging = mutableStateOf(false)
         compose.setContent {
             MaterialTheme {
                 Box(Modifier.size(width = 140.dp, height = 65.dp)) {
                     BatteryStyleFace(
-                        style.intValue, percent.intValue, charging.value,
+                        WidgetStyleCatalog.SOLID_BATTERY_STYLE, percent.intValue, charging.value,
                         { percent.intValue.coerceAtLeast(0) / 100f }, { Color.Green }
                     )
                 }
             }
         }
-        for ((id, tag) in listOf(
-            WidgetStyleCatalog.SOLID_BATTERY_STYLE to "battery_solid_fill",
-            WidgetStyleCatalog.THIN_BATTERY_STYLE to "battery_thin_meter"
-        )) {
-            compose.runOnIdle { style.intValue = id; percent.intValue = 0; charging.value = false }
-            compose.onNodeWithTag(tag).assertIsDisplayed()
-            if (id == WidgetStyleCatalog.SOLID_BATTERY_STYLE) {
-                compose.onNodeWithTag(tag).assertWidthIsEqualTo(140.dp).assertHeightIsEqualTo(56.dp)
-            }
-            compose.onNodeWithText("0%").assertIsDisplayed()
-            compose.onNodeWithTag("compact_battery_charging").assertDoesNotExist()
-            compose.runOnIdle { percent.intValue = 55; charging.value = true }
-            compose.onNodeWithText("55%").assertIsDisplayed()
-            compose.onNodeWithTag("compact_battery_charging").assertIsDisplayed()
-            compose.runOnIdle { percent.intValue = -1; charging.value = false }
-            compose.onNodeWithContentDescription(uiString(R.string.battery_level_unavailable)).assertIsDisplayed()
-            compose.onNodeWithText("0%").assertDoesNotExist()
-        }
+        val solid = compose.onNodeWithTag("battery_solid_fill")
+        solid.assertIsDisplayed().assertWidthIsEqualTo(140.dp).assertHeightIsEqualTo(56.dp)
+        compose.onNodeWithText("0%").assertIsDisplayed()
+        compose.onNodeWithTag("compact_battery_charging").assertDoesNotExist()
+        compose.runOnIdle { percent.intValue = 55; charging.value = true }
+        compose.onNodeWithText("55%").assertIsDisplayed()
+        compose.onNodeWithTag("compact_battery_charging").assertIsDisplayed()
+        compose.runOnIdle { percent.intValue = -1; charging.value = false }
+        compose.onNodeWithContentDescription(uiString(R.string.battery_level_unavailable)).assertIsDisplayed()
+        compose.onNodeWithText("0%").assertDoesNotExist()
     }
 }

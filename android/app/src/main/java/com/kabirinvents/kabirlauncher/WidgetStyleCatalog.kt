@@ -7,8 +7,8 @@ package com.kabirinvents.kabirlauncher
 internal object WidgetStyleCatalog {
     const val CLASSIC_BATTERY_STYLE = 58
     const val SOLID_BATTERY_STYLE = 59
-    const val THIN_BATTERY_STYLE = 60
-    val pickerBatteryStyles = listOf(0, CLASSIC_BATTERY_STYLE, SOLID_BATTERY_STYLE, THIN_BATTERY_STYLE)
+    private const val RETIRED_THIN_BATTERY_STYLE = 60
+    val pickerBatteryStyles = listOf(0, CLASSIC_BATTERY_STYLE, SOLID_BATTERY_STYLE)
     val clockNames = listOf(
         "Clear face",
         "Local Time",
@@ -130,8 +130,7 @@ internal object WidgetStyleCatalog {
         "Soft Cell",
         "Current Wave",
         "Classic bar",
-        "Solid fill",
-        "Thin meter"
+        "Solid fill"
     )
 
     private val clockGroups = linkedMapOf(
@@ -197,10 +196,13 @@ internal object WidgetStyleCatalog {
 
     /** Backup validation follows widget registries while retaining the legacy non-widget style range. */
     fun savedStyleLimit(kind: String): Int = when (kind) {
-        "clock", "battery" -> maxStyle(kind)
+        "battery" -> RETIRED_THIN_BATTERY_STYLE
+        "clock" -> maxStyle(kind)
         else -> 16
     }
 
-    fun normalize(kind: String, style: Int): Int = style.coerceIn(0, maxStyle(kind))
+    fun normalize(kind: String, style: Int): Int =
+        if (kind == "battery" && style == RETIRED_THIN_BATTERY_STYLE) CLASSIC_BATTERY_STYLE
+        else style.coerceIn(0, maxStyle(kind))
 }
 

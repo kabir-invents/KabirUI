@@ -97,6 +97,44 @@ class WidgetStyleRenderingTest {
         compose.onNodeWithTag("battery_classic_charging", useUnmergedTree = true).assertDoesNotExist()
     }
 
+    @Test fun captureBatteryPreviewsFromOneByOneThroughThreeByThree() {
+        val selected = mutableStateOf(RenderCase("battery", 0, 1, 1))
+        val activity = compose.activity
+        compose.runOnUiThread {
+            activity.systemMotionDisabled = true
+            activity.setContent {
+                val item = selected.value
+                FocusedTheme(activity) {
+                    key(item.style, item.widthCells, item.heightCells) {
+                        val width = (item.widthCells * 80 + (item.widthCells - 1) * 8).dp
+                        val height = (item.heightCells * 80 + (item.heightCells - 1) * 8).dp
+                        Box(
+                            Modifier.requiredSize(width, height)
+                                .background(Color(0xFF0B1010)).testTag("battery_size_capture"),
+                            contentAlignment = androidx.compose.ui.Alignment.Center
+                        ) { BatteryChoicePreview(item.style) }
+                    }
+                }
+            }
+        }
+        val root = File(activity.getExternalFilesDir(null), "battery-sizes").apply { mkdirs() }
+        val capture = compose.onNodeWithTag("battery_size_capture")
+        var saved = 0
+        for (width in 1..3) for (height in 1..3) {
+            for (style in WidgetStyleCatalog.pickerBatteryStyles) {
+                compose.runOnIdle { selected.value = RenderCase("battery", style, width, height) }
+                compose.waitForIdle()
+                compose.onNodeWithText("88%", useUnmergedTree = true).assertIsDisplayed()
+                val bitmap = capture.captureToImage().asAndroidBitmap()
+                File(root, "${width}x${height}-$style.png").outputStream().use {
+                    check(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it))
+                }
+                saved++
+            }
+        }
+        assertEquals(27, saved)
+    }
+
     private data class RenderCase(val kind: String, val style: Int, val widthCells: Int, val heightCells: Int)
 
     @Test fun everyNewClockAndBatteryStyleRendersFromOneByOneThroughFourByFour() {
@@ -138,7 +176,7 @@ class WidgetStyleRenderingTest {
         }
 
         assertEquals("Ten clock styles must be present", 58, WidgetStyleCatalog.clockNames.size)
-        assertEquals("Legacy and compact battery styles must be present", 61, WidgetStyleCatalog.batteryNames.size)
+        assertEquals("Legacy and Solid Fill battery styles must be present", 60, WidgetStyleCatalog.batteryNames.size)
     }
 
     @Test fun captureAll58ClockWidgetStyles() {

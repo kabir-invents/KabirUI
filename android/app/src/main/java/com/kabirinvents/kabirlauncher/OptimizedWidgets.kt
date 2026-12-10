@@ -98,7 +98,7 @@ internal fun optimizedWidgetSize(kind:String,shape:String,columns:Int,rows:Int):
 @Composable internal fun OptimizedWidgetPreview(a:MainActivity,kind:String){
     when(kind){
         "weather"->WeatherWidget(null,WeatherWidgetSettings(),reducedMotion=a.reducedMotion)
-        "battery"->BatteryWidget(a.reducedMotion,preview=true)
+        "battery"->BatteryChoicePreview(0)
         "quick_apps"->QuickAppsWidget(a)
     }
 }

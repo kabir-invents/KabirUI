@@ -143,8 +143,13 @@ class FocusedUiTest {
    androidx.core.view.ViewCompat.getRootWindowInsets(a.window.decorView)
     ?.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime()) == false
   } }
-  compose.onNodeWithTag("widget_market_list").performScrollToNode(hasContentDescription("Add Battery · Pine glass widget"))
+  val solidPreview = "widget_battery_preview_${WidgetStyleCatalog.SOLID_BATTERY_STYLE}"
+  compose.onNodeWithTag("widget_market_list").performScrollToNode(hasTestTag(solidPreview))
+  compose.onNodeWithTag(solidPreview).assertIsDisplayed()
   pictureForegroundWindow("qa-studios-widget-picker")
+  compose.onNodeWithTag(solidPreview).performClick()
+  compose.onNodeWithTag("${solidPreview}_add").assertIsDisplayed()
+  pictureForegroundWindow("qa-studios-battery-overlay")
 
   show{SettingsScreen(a,back={},onSetup={},onIntro={},onChangelog={})}
   compose.onNodeWithTag("settings_search_input").performTextReplacement("animations")
@@ -571,7 +576,7 @@ class FocusedUiTest {
    Assert.assertEquals("Study",a.drawerConfig.customCategories.single().name)
   }finally{compose.runOnUiThread{a.drawerConfigChanged{original}}}
  }
- @Test fun spanishWidgetSearchFindsBothBatteryStylesAndEnglishKeywords(){
+ @Test fun spanishWidgetSearchFindsAllBatteryStylesAndEnglishKeywords(){
   val context = compose.activity.applicationContext
   val original = KabirLanguages.activeLanguageTags(context)
   try {
@@ -582,11 +587,13 @@ class FocusedUiTest {
    val list = compose.onNodeWithTag("widget_market_list")
    for (query in listOf("batería", "power")) {
     search.performTextReplacement(query)
-    for (name in listOf("Pine glass", "Classic bar", "Solid fill", "Thin meter")) {
-     val result = hasContentDescription(uiFormat(R.string.add_title_widget, "title" to "Battery · $name"))
-     list.performScrollToNode(result)
-     compose.onNode(result).assertIsDisplayed()
+    for (style in WidgetStyleCatalog.pickerBatteryStyles) {
+     val tag = "widget_battery_preview_$style"
+     list.performScrollToNode(hasTestTag(tag))
+     compose.onNodeWithTag(tag).assertIsDisplayed()
+     compose.onNodeWithTag("${tag}_add").assertDoesNotExist()
     }
+    compose.onNodeWithTag("widget_battery_preview_60").assertDoesNotExist()
    }
    search.performTextReplacement("zzzz")
    compose.onNodeWithTag("widget_empty_built_in_search").assertIsDisplayed()
@@ -616,9 +623,18 @@ class FocusedUiTest {
     val name=WidgetStyleCatalog.batteryNames[style]
     show{WidgetsScreen(compose.activity,0,onBack={})}
     compose.onNodeWithTag("widget_tab_built_in").performClick()
-    val action="Add Battery · $name widget"
-    widgetList.performScrollToNode(hasContentDescription(action))
-    compose.onNodeWithContentDescription(action).assertIsDisplayed().performClick()
+    compose.onNodeWithTag("widget_search").performTextReplacement("battery")
+    val tag = "widget_battery_preview_$style"
+    widgetList.performScrollToNode(hasTestTag(tag))
+    val preview = compose.onNodeWithTag(tag).assertIsDisplayed()
+    val originalBounds = preview.fetchSemanticsNode().boundsInRoot
+    compose.onNodeWithTag("${tag}_add").assertDoesNotExist()
+    val before = compose.runOnIdle { compose.activity.items.count { it.kind == "battery" } }
+    preview.performClick()
+    Assert.assertEquals(originalBounds, preview.fetchSemanticsNode().boundsInRoot)
+    Assert.assertEquals(before, compose.runOnIdle { compose.activity.items.count { it.kind == "battery" } })
+    compose.onNodeWithTag("${tag}_overlay", useUnmergedTree = true).assertIsDisplayed()
+    compose.onNodeWithTag("${tag}_add").assertIsDisplayed().performClick()
     Assert.assertTrue("Missing battery style $name",compose.activity.items.any{it.kind=="battery"&&it.style==style})
    }
    show{WidgetsScreen(compose.activity,0,onBack={})}

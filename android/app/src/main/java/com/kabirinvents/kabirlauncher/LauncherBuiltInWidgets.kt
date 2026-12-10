@@ -279,18 +279,19 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
     )
 }
 
+internal const val BATTERY_PREVIEW_PERCENT = 88
+
 /** Stable samples in setup and the picker use the same faces as real home widgets. */
 @Composable internal fun BatteryChoicePreview(style: Int, settings: BatteryWidgetSettings? = null) {
-    val classic = style == WidgetStyleCatalog.CLASSIC_BATTERY_STYLE
-    val compact = style == WidgetStyleCatalog.SOLID_BATTERY_STYLE || style == WidgetStyleCatalog.THIN_BATTERY_STYLE
-    val sample = when { classic -> 92; compact -> 88; else -> 46 }
-    val charging = !compact
+    val sample = BATTERY_PREVIEW_PERCENT
+    // The editor can demonstrate the charging indicator; compare gallery faces at rest.
+    val charging = settings != null
     val color = batteryWidgetColor(settings?.accent ?: 0, sample, charging)
     BatteryStyleFace(
         style, sample, charging,
         { sample / 100f }, { color },
         reducedMotion = true, showPercentage = settings?.showPercentage ?: true,
-        showStatus = settings?.showStatus ?: !classic,
+        showStatus = settings?.showStatus ?: false,
         showChargingIndicator = settings?.showChargingIndicator ?: true,
         surfaceAlpha = settings?.surfaceAlpha ?: 1f,
         compactAccent = color.takeUnless { settings == null || settings.accent == 0 }

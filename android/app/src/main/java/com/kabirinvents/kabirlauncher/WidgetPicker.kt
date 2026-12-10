@@ -14,6 +14,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -99,17 +101,19 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
  var apps by remember{mutableStateOf<List<StudioApp>>(emptyList())}
  var refresh by remember{mutableIntStateOf(0)}
  var favoritesOnly by remember{mutableStateOf(false)}
+ var openBatteryPreview by remember(query, tab, favoritesOnly){mutableStateOf<String?>(null)}
+ val retiredBatteryKey = WidgetPickerFavorites.builtInKey("battery_thin")
  val favoritePrefs=remember{a.getSharedPreferences("widget_studio",android.content.Context.MODE_PRIVATE)}
  var favorites by remember {
   val retiredKeys = KabirUiFeatureModules.retiredWidgetKinds.map(WidgetPickerFavorites::builtInKey).toSet()
-  mutableStateOf(favoritePrefs.getStringSet("favorites", emptySet()).orEmpty() - retiredKeys)
+  mutableStateOf(favoritePrefs.getStringSet("favorites", emptySet()).orEmpty() - retiredKeys - retiredBatteryKey)
  }
  fun toggleFavorite(key:String){favorites=WidgetPickerFavorites.toggle(favorites,key);favoritePrefs.edit().putStringSet("favorites",favorites).apply()}
 
  // Recently used widgets persistence
  val recentPrefs = remember { a.getSharedPreferences("widget_picker_recents", android.content.Context.MODE_PRIVATE) }
  var recentKeys by remember {
-  mutableStateOf(recentPrefs.getStringSet("recent_keys", emptySet()).orEmpty().toList())
+  mutableStateOf((recentPrefs.getStringSet("recent_keys", emptySet()).orEmpty() - retiredBatteryKey).toList())
  }
  fun recordWidgetUsage(key: String) {
   val updated = listOf(key) + (recentKeys - key)
@@ -153,24 +157,29 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
  }
 
  fun batteryPickerKey(style: Int) = when (style) {
-  0 -> "battery"
   WidgetStyleCatalog.CLASSIC_BATTERY_STYLE -> "battery_classic"
   WidgetStyleCatalog.SOLID_BATTERY_STYLE -> "battery_solid"
-  else -> "battery_thin"
+  else -> "battery"
  }
 
- @Composable fun BatteryPickerCard(style: Int, compact: Boolean = false) {
+ @Composable fun BatteryPickerCard(style: Int, recent: Boolean = false) {
   val key = batteryPickerKey(style)
+  val previewKey = if (recent) "recent:$key" else key
   val favoriteKey = WidgetPickerFavorites.builtInKey(key)
-  val name = WidgetStyleCatalog.batteryNames[style]
-  BuiltInWidgetCard(
-   "Battery · $name", "Battery level and charging status",
-   onAdd={if(a.addBuiltInWidget("battery",2,1,currentPage,style)){recordWidgetUsage(favoriteKey);onBack()}},
-   favorite=favoriteKey in favorites,
-   onFavoriteToggle={toggleFavorite(favoriteKey)},
-   sizeLabel="2 × 1",
-   compact=compact
-  ) { Box(Modifier.width(132.dp).height(75.dp)) { BatteryChoicePreview(style) } }
+  BatteryPickerPreview(
+   style = style,
+   tag = if (recent) "widget_battery_recent_$style" else "widget_battery_preview_$style",
+   open = openBatteryPreview == previewKey,
+   favorite = favoriteKey in favorites,
+   onToggle = { openBatteryPreview = if (openBatteryPreview == previewKey) null else previewKey },
+   onFavorite = { toggleFavorite(favoriteKey) },
+   onAdd = {
+    if (a.addBuiltInWidget("battery", 2, 1, currentPage, style)) {
+     recordWidgetUsage(favoriteKey)
+     onBack()
+    }
+   }
+  )
  }
 
  // Map of all available built-in widgets
@@ -181,10 +190,9 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
   "weather" to {
    BuiltInWidgetCard("Weather","Current temperature, forecast, humidity, and wind",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("weather"));a.addBuiltInWidget("weather",2,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("weather") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("weather"))},sizeLabel="2 × 2"){WeatherWidget(null,WeatherWidgetSettings(),reducedMotion=a.reducedMotion)}
   },
-  "battery" to { BatteryPickerCard(0) },
-  "battery_classic" to { BatteryPickerCard(WidgetStyleCatalog.CLASSIC_BATTERY_STYLE) },
-  "battery_solid" to { BatteryPickerCard(WidgetStyleCatalog.SOLID_BATTERY_STYLE) },
-  "battery_thin" to { BatteryPickerCard(WidgetStyleCatalog.THIN_BATTERY_STYLE) },
+  "battery" to { BatteryPickerCard(0, recent = true) },
+  "battery_classic" to { BatteryPickerCard(WidgetStyleCatalog.CLASSIC_BATTERY_STYLE, recent = true) },
+  "battery_solid" to { BatteryPickerCard(WidgetStyleCatalog.SOLID_BATTERY_STYLE, recent = true) },
   "changelog" to {
    BuiltInWidgetCard("What’s new","Current version and release notes",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("changelog"));a.addBuiltInWidget("changelog",4,1,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("changelog") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("changelog"))},sizeLabel="4 × 1"){WhatsNewWidget(a.changelogVersionName)}
   }
@@ -192,9 +200,9 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
 
  FocusedTheme(a){
   BackHandler(onBack=onBack)
+  BackHandler(enabled = openBatteryPreview != null) { openBatteryPreview = null }
   val sheetShape=RoundedCornerShape(topStart=24.dp,topEnd=24.dp)
   BoxWithConstraints(Modifier.fillMaxSize()){
-   val compareSideBySide = maxWidth >= 356.dp && androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.15f
    Box(
     Modifier
      .fillMaxSize()
@@ -356,17 +364,7 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
         val name = WidgetStyleCatalog.batteryNames[style]
         showBuiltIn(batteryPickerKey(style), "battery power $name", "${uiString(R.string.battery_2)} · ${uiText(name)}")
        }
-       if (visibleBatteryStyles.size > 1 && compareSideBySide) {
-        item("battery_comparison") { Text(uiString(R.string.battery_2), style = MaterialTheme.typography.titleMedium) }
-        items(visibleBatteryStyles.chunked(2), key = { "battery_comparison_${it.first()}" }) { pair ->
-         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-          pair.forEach { style -> Box(Modifier.weight(1f)) { BatteryPickerCard(style, compact = true) } }
-          if (pair.size == 1) Spacer(Modifier.weight(1f))
-         }
-        }
-       } else {
-        items(visibleBatteryStyles, key = { batteryPickerKey(it) }) { style -> BatteryPickerCard(style) }
-       }
+       items(visibleBatteryStyles, key = { batteryPickerKey(it) }) { style -> BatteryPickerCard(style) }
        if(showBuiltIn("clock","clock weather time",uiString(R.string.clock_and_weather)))item{BuiltInWidgetCard("Clock and weather","Time, date, and local weather",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("clock"));a.addBuiltInWidget("clock",4,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("clock") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("clock"))},sizeLabel="4 × 2"){Clock()}}
        if(showBuiltIn("weather","weather forecast temperature humidity wind rain sunrise sunset",uiString(R.string.weather)))item{BuiltInWidgetCard("Weather","Current temperature, forecast, humidity, and wind",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("weather"));a.addBuiltInWidget("weather",2,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("weather") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("weather"))},sizeLabel="2 × 2"){WeatherWidget(null,WeatherWidgetSettings(),reducedMotion=a.reducedMotion)}}
        if(showBuiltIn("changelog","what's new changelog version release notes kabirui",uiString(R.string.settings_whats_new)))item{BuiltInWidgetCard("What’s new","Current version and release notes",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("changelog"));a.addBuiltInWidget("changelog",4,1,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("changelog") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("changelog"))},sizeLabel="4 × 1"){WhatsNewWidget(a.changelogVersionName)}}
@@ -374,6 +372,72 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
        if(favoritesOnly&&favorites.isEmpty())item{Surface(Modifier.fillMaxWidth().testTag("widget_empty_saved"),shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){Text(uiString(R.string.widget_favorites_empty_title),fontWeight=FontWeight.Medium);Text(uiString(R.string.widget_favorites_empty_message),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)}}}
        else if(favoritesOnly&&!loading&&!failed&&query.isNotBlank()&&visibleBuiltInCount==0&&filtered.isEmpty())item{Surface(Modifier.fillMaxWidth().testTag("widget_empty_saved_search"),shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Text(uiString(R.string.no_widgets_match_your_search),modifier=Modifier.padding(16.dp),fontSize=14.sp)}}
       }
+     }
+    }
+   }
+  }
+ }
+}
+
+/** Leave the widget face alone until it is selected; draw actions within the same bounds. */
+@Composable
+private fun BatteryPickerPreview(
+ style: Int,
+ tag: String,
+ open: Boolean,
+ favorite: Boolean,
+ onToggle: () -> Unit,
+ onFavorite: () -> Unit,
+ onAdd: () -> Unit
+) {
+ val name = uiText(WidgetStyleCatalog.batteryNames[style])
+ val title = "${uiString(R.string.battery_2)} · $name"
+ val previewDescription = uiFormat(R.string.widget_preview_accessibility, "label" to title)
+ val colors = MaterialTheme.colorScheme
+ val pine = style == 0
+ val solid = style == WidgetStyleCatalog.SOLID_BATTERY_STYLE
+ val shape = when {
+  pine -> RoundedCornerShape(26.dp)
+  solid -> RoundedCornerShape(26)
+  else -> RoundedCornerShape(16.dp)
+ }
+ Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+  BoxWithConstraints(Modifier.widthIn(max = 248.dp).fillMaxWidth(), contentAlignment = Alignment.Center) {
+   val height = if (solid) solidBatteryHeight(maxWidth, 88.dp) else 88.dp
+   Box(
+    Modifier.fillMaxWidth().height(height).testTag(tag)
+     .clickable(role = Role.Button, onClick = onToggle)
+     .semantics { contentDescription = "$previewDescription, $BATTERY_PREVIEW_PERCENT%" },
+    contentAlignment = Alignment.Center
+   ) {
+    Box(Modifier.matchParentSize().clearAndSetSemantics {}) {
+     MaterialTheme(colorScheme = KabirDesign.colors(colors, false, dark = true)) {
+      BatteryChoicePreview(style)
+     }
+    }
+    if (open) {
+     Row(
+      Modifier.matchParentSize().padding(if (pine) 3.dp else 0.dp).clip(shape)
+       .background(Color(0xF21A1A1D)).border(1.dp, Color.White.copy(alpha = .16f), shape)
+       .padding(horizontal = 8.dp).testTag("${tag}_overlay"),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(6.dp)
+     ) {
+      Text(name, modifier = Modifier.weight(1f).padding(start = 4.dp), color = Color.White,
+       fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      IconButton(
+       onClick = onFavorite,
+       modifier = Modifier.size(48.dp).semantics {
+        contentDescription = uiFormat(if (favorite) R.string.unsave_title_widget else R.string.save_title_widget, "title" to title)
+       }
+      ) { HeartGlyph(color = if (favorite) Color.White else Color(0xFF9A9AA2), size = 18.dp) }
+      TextButton(
+       onClick = onAdd,
+       modifier = Modifier.heightIn(min = 48.dp).testTag("${tag}_add")
+        .semantics { contentDescription = uiFormat(R.string.add_title_widget, "title" to title) },
+       colors = ButtonDefaults.textButtonColors(containerColor = Color.White, contentColor = Color.Black),
+       contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp)
+      ) { Text(uiString(R.string.widget_picker_add), maxLines = 1, overflow = TextOverflow.Ellipsis) }
      }
     }
    }

@@ -38,8 +38,8 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
     compactAccent: Color? = null
 ) {
     val st = WidgetStyleCatalog.normalize("battery", style)
-    if (st == WidgetStyleCatalog.SOLID_BATTERY_STYLE || st == WidgetStyleCatalog.THIN_BATTERY_STYLE) {
-        CompactBatteryFace(st, battery, charging, level, compactAccent, reducedMotion,
+    if (st == WidgetStyleCatalog.SOLID_BATTERY_STYLE) {
+        CompactBatteryFace(battery, charging, level, compactAccent, reducedMotion,
             showPercentage, showStatus, surfaceAlpha, showChargingIndicator)
         return
     }
