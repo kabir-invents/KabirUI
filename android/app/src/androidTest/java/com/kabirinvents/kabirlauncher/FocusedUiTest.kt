@@ -582,7 +582,7 @@ class FocusedUiTest {
    val list = compose.onNodeWithTag("widget_market_list")
    for (query in listOf("batería", "power")) {
     search.performTextReplacement(query)
-    for (name in listOf("Pine glass", "Classic bar")) {
+    for (name in listOf("Pine glass", "Classic bar", "Solid fill", "Thin meter")) {
      val result = hasContentDescription(uiFormat(R.string.add_title_widget, "title" to "Battery · $name"))
      list.performScrollToNode(result)
      compose.onNode(result).assertIsDisplayed()
@@ -612,7 +612,8 @@ class FocusedUiTest {
    show{WidgetsScreen(compose.activity,0,onBack={})}
    compose.onNodeWithTag("widget_tab_built_in").performClick()
    compose.runOnUiThread{compose.activity.items.clear();compose.activity.save()}
-   listOf("Pine glass" to 0, "Classic bar" to WidgetStyleCatalog.CLASSIC_BATTERY_STYLE).forEach{(name,style)->
+   WidgetStyleCatalog.pickerBatteryStyles.forEach{style->
+    val name=WidgetStyleCatalog.batteryNames[style]
     show{WidgetsScreen(compose.activity,0,onBack={})}
     compose.onNodeWithTag("widget_tab_built_in").performClick()
     val action="Add Battery · $name widget"

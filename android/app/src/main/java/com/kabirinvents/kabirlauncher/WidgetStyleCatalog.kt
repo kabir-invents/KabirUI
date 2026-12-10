@@ -6,6 +6,9 @@ package com.kabirinvents.kabirlauncher
  */
 internal object WidgetStyleCatalog {
     const val CLASSIC_BATTERY_STYLE = 58
+    const val SOLID_BATTERY_STYLE = 59
+    const val THIN_BATTERY_STYLE = 60
+    val pickerBatteryStyles = listOf(0, CLASSIC_BATTERY_STYLE, SOLID_BATTERY_STYLE, THIN_BATTERY_STYLE)
     val clockNames = listOf(
         "Clear face",
         "Local Time",
@@ -126,7 +129,9 @@ internal object WidgetStyleCatalog {
         "Power Sweep",
         "Soft Cell",
         "Current Wave",
-        "Classic bar"
+        "Classic bar",
+        "Solid fill",
+        "Thin meter"
     )
 
     private val clockGroups = linkedMapOf(
@@ -148,7 +153,7 @@ internal object WidgetStyleCatalog {
 
     // Only these IDs are available for new 6.0 layouts. Legacy IDs still render and restore.
     private val releasedClockStyles = setOf(0)
-    private val releasedBatteryStyles = setOf(0, CLASSIC_BATTERY_STYLE)
+    private val releasedBatteryStyles = pickerBatteryStyles.toSet()
 
     private fun releasedStyles(kind: String): Set<Int> = when (kind) {
         "clock" -> releasedClockStyles
@@ -159,7 +164,7 @@ internal object WidgetStyleCatalog {
     private val curatedGroups = setOf("Featured", "All", "New")
 
     fun groups(kind: String): List<String> {
-        if (releasedStyles(kind).size <= 2) return listOf("All")
+        if (releasedStyles(kind).size <= 4) return listOf("All")
         val groups = if (kind == "clock") clockGroups.keys else batteryGroups.keys
         return (listOf("Featured", "All", "New") + groups).filter { stylesInGroup(kind, it).isNotEmpty() }
     }

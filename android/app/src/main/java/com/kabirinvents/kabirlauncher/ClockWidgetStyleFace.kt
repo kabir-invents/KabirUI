@@ -12,6 +12,7 @@ import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.text.style.*
@@ -227,38 +228,98 @@ private fun DotMatrixClockCanvas(text: String, activeColor: Color, dimColor: Col
         val fs = LocalDensity.current.fontScale
         val font = clockTypeface(config)
         if (st == 0) {
-            // Clear face is the default, but its own layout must honor the same detail settings.
-            val details = if (width >= 86.dp && height >= 38.dp) listOfNotNull(
-                date.takeIf { config.showDate },
-                weather?.temperature(config.fahrenheit).takeIf { config.showWeather },
-                weather?.condition.takeIf { config.showWeather && config.showCondition },
-                place?.name?.takeIf { config.showLocation && it.isNotBlank() },
-                "$battery%".takeIf { config.showBattery && battery >= 0 }
-            ).joinToString(" · ") else ""
-            val showDetails = details.isNotBlank()
             val fullTime = clockTimeDisplay(hours, minutes, seconds, config.showSeconds, suffix)
-            val align = when (config.alignment) { 0 -> TextAlign.Start; 2 -> TextAlign.End; else -> TextAlign.Center }
+            val align = when (config.alignment) {
+                0 -> TextAlign.Start
+                2 -> TextAlign.End
+                else -> TextAlign.Center
+            }
+            val rowArrangement = when (config.alignment) {
+                0 -> Arrangement.Start
+                2 -> Arrangement.End
+                else -> Arrangement.Center
+            }
+            val canShowDetails = width >= 86.dp && height >= 38.dp
+            val dateText = date.takeIf { canShowDetails && config.showDate }
+            val reading = weather.takeIf { canShowDetails && config.showWeather }
+            val temperature = reading?.temperature(config.fahrenheit)
+            val condition = reading?.condition?.takeIf { config.showCondition }
+            val showPrimary = dateText != null || temperature != null
+            val caption = if (canShowDetails) listOfNotNull(
+                condition,
+                place?.name?.takeIf { config.showLocation && it.isNotBlank() },
+                "$battery%".takeIf { config.showBattery && battery >= 0 },
+                uiString(R.string.cached).takeIf { reading != null && staleOverride == true }
+            ).joinToString(" · ") else ""
+            val timeFactor = when {
+                showPrimary && caption.isNotBlank() -> 0.47f
+                showPrimary || caption.isNotBlank() -> 0.55f
+                else -> 0.72f
+            }
             val timeLimit = minOf(
-                width.value / (fullTime.length * 0.60f).coerceAtLeast(3f),
-                height.value * if (showDetails) 0.51f else 0.64f
+                width.value / (fullTime.length * 0.62f).coerceAtLeast(3f),
+                height.value * timeFactor
             )
-            val textSize = (timeLimit * config.scale.coerceIn(0.65f, 1.35f) / fs)
-                .coerceAtMost(height.value * (if (showDetails) 0.63f else 0.88f) / fs)
-                .coerceAtLeast(1f)
-            val detailSize = minOf(11.5f * config.detailScale.coerceIn(0.75f, 1.35f), height.value * 0.22f) / fs
+            val maxTime = minOf(
+                width.value / (fullTime.length * 0.5f).coerceAtLeast(2.5f),
+                height.value * (timeFactor + 0.13f)
+            )
+            val textSize = ((timeLimit * config.scale.coerceIn(0.65f, 1.35f))
+                .coerceAtMost(maxTime) / fs).coerceAtLeast(1f)
+            val detailSize = minOf(
+                13f * config.detailScale.coerceIn(0.75f, 1.35f),
+                width.value / 10f,
+                height.value * if (caption.isBlank()) 0.22f else 0.16f
+            )
+            val detailGap = minOf(config.spacing.coerceIn(0f, 16f), height.value * 0.06f)
             val tight = LocalTextStyle.current.copy(
                 fontFeatureSettings = "tnum",
                 platformStyle = androidx.compose.ui.text.PlatformTextStyle(includeFontPadding = false)
             )
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = clockAlignment(config.alignment)) {
-                Text(fullTime, Modifier.fillMaxWidth(), fontSize = textSize.sp, lineHeight = (textSize * 1.04f).sp,
-                    style = tight, fontFamily = font, fontWeight = FontWeight.Medium, color = ink,
-                    maxLines = 1, softWrap = false, textAlign = align)
-                if (showDetails) {
-                    Text(details,
-                        Modifier.fillMaxWidth().padding(top = minOf(config.spacing.coerceIn(0f, 16f), height.value * 0.08f).dp),
-                        fontSize = detailSize.sp, lineHeight = (detailSize * 1.15f).sp, style = tight,
-                        fontFamily = font, color = muted, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = align)
+                Text(
+                    fullTime, Modifier.fillMaxWidth(), fontSize = textSize.sp, lineHeight = (textSize * 1.02f).sp,
+                    style = tight, fontFamily = font, fontWeight = FontWeight.SemiBold, color = ink,
+                    maxLines = 1, softWrap = false, textAlign = align
+                )
+                if (showPrimary) {
+                    Row(
+                        Modifier.fillMaxWidth().padding(top = detailGap.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = rowArrangement
+                    ) {
+                        if (dateText != null) {
+                            Text(
+                                dateText, Modifier.weight(1f, fill = false),
+                                fontSize = (detailSize / fs).sp, lineHeight = (detailSize * 1.15f / fs).sp,
+                                style = tight, fontFamily = font, color = ink.copy(alpha = 0.94f),
+                                maxLines = 1, overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        if (reading != null && temperature != null) {
+                            val temperatureStyle = tight.copy(
+                                fontSize = (detailSize / fs).sp,
+                                lineHeight = (detailSize * 1.15f / fs).sp,
+                                fontFamily = font,
+                                color = ink.copy(alpha = 0.94f)
+                            )
+                            if (dateText != null) Text(" · ", style = temperatureStyle)
+                            if (condition != null) {
+                                WeatherSymbol(reading.code, ink, Modifier
+                                    .size((detailSize * 1.15f).dp).testTag("clear_face_weather_symbol"))
+                                Spacer(Modifier.width(3.dp))
+                            }
+                            Text(temperature, style = temperatureStyle, maxLines = 1, softWrap = false)
+                        }
+                    }
+                }
+                if (caption.isNotBlank()) {
+                    Text(
+                        caption, Modifier.fillMaxWidth().padding(top = (detailGap * 0.65f).dp),
+                        fontSize = (detailSize * 0.82f / fs).sp, lineHeight = (detailSize / fs).sp,
+                        style = tight, fontFamily = font, color = ink.copy(alpha = 0.78f),
+                        maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = align
+                    )
                 }
             }
             return@StyleFrame

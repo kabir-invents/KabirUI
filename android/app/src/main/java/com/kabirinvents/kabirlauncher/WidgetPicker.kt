@@ -152,8 +152,15 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
   }
  }
 
+ fun batteryPickerKey(style: Int) = when (style) {
+  0 -> "battery"
+  WidgetStyleCatalog.CLASSIC_BATTERY_STYLE -> "battery_classic"
+  WidgetStyleCatalog.SOLID_BATTERY_STYLE -> "battery_solid"
+  else -> "battery_thin"
+ }
+
  @Composable fun BatteryPickerCard(style: Int, compact: Boolean = false) {
-  val key = if (style == 0) "battery" else "battery_classic"
+  val key = batteryPickerKey(style)
   val favoriteKey = WidgetPickerFavorites.builtInKey(key)
   val name = WidgetStyleCatalog.batteryNames[style]
   BuiltInWidgetCard(
@@ -176,6 +183,8 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
   },
   "battery" to { BatteryPickerCard(0) },
   "battery_classic" to { BatteryPickerCard(WidgetStyleCatalog.CLASSIC_BATTERY_STYLE) },
+  "battery_solid" to { BatteryPickerCard(WidgetStyleCatalog.SOLID_BATTERY_STYLE) },
+  "battery_thin" to { BatteryPickerCard(WidgetStyleCatalog.THIN_BATTERY_STYLE) },
   "changelog" to {
    BuiltInWidgetCard("What’s new","Current version and release notes",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("changelog"));a.addBuiltInWidget("changelog",4,1,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("changelog") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("changelog"))},sizeLabel="4 × 1"){WhatsNewWidget(a.changelogVersionName)}
   }
@@ -343,21 +352,20 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
       }
       if(tab==0||favoritesOnly){
        if(favoritesOnly)item{Text(uiString(R.string.saved_kabirui_widgets),fontSize=13.sp,letterSpacing=0.sp,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurfaceVariant)}
-       val showPine = showBuiltIn("battery","battery power pine glass","${uiString(R.string.battery_2)} · ${uiString(R.string.pine_glass)}")
-       val showClassic = showBuiltIn("battery_classic","battery power classic bar","${uiString(R.string.battery_2)} · ${uiString(R.string.changelog_classic_bar)}")
-       if(showPine && showClassic && compareSideBySide){
-        item("battery_comparison"){
-         Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
-          Text(uiString(R.string.battery_2),style=MaterialTheme.typography.titleMedium)
-          Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-           Box(Modifier.weight(1f)){BatteryPickerCard(0,compact=true)}
-           Box(Modifier.weight(1f)){BatteryPickerCard(WidgetStyleCatalog.CLASSIC_BATTERY_STYLE,compact=true)}
-          }
+       val visibleBatteryStyles = WidgetStyleCatalog.pickerBatteryStyles.filter { style ->
+        val name = WidgetStyleCatalog.batteryNames[style]
+        showBuiltIn(batteryPickerKey(style), "battery power $name", "${uiString(R.string.battery_2)} · ${uiText(name)}")
+       }
+       if (visibleBatteryStyles.size > 1 && compareSideBySide) {
+        item("battery_comparison") { Text(uiString(R.string.battery_2), style = MaterialTheme.typography.titleMedium) }
+        items(visibleBatteryStyles.chunked(2), key = { "battery_comparison_${it.first()}" }) { pair ->
+         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          pair.forEach { style -> Box(Modifier.weight(1f)) { BatteryPickerCard(style, compact = true) } }
+          if (pair.size == 1) Spacer(Modifier.weight(1f))
          }
         }
-       }else{
-        if(showPine)item("battery_pine"){BatteryPickerCard(0)}
-        if(showClassic)item("battery_classic"){BatteryPickerCard(WidgetStyleCatalog.CLASSIC_BATTERY_STYLE)}
+       } else {
+        items(visibleBatteryStyles, key = { batteryPickerKey(it) }) { style -> BatteryPickerCard(style) }
        }
        if(showBuiltIn("clock","clock weather time",uiString(R.string.clock_and_weather)))item{BuiltInWidgetCard("Clock and weather","Time, date, and local weather",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("clock"));a.addBuiltInWidget("clock",4,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("clock") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("clock"))},sizeLabel="4 × 2"){Clock()}}
        if(showBuiltIn("weather","weather forecast temperature humidity wind rain sunrise sunset",uiString(R.string.weather)))item{BuiltInWidgetCard("Weather","Current temperature, forecast, humidity, and wind",onAdd={recordWidgetUsage(WidgetPickerFavorites.builtInKey("weather"));a.addBuiltInWidget("weather",2,2,currentPage);onBack()},favorite=WidgetPickerFavorites.builtInKey("weather") in favorites,onFavoriteToggle={toggleFavorite(WidgetPickerFavorites.builtInKey("weather"))},sizeLabel="2 × 2"){WeatherWidget(null,WeatherWidgetSettings(),reducedMotion=a.reducedMotion)}}

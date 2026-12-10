@@ -260,7 +260,9 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
         return
     }
     if (style != 0) {
-        BatteryStyleFace(style, battery, charging, { level.value }, { color.value }, reducedMotion, showPercentage, showStatus, surfaceAlpha, showChargingIndicator)
+        BatteryStyleFace(style, battery, charging, { level.value }, { color.value }, reducedMotion, showPercentage,
+            showStatus, surfaceAlpha, showChargingIndicator,
+            compactAccent = if (accent == 0) null else batteryWidgetColor(accent, battery, charging))
         return
     }
     PineGlassBatteryFace(
@@ -280,14 +282,18 @@ internal fun batteryWidgetColor(accent: Int, level: Int, charging: Boolean): Col
 /** Stable samples in setup and the picker use the same faces as real home widgets. */
 @Composable internal fun BatteryChoicePreview(style: Int, settings: BatteryWidgetSettings? = null) {
     val classic = style == WidgetStyleCatalog.CLASSIC_BATTERY_STYLE
-    val sample = if (classic) 92 else 46
+    val compact = style == WidgetStyleCatalog.SOLID_BATTERY_STYLE || style == WidgetStyleCatalog.THIN_BATTERY_STYLE
+    val sample = when { classic -> 92; compact -> 88; else -> 46 }
+    val charging = !compact
+    val color = batteryWidgetColor(settings?.accent ?: 0, sample, charging)
     BatteryStyleFace(
-        style, sample, true,
-        { sample / 100f }, { batteryWidgetColor(settings?.accent ?: 0, sample, true) },
+        style, sample, charging,
+        { sample / 100f }, { color },
         reducedMotion = true, showPercentage = settings?.showPercentage ?: true,
         showStatus = settings?.showStatus ?: !classic,
         showChargingIndicator = settings?.showChargingIndicator ?: true,
-        surfaceAlpha = settings?.surfaceAlpha ?: 1f
+        surfaceAlpha = settings?.surfaceAlpha ?: 1f,
+        compactAccent = color.takeUnless { settings == null || settings.accent == 0 }
     )
 }
 

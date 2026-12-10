@@ -210,9 +210,13 @@ import org.junit.runner.RunWith
   val all=compose.onNodeWithTag("drawer_category_all",useUnmergedTree=true)
   val communication=compose.onNodeWithTag("drawer_category_communication",useUnmergedTree=true)
   all.assertIsSelected()
-  val minHeight=48 * compose.activity.resources.displayMetrics.density
+  all.assertContentDescriptionEquals(compose.activity.getString(R.string.all_apps_2))
+  communication.assertContentDescriptionEquals(compose.activity.getString(R.string.communication).replaceFirstChar{it.titlecase()})
+  val minTarget=48 * compose.activity.resources.displayMetrics.density
   for(tab in listOf(all,communication)){
-   Assert.assertTrue(tab.fetchSemanticsNode().boundsInRoot.height >= minHeight-1)
+   val bounds=tab.fetchSemanticsNode().boundsInRoot
+   Assert.assertTrue(bounds.height >= minTarget-1)
+   Assert.assertTrue(bounds.width >= minTarget-1)
   }
   val search=compose.onNodeWithTag("drawer_search",useUnmergedTree=true)
   val strip=compose.onNodeWithTag("drawer_category_strip",useUnmergedTree=true)

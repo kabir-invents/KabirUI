@@ -39,6 +39,9 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -67,6 +70,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -129,6 +133,90 @@ internal fun DrawerCategory.localizedTitle(): String = when (id) {
     "utilities" -> uiString(R.string.utilities).replaceFirstChar { it.titlecase() }
     "hidden" -> uiString(R.string.hidden)
     else -> if (builtIn) uiText(title) else title
+}
+
+private fun drawerCategoryIcon(id: String): Int? = when (id) {
+    "all" -> R.drawable.drawer_category_all
+    "communication" -> R.drawable.drawer_category_communication
+    "media" -> R.drawable.drawer_category_media
+    "games" -> R.drawable.drawer_category_games
+    "utilities" -> R.drawable.drawer_category_utilities
+    else -> null
+}
+
+@Composable
+private fun DrawerCategoryStrip(
+    categories: List<DrawerCategory>,
+    activeIndex: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val builtInCount = categories.count { it.builtIn && it.id != "hidden" }.coerceAtLeast(1)
+    val shape = RoundedCornerShape(24.dp)
+    BoxWithConstraints(
+        modifier
+            .clip(shape)
+            .background(Color(0xE6202227))
+            .selectableGroup()
+            .testTag("drawer_category_strip"),
+    ) {
+        val iconWidth = (maxWidth / builtInCount).coerceIn(48.dp, 68.dp)
+        Row(
+            Modifier.horizontalScroll(rememberScrollState()).widthIn(min = maxWidth),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            categories.forEachIndexed { index, category ->
+                if (category.id == "hidden") return@forEachIndexed
+                key(category.id) {
+                    val active = activeIndex == index
+                    val label = category.localizedTitle()
+                    val drawable = drawerCategoryIcon(category.id)
+                    val requester = remember { BringIntoViewRequester() }
+                    LaunchedEffect(active) {
+                        if (active) requester.bringIntoView()
+                    }
+                    Box(
+                        Modifier
+                            .size(width = if (drawable == null) 88.dp else iconWidth, height = 48.dp)
+                            .bringIntoViewRequester(requester)
+                            .selectable(selected = active, role = Role.Tab, onClick = { onSelect(index) })
+                            .then(if (drawable != null) Modifier.semantics { contentDescription = label } else Modifier)
+                            .testTag("drawer_category_${category.id}"),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        val tint = Color.White.copy(alpha = if (active) 1f else .76f)
+                        if (drawable != null) {
+                            Icon(
+                                painter = painterResource(drawable),
+                                contentDescription = null,
+                                modifier = Modifier.size(24.dp),
+                                tint = tint
+                            )
+                        } else {
+                            Text(
+                                label,
+                                modifier = Modifier.padding(horizontal = 6.dp),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = tint,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        if (active) {
+                            Box(
+                                Modifier
+                                    .align(Alignment.BottomCenter)
+                                    .padding(bottom = 2.dp)
+                                    .size(width = 26.dp, height = 2.dp)
+                                    .background(Color(0xFF86B7FF), CircleShape)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 internal object AppDrawerStore {
@@ -571,48 +659,16 @@ internal fun Drawer(
 
         if (!selecting && query.isBlank()) {
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                Modifier.fillMaxWidth().padding(horizontal = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (config.showCategoryButtons && categoryRows.count { it.id != "hidden" } > 1) {
-                    Row(
-                        Modifier
-                            .weight(1f)
-                            .horizontalScroll(rememberScrollState())
-                            .padding(start = 4.dp)
-                            .testTag("drawer_category_strip"),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        categoryRows.forEachIndexed { index, row ->
-                            if (row.id == "hidden") return@forEachIndexed
-                            val isSelected = activeCategoryIndex == index
-                            Box(
-                                modifier = Modifier
-                                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                                    .clip(RoundedCornerShape(16.dp))
-                                    .selectable(
-                                        selected = isSelected,
-                                        role = Role.Tab,
-                                        onClick = { selectCategoryPage(index) }
-                                    )
-                                    .testTag("drawer_category_${row.id}"),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    row.localizedTitle(),
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(999.dp))
-                                        .background(if (isSelected) Color.White.copy(alpha = .16f) else Color.Transparent)
-                                        .padding(horizontal = 9.dp, vertical = 5.dp),
-                                    maxLines = 1,
-                                    fontSize = 13.sp,
-                                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
-                                    color = Color.White.copy(alpha = if (isSelected) 1f else .79f)
-                                )
-                            }
-                        }
-                    }
+                    DrawerCategoryStrip(
+                        categories = categoryRows,
+                        activeIndex = activeCategoryIndex,
+                        onSelect = ::selectCategoryPage,
+                        modifier = Modifier.weight(1f)
+                    )
                 } else Spacer(Modifier.weight(1f))
                 Box {
                     IconButton(

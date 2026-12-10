@@ -138,7 +138,7 @@ class WidgetStyleRenderingTest {
         }
 
         assertEquals("Ten clock styles must be present", 58, WidgetStyleCatalog.clockNames.size)
-        assertEquals("Legacy battery styles plus Classic bar must be present", 59, WidgetStyleCatalog.batteryNames.size)
+        assertEquals("Legacy and compact battery styles must be present", 61, WidgetStyleCatalog.batteryNames.size)
     }
 
     @Test fun captureAll58ClockWidgetStyles() {

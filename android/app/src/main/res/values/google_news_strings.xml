@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="news_feed_top_stories">Top Stories</string>
+    <string name="news_feed_attribution">Headlines from Google News</string>
+    <string name="news_feed_customize">Customize your feed</string>
+    <string name="news_feed_customize_description">Choose your topics and what opens first.</string>
+</resources>
