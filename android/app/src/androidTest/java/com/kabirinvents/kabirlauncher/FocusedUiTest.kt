@@ -525,6 +525,12 @@ class FocusedUiTest {
    check(weatherCity.top >= weatherFace.top + gap) { "Weather city touches the top on Home" }
    check(weatherRange.bottom <= weatherFace.bottom - gap) { "Weather range touches the bottom on Home" }
    check(!rangeLayout.single().isLineEllipsized(0)) { "Weather range is clipped on Home" }
+   val conditionLayouts = mutableListOf<TextLayoutResult>()
+   compose.onNodeWithTag("weather_wide_condition",useUnmergedTree=true)
+    .assertTextEquals("Partly cloudy").assertIsDisplayed()
+    .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { check(it(conditionLayouts)) }
+   val conditionLayout = conditionLayouts.single()
+   check((0 until conditionLayout.lineCount).none(conditionLayout::isLineEllipsized)) { "Weather condition is clipped on Home" }
    pictureForegroundWindow("qa-widgets-home-clock-reference")
    compose.runOnIdle { a.items.clear(); a.items.addAll(more + icons) }
    verify(more, 2)
