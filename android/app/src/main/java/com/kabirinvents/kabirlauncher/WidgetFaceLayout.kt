@@ -287,6 +287,11 @@ internal fun AdaptiveClockFace(
     }
 }
 
+// Home cells are taller than the square fixture used in the picker.
+internal fun weatherFaceShape(width: Float, height: Float): WidgetFaceShape =
+    if (width >= 120f && height in 48f..132f && width >= height * 1.28f) WidgetFaceShape.WIDE
+    else widgetFaceShape(width, height)
+
 @Composable
 internal fun AdaptiveWeatherFace(
     reading: WeatherReading?, settings: WeatherWidgetSettings, stale: Boolean, modifier: Modifier
@@ -301,7 +306,7 @@ internal fun AdaptiveWeatherFace(
     } else Modifier)) {
         val w = maxWidth
         val h = maxHeight
-        val shape = widgetFaceShape(w.value, h.value)
+        val shape = weatherFaceShape(w.value, h.value)
         val inset = faceInset(w, h)
         if (place == null || reading == null) {
             Column(
@@ -357,17 +362,22 @@ internal fun AdaptiveWeatherFace(
                 Hero(minOf(w.value * .35f, h.value * .43f))
             }
             WidgetFaceShape.WIDE -> Column(
-                Modifier.fillMaxSize().padding(horizontal = inset),
+                Modifier.fillMaxSize().testTag("weather_face_wide")
+                    .padding(horizontal = inset, vertical = minOf(9.dp, h * .088f)),
                 verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically)
             ) {
+                if (h >= if (stale) 106.dp else 88.dp) {
+                    WidgetFaceText(place.name, minOf(12f, w.value * .076f),
+                        Modifier.testTag("weather_wide_city"), color = widgetFaceSecondary)
+                }
                 Row(
                     Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Hero(minOf(w.value * .25f, h.value * .40f))
-                    Symbol(minOf(23.dp, w * .14f, h * .33f))
-                    Box(Modifier.weight(1f)) { Condition(minOf(12f, w.value * .072f), lines = 2) }
+                    Hero(minOf(w.value * .25f, h.value * .35f))
+                    Symbol(minOf(23.dp, w * .14f, h * .29f))
+                    Box(Modifier.weight(1f)) { Condition(minOf(12f, w.value * .075f), lines = 2) }
                 }
                 Range(minOf(11.5f, h.value * .15f))
                 Stale()

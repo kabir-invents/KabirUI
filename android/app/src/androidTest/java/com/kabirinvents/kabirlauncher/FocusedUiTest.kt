@@ -512,6 +512,19 @@ class FocusedUiTest {
    compose.onNodeWithTag("clear_face_date_weather",useUnmergedTree=true).assertIsDisplayed()
    compose.onNodeWithText("22°C",useUnmergedTree=true).assertIsDisplayed()
    Assert.assertTrue(compose.runOnIdle { a.items.none { it.kind=="widget" } })
+   val weatherFace = compose.onNodeWithTag("weather_face_wide",useUnmergedTree=true)
+    .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+   val weatherCity = compose.onNodeWithTag("weather_wide_city",useUnmergedTree=true)
+    .assertTextEquals("Singapore").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+   val rangeLayout = mutableListOf<TextLayoutResult>()
+   val weatherRange = compose.onNodeWithTag("weather_temperature_range",useUnmergedTree=true)
+    .assertTextEquals("H 24°  L 20°").assertIsDisplayed()
+    .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { check(it(rangeLayout)) }
+    .fetchSemanticsNode().boundsInRoot
+   val gap = weatherFace.height * .065f
+   check(weatherCity.top >= weatherFace.top + gap) { "Weather city touches the top on Home" }
+   check(weatherRange.bottom <= weatherFace.bottom - gap) { "Weather range touches the bottom on Home" }
+   check(!rangeLayout.single().isLineEllipsized(0)) { "Weather range is clipped on Home" }
    pictureForegroundWindow("qa-widgets-home-clock-reference")
    compose.runOnIdle { a.items.clear(); a.items.addAll(more + icons) }
    verify(more, 2)

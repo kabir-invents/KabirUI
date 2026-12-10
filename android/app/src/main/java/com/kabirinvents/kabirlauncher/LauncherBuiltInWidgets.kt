@@ -342,7 +342,7 @@ internal const val BATTERY_PREVIEW_PERCENT = 88
     AdaptiveWeatherFace(reading, settings, stale, modifier)
 }
 
-internal fun weatherLayoutFor(widthDp: Float, heightDp: Float): Int = when (widgetFaceShape(widthDp, heightDp)) {
+internal fun weatherLayoutFor(widthDp: Float, heightDp: Float): Int = when (weatherFaceShape(widthDp, heightDp)) {
     WidgetFaceShape.MINI -> 0
     WidgetFaceShape.SQUARE -> 1
     WidgetFaceShape.WIDE -> 2
