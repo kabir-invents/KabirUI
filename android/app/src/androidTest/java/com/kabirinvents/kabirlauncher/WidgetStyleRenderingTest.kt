@@ -168,7 +168,8 @@ class WidgetStyleRenderingTest {
             }
             if (item.kind == "changelog") compose.onNodeWithTag("whats_new_widget").assertIsDisplayed()
             if (item.kind == "weather") {
-                compose.onNodeWithText("22°", useUnmergedTree = true).assertIsDisplayed()
+                compose.onNodeWithTag("weather_current_temperature", useUnmergedTree = true)
+                    .assertTextEquals("22°").assertIsDisplayed()
                 val forecast = compose.onNodeWithTag("weather_forecast_row", useUnmergedTree = true)
                 val metrics = compose.onNodeWithTag("weather_metrics_row", useUnmergedTree = true)
                 if (w == 3 && h == 3) {

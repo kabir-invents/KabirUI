@@ -319,7 +319,7 @@ internal fun AdaptiveWeatherFace(
             if (range != null) WidgetFaceText(range, size, color = widgetFaceSecondary)
         }
         @Composable fun Hero(size: Float) {
-            WidgetFaceText(temperature, size, weight = FontWeight.SemiBold)
+            WidgetFaceText(temperature, size, Modifier.testTag("weather_current_temperature"), weight = FontWeight.SemiBold)
         }
         @Composable fun Stale() {
             if (stale) WidgetFaceText(uiString(R.string.cached), 10f, color = widgetFaceSecondary)
