@@ -44,7 +44,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
  )
 }
 
-@Composable internal fun GuidedHomePreview(a:MainActivity,slots:List<String?>,wallpaper:Int,clock:Int?,battery:Int?,search:Boolean,quick:Boolean,placementStyle:Int,clockWidth:Int,clockHeight:Int,batteryWidth:Int,batteryHeight:Int,weather:Boolean=true,weatherWidth:Int=2,weatherHeight:Int=1,weatherPlace:WeatherPlace?=a.weatherPlace,weatherSource:String=a.weatherSource,large:Boolean=false,columns:Int=4,rows:Int=6,dockSlots:Int=4,selectedWidgets:List<String> = emptyList()){
+@Composable internal fun GuidedHomePreview(a:MainActivity,slots:List<String?>,wallpaper:Int,clock:Int?,battery:Int?,search:Boolean,quick:Boolean,placementStyle:Int,clockWidth:Int,clockHeight:Int,batteryWidth:Int,batteryHeight:Int,weather:Boolean=true,weatherWidth:Int=2,weatherHeight:Int=1,weatherPlace:WeatherPlace?=a.weatherPlace,weatherSource:String=a.weatherSource,large:Boolean=false,columns:Int=4,rows:Int=6,dockSlots:Int=4){
  val previewIcons=LocalPreviewIcons.current?:a.iconConfig
  val previewClock=LocalPreviewClock.current?:a.clockConfig
  val previewLabels=LocalPreviewLabels.current?:a.labels
@@ -55,10 +55,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
  val rws=rows.coerceIn(4,8)
  val dockCount=dockSlots.coerceIn(3,6)
  val docklessSetup=!a.onboarded && a.homeDockVisibilityOverride != true
- val googleHeight=remember(docklessSetup,selectedWidgets,cols,rws,a.accessVersion){
-  if(docklessSetup) a.setupGoogleWidgetHeight(selectedWidgets,cols,rws) else null
- }
- val workspace=remember(slots,clock,battery,previewHasWeather,search,quick,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,weatherWidth,weatherHeight,cols,rws,dockCount,docklessSetup,googleHeight,previewClock,weatherSource,resolvedWeatherPlace){
+ val workspace=remember(slots,clock,battery,previewHasWeather,search,quick,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,weatherWidth,weatherHeight,cols,rws,dockCount,docklessSetup,previewClock,weatherSource,resolvedWeatherPlace){
   HomeModePresets.buildWorkspace(
    slots=slots,
    columns=cols,
@@ -78,12 +75,10 @@ internal fun setupPreviewWeatherReading():WeatherReading{
    clockConfig=previewClock,
    weatherSource=weatherSource,
    weatherPlace=resolvedWeatherPlace,
-   placeAllAppsOnHome=docklessSetup,
-   defaultGoogleSearchHeight=googleHeight
+   placeAllAppsOnHome=docklessSetup
   )
  }
  val layout=workspace.items
- val googleSlot=googleHeight?.let{GoogleSearchWidget.setupSlot(0,it,layout,cols,rws)}
  val dockKeys=workspace.dock
  val currentStyle = a.wallpaperStyle
  val metrics = a.resources.displayMetrics
@@ -122,22 +117,14 @@ internal fun setupPreviewWeatherReading():WeatherReading{
    layout.filter{it.page==0}.forEach{item->
     Box(Modifier.offset(12.dp+cellWidth*item.x,cellHeight*item.y).size(cellWidth*item.w,cellHeight*item.h),contentAlignment=Alignment.Center){
      when(item.kind){
-      "clock"->ClockStyleFace(item.style,now,72)
+      "clock"->ClockStyleFace(item.style,now,BATTERY_PREVIEW_PERCENT,configOverride=previewClock,
+       weatherOverride=if(resolvedWeatherPlace!=null)a.weather?:sampleWeather else null,
+       placeOverride=resolvedWeatherPlace,instanceScoped=true)
       "battery"->BatteryChoicePreview(item.style)
       "weather"->WeatherWidget(a.weather?:sampleWeather,WeatherWidgetSettings(place=resolvedWeatherPlace?:WeatherPlace(uiString(R.string.weather_nearby_location),0.0,0.0),fahrenheit=previewClock.fahrenheit,source=weatherSource),reducedMotion=true)
       "app"->a.apps.find{it.key==item.key}?.let{app->Column(horizontalAlignment=Alignment.CenterHorizontally){AppIcon(app,a.round,Modifier.size(if(cols>=5) 48.dp else 56.dp));if(previewLabels && (a.appCustomizations[app.key]?.showLabel!=false))Text(a.appLabel(app),fontSize=(14*previewIcons.textScale).sp,lineHeight=(16*previewIcons.textScale).sp,color=Color.White,maxLines=1,overflow=TextOverflow.Ellipsis,modifier=Modifier.fillMaxWidth().padding(top=4.dp),textAlign=androidx.compose.ui.text.style.TextAlign.Center)}}
       "search_bar"->Surface(Modifier.fillMaxWidth().padding(6.dp),shape=RoundedCornerShape(30.dp),color=Color.White.copy(alpha=.16f)){Text(uiString(R.string.search_apps_and_more),color=Color.White,modifier=Modifier.padding(14.dp))}
       "quick_apps"->Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly){dockKeys.filter{it.isNotBlank()}.take(dockCount).forEach{key->a.apps.find{it.key==key}?.let{AppIcon(it,a.round,Modifier.size(36.dp))}}}
-     }
-    }
-   }
-   googleSlot?.let{slot->
-    Box(Modifier.offset(12.dp,cellHeight*slot.y).size(cellWidth*slot.w,cellHeight*slot.h).padding(horizontal=6.dp),contentAlignment=Alignment.Center){
-     Surface(Modifier.fillMaxWidth().heightIn(max=42.dp),shape=RoundedCornerShape(50),color=Color.Black.copy(alpha=.45f)){
-      Row(Modifier.padding(horizontal=12.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
-       SearchProviderMark(LauncherSearchEngine.GOOGLE)
-       Text("Google",color=Color.White,fontSize=14.sp)
-      }
      }
     }
    }
@@ -178,10 +165,8 @@ internal fun setupPreviewWeatherReading():WeatherReading{
    opacity.animateTo(0f,if(a.reducedMotion)snap()else tween(a.motionDuration(320),easing=LinearEasing))
    a.setupCelebration=false
    val widgets=a.setupCelebrationWidgets
-   val addGoogleSearch=a.setupCelebrationAddGoogleSearch
    a.setupCelebrationWidgets=emptyList()
-   a.setupCelebrationAddGoogleSearch=false
-   a.queueSetupWidgets(widgets,addGoogleSearch)
+   a.queueSetupWidgets(widgets)
   }
  }
  BackHandler{ finishCelebration() }

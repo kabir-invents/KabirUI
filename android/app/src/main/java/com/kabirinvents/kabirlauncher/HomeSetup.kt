@@ -160,7 +160,6 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
    if(wallpaper!=-1 || creatingMode)a.wallpaperStyle=wallpaper
    if(wallpaper!=PersonalWallpaper.STYLE)a.pendingWallpaperPhotoFile(a.activeHomeModeId).delete()
    a.setupCelebrationWidgets=selectedWidgets.toList()
-   a.setupCelebrationAddGoogleSearch=!a.onboarded && !creatingMode
    a.setupCelebration=true
    val hasWeatherCity = (weatherSource == "auto" && a.deviceWeatherPlace != null) || weatherPlace != null
    phase="build home layout";a.applyGuidedHome(slots.toList(),if(clock)clockStyle else null,if(battery)batteryStyle else null,searchBar,quickApps,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,preservePreviousModeWidgets=creatingMode,showWeather=weather && hasWeatherCity,weatherWidth=weatherWidth,weatherHeight=weatherHeight,gridColumns=gridColumns,gridRows=gridRows,gridDockSlots=gridDockSlots,chosenPresetName=if(creatingMode) null else chosenPresetName)
@@ -171,7 +170,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
    applying=false
   }
  }}
- @Composable fun preview(){CompositionLocalProvider(LocalPreviewIcons provides icons,LocalPreviewClock provides clockConfig,LocalPreviewPack provides pack,LocalPreviewLabels provides labels,LocalPreviewBadges provides badges){GuidedHomePreview(a,slots.toList(),wallpaper,if(clock)clockStyle else null,if(battery)batteryStyle else null,searchBar,quickApps,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,weather=weather,weatherWidth=weatherWidth,weatherHeight=weatherHeight,weatherPlace=weatherPlace,weatherSource=weatherSource,large=page==SetupPage.REVIEW,columns=gridColumns,rows=gridRows,dockSlots=gridDockSlots,selectedWidgets=selectedWidgets.toList())}}
+ @Composable fun preview(){CompositionLocalProvider(LocalPreviewIcons provides icons,LocalPreviewClock provides clockConfig,LocalPreviewPack provides pack,LocalPreviewLabels provides labels,LocalPreviewBadges provides badges){GuidedHomePreview(a,slots.toList(),wallpaper,if(clock)clockStyle else null,if(battery)batteryStyle else null,searchBar,quickApps,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,weather=weather,weatherWidth=weatherWidth,weatherHeight=weatherHeight,weatherPlace=weatherPlace,weatherSource=weatherSource,large=page==SetupPage.REVIEW,columns=gridColumns,rows=gridRows,dockSlots=gridDockSlots)}}
  if(page==SetupPage.REVIEW){
   FocusedTheme(a){
    Box(Modifier.fillMaxSize().testTag("setup_review")){
@@ -466,12 +465,13 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
 
   SetupPage.CLOCK->Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())){
     FocusToggle(uiString(R.string.show_clock_widget),clock,onChange={clock=it})
-    if(clock)StyleGallery(true,clockStyle,now){clockStyle=it}
+    if(clock)StyleGallery(true,clockStyle,now,clockWidth,clockHeight,gridColumns,gridRows,clockConfig,
+     a.weather?:remember{setupPreviewWeatherReading()},if(weatherSource=="auto")a.deviceWeatherPlace?:weatherPlace else weatherPlace){clockStyle=it}
     if(clock)WidgetSizeChoice(clockWidth,clockHeight){w,h->clockWidth=w;clockHeight=h}
    }
    SetupPage.BATTERY->Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())){
     FocusToggle(uiString(R.string.show_battery_widget),battery,onChange={battery=it})
-    if(battery)StyleGallery(false,batteryStyle,now){batteryStyle=it}
+    if(battery)StyleGallery(false,batteryStyle,now,batteryWidth,batteryHeight,gridColumns,gridRows){batteryStyle=it}
     if(battery)WidgetSizeChoice(batteryWidth,batteryHeight){w,h->batteryWidth=w;batteryHeight=h}
    }
    SetupPage.WEATHER->Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())){
@@ -561,7 +561,11 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
 }
 
 @Composable private fun SetupToggle(title:String,value:Boolean,change:(Boolean)->Unit){FocusToggle(title,value,onChange=change)}
-@Composable internal fun StyleGallery(clock:Boolean,selected:Int,now:Date,pick:(Int)->Unit){
+@Composable internal fun StyleGallery(
+ clock:Boolean,selected:Int,now:Date,
+ spanWidth:Int=if(clock)4 else 2,spanHeight:Int=if(clock)2 else 1,columns:Int=4,rows:Int=6,
+ config:ClockConfig?=null,weather:WeatherReading?=null,place:WeatherPlace?=null,pick:(Int)->Unit
+){
  val kind=if(clock)"clock" else "battery"
  val names=if(clock)clockNames else batteryNames
  val groups=remember(kind){WidgetStyleCatalog.groups(kind)}
@@ -591,7 +595,10 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
     val tileWidth = if (clock) Modifier.width(170.dp) else Modifier.fillParentMaxWidth(.48f)
     Column(tileWidth.border(if(selected==style)2.dp else 1.dp,if(selected==style)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,RoundedCornerShape(18.dp)).clickable{pick(style)}.padding(6.dp).testTag("setup_widget_${kind}_style_$style")){
      Box(Modifier.fillMaxWidth().height(105.dp),contentAlignment=Alignment.Center){
-      if(clock)ClockStyleFace(style,now,72) else Box(Modifier.fillMaxWidth().aspectRatio(1.76f)){BatteryChoicePreview(style)}
+      WidgetSpanPreview(spanWidth,spanHeight,columns,rows) {
+       if(clock)ClockStyleFace(style,now,BATTERY_PREVIEW_PERCENT,config,weather,place,instanceScoped=config!=null)
+       else BatteryChoicePreview(style)
+      }
      }
      Text(uiText(names[style])+if(selected==style)" ✓"else"",fontSize=13.sp,modifier=Modifier.padding(5.dp),maxLines=1,overflow=TextOverflow.Ellipsis)
     }

@@ -1,6 +1,7 @@
 package com.kabirinvents.kabirlauncher
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -115,8 +116,14 @@ internal fun AdaptiveGaugeFace(
         val inset = faceInset(width, height)
         val showCaption = showStatus && status != null && height >= 106.dp && width >= 105.dp
         val progress = { if (battery < 0) 0f else level().coerceIn(0f, 1f) }
-        val dialSize = minOf(if (wide) width * .34f else width * .76f,
+        val dialSize = minOf(if (wide) width * .31f else width * .76f,
             height * if (showCaption) .68f else .76f)
+        val boltSize = minOf(16.dp, width * .13f, height * .19f)
+        fun readingSize(available: Dp, heightCap: Float, stacked: Boolean = false): Float {
+            val extra = if (bolt && !stacked) boltSize.value + 4f else 0f
+            return minOf((available.value - extra) / (label.length * .69f).coerceAtLeast(1.5f), heightCap)
+                .coerceAtLeast(1f)
+        }
         @Composable fun Dial() {
             Canvas(Modifier.size(dialSize)) {
                 val stroke = (this.size.minDimension * .065f).coerceAtLeast(1f)
@@ -132,7 +139,6 @@ internal fun AdaptiveGaugeFace(
             }
         }
         @Composable fun Reading(textSize: Float, vertical: Boolean = false) {
-            val boltSize = minOf(16.dp, width * .13f, height * .19f)
             val tag = if (ring) "battery_compact_charging" else "battery_classic_charging"
             @Composable fun Bolt() {
                 ChargingBolt(Modifier.size(boltSize).testTag(tag), reducedMotion, fillColor())
@@ -140,23 +146,32 @@ internal fun AdaptiveGaugeFace(
             if (vertical) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     if (bolt) Bolt()
-                    if (showPercentage) WidgetFaceText(label, textSize, weight = FontWeight.SemiBold)
+                    if (showPercentage) WidgetFaceText(label, textSize, Modifier.testTag("battery_gauge_reading"), weight = FontWeight.SemiBold)
                 }
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (showPercentage) WidgetFaceText(label, textSize, weight = FontWeight.SemiBold)
+                    if (showPercentage) WidgetFaceText(label, textSize, Modifier.testTag("battery_gauge_reading"), weight = FontWeight.SemiBold)
                     if (bolt) Bolt()
                 }
             }
         }
         if (ring && wide) {
+            val padding = minOf(inset, width * .085f)
+            val gap = minOf(10.dp, width * .055f)
+            val readingWidth = (width - padding * 2 - dialSize - gap).coerceAtLeast(1.dp)
             Row(
-                Modifier.fillMaxSize().padding(horizontal = inset),
-                horizontalArrangement = Arrangement.spacedBy(minOf(12.dp, width * .07f), Alignment.CenterHorizontally),
+                Modifier.fillMaxSize().padding(horizontal = padding),
+                horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Dial()
-                if (showPercentage || bolt) Reading(minOf(width.value * if (bolt) .20f else .235f, height.value * .46f))
+                if (showPercentage || bolt || showCaption) {
+                    Column(Modifier.width(readingWidth),
+                        verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically)) {
+                        if (showPercentage || bolt) Reading(readingSize(readingWidth, height.value * .41f))
+                        if (showCaption && status != null) WidgetFaceText(status, minOf(10f, readingWidth.value * .13f), color = widgetFaceSecondary)
+                    }
+                }
             }
         } else if (ring) {
             Column(
@@ -165,7 +180,7 @@ internal fun AdaptiveGaugeFace(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Dial()
-                    Reading(dialSize.value * if (bolt) .29f else .34f, vertical = true)
+                    Reading(readingSize(dialSize * .79f, dialSize.value * if (bolt) .29f else .34f, stacked = true), vertical = true)
                 }
                 if (showCaption && status != null) WidgetFaceText(status, 11f, color = widgetFaceSecondary)
             }
@@ -174,7 +189,7 @@ internal fun AdaptiveGaugeFace(
                 Modifier.fillMaxSize().padding(horizontal = inset),
                 verticalArrangement = Arrangement.spacedBy(minOf(10.dp, height * .075f), Alignment.CenterVertically)
             ) {
-                if (showPercentage || bolt) Reading(minOf(width.value * if (bolt) .23f else .28f, height.value * .40f, 62f))
+                if (showPercentage || bolt) Reading(readingSize(width - inset * 2, minOf(height.value * .40f, 62f)))
                 Canvas(Modifier.fillMaxWidth().height(minOf(13.dp, height * .095f, width * .070f))) {
                     val radius = CornerRadius(size.height / 2f)
                     drawRoundRect(gaugeTrack, cornerRadius = radius)
@@ -193,75 +208,81 @@ internal fun AdaptiveClockFace(
     weather: WeatherReading?, place: WeatherPlace?, battery: Int, stale: Boolean,
     font: FontFamily, ink: Color
 ) {
-    val alignment = clockAlignment(config.alignment)
+    val align = clockAlignment(config.alignment)
     val textAlign = when (config.alignment) {
         0 -> TextAlign.Start
         2 -> TextAlign.End
         else -> TextAlign.Center
     }
-    WidgetFaceFrame(opacity = config.opacity) {
+    val rowAlignment = when (config.alignment) {
+        0 -> Arrangement.Start
+        2 -> Arrangement.End
+        else -> Arrangement.Center
+    }
+    BoxWithConstraints(Modifier.fillMaxWidth().testTag("clear_face_clock")) {
         val w = maxWidth
-        val h = maxHeight
-        val shape = widgetFaceShape(w.value, h.value)
-        val inset = faceInset(w, h)
-        val detailSize = minOf((w.value - 2 * inset.value) * .16f, h.value * .135f, 16f)
-        val detail = detailSize * config.detailScale.coerceIn(.75f, 1.35f)
-        val allowed = shape != WidgetFaceShape.MINI
-        val dateText = if (allowed && config.showDate) {
+        val h = if (constraints.hasBoundedHeight) maxHeight else 110.dp
+        val inset = minOf(16.dp, w * .058f, h * .09f)
+        val available = (w - inset * 2).value
+        val showDetails = w >= 86.dp && h >= 43.dp
+        val dateText = if (showDetails && config.showDate) {
             if (config.dateFormat == 0 && w < 185.dp) shortDate else date
         } else null
-        val reading = weather.takeIf { allowed && config.showWeather }
-        val status = if (allowed) listOfNotNull(
-            reading?.condition?.takeIf { config.showCondition && (shape == WidgetFaceShape.DETAIL || h < 105.dp) },
+        val reading = weather.takeIf { showDetails && config.showWeather }
+        val temperature = reading?.temperature(config.fahrenheit)
+        val hasPrimary = dateText != null || temperature != null
+        val status = if (showDetails && h >= 54.dp) listOfNotNull(
+            reading?.condition?.takeIf { config.showCondition },
             place?.name?.takeIf { config.showLocation && it.isNotBlank() },
             "$battery%".takeIf { config.showBattery && battery >= 0 },
             uiString(R.string.cached).takeIf { reading != null && stale }
         ).joinToString(" · ") else ""
-        val infoVisible = dateText != null || reading != null || status.isNotEmpty()
-        val gap = minOf(config.spacing.dp, h * .04f, 6.dp)
-        @Composable fun Time(available: Dp, heightLimit: Float, align: TextAlign = textAlign) {
-            val widthLimit = available.value / (time.length * .60f).coerceAtLeast(2.65f)
-            val size = minOf(widthLimit, heightLimit * config.scale.coerceIn(.65f, 1.35f))
-            WidgetFaceText(time, size, Modifier.fillMaxWidth(), ink, FontWeight.SemiBold, align, font = font)
-        }
-        @Composable fun Temperature(reading: WeatherReading, size: Float) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                if (config.showCondition) WeatherSymbol(reading.code, ink,
-                    Modifier.size((size * 1.12f).dp).testTag("clear_face_weather_symbol"))
-                WidgetFaceText(reading.temperature(config.fahrenheit), size, color = ink, weight = FontWeight.Medium, font = font)
-            }
-        }
-        @Composable fun Details(cap: Float, divider: Boolean = false) {
-            if (dateText != null) WidgetFaceText(dateText, minOf(detail, cap), color = ink.copy(alpha = .86f), font = font)
-            if (divider && reading != null) HorizontalDivider(color = ink.copy(alpha = .16f))
-            if (reading != null) Temperature(reading, minOf(detail * 1.20f, cap + 2f))
-            if (status.isNotEmpty()) WidgetFaceText(status, minOf(detail * .85f, cap),
-                color = ink.copy(alpha = .78f), align = textAlign, font = font)
-        }
-        val innerWidth = w - inset * 2
-        if (shape == WidgetFaceShape.WIDE && infoVisible) {
-            val right = innerWidth * if (w < 155.dp) .48f else .46f
-            Row(
-                Modifier.fillMaxSize().padding(horizontal = inset),
-                horizontalArrangement = Arrangement.spacedBy(maxOf(6.dp, w * .04f)),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                val timeArea = innerWidth - right - maxOf(6.dp, w * .04f)
-                Box(Modifier.weight(1f)) { Time(timeArea, h.value * .54f, TextAlign.Start) }
-                Column(Modifier.width(right), verticalArrangement = Arrangement.spacedBy(gap, Alignment.CenterVertically)) {
-                    Details(minOf(right.value * .145f, h.value * .19f))
+        val both = dateText != null && temperature != null
+        val detailBase = minOf(15f, available * .115f, h.value * .17f) * config.detailScale
+        val bothChars = ((dateText?.length ?: 0) * .59f + (temperature?.length ?: 0) * .68f +
+            if (both && config.showCondition) 2.7f else 1.25f).coerceAtLeast(1f)
+        val inline = !both || available / bothChars >= 8.5f
+        val detail = minOf(detailBase, available / if (inline) bothChars else 11f).coerceAtLeast(1f)
+        val hasDetails = hasPrimary || status.isNotEmpty()
+        val timeScale = if (hasDetails) .33f else .58f
+        val timeSize = minOf(available / (time.length * .66f).coerceAtLeast(2.5f),
+            h.value * timeScale * config.scale.coerceIn(.65f, 1.35f)).coerceAtLeast(1f)
+        val gap = minOf(config.spacing.dp, h * .055f, 10.dp)
+        val surface = if (config.opacity > 0f) Modifier
+            .background(widgetFaceSurface.copy(alpha = config.opacity), RoundedCornerShape(20.dp))
+            .testTag("clear_face_background") else Modifier
+        @Composable fun WeatherLine() {
+            if (temperature != null && reading != null) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                    if (config.showCondition) WeatherSymbol(reading.code, ink,
+                        Modifier.size((detail * 1.18f).dp).testTag("clear_face_weather_symbol"))
+                    WidgetFaceText(temperature, detail, color = ink, weight = FontWeight.Medium, font = font)
                 }
             }
-        } else {
-            Column(
-                Modifier.fillMaxSize().padding(horizontal = inset),
-                verticalArrangement = Arrangement.spacedBy(gap, Alignment.CenterVertically),
-                horizontalAlignment = if (infoVisible) alignment else Alignment.CenterHorizontally
-            ) {
-                Time(innerWidth, h.value * if (infoVisible) .42f else .65f,
-                    if (shape == WidgetFaceShape.MINI) TextAlign.Center else textAlign)
-                if (infoVisible) Details(h.value * .16f, divider = shape == WidgetFaceShape.DETAIL)
+        }
+        Column(
+            Modifier.fillMaxWidth().height(h).then(surface).padding(horizontal = inset),
+            verticalArrangement = Arrangement.spacedBy(gap, Alignment.CenterVertically),
+            horizontalAlignment = align
+        ) {
+            WidgetFaceText(time, timeSize, Modifier.fillMaxWidth(), ink, FontWeight.Medium, textAlign, font = font)
+            if (hasPrimary) {
+                if (inline) {
+                    Row(Modifier.fillMaxWidth().testTag("clear_face_date_weather"),
+                        horizontalArrangement = rowAlignment, verticalAlignment = Alignment.CenterVertically) {
+                        if (dateText != null) WidgetFaceText(dateText, detail, Modifier.weight(1f, fill = false),
+                            color = ink.copy(alpha = .94f), font = font)
+                        if (both) WidgetFaceText(" · ", detail, color = ink.copy(alpha = .82f), font = font)
+                        WeatherLine()
+                    }
+                } else {
+                    if (dateText != null) WidgetFaceText(dateText, detail, color = ink.copy(alpha = .94f), font = font)
+                    WeatherLine()
+                }
             }
+            if (status.isNotEmpty()) WidgetFaceText(status,
+                minOf(detail * .86f, available / (status.length * .52f).coerceAtLeast(1f)),
+                color = ink.copy(alpha = .80f), align = textAlign, font = font)
         }
     }
 }

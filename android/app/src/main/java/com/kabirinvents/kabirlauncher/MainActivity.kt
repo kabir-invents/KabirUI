@@ -238,7 +238,6 @@ class MainActivity: AppCompatActivity() {
  }
  var setupCelebration by mutableStateOf(false)
  var setupCelebrationWidgets:List<String> = emptyList()
- var setupCelebrationAddGoogleSearch=false
  var defaultLauncherGatePending by mutableStateOf(false)
  var defaultLauncherMessage by mutableStateOf<String?>(null)
  var onboarded by mutableStateOf(false)
@@ -331,7 +330,6 @@ class MainActivity: AppCompatActivity() {
   pendingDefaultGoogleMode=state?.getString("pending_default_google_mode")
   setupCelebration=state?.getBoolean("setup_celebration")?:false
   setupCelebrationWidgets=state?.getStringArrayList("setup_celebration_widgets").orEmpty()
-  setupCelebrationAddGoogleSearch=state?.getBoolean("setup_celebration_add_google")?:false
   pendingIconKey=state?.getString("pending_icon_key")
   pendingWallpaperPhotoModeId=state?.getString("pending_wallpaper_photo_mode")
   state?.getInt("pending_download_id",-1)?.takeIf{it >= 0}?.let{id->pendingWallpaperSaveImage=id to wallpaperResolutions[(state.getInt("pending_download_resolution",1)).coerceIn(0,wallpaperResolutions.lastIndex)]}
@@ -683,7 +681,7 @@ class MainActivity: AppCompatActivity() {
   override fun onStop(){widgetHost.stopListening();super.onStop()}
  override fun onDestroy(){dismissBackupReview();unregisterReceiver(receiver);unregisterReceiver(clockReceiver);unregisterReceiver(homeModeReceiver);super.onDestroy()}
  override fun onNewIntent(intent:Intent){super.onNewIntent(intent);setIntent(intent);homeSignal++}
- override fun onSaveInstanceState(outState:Bundle){outState.putString("queued_default_google_mode",queuedDefaultGoogleMode);outState.putString("pending_default_google_mode",pendingDefaultGoogleMode);outState.putBoolean("setup_celebration",setupCelebration);outState.putStringArrayList("setup_celebration_widgets",ArrayList(setupCelebrationWidgets));outState.putBoolean("setup_celebration_add_google",setupCelebrationAddGoogleSearch);outState.putInt("pending_widget_id",pending);outState.putInt("pendingPage",pendingPage);outState.putString("pending_import_widget",pendingImportedWidgetId);outState.putString("pending_import_widget_mode",pendingImportedWidgetMode);outState.putBoolean("pending_widget_store_default",pendingWidgetStoreDefault);outState.putStringArrayList("widget_queue",ArrayList(widgetQueue));outState.putString("pending_icon_key",pendingIconKey);outState.putString("pending_wallpaper_photo_mode",pendingWallpaperPhotoModeId);pendingWallpaperSaveImage?.let{outState.putInt("pending_download_id",it.first);outState.putInt("pending_download_resolution",wallpaperResolutions.indexOf(it.second).coerceAtLeast(0))};super.onSaveInstanceState(outState)}
+ override fun onSaveInstanceState(outState:Bundle){outState.putString("queued_default_google_mode",queuedDefaultGoogleMode);outState.putString("pending_default_google_mode",pendingDefaultGoogleMode);outState.putBoolean("setup_celebration",setupCelebration);outState.putStringArrayList("setup_celebration_widgets",ArrayList(setupCelebrationWidgets));outState.putInt("pending_widget_id",pending);outState.putInt("pendingPage",pendingPage);outState.putString("pending_import_widget",pendingImportedWidgetId);outState.putString("pending_import_widget_mode",pendingImportedWidgetMode);outState.putBoolean("pending_widget_store_default",pendingWidgetStoreDefault);outState.putStringArrayList("widget_queue",ArrayList(widgetQueue));outState.putString("pending_icon_key",pendingIconKey);outState.putString("pending_wallpaper_photo_mode",pendingWallpaperPhotoModeId);pendingWallpaperSaveImage?.let{outState.putInt("pending_download_id",it.first);outState.putInt("pending_download_resolution",wallpaperResolutions.indexOf(it.second).coerceAtLeast(0))};super.onSaveInstanceState(outState)}
  internal fun updateWallpaperStudioSettings(value: WallpaperStudioSettings) {
   wallpaperStudioSettings=value.normalized()
   prefs.edit().putString("wallpaper_studio",wallpaperStudioSettings.toJson().toString()).apply()
@@ -985,8 +983,7 @@ class MainActivity: AppCompatActivity() {
    weatherPlace=weatherPlace,
    validKeys=apps.map{it.key}.toSet(),
    includeChangelog=true,
-   placeAllAppsOnHome=!onboarded && !preservePreviousModeWidgets && homeDockVisibilityOverride != true,
-   defaultGoogleSearchHeight=if(setupCelebrationAddGoogleSearch) setupGoogleWidgetHeight(setupCelebrationWidgets,cols,rws) else null
+   placeAllAppsOnHome=!onboarded && !preservePreviousModeWidgets && homeDockVisibilityOverride != true
   )
   if(!preservePreviousModeWidgets)items.filter{it.kind=="widget"}.forEach{widgetHost.deleteAppWidgetId(it.widgetId)}
   items.clear();items.addAll(workspace.items);dock.clear();dock.addAll(workspace.dock)
@@ -1045,7 +1042,27 @@ class MainActivity: AppCompatActivity() {
  fun updateIcons(config:IconConfig){iconConfig=config;save()}
  fun updateBadges(config:BadgeConfig){badgeConfig=config;save()}
  fun removeFileFolder(root:String){runCatching{contentResolver.releasePersistableUriPermission(android.net.Uri.parse(root),Intent.FLAG_GRANT_READ_URI_PERMISSION)};fileRoots.remove(root);save()}
- fun updateClock(config:ClockConfig){clockConfig=config;save()}
+ fun updateClock(config:ClockConfig){
+  val before=clockConfig.toJson()
+  val after=config.toJson()
+  val changed=after.keys().asSequence().filter{before.opt(it)!=after.opt(it)}.toList()
+  if(changed.isEmpty())return
+  // Clocks following a default field keep following it; per-widget overrides survive.
+  for(index in items.indices){
+   val item=items[index]
+   if(item.kind!="clock"||item.settingsJson.isBlank())continue
+   val settings=clockWidgetSettings(item)
+   val values=settings.config.toJson()
+   var updated=false
+   for(field in changed)if(values.opt(field)==before.opt(field)){
+    values.put(field,after.get(field))
+    updated=true
+   }
+   if(updated)items[index]=item.copy(settingsJson=settings.copy(config=ClockConfig.fromJson(values)).toJson().toString())
+  }
+  clockConfig=config
+  save()
+ }
  internal fun setWallpaperFavorite(id:Int,isFavorite:Boolean){
   if(id !in 0..WallpaperFavorites.MAX_WALLPAPER_ID)return
   wallpaperFavorites=if(isFavorite)wallpaperFavorites+id else wallpaperFavorites-id

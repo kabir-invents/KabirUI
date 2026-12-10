@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.SemanticsActions
@@ -389,6 +390,12 @@ class FocusedUiTest {
   else error("Setup did not reach the layout choice")
   shot("setup-05-clock");click("Next")
   compose.onNodeWithTag("setup_widget_battery_style_${WidgetStyleCatalog.CLASSIC_BATTERY_STYLE}").assertIsDisplayed()
+  val gaugeLayout = mutableListOf<TextLayoutResult>()
+  val pine = hasTestTag("setup_widget_battery_style_0")
+  compose.onNode(hasTestTag("battery_gauge_reading") and hasAnyAncestor(pine),useUnmergedTree=true)
+   .assertTextEquals("88%").assertIsDisplayed()
+   .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { check(it(gaugeLayout)) }
+  check(!gaugeLayout.single().isLineEllipsized(0)) { "Setup clips the Pine Glass percentage" }
   shot("setup-06-battery");click("Next")
   shot("setup-07-weather");click("Next")
   for(i in 1..20){
@@ -482,8 +489,8 @@ class FocusedUiTest {
    compose.waitUntil(timeoutMillis=20_000) {
     compose.onAllNodesWithTag("startup_loading_screen",useUnmergedTree=true).fetchSemanticsNodes().isEmpty()
    }
-   fun verify(widgets: List<HomeItem>, batteryCount: Int) {
-    (widgets + icons).forEach { item ->
+   fun verify(widgets: List<HomeItem>, batteryCount: Int, appIcons: List<HomeItem> = icons) {
+    (widgets + appIcons).forEach { item ->
      compose.onNodeWithTag("home_item_${item.id}",useUnmergedTree=true).assertIsDisplayed()
     }
     compose.onNodeWithTag("home_dock").assertDoesNotExist()
@@ -497,6 +504,15 @@ class FocusedUiTest {
    verify(daily, 1)
    compose.onNodeWithTag("weather_current_temperature",useUnmergedTree=true).assertTextEquals("22°")
    pictureForegroundWindow("qa-widgets-home-daily")
+   val wide = listOf(daily[0].copy(w=4), daily[1].copy(y=2,h=1), daily[2].copy(h=1))
+   val wideIcons = icons.mapIndexed { index, item -> item.copy(x=index % 4,y=3+index/4) }
+   compose.runOnIdle { a.items.clear(); a.items.addAll(wide + wideIcons) }
+   verify(wide, 1, wideIcons)
+   compose.onNodeWithTag("clear_face_background",useUnmergedTree=true).assertDoesNotExist()
+   compose.onNodeWithTag("clear_face_date_weather",useUnmergedTree=true).assertIsDisplayed()
+   compose.onNodeWithText("22°C",useUnmergedTree=true).assertIsDisplayed()
+   Assert.assertTrue(compose.runOnIdle { a.items.none { it.kind=="widget" } })
+   pictureForegroundWindow("qa-widgets-home-clock-reference")
    compose.runOnIdle { a.items.clear(); a.items.addAll(more + icons) }
    verify(more, 2)
    compose.onNodeWithTag("whats_new_widget",useUnmergedTree=true).assertIsDisplayed()

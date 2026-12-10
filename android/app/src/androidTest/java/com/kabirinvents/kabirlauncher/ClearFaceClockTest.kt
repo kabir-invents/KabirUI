@@ -37,6 +37,8 @@ class ClearFaceClockTest {
         compose.onNodeWithText(SimpleDateFormat("EEE, MMMM d", Locale.getDefault()).format(now)).assertIsDisplayed()
         compose.onNodeWithText("28°C").assertIsDisplayed()
         compose.onNodeWithTag("clear_face_weather_symbol").assertIsDisplayed()
+        compose.onNodeWithTag("clear_face_date_weather").assertIsDisplayed()
+        compose.onNodeWithTag("clear_face_background").assertDoesNotExist()
     }
 
     @Test fun honorsWeatherAndDateTogglesAndShowsBatteryCaption() {

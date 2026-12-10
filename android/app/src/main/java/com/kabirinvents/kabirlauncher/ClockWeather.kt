@@ -36,8 +36,8 @@ internal fun clockTextFitSizeSp(availableWidthDp: Float, timeText: String, fontS
     val time24:Boolean=false,val leadingZero:Boolean=false,val showAmPm:Boolean=false,
     val showDate:Boolean=true,val showWeather:Boolean=true,val showCondition:Boolean=true,
     val showLocation:Boolean=false,val showBattery:Boolean=false,val fahrenheit:Boolean=false,
-    val color:Int=0,val alignment:Int=0,val dateFormat:Int=0,
-    val scale:Float=1f,val detailScale:Float=1f,val spacing:Float=2f,val opacity:Float=.92f,
+    val color:Int=0,val alignment:Int=1,val dateFormat:Int=0,
+    val scale:Float=1f,val detailScale:Float=1f,val spacing:Float=2f,val opacity:Float=0f,
     val typeface:Int=0,val showSeconds:Boolean=false
 ) {
     fun toJson()=JSONObject().put("time24",time24).put("leadingZero",leadingZero).put("showAmPm",showAmPm)
@@ -50,9 +50,9 @@ internal fun clockTextFitSizeSp(availableWidthDp: Float, timeText: String, fontS
         fun fromJson(j:JSONObject)=ClockConfig(j.optBoolean("time24"),j.optBoolean("leadingZero"),j.optBoolean("showAmPm"),
             j.optBoolean("showDate",true),j.optBoolean("showWeather",true),j.optBoolean("showCondition",true),
             j.optBoolean("showLocation"),j.optBoolean("showBattery"),j.optBoolean("fahrenheit"),j.optInt("color").coerceIn(0,clockTextColors.lastIndex),
-            j.optInt("alignment",0).coerceIn(0,2),j.optInt("dateFormat").coerceIn(0,2),
+            j.optInt("alignment",1).coerceIn(0,2),j.optInt("dateFormat").coerceIn(0,2),
             j.optDouble("scale",1.0).toFloat().coerceIn(.7f,1.3f),j.optDouble("detailScale",1.0).toFloat().coerceIn(.8f,1.3f),
-            j.optDouble("spacing",2.0).toFloat().coerceIn(2f,12f),j.optDouble("opacity",.92).toFloat().coerceIn(0f,1f),
+            j.optDouble("spacing",2.0).toFloat().coerceIn(2f,12f),j.optDouble("opacity",0.0).toFloat().coerceIn(0f,1f),
             j.optInt("typeface",0).coerceIn(0,clockTypefaceNames.lastIndex),j.optBoolean("showSeconds",false))
     }
 }

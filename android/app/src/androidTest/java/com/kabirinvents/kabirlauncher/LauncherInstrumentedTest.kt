@@ -39,6 +39,45 @@ import org.junit.runner.RunWith
    a.onboarded=true;a.save()
   }
  }
+ @Test fun setupDoesNotAddGoogleWidgetWithoutASelection(){
+  val a=compose.activity
+  val shell=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation
+  shell.adoptShellPermissionIdentity("android.permission.BIND_APPWIDGET")
+  try {
+   compose.runOnIdle {
+    val before=a.items.toList()
+    a.queueSetupWidgets(emptyList())
+    Assert.assertEquals(before,a.items.toList())
+   }
+  } finally { shell.dropShellPermissionIdentity() }
+ }
+
+ @Test fun clockDefaultsUpdateExistingClocksWithoutReplacingCustomFields(){
+  val a=compose.activity
+  compose.runOnIdle {
+   val previous=a.clockConfig
+   val itemsBefore=a.items.toList()
+   try {
+    val standard=ClockConfig()
+    a.clockConfig=standard
+    a.items.clear()
+    a.items.add(HomeItem("default-clock","clock",settingsJson=ClockWidgetSettings(standard).toJson().toString()))
+    a.items.add(HomeItem("custom-clock","clock",settingsJson=ClockWidgetSettings(standard.copy(alignment=2,showSeconds=true)).toJson().toString()))
+    a.updateClock(standard.copy(alignment=0,showDate=false))
+    val first=a.clockWidgetSettings(a.items[0]).config
+    val second=a.clockWidgetSettings(a.items[1]).config
+    Assert.assertEquals(0,first.alignment)
+    Assert.assertFalse(first.showDate)
+    Assert.assertEquals(2,second.alignment)
+    Assert.assertTrue(second.showSeconds)
+    Assert.assertFalse(second.showDate)
+   } finally {
+    a.clockConfig=previous
+    a.items.clear();a.items.addAll(itemsBefore);a.save()
+   }
+  }
+ }
+
  @Test fun defaultGoogleSearchDoesNotDisplaceAFilledHome(){
   val a=compose.activity
   compose.runOnIdle {

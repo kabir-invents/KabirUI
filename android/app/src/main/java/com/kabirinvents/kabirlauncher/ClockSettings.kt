@@ -158,18 +158,24 @@ internal fun clockAlignment(index:Int)=when(index){0->Alignment.Start;2->Alignme
 
 
 internal enum class ClockPage(val title:String) { ROOT("Clock"), TIME("Time format"), DETAILS("Clock details"), WEATHER("Weather"), COLOR("Text color"), LAYOUT("Clock layout"), TYPEFACE("Clock typeface") }
-@Composable internal fun ClockSettings(a:MainActivity,onBack:()->Unit,onContinue:(()->Unit)?=null,config:ClockConfig=a.clockConfig,onConfigChange:(ClockConfig)->Unit={a.updateClock(it)},source:String=a.weatherSource,place:WeatherPlace?=a.weatherPlace,onSelection:(String,WeatherPlace?)->Unit={mode,city->a.updateWeatherSelection(mode,city)},onCityPage:(()->Unit)?=null,weatherOverride:WeatherReading?=a.weather,staleOverride:Boolean=a.weatherError) {
+@Composable internal fun ClockSettings(a:MainActivity,onBack:()->Unit,onContinue:(()->Unit)?=null,config:ClockConfig=a.clockConfig,onConfigChange:(ClockConfig)->Unit={a.updateClock(it)},source:String=a.weatherSource,place:WeatherPlace?=a.weatherPlace,onSelection:(String,WeatherPlace?)->Unit={mode,city->a.updateWeatherSelection(mode,city)},onCityPage:(()->Unit)?=null,weatherOverride:WeatherReading?=a.weather,staleOverride:Boolean=a.weatherError,widget:HomeItem?=null) {
  var page by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(if(onContinue!=null)ClockPage.TIME else ClockPage.ROOT) }
  val pages=listOf(ClockPage.TIME,ClockPage.DETAILS,ClockPage.WEATHER,ClockPage.COLOR,ClockPage.LAYOUT,ClockPage.TYPEFACE)
  val c=config;var now by remember{mutableStateOf(Date())}
  val forecastPlace=if(source=="auto")a.deviceWeatherPlace?:place else place
+ val previewItem=widget ?: a.items.firstOrNull { onContinue==null && it.kind=="clock" && it.page==0 }
+ @Composable fun LiveFace(battery: Int){
+  WidgetSpanPreview(previewItem?.w ?: 4, previewItem?.h ?: 2,a.columns,a.rows){
+   ClockStyleFace(previewItem?.style ?: 0,now,battery,configOverride=c,weatherOverride=weatherOverride,placeOverride=forecastPlace,staleOverride=staleOverride,instanceScoped=true)
+  }
+ }
  LaunchedEffect(c.showSeconds) { while(true) { now=Date(); delay(clockRefreshDelay(c.showSeconds,System.currentTimeMillis())) } }
  fun back(){if(onContinue!=null){if(onCityPage!=null&&page==ClockPage.WEATHER){onBack();return};val i=pages.indexOf(page);if(i>0)page=pages[i-1]else onBack()}else if(page!=ClockPage.ROOT)page=ClockPage.ROOT else onBack()}
  FocusedTheme(a){FocusedPage(uiText(page.title),if(page==ClockPage.ROOT)uiText("Customize clock display and weather.")else "",onBack={back()},footer=if(onContinue==null)null else {{PremiumButton(if(page==pages.last())uiString(R.string.s_continue)else uiString(R.string.action_next),{if(onCityPage!=null&&page==ClockPage.WEATHER)onCityPage()else{val i=pages.indexOf(page);if(i==pages.lastIndex)onContinue()else page=pages[i+1]}})}}){
-  if(onContinue!=null && page!=ClockPage.ROOT)CompactPreview{ClockStyleFace(0,now,72,configOverride=c,weatherOverride=weatherOverride,placeOverride=forecastPlace,staleOverride=staleOverride,instanceScoped=true)}
+  if(onContinue!=null && page!=ClockPage.ROOT)CompactPreview{LiveFace(72)}
   Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom=24.dp)) {
    if(onContinue==null && page!=ClockPage.ROOT) {
-    WidgetSettingsPreview{ClockStyleFace(0,now,72,configOverride=c,weatherOverride=weatherOverride,placeOverride=forecastPlace,staleOverride=staleOverride,instanceScoped=true)}
+    WidgetSettingsPreview{LiveFace(72)}
     Spacer(Modifier.height(12.dp))
    }
    when(page){
@@ -199,7 +205,7 @@ internal enum class ClockPage(val title:String) { ROOT("Clock"), TIME("Time form
          Text(uiString(R.string.preview), style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant)
         }
         Box(Modifier.fillMaxWidth().height(126.dp), contentAlignment = Alignment.Center) {
-         ClockStyleFace(0,now,batteryPercent,configOverride=c,weatherOverride=weatherOverride,placeOverride=forecastPlace,staleOverride=staleOverride,instanceScoped=true)
+         LiveFace(batteryPercent)
         }
        }
       }

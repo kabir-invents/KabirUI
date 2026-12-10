@@ -55,6 +55,31 @@ class WidgetStyleRenderingTest {
         }
     }
 
+    @Test fun narrowBatteryFaceFitsThreeDigitsAndShowsControls() {
+        val a = compose.activity
+        val showPercent = mutableStateOf(true)
+        val showBolt = mutableStateOf(true)
+        compose.runOnUiThread {
+            a.setContent {
+                FocusedTheme(a) {
+                    Box(Modifier.requiredSize(127.dp, 70.dp)) {
+                        PineGlassBatteryFace(100, true, { 1f }, { Color.Green }, reducedMotion = true,
+                            showPercentage = showPercent.value, showChargingIndicator = showBolt.value)
+                    }
+                }
+            }
+        }
+        val node = compose.onNodeWithTag("battery_gauge_reading", useUnmergedTree = true)
+        val lines = mutableListOf<TextLayoutResult>()
+        node.assertTextEquals("100%").assertIsDisplayed()
+            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { check(it(lines)) }
+        check(!lines.single().isLineEllipsized(0))
+        compose.runOnIdle { showBolt.value = false }
+        compose.onNodeWithTag("battery_compact_charging",useUnmergedTree=true).assertDoesNotExist()
+        compose.runOnIdle { showPercent.value = false }
+        node.assertDoesNotExist()
+    }
+
     @Test fun setupOffersPineGlassAndClassicBarAndSelectsEachIndependently() {
         val activity = compose.activity
         val selected = mutableStateOf(0)
