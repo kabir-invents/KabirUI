@@ -466,7 +466,7 @@ class FocusedUiTest {
     a.setupCelebration=false
     a.dismissWhatsNewBanner()
     a.columns=4; a.rows=6; a.homePageCount=1
-    a.homeDockVisibilityOverride=false; a.freePlacementEnabled=false; a.labels=false
+    a.setHomeDockVisibility(false); a.freePlacementEnabled=false; a.labels=false
     a.items.clear(); a.items.addAll(daily + icons)
    }
    show {
@@ -501,7 +501,7 @@ class FocusedUiTest {
    compose.runOnIdle {
     a.items.clear(); a.items.addAll(oldItems)
     a.columns=oldConfig.first; a.rows=oldConfig.second; a.homePageCount=oldConfig.third
-    a.freePlacementEnabled=oldFree; a.homeDockVisibilityOverride=oldDock; a.labels=oldLabels
+    a.freePlacementEnabled=oldFree; a.setHomeDockVisibility(oldDock); a.labels=oldLabels
    }
    val edit = cache.edit()
    if (previous == null) edit.remove(cacheKey) else edit.putString(cacheKey, previous)
