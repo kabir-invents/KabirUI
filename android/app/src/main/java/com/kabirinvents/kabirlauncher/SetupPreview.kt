@@ -112,7 +112,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
   Box(Modifier.requiredSize(fullWidth,fullHeight).graphicsLayer{scaleX=previewScale;scaleY=previewScale}){
    image?.let{Image(it,contentDescription=null,modifier=Modifier.fillMaxSize(),contentScale=androidx.compose.ui.layout.ContentScale.Crop)}
    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha=.25f)))
-   BoxWithConstraints(Modifier.fillMaxSize().then(if(large)Modifier.systemBarsPadding().padding(bottom=62.dp) else Modifier)){
+   BoxWithConstraints(Modifier.fillMaxSize().then(if(large)Modifier.statusBarsPadding() else Modifier)){
    val cellWidth=(maxWidth-24.dp)/cols;val cellHeight=((maxHeight-if(large && docklessSetup)0.dp else 92.dp)/rws).coerceAtLeast(1.dp)
    layout.filter{it.page==0}.forEach{item->
     Box(Modifier.offset(12.dp+cellWidth*item.x,cellHeight*item.y).size(cellWidth*item.w,cellHeight*item.h),contentAlignment=Alignment.Center){
@@ -128,7 +128,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
      }
     }
    }
-   if(!docklessSetup && dockKeys.any{it.isNotBlank()})Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(10.dp).height(70.dp).background(Color.White.copy(alpha=.14f),RoundedCornerShape(28.dp)),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceEvenly){
+   if(!docklessSetup && dockKeys.any{it.isNotBlank()})Row(Modifier.testTag("setup_preview_dock").align(Alignment.BottomCenter).fillMaxWidth().padding(10.dp).height(70.dp).background(Color.White.copy(alpha=.14f),RoundedCornerShape(28.dp)),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceEvenly){
     dockKeys.take(dockCount).forEach{key->Box(Modifier.weight(1f),contentAlignment=Alignment.Center){a.apps.find{it.key==key}?.let{AppIcon(it,a.round,Modifier.size(if(cols>=5) 48.dp else 56.dp))}}}
    }
   }

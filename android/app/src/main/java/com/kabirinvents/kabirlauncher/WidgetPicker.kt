@@ -7,6 +7,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.shape.*
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
@@ -22,6 +23,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.*
 import androidx.core.graphics.drawable.toBitmap
 import kotlinx.coroutines.*
@@ -145,14 +147,15 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
 
  // Scroll position persistence
  val scrollStatePrefs = remember { a.getSharedPreferences("widget_picker_scroll", android.content.Context.MODE_PRIVATE) }
- val listState = rememberLazyListState(
+ val browseState = rememberLazyListState(
   initialFirstVisibleItemIndex = scrollStatePrefs.getInt("scroll_index", 0),
   initialFirstVisibleItemScrollOffset = scrollStatePrefs.getInt("scroll_offset", 0)
  )
- LaunchedEffect(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset) {
+ val listState = if (query.isBlank()) browseState else key(query.trim()) { rememberLazyListState() }
+ LaunchedEffect(browseState.firstVisibleItemIndex, browseState.firstVisibleItemScrollOffset) {
   scrollStatePrefs.edit()
-   .putInt("scroll_index", listState.firstVisibleItemIndex)
-   .putInt("scroll_offset", listState.firstVisibleItemScrollOffset)
+   .putInt("scroll_index", browseState.firstVisibleItemIndex)
+   .putInt("scroll_offset", browseState.firstVisibleItemScrollOffset)
    .apply()
  }
 
@@ -246,6 +249,7 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
      }
      OutlinedTextField(
       value=query,onValueChange={query=it},singleLine=true,
+      keyboardOptions=KeyboardOptions(imeAction=ImeAction.Done),
       placeholder={Text(uiString(R.string.search_apps_and_widgets))},
       leadingIcon={IconSearch(color=MaterialTheme.colorScheme.onSurfaceVariant)},
       trailingIcon={if(query.isNotBlank())PineGlassIconButton(onClick={query=""},modifier=Modifier.semantics{contentDescription=uiString(R.string.clear_search)}){CloseGlyph(color=MaterialTheme.colorScheme.onSurfaceVariant,size=14.dp)}},
@@ -307,33 +311,6 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
        }
       }
 
-      if (tab == 0 && !favoritesOnly && importWidgetId == null && googleSearch != null &&
-       (query.isBlank() || "Google Search".contains(query.trim(), ignoreCase = true))
-      ) {
-       visibleBuiltInCount++
-       item("google_search_widget") {
-        val info = googleSearch.info
-        val title = uiString(R.string.google_search_home_widget)
-        val (width, height) = appWidgetGridSize(a, info, preferStoreDefault = true)
-        Surface(
-         Modifier.width(appCardWidth).testTag("google_search_widget"),
-         shape = KabirDesign.shape(KabirDesign.Radii.lg),
-         color = MaterialTheme.colorScheme.surfaceVariant,
-        ) {
-         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-          Text(title, style = MaterialTheme.typography.titleMedium)
-          AppWidgetPreview(a, info, compact = true, square = true)
-          AppWidgetGalleryAdd(title, "$width × $height") {
-           if (a.addWidget(info, currentPage, fromWidgetStore = true)) {
-            recordWidgetUsage(WidgetPickerFavorites.appWidgetKey(info.provider.flattenToString()))
-            onBack()
-           }
-          }
-         }
-        }
-       }
-      }
-
       if(tab==1||favoritesOnly){
        if(favoritesOnly)item{Text(uiString(R.string.saved_app_widgets),fontSize=13.sp,letterSpacing=0.sp,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurfaceVariant)}
        if(loading)item{LinearProgressIndicator(Modifier.fillMaxWidth());Text(uiString(R.string.loading_widgets),modifier=Modifier.padding(top=12.dp),fontSize=13.sp)}
@@ -383,6 +360,33 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
           repeat(storeColumns - row.size) { Spacer(Modifier.weight(1f)) }
          }
         }
+       // Provider discovery finishes asynchronously. Append its result below the stable built-in rows.
+       if (tab == 0 && !favoritesOnly && importWidgetId == null && googleSearch != null &&
+        (query.isBlank() || "Google Search".contains(query.trim(), ignoreCase = true))
+       ) {
+        visibleBuiltInCount++
+        item("google_search_widget") {
+         val info = googleSearch.info
+         val title = uiString(R.string.google_search_home_widget)
+         val (width, height) = appWidgetGridSize(a, info, preferStoreDefault = true)
+         Surface(
+          Modifier.width(appCardWidth).testTag("google_search_widget"),
+          shape = KabirDesign.shape(KabirDesign.Radii.lg),
+          color = MaterialTheme.colorScheme.surfaceVariant,
+         ) {
+          Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+           Text(title, style = MaterialTheme.typography.titleMedium)
+           AppWidgetPreview(a, info, compact = true, square = true)
+           AppWidgetGalleryAdd(title, "$width × $height") {
+            if (a.addWidget(info, currentPage, fromWidgetStore = true)) {
+             recordWidgetUsage(WidgetPickerFavorites.appWidgetKey(info.provider.flattenToString()))
+             onBack()
+            }
+           }
+          }
+         }
+        }
+       }
        if(tab==0&&!favoritesOnly&&query.isNotBlank()&&visibleBuiltInCount==0)item{Surface(Modifier.fillMaxWidth().testTag("widget_empty_built_in_search"),shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Text(uiString(R.string.no_widgets_match_your_search),modifier=Modifier.padding(16.dp),fontSize=14.sp)}}
        if(favoritesOnly&&favorites.isEmpty())item{Surface(Modifier.fillMaxWidth().testTag("widget_empty_saved"),shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){Text(uiString(R.string.widget_favorites_empty_title),fontWeight=FontWeight.Medium);Text(uiString(R.string.widget_favorites_empty_message),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)}}}
        else if(favoritesOnly&&!loading&&!failed&&query.isNotBlank()&&visibleBuiltInCount==0&&filtered.isEmpty())item{Surface(Modifier.fillMaxWidth().testTag("widget_empty_saved_search"),shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Text(uiString(R.string.no_widgets_match_your_search),modifier=Modifier.padding(16.dp),fontSize=14.sp)}}

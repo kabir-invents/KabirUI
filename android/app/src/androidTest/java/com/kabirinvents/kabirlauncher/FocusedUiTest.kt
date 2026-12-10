@@ -408,6 +408,9 @@ class FocusedUiTest {
     compose.onNodeWithText("Make changes").performClick()
     compose.onNodeWithText("Continue").performClick()
     compose.onNodeWithTag("setup_apply").assertIsDisplayed()
+    val dock = compose.onNodeWithTag("setup_preview_dock",useUnmergedTree=true).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+    val warning = compose.onNodeWithText(a.getString(R.string.this_will_replace_your_current_home_screen_layout)).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+    Assert.assertTrue("Setup warning overlaps the preview dock", dock.bottom <= warning.top)
     pictureForegroundWindow("qa-review-final-home")
     compose.onNodeWithTag("setup_apply").performClick()
     compose.waitUntil(timeoutMillis=30_000){finished.value}
@@ -747,7 +750,18 @@ class FocusedUiTest {
  }
  @Test fun widgetMarketOffersQuickAppsAndSearchBuiltIns(){
   val original=compose.activity.items.toList()
+  val a=compose.activity
+  val automation=InstrumentationRegistry.getInstrumentation().uiAutomation
+  fun shell(command:String)=android.os.ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command)).bufferedReader().use{it.readText().trim()}
+  val keyboardPref=shell("settings get secure show_ime_with_hard_keyboard")
+  fun awaitKeyboard(visible:Boolean){
+   compose.waitUntil(10_000){compose.runOnIdle{
+    androidx.core.view.ViewCompat.getRootWindowInsets(a.window.decorView)?.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())==visible
+   }}
+   compose.waitForIdle()
+  }
   try{
+   shell("settings put secure show_ime_with_hard_keyboard 1")
    compose.runOnUiThread{compose.activity.items.clear();compose.activity.save()}
    show{WidgetsScreen(compose.activity,0,onBack={})}
    val widgetList=compose.onNodeWithTag("widget_market_list")
@@ -762,7 +776,7 @@ class FocusedUiTest {
     Assert.assertEquals(bounds.width, bounds.height, 1f)
     compose.onNodeWithTag("${tag}_add").assertDoesNotExist()
     tile.performClick()
-    Assert.assertEquals(bounds, tile.fetchSemanticsNode().boundsInRoot)
+    Assert.assertEquals("$tag moved when opening Add", bounds, tile.fetchSemanticsNode().boundsInRoot)
     compose.onNodeWithTag("${tag}_add").assertIsDisplayed().performClick()
     Assert.assertTrue("$kind should be placed at 2 × 2", compose.runOnIdle {
      compose.activity.items.any { it.kind == kind && it.w == 2 && it.h == 2 }
@@ -773,7 +787,14 @@ class FocusedUiTest {
     val name=WidgetStyleCatalog.batteryNames[style]
     show{WidgetsScreen(compose.activity,0,onBack={})}
     compose.onNodeWithTag("widget_tab_built_in").performClick()
-    compose.onNodeWithTag("widget_search").performTextReplacement("battery")
+    val search=compose.onNodeWithTag("widget_search")
+    search.performClick().performTextReplacement("battery")
+    awaitKeyboard(true)
+    val keepKeyboard=style!=WidgetStyleCatalog.SOLID_BATTERY_STYLE
+    if (!keepKeyboard) {
+     search.performImeAction()
+     awaitKeyboard(false)
+    }
     val tag = "widget_battery_preview_$style"
     widgetList.performScrollToNode(hasTestTag(tag))
     val preview = compose.onNodeWithTag(tag).assertIsDisplayed()
@@ -781,7 +802,8 @@ class FocusedUiTest {
     compose.onNodeWithTag("${tag}_add").assertDoesNotExist()
     val before = compose.runOnIdle { compose.activity.items.count { it.kind == "battery" } }
     preview.performClick()
-    Assert.assertEquals(originalBounds, preview.fetchSemanticsNode().boundsInRoot)
+    awaitKeyboard(keepKeyboard)
+    Assert.assertEquals("$tag moved with IME visible=$keepKeyboard", originalBounds, preview.fetchSemanticsNode().boundsInRoot)
     Assert.assertEquals(before, compose.runOnIdle { compose.activity.items.count { it.kind == "battery" } })
     compose.onNodeWithTag("${tag}_overlay", useUnmergedTree = true).assertIsDisplayed()
     compose.onNodeWithTag("${tag}_add").assertIsDisplayed().performClick()
@@ -789,7 +811,10 @@ class FocusedUiTest {
      compose.activity.items.any { it.kind == "battery" && it.style == style && it.w == 2 && it.h == 2 }
     })
    }
-  }finally{compose.runOnUiThread{val a=compose.activity;a.items.clear();a.items.addAll(original);a.save()}}
+  }finally{
+   shell(if(keyboardPref=="null") "settings delete secure show_ime_with_hard_keyboard" else "settings put secure show_ime_with_hard_keyboard $keyboardPref")
+   compose.runOnUiThread{a.items.clear();a.items.addAll(original);a.save()}
+  }
  }
  @Test fun productivityWidgetsCanBeAddedAndKeepTheirIndividualSettings(){
   val a=compose.activity;val original=a.items.toList()

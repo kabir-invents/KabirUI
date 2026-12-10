@@ -512,6 +512,28 @@ internal fun Drawer(
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
 
+    LaunchedEffect(a.accessVersion, a.apps, config.showMostUsed) {
+        val snapshot = a.apps.toList()
+        installTimes = withContext(Dispatchers.IO) { a.drawerInstalledTimes(snapshot) }
+        usageReady = false
+        usageTimes = if (config.showMostUsed && a.hasUsageAccess()) a.drawerForegroundTimes(snapshot) else emptyMap()
+        usageReady = true
+    }
+    if (!isOpen) {
+        LaunchedEffect(Unit) {
+            hiddenUnlocked = !a.canAuthenticateHiddenApps()
+            search = ""
+            searchFocused = false
+            selecting = false
+            selectedApps = emptySet()
+            showCategoryManager = false
+            drawerActionsExpanded = false
+            categoryPicker = false
+        }
+        // End the pager and its per-category list positions with the visible session.
+        return
+    }
+
     val columns = 4
     val compactHeight = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 450
     val rows = if (compactHeight) 3 else 5
@@ -568,24 +590,6 @@ internal fun Drawer(
     val pager = rememberPagerState(initialPage = 0, pageCount = { unifiedPages.size.coerceAtLeast(1) })
     val activeCategoryIndex = unifiedPages.getOrNull(pager.currentPage)?.categoryIndex ?: 0
 
-    LaunchedEffect(isOpen) {
-        if (!isOpen) {
-            hiddenUnlocked = !a.canAuthenticateHiddenApps()
-            if (unifiedPages.getOrNull(pager.currentPage)?.category?.id == "hidden") {
-                pager.scrollToPage(0)
-            }
-            search = ""
-            searchFocused = false
-            selecting = false
-            selectedApps = emptySet()
-            showCategoryManager = false
-            drawerActionsExpanded = false
-            categoryPicker = false
-        } else {
-            pager.scrollToPage(categoryStartPage["all"] ?: 0)
-        }
-    }
-
     LaunchedEffect(pager.currentPage) {
         val pageKey = unifiedPages.getOrNull(pager.currentPage)?.category?.id ?: return@LaunchedEffect
         if (pageKey != "hidden") {
@@ -597,13 +601,6 @@ internal fun Drawer(
             hiddenUnlocked = false
             if (unifiedPages.getOrNull(pager.currentPage)?.category?.id == "hidden") pager.scrollToPage(0)
         } else hiddenUnlocked = true
-    }
-    LaunchedEffect(a.accessVersion, a.apps, config.showMostUsed) {
-        val snapshot = a.apps.toList()
-        installTimes = withContext(Dispatchers.IO) { a.drawerInstalledTimes(snapshot) }
-        usageReady = false
-        usageTimes = if (config.showMostUsed && a.hasUsageAccess()) a.drawerForegroundTimes(snapshot) else emptyMap()
-        usageReady = true
     }
     LaunchedEffect(unifiedPages.size) {
         if (pager.currentPage >= unifiedPages.size) pager.scrollToPage((unifiedPages.size - 1).coerceAtLeast(0))
@@ -618,6 +615,11 @@ internal fun Drawer(
     }
     val mostUsedApps = remember(allApps, usageTimes) { if (config.showMostUsed && a.hasUsageAccess()) AppDrawerStore.mostUsed(allApps, usageTimes) else emptyList() }
 
+    fun goToCategoryPage(targetPage: Int) {
+        if (a.reducedMotion) pager.requestScrollToPage(targetPage)
+        else scope.launch { pager.animateScrollToPage(targetPage) }
+    }
+
     fun selectCategoryPage(categoryIndex: Int) {
         val row = categoryRows.getOrNull(categoryIndex) ?: return
         val targetPage = categoryStartPage[row.id] ?: 0
@@ -625,15 +627,11 @@ internal fun Drawer(
             a.authenticateHiddenApps { success ->
                 if (success) {
                     hiddenUnlocked = true
-                    scope.launch {
-                        if (a.reducedMotion) pager.scrollToPage(targetPage) else pager.animateScrollToPage(targetPage)
-                    }
+                    goToCategoryPage(targetPage)
                 } else a.message(uiString(R.string.hidden_apps_stayed_locked))
             }
         } else {
-            scope.launch {
-                if (a.reducedMotion) pager.scrollToPage(targetPage) else pager.animateScrollToPage(targetPage)
-            }
+            goToCategoryPage(targetPage)
         }
     }
 

@@ -196,20 +196,39 @@ import org.junit.runner.RunWith
   slots.forEach{Assert.assertTrue("Keep vertical padding", it.top>full.top && it.bottom<full.bottom)}
  }
  @Test fun drawerOpensOnAllAppsAndResetsAfterBrowsingACategory(){
-  compose.runOnIdle { compose.activity.drawerConfigChanged { it.copy(showCategoryButtons=true,viewMode=DrawerViewMode.GRID,sortMode=DrawerSortMode.NAME) } }
-  swipeUpToDrawer()
+  val a=compose.activity
+  val previous=compose.runOnIdle { a.drawerConfig }
   val all=compose.onNodeWithTag("drawer_category_all")
   val communication=compose.onNodeWithTag("drawer_category_communication")
-  all.assertIsSelected()
-  val visibleApp=AppDrawerStore.sortApps(compose.activity.apps.filter{it.key !in compose.activity.hiddenApps},DrawerSortMode.NAME,compose.activity::appLabel).first()
-  compose.onNodeWithTag("drawer_app_${visibleApp.key}",useUnmergedTree=true).assertIsDisplayed()
-  communication.performClick().assertIsSelected()
-  all.performClick().assertIsSelected()
-  communication.performClick().assertIsSelected()
-  androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
-  compose.onNodeWithTag("app_drawer").assertDoesNotExist()
-  swipeUpToDrawer()
-  all.assertIsSelected()
+  fun reopen(){
+   androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
+   compose.onNodeWithTag("app_drawer").assertDoesNotExist()
+   swipeUpToDrawer()
+  }
+  try {
+   compose.runOnIdle { a.drawerConfigChanged { it.copy(showCategoryButtons=true,viewMode=DrawerViewMode.GRID,sortMode=DrawerSortMode.NAME) } }
+   swipeUpToDrawer()
+   all.assert(isSelected()) { "Initial drawer page" }
+   val apps=compose.runOnIdle { AppDrawerStore.sortApps(a.apps.filter{it.key !in a.hiddenApps && !KabirUiFeatureModules.isVirtualAppKey(it.key)},DrawerSortMode.NAME,a::appLabel) }
+   val first=compose.onNodeWithTag("drawer_app_${apps.first().key}",useUnmergedTree=true)
+   first.assertIsDisplayed()
+   communication.performClick().assert(isSelected()) { "Tap Communication from All Apps" }
+   all.performClick().assert(isSelected()) { "Tap All Apps from Communication" }
+   communication.performClick().assert(isSelected()) { "Tap Communication a second time" }
+   reopen()
+   all.assert(isSelected()) { "Reopen drawer after browsing Communication" }
+   first.assertIsDisplayed()
+
+   compose.runOnIdle { a.drawerConfigChanged { it.copy(viewMode=DrawerViewMode.LIST) } }
+   val list=compose.onNodeWithTag("drawer_list")
+   list.performScrollToNode(hasTestTag("drawer_app_${apps.last().key}"))
+   compose.onNodeWithTag("drawer_app_${apps.last().key}",useUnmergedTree=true).assertIsDisplayed()
+   reopen()
+   all.assert(isSelected()) { "Reopen drawer after scrolling the list" }
+   first.assertIsDisplayed()
+  } finally {
+   compose.runOnIdle { a.drawerConfigChanged { previous } }
+  }
  }
  @Test fun dismissibleSupportBannerDoesNotMoveHomeItems(){
   val a=compose.activity

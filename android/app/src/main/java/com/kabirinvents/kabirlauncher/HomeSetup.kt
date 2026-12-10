@@ -15,6 +15,7 @@ import androidx.compose.runtime.saveable.*
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.platform.testTag
@@ -174,29 +175,32 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
  if(page==SetupPage.REVIEW){
   FocusedTheme(a){
    Box(Modifier.fillMaxSize().testTag("setup_review")){
-    preview()
-    Surface(Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top=6.dp),
-     shape=CircleShape,color=Color(0xF0172927)){
-     Row(Modifier.padding(horizontal=12.dp,vertical=5.dp),verticalAlignment=Alignment.CenterVertically,
-      horizontalArrangement=Arrangement.spacedBy(8.dp)){
-      val signature by produceState<ImageBitmap?>(null){
-       value=withContext(Dispatchers.IO){runCatching{a.assets.open("wallpapers/aurora.webp").use{
-        android.graphics.BitmapFactory.decodeStream(it,null,android.graphics.BitmapFactory.Options().apply{inSampleSize=8})
-       }?.asImageBitmap()}.getOrNull()}
+    Column(Modifier.fillMaxSize()){
+     Box(Modifier.fillMaxWidth().weight(1f).clipToBounds()){
+      preview()
+      Surface(Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top=6.dp),
+       shape=CircleShape,color=Color(0xF0172927)){
+       Row(Modifier.padding(horizontal=12.dp,vertical=5.dp),verticalAlignment=Alignment.CenterVertically,
+        horizontalArrangement=Arrangement.spacedBy(8.dp)){
+        val signature by produceState<ImageBitmap?>(null){
+         value=withContext(Dispatchers.IO){runCatching{a.assets.open("wallpapers/aurora.webp").use{
+          android.graphics.BitmapFactory.decodeStream(it,null,android.graphics.BitmapFactory.Options().apply{inSampleSize=8})
+         }?.asImageBitmap()}.getOrNull()}
+        }
+        signature?.let{Image(it,null,Modifier.size(22.dp).clip(CircleShape),contentScale=androidx.compose.ui.layout.ContentScale.Crop)}
+        Text(uiString(R.string.home_screen_preview),fontSize=12.sp,color=Color.White)
+       }
       }
-      signature?.let{Image(it,null,Modifier.size(22.dp).clip(CircleShape),contentScale=androidx.compose.ui.layout.ContentScale.Crop)}
-      Text(uiString(R.string.home_screen_preview),fontSize=12.sp,color=Color.White)
      }
-    }
-    Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth()
-     .background(Brush.verticalGradient(listOf(Color.Transparent,Color.Black.copy(alpha=.94f))))
-     .navigationBarsPadding().padding(start=20.dp,end=20.dp,top=26.dp,bottom=12.dp),
-     horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(6.dp)){
-     if(a.onboarded && !creatingMode)Text(uiString(R.string.this_will_replace_your_current_home_screen_layout),color=Color.White,fontSize=13.sp)
-     applyError?.let{Text(it,color=Color.White)}
-     Row(horizontalArrangement=Arrangement.spacedBy(10.dp),verticalAlignment=Alignment.CenterVertically){
-      PineGlassSecondaryButton(onClick={back()},enabled=!applying){Text(stringResource(R.string.setup_make_changes))}
-      PineGlassButton(onClick={finish()},enabled=!applying && validModeName,modifier=Modifier.testTag("setup_apply")){Text(uiString(R.string.apply))}
+     Column(Modifier.fillMaxWidth().background(Color.Black).navigationBarsPadding()
+      .verticalScroll(rememberScrollState()).padding(horizontal=16.dp,vertical=8.dp),
+      horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(6.dp)){
+      if(a.onboarded && !creatingMode)Text(uiString(R.string.this_will_replace_your_current_home_screen_layout),color=Color.White,fontSize=13.sp)
+      applyError?.let{Text(it,color=Color.White)}
+      FlowRow(horizontalArrangement=Arrangement.spacedBy(10.dp,Alignment.CenterHorizontally),verticalArrangement=Arrangement.spacedBy(4.dp)){
+       PineGlassSecondaryButton(onClick={back()},enabled=!applying){Text(stringResource(R.string.setup_make_changes))}
+       PineGlassButton(onClick={finish()},enabled=!applying && validModeName,modifier=Modifier.testTag("setup_apply")){Text(uiString(R.string.apply))}
+      }
      }
     }
     if(applying)KabirLoadingOverlay(a=a,status=uiString(R.string.applying_setup),modifier=Modifier.fillMaxSize())
