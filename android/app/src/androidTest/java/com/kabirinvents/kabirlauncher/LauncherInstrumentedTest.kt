@@ -207,6 +207,10 @@ import org.junit.runner.RunWith
   }
   try {
    compose.runOnIdle { a.drawerConfigChanged { it.copy(showCategoryButtons=true,viewMode=DrawerViewMode.GRID,sortMode=DrawerSortMode.NAME) } }
+   // The startup overlay owns pointer input until its exit transition completes.
+   compose.waitUntil(10_000) {
+    compose.onAllNodesWithTag("startup_loading_screen",useUnmergedTree=true).fetchSemanticsNodes().isEmpty()
+   }
    swipeUpToDrawer()
    all.assert(isSelected()) { "Initial drawer page" }
    val apps=compose.runOnIdle { AppDrawerStore.sortApps(a.apps.filter{it.key !in a.hiddenApps && !KabirUiFeatureModules.isVirtualAppKey(it.key)},DrawerSortMode.NAME,a::appLabel) }
@@ -220,12 +224,15 @@ import org.junit.runner.RunWith
    first.assertIsDisplayed()
 
    compose.runOnIdle { a.drawerConfigChanged { it.copy(viewMode=DrawerViewMode.LIST) } }
-   val list=compose.onNodeWithTag("drawer_list")
-   list.performScrollToNode(hasTestTag("drawer_app_${apps.last().key}"))
-   compose.onNodeWithTag("drawer_app_${apps.last().key}",useUnmergedTree=true).assertIsDisplayed()
+   // The pager can precompose a neighboring category with its own list.
+   val center=compose.onNodeWithTag("app_drawer").fetchSemanticsNode().boundsInRoot.center
+   val visibleList=hasTestTag("drawer_list") and SemanticsMatcher("covers drawer center") { it.boundsInRoot.contains(center) }
+   val lastApp=hasTestTag("drawer_app_${apps.last().key}")
+   compose.onNode(visibleList).performScrollToNode(lastApp)
+   compose.onNode(lastApp and hasAnyAncestor(visibleList),useUnmergedTree=true).assertIsDisplayed()
    reopen()
    all.assert(isSelected()) { "Reopen drawer after scrolling the list" }
-   first.assertIsDisplayed()
+   compose.onNode(hasTestTag("drawer_app_${apps.first().key}") and hasAnyAncestor(visibleList),useUnmergedTree=true).assertIsDisplayed()
   } finally {
    compose.runOnIdle { a.drawerConfigChanged { previous } }
   }

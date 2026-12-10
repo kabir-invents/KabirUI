@@ -57,6 +57,22 @@ def main():
             for index, start in enumerate(range(0, len(encoded), 4000)):
                 print(f"PINE_REVIEW {sheet_name} {index} {encoded[start:start + 4000]}")
             print("::endgroup::")
+    # Keep the real Home photo reviewable at device resolution through the same
+    # log fallback as the contact sheets when the Actions artifact CDN is unavailable.
+    home = args.directory / "redesign-qa-widgets-home-clock-reference.png"
+    home_test = args.directory / "qaCaptureWidgetsOnHome.txt"
+    if args.emit_review_thumbnails and home.is_file() and home_test.is_file() and "OK (1 test)" in home_test.read_text():
+        from io import BytesIO
+        photo = BytesIO()
+        with Image.open(home) as capture:
+            capture.convert("RGB").save(photo, format="WEBP", quality=92, method=6)
+        data = photo.getvalue()
+        print(f"HOME_PHOTO_SHA256 {hashlib.sha256(data).hexdigest()}")
+        encoded = base64.b64encode(data).decode("ascii")
+        print("::group::Verified Home photo")
+        for start in range(0, len(encoded), 4000):
+            print(f"HOME_PHOTO {start} {encoded[start:start + 4000]}")
+        print("::endgroup::")
     rows.extend(["", f"Total captures: {len(captures)}.", "", "Automated flags cover pixel-identical and near-uniform frames. Loading, clipping, and legibility require visual inspection."])
     (args.directory / "capture-inventory.md").write_text("\n".join(rows) + "\n")
     if len(core_captures) < 64:
