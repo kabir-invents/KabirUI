@@ -316,7 +316,9 @@ internal fun AdaptiveWeatherFace(
             WidgetFaceText(uiText(reading.condition), size, lines = lines, weight = FontWeight.Medium)
         }
         @Composable fun Range(size: Float) {
-            if (range != null) WidgetFaceText(range, size, color = widgetFaceSecondary)
+            if (range != null) WidgetFaceText(
+                range, size, Modifier.testTag("weather_temperature_range"), color = widgetFaceSecondary
+            )
         }
         @Composable fun Hero(size: Float) {
             WidgetFaceText(temperature, size, Modifier.testTag("weather_current_temperature"), weight = FontWeight.SemiBold)
@@ -333,17 +335,21 @@ internal fun AdaptiveWeatherFace(
                 Symbol(minOf(24.dp, h * .27f, w * .37f))
                 Hero(minOf(w.value * .35f, h.value * .43f))
             }
-            WidgetFaceShape.WIDE -> Row(
+            WidgetFaceShape.WIDE -> Column(
                 Modifier.fillMaxSize().padding(horizontal = inset),
-                horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically
+                verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically)
             ) {
-                Hero(minOf(w.value * .27f, h.value * .44f))
-                Symbol(minOf(26.dp, w * .15f, h * .42f))
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Condition(minOf(12f, w.value * .070f), lines = 2)
-                    Range(minOf(11f, w.value * .065f))
-                    Stale()
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Hero(minOf(w.value * .25f, h.value * .40f))
+                    Symbol(minOf(23.dp, w * .14f, h * .33f))
+                    Box(Modifier.weight(1f)) { Condition(minOf(12f, w.value * .072f), lines = 2) }
                 }
+                Range(minOf(11.5f, h.value * .15f))
+                Stale()
             }
             WidgetFaceShape.TALL -> Column(
                 Modifier.fillMaxSize().padding(horizontal = inset),

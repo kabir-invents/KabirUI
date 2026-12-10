@@ -7,6 +7,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -172,6 +174,15 @@ class WidgetStyleRenderingTest {
                     .assertTextEquals("22°").assertIsDisplayed()
                 val forecast = compose.onNodeWithTag("weather_forecast_row", useUnmergedTree = true)
                 val metrics = compose.onNodeWithTag("weather_metrics_row", useUnmergedTree = true)
+                if (w == 2 && h == 1) {
+                    val textLayout = mutableListOf<TextLayoutResult>()
+                    compose.onNodeWithTag("weather_temperature_range", useUnmergedTree = true)
+                        .assertTextEquals("H 24°  L 20°").assertIsDisplayed()
+                        .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { getLayout ->
+                            check(getLayout(textLayout))
+                        }
+                    check(!textLayout.single().isLineEllipsized(0)) { "Wide weather range is clipped" }
+                }
                 if (w == 3 && h == 3) {
                     forecast.assertIsDisplayed()
                     metrics.assertIsDisplayed()
