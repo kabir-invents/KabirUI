@@ -91,13 +91,21 @@ internal fun CompactBatteryFace(
     val boltVisible = charging && showChargingIndicator
 
     BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        val h = minOf(if (constraints.hasBoundedHeight) maxHeight else 72.dp, 76.dp)
         val w = maxWidth
+        val availableHeight = if (constraints.hasBoundedHeight) maxHeight else 72.dp
+        // Keep the painted meter slim even in a tall grid cell or picker card.
+        val h = if (solid) minOf(availableHeight, w / 2.5f, 56.dp) else minOf(availableHeight, 76.dp)
         val fontScale = LocalDensity.current.fontScale
-        val textSize = minOf(w.value * if (boltVisible) .18f else .22f, h.value * .55f, 42f) / fontScale
+        val showCaption = showStatus && status != null &&
+            (if (solid) availableHeight >= 80.dp && h >= 44.dp else h >= 70.dp)
+        val textSize = if (solid) {
+            minOf(w.value * if (boltVisible) .20f else .26f, h.value * if (showCaption) .48f else .64f, 42f) / fontScale
+        } else {
+            minOf(w.value * if (boltVisible) .18f else .22f, h.value * .55f, 42f) / fontScale
+        }
         val gap = minOf(5.dp, h * .08f)
         val barHeight = minOf(5.dp, h * .09f)
-        val shape = RoundedCornerShape(if (solid) 50 else 26)
+        val shape = RoundedCornerShape(26)
 
         @Composable fun Rating() {
             Row(
@@ -121,7 +129,7 @@ internal fun CompactBatteryFace(
         }
 
         @Composable fun Status() {
-            if (showStatus && h >= 70.dp && status != null) {
+            if (showCaption && status != null) {
                 Text(status, color = Color.White, fontSize = (10f / fontScale).sp,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
             }

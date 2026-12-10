@@ -7,7 +7,9 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -42,6 +44,9 @@ class CompactBatteryWidgetTest {
         )) {
             compose.runOnIdle { style.intValue = id; percent.intValue = 0; charging.value = false }
             compose.onNodeWithTag(tag).assertIsDisplayed()
+            if (id == WidgetStyleCatalog.SOLID_BATTERY_STYLE) {
+                compose.onNodeWithTag(tag).assertWidthIsEqualTo(140.dp).assertHeightIsEqualTo(56.dp)
+            }
             compose.onNodeWithText("0%").assertIsDisplayed()
             compose.onNodeWithTag("compact_battery_charging").assertDoesNotExist()
             compose.runOnIdle { percent.intValue = 55; charging.value = true }
