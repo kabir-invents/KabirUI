@@ -115,10 +115,10 @@ internal fun AdaptiveGaugeFace(
         val inset = faceInset(width, height)
         val showCaption = showStatus && status != null && height >= 106.dp && width >= 105.dp
         val progress = { if (battery < 0) 0f else level().coerceIn(0f, 1f) }
-        val size = minOf(if (wide) width * .34f else width * .76f,
+        val dialSize = minOf(if (wide) width * .34f else width * .76f,
             height * if (showCaption) .68f else .76f)
         @Composable fun Dial() {
-            Canvas(Modifier.size(size)) {
+            Canvas(Modifier.size(dialSize)) {
                 val stroke = (this.size.minDimension * .065f).coerceAtLeast(1f)
                 val padding = stroke / 2f
                 val bounds = Size(this.size.width - stroke, this.size.height - stroke)
@@ -165,7 +165,7 @@ internal fun AdaptiveGaugeFace(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Dial()
-                    Reading(size.value * if (bolt) .29f else .34f, vertical = true)
+                    Reading(dialSize.value * if (bolt) .29f else .34f, vertical = true)
                 }
                 if (showCaption && status != null) WidgetFaceText(status, 11f, color = widgetFaceSecondary)
             }
