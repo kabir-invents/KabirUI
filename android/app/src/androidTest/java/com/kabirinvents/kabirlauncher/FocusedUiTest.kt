@@ -417,6 +417,97 @@ class FocusedUiTest {
   }
   error("Setup did not reach an enabled Finish setup action")
  }
+ @Test fun qaCaptureWidgetsOnHome() {
+  val a = compose.activity
+  val apps = a.apps.filter { it.key !in a.hiddenApps && !KabirUiFeatureModules.isVirtualAppKey(it.key) }.take(8)
+  Assert.assertEquals("Home needs eight installed apps", 8, apps.size)
+  val wallpaper = a.assets.open("wallpapers/aurora.webp").use {
+   checkNotNull(android.graphics.BitmapFactory.decodeStream(it)).asImageBitmap()
+  }
+  val city = WeatherPlace("Singapore", 1.3521, 103.8198)
+  val cache = a.getSharedPreferences("weather_cache", 0)
+  val cacheKey = "${city.latitude},${city.longitude}"
+  val previous = cache.getString(cacheKey, null)
+  val reading = setupPreviewWeatherReading()
+  val hours = org.json.JSONArray()
+  reading.nextHours.forEach { hour ->
+   hours.put(org.json.JSONObject().put("time", hour.timeMillis)
+    .put("temperature", hour.celsius).put("code", hour.code))
+  }
+  val sample = org.json.JSONObject().put("temperature", reading.celsius).put("code", reading.code)
+   .put("updated", System.currentTimeMillis()).put("humidity", reading.humidity)
+   .put("nextHours", hours)
+  cache.edit().putString(cacheKey, sample.toString()).apply()
+
+  val daily = listOf(
+   HomeItem("qa-home-clock","clock",x=0,y=0,w=2,h=2,
+    settingsJson=ClockWidgetSettings(place=city).toJson().toString()),
+   HomeItem("qa-home-weather","weather",x=2,y=0,w=2,h=2,
+    settingsJson=WeatherWidgetSettings(place=city).toJson().toString()),
+   HomeItem("qa-home-pine","battery",x=0,y=2,w=2,h=2)
+  )
+  val more = listOf(
+   HomeItem("qa-home-classic","battery",x=0,y=0,w=2,h=2,style=WidgetStyleCatalog.CLASSIC_BATTERY_STYLE),
+   HomeItem("qa-home-solid","battery",x=2,y=0,w=2,h=2,style=WidgetStyleCatalog.SOLID_BATTERY_STYLE),
+   HomeItem("qa-home-release","changelog",x=0,y=2,w=2,h=2)
+  )
+  val icons = apps.mapIndexed { index, app ->
+   val x = if (index < 4) 2 + index % 2 else index - 4
+   val y = if (index < 4) 2 + index / 2 else 4
+   HomeItem("qa-home-icon-$index","app",key=app.key,x=x,y=y)
+  }
+  val oldItems = a.items.toList()
+  val oldConfig = Triple(a.columns, a.rows, a.homePageCount)
+  val oldFree = a.freePlacementEnabled
+  val oldDock = a.homeDockVisibilityOverride
+  val oldLabels = a.labels
+  try {
+   compose.runOnIdle {
+    a.setupCelebration=false
+    a.dismissWhatsNewBanner()
+    a.columns=4; a.rows=6; a.homePageCount=1
+    a.homeDockVisibilityOverride=false; a.freePlacementEnabled=false; a.labels=false
+    a.items.clear(); a.items.addAll(daily + icons)
+   }
+   show {
+    Box(Modifier.fillMaxSize()) {
+     Image(wallpaper, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+     Launcher(a)
+    }
+   }
+   compose.waitUntil(timeoutMillis=20_000) {
+    compose.onAllNodesWithTag("startup_loading_screen",useUnmergedTree=true).fetchSemanticsNodes().isEmpty()
+   }
+   fun verify(widgets: List<HomeItem>, batteryCount: Int) {
+    (widgets + icons).forEach { item ->
+     compose.onNodeWithTag("home_item_${item.id}",useUnmergedTree=true).assertIsDisplayed()
+    }
+    compose.onNodeWithTag("home_dock").assertDoesNotExist()
+    if (InstrumentationRegistry.getArguments().getString("qa_widget_level") == "88") {
+     compose.onAllNodesWithText("88%",useUnmergedTree=true).assertCountEquals(batteryCount)
+    }
+   }
+   compose.waitUntil(timeoutMillis=15_000) {
+    compose.onAllNodesWithTag("weather_current_temperature",useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()
+   }
+   verify(daily, 1)
+   compose.onNodeWithTag("weather_current_temperature",useUnmergedTree=true).assertTextEquals("22°")
+   pictureForegroundWindow("qa-widgets-home-daily")
+   compose.runOnIdle { a.items.clear(); a.items.addAll(more + icons) }
+   verify(more, 2)
+   compose.onNodeWithTag("whats_new_widget",useUnmergedTree=true).assertIsDisplayed()
+   pictureForegroundWindow("qa-widgets-home-battery")
+  } finally {
+   compose.runOnIdle {
+    a.items.clear(); a.items.addAll(oldItems)
+    a.columns=oldConfig.first; a.rows=oldConfig.second; a.homePageCount=oldConfig.third
+    a.freePlacementEnabled=oldFree; a.homeDockVisibilityOverride=oldDock; a.labels=oldLabels
+   }
+   val edit = cache.edit()
+   if (previous == null) edit.remove(cacheKey) else edit.putString(cacheKey, previous)
+   edit.apply()
+  }
+ }
  @Test fun qaCaptureLiveLauncher(){
   val a=compose.activity
   val apps=a.apps.filter{it.key !in a.hiddenApps}
