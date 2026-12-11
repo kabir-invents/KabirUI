@@ -2486,4 +2486,12 @@
     <string name="motion_tuning_collapsed">Collapsed</string>
     <string name="wallpaper_aurora_preview">Aurora preview</string>
     <string name="setup_weather_no_space">Weather won’t fit in this layout. Choose a smaller widget or change the layout.</string>
+    <string name="app_library">App Library</string>
+    <string name="app_library_suggestions">Suggestions</string>
+    <string name="app_library_social">Social</string>
+    <string name="app_library_creativity">Creativity</string>
+    <string name="app_library_entertainment">Entertainment</string>
+    <string name="app_library_open_folder">Open folder</string>
+    <string name="app_library_categories">Category folders</string>
+    <string name="app_library_categories_description">Group apps into folders. Turn off to show one All Apps folder instead.</string>
 </resources>

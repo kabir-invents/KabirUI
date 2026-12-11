@@ -14,9 +14,9 @@ class AppDrawerTest {
         assertFalse(label.contains("\$letter"))
     }
 
-    @Test fun defaultsKeepAllFirstWithGridComfortableAndAlphabeticalSorting() {
+    @Test fun defaultsKeepAllFirstWithAppLibraryComfortableAndAlphabeticalSorting() {
         val config = AppDrawerConfig()
-        assertEquals(DrawerViewMode.GRID, config.viewMode)
+        assertEquals(DrawerViewMode.LIBRARY, config.viewMode)
         assertEquals(DrawerDensity.COMFORTABLE, config.density)
         assertEquals(DrawerSortMode.NAME, config.sortMode)
         assertFalse(config.showMostUsed)

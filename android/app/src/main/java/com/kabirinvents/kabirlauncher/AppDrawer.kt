@@ -5,10 +5,13 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.provider.Settings
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.*
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -95,7 +98,9 @@ import java.util.Locale
 import java.util.UUID
 import kotlin.math.roundToInt
 
-internal enum class DrawerViewMode { GRID, LIST }
+internal enum class DrawerViewMode(val labelRes: Int) {
+    LIBRARY(R.string.app_library), GRID(R.string.grid), LIST(R.string.list)
+}
 internal enum class DrawerDensity { COMPACT, COMFORTABLE, LARGE }
 internal enum class DrawerSortMode { CUSTOM, NAME, MOST_USED, NEWEST }
 
@@ -105,7 +110,7 @@ internal fun alphabetJumpAccessibilityLabel(template: String, letter: Char): Str
 internal data class UserDrawerCategory(val id: String, val name: String)
 
 internal data class AppDrawerConfig(
-    val viewMode: DrawerViewMode = DrawerViewMode.GRID,
+    val viewMode: DrawerViewMode = DrawerViewMode.LIBRARY,
     val density: DrawerDensity = DrawerDensity.COMFORTABLE,
     val sortMode: DrawerSortMode = DrawerSortMode.NAME,
     val showMostUsed: Boolean = false,
@@ -382,7 +387,7 @@ internal object AppDrawerStore {
             val customOrder = mutableListOf<String>()
             json.optJSONArray("customOrder")?.let { rows -> repeat(rows.length().coerceAtMost(MAX_ASSIGNMENTS)) { index -> rows.optString(index).takeIf(String::isNotBlank)?.let(customOrder::add) } }
             normalize(AppDrawerConfig(
-                viewMode = enumValueOr(json.optString("view"), DrawerViewMode.GRID),
+                viewMode = enumValueOr(json.optString("view"), DrawerViewMode.LIBRARY),
                 density = enumValueOr(json.optString("density"), DrawerDensity.COMFORTABLE),
                 sortMode = enumValueOr(json.optString("sort"), DrawerSortMode.NAME),
                 showMostUsed = json.optBoolean("showMostUsed", false),
@@ -501,6 +506,7 @@ internal fun Drawer(
     val scope = rememberCoroutineScope()
     var search by rememberSaveable { mutableStateOf("") }
     var searchFocused by remember { mutableStateOf(false) }
+    var libraryFolderId by rememberSaveable { mutableStateOf<String?>(null) }
     var showCategoryManager by rememberSaveable { mutableStateOf(false) }
     var drawerActionsExpanded by remember { mutableStateOf(false) }
     var selecting by rememberSaveable { mutableStateOf(false) }
@@ -514,7 +520,8 @@ internal fun Drawer(
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
 
-    LaunchedEffect(a.accessVersion, a.apps, config.showMostUsed) {
+    LaunchedEffect(isOpen, a.accessVersion, a.apps, config.showMostUsed) {
+        if (!isOpen) return@LaunchedEffect
         val snapshot = a.apps.toList()
         installTimes = withContext(Dispatchers.IO) { a.drawerInstalledTimes(snapshot) }
         usageReady = false
@@ -526,6 +533,7 @@ internal fun Drawer(
             hiddenUnlocked = !a.canAuthenticateHiddenApps()
             search = ""
             searchFocused = false
+            libraryFolderId = null
             selecting = false
             selectedApps = emptySet()
             showCategoryManager = false
@@ -537,6 +545,31 @@ internal fun Drawer(
     }
 
     val searchWallpaper = rememberControlLensWallpaper(a)
+    val useLibrary = config.viewMode == DrawerViewMode.LIBRARY && !selecting
+    val libraryScroll = rememberLazyGridState()
+    val visibleKabir = kabirDrawerApps.filterNot { it.key in a.hiddenApps }
+    val usageSuggestions = remember(allApps, usageTimes, config.showMostUsed) {
+        if (config.showMostUsed) AppDrawerStore.mostUsed(allApps, usageTimes, limit = 7).map { it.key } else emptyList()
+    }
+    val suggestionKeys = usageSuggestions + a.recentApps.toList() + a.dock.toList() +
+        a.items.filter { it.kind == "app" }.map { it.key }
+    val folders = remember(useLibrary, allApps, visibleKabir, suggestionKeys, config, installTimes, usageTimes, a.appCustomizations.toMap()) {
+        if (useLibrary) appLibraryFolders(allApps + visibleKabir, emptySet(), config, a::appLabel, suggestionKeys, installTimes, usageTimes)
+        else emptyList()
+    }
+    val hiddenApps = if (useLibrary && libraryFolderId == LIBRARY_HIDDEN && hiddenUnlocked) {
+        (a.apps + kabirDrawerApps).filter { it.key in a.hiddenApps }.distinctBy { it.key }
+    } else emptyList()
+    LaunchedEffect(useLibrary, folders, libraryFolderId) {
+        if (libraryFolderId != LIBRARY_HIDDEN && folders.none { it.id == libraryFolderId }) libraryFolderId = null
+    }
+    fun closeLibraryFolder() {
+        libraryFolderId = null
+        if (hiddenBioRequired) hiddenUnlocked = false
+    }
+    BackHandler(enabled = useLibrary && libraryFolderId != null && !searchFocused && !showCategoryManager && !categoryPicker) {
+        closeLibraryFolder()
+    }
     val columns = 4
     val compactHeight = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 450
     val rows = if (compactHeight) 3 else 5
@@ -545,9 +578,9 @@ internal fun Drawer(
 
     val unifiedPages = remember(
         categoryRows, allApps, a.apps, a.hiddenApps, kabirDrawerApps, kabirDrawerKeys,
-        config, installTimes, usageTimes, hiddenUnlocked, selecting, pageSize
+        config, installTimes, usageTimes, hiddenUnlocked, selecting, pageSize, useLibrary
     ) {
-        buildList {
+        if (useLibrary) emptyList() else buildList {
             categoryRows.forEachIndexed { catIdx, category ->
                 when {
                     category.id == "hidden" && hiddenBioRequired && !hiddenUnlocked -> {
@@ -638,9 +671,117 @@ internal fun Drawer(
         }
     }
 
-    Column(
-        Modifier.fillMaxSize().systemBarsPadding().imePadding().padding(top = 4.dp, bottom = 6.dp)
+    val actions: @Composable () -> Unit = {
+        Box {
+            IconButton(
+                onClick = { drawerActionsExpanded = true },
+                modifier = Modifier.size(48.dp).testTag("drawer_actions")
+                    .semantics { contentDescription = uiString(R.string.app_drawer_actions) },
+            ) { MoreVertGlyph(color = Color.White, size = 20.dp) }
+            DropdownMenu(expanded = drawerActionsExpanded, onDismissRequest = { drawerActionsExpanded = false }) {
+                if (useLibrary) DropdownMenuItem(
+                    text = { Text(uiString(R.string.hidden_apps)) },
+                    onClick = { drawerActionsExpanded = false; libraryFolderId = LIBRARY_HIDDEN }
+                )
+                DropdownMenuItem(
+                    text = { Text(if (config.sortMode == DrawerSortMode.NEWEST) uiString(R.string.sort_a_to_z) else uiString(R.string.sort_recently_added_first)) },
+                    onClick = {
+                        drawerActionsExpanded = false
+                        a.drawerConfigChanged { it.copy(sortMode = if (it.sortMode == DrawerSortMode.NEWEST) DrawerSortMode.NAME else DrawerSortMode.NEWEST) }
+                    }
+                )
+                DropdownMenuItem(text = { Text(uiString(R.string.organize_categories)) }, onClick = { drawerActionsExpanded = false; showCategoryManager = true })
+                DropdownMenuItem(text = { Text(uiString(R.string.select_apps)) }, onClick = { drawerActionsExpanded = false; selecting = true; selectedApps = emptySet() })
+                DropdownMenuItem(text = { Text(uiString(R.string.app_drawer_settings)) }, onClick = { drawerActionsExpanded = false; onOpenSettings() })
+            }
+        }
+    }
+    val searchField: @Composable () -> Unit = {
+        val libraryPrompt = useLibrary && !searchFocused && search.isEmpty()
+        BasicTextField(
+            value = search,
+            onValueChange = { search = it },
+            modifier = Modifier
+                .launcherSearchPill(useLibrary || searchFocused || search.isNotEmpty(), searchFocused, a.highContrast, a.reducedMotion, wallpaper = searchWallpaper)
+                .heightIn(min = 58.dp)
+                .onFocusChanged { searchFocused = it.isFocused }
+                .semantics { contentDescription = uiString(R.string.search_apps) }
+                .testTag("drawer_search"),
+            singleLine = true,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(color = Color.White),
+            cursorBrush = SolidColor(KabirDesign.chromeAccent),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions(onSearch = { submitSearch() }),
+            decorationBox = { innerTextField ->
+                Row(
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 58.dp).padding(start = 18.dp, end = 5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    if (libraryPrompt) {
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                            Box(Modifier.matchParentSize(), contentAlignment = Alignment.CenterStart) { innerTextField() }
+                            Row(horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
+                                IconSearch(color = Color.White.copy(alpha = .88f))
+                                Text(uiString(R.string.app_library), modifier = Modifier.clearAndSetSemantics { },
+                                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
+                                    color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                        }
+                    } else {
+                        IconSearch(color = Color.White.copy(alpha = 0.78f))
+                        Box(
+                            modifier = Modifier.weight(1f),
+                            contentAlignment = Alignment.CenterStart
+                        ) {
+                            if (search.isEmpty()) {
+                                Text(
+                                    uiString(R.string.search),
+                                    modifier = Modifier.clearAndSetSemantics {},
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = Color.White.copy(alpha = 0.72f),
+                                    maxLines = 1
+                                )
+                            }
+                            innerTextField()
+                        }
+                        if (query.isNotEmpty()) {
+                            PineGlassIconButton(
+                                onClick = { search = "" },
+                                modifier = Modifier
+                                    .size(48.dp).testTag("drawer_search_clear")
+                                    .semantics { contentDescription = uiString(R.string.clear_app_search) }
+                            ) {
+                                CloseGlyph(color = Color.White.copy(alpha = 0.85f), size = 14.dp)
+                            }
+                        }
+                    }
+                }
+            }
+        )
+    }
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        if (useLibrary) AppLibraryBackdrop(searchWallpaper)
+        Column(
+        Modifier.then(if (useLibrary) Modifier.widthIn(max = 540.dp) else Modifier)
+            .fillMaxSize().systemBarsPadding().imePadding().padding(top = 4.dp, bottom = 6.dp)
     ) {
+        if (useLibrary) {
+            Row(
+                Modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp)
+            ) {
+                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { searchField() }
+                if (query.isBlank() && !searchFocused && libraryFolderId == null) actions()
+                else PineGlassIconButton(
+                    onClick = { keyboard?.hide(); focusManager.clearFocus(); search = ""; closeLibraryFolder() },
+                    modifier = Modifier.size(48.dp).semantics {
+                        contentDescription = uiString(R.string.close)
+                    }.testTag("app_library_close")
+                ) { CloseGlyph(color = Color.White, size = 18.dp) }
+            }
+        }
         if (selecting) {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 4.dp),
@@ -658,7 +799,7 @@ internal fun Drawer(
             }
         }
 
-        if (!selecting && query.isBlank()) {
+        if (!useLibrary && !selecting && query.isBlank()) {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -671,29 +812,11 @@ internal fun Drawer(
                         modifier = Modifier.weight(1f)
                     )
                 } else Spacer(Modifier.weight(1f))
-                Box {
-                    IconButton(
-                        onClick = { drawerActionsExpanded = true },
-                        modifier = Modifier.size(48.dp)
-                            .semantics { contentDescription = uiString(R.string.app_drawer_actions) },
-                    ) { MoreVertGlyph(color = Color.White, size = 20.dp) }
-                    DropdownMenu(expanded = drawerActionsExpanded, onDismissRequest = { drawerActionsExpanded = false }) {
-                        DropdownMenuItem(
-                            text = { Text(if (config.sortMode == DrawerSortMode.NEWEST) uiString(R.string.sort_a_to_z) else uiString(R.string.sort_recently_added_first)) },
-                            onClick = {
-                                drawerActionsExpanded = false
-                                a.drawerConfigChanged { it.copy(sortMode = if (it.sortMode == DrawerSortMode.NEWEST) DrawerSortMode.NAME else DrawerSortMode.NEWEST) }
-                            }
-                        )
-                        DropdownMenuItem(text = { Text(uiString(R.string.organize_categories)) }, onClick = { drawerActionsExpanded = false; showCategoryManager = true })
-                        DropdownMenuItem(text = { Text(uiString(R.string.select_apps)) }, onClick = { drawerActionsExpanded = false; selecting = true; selectedApps = emptySet() })
-                        DropdownMenuItem(text = { Text(uiString(R.string.app_drawer_settings)) }, onClick = { drawerActionsExpanded = false; onOpenSettings() })
-                    }
-                }
+                actions()
             }
         }
 
-        if (query.isNotBlank()) {
+        if (query.isNotBlank() || (useLibrary && searchFocused)) {
             Box(Modifier.weight(1f).fillMaxWidth().testTag("drawer_pages")) {
                 DrawerAppList(
                     apps = sortedAppsForCategory("all", query, allApps, config, installTimes, usageTimes, a),
@@ -701,7 +824,7 @@ internal fun Drawer(
                         it.key !in a.hiddenApps && (a.appLabel(it).contains(query, true) || "KabirUI".contains(query, true))
                     } else emptyList(),
                     onKabirLaunch = onKabirApp,
-                    config = config,
+                    config = if (useLibrary) config.copy(viewMode = DrawerViewMode.LIST, sortMode = DrawerSortMode.NAME) else config,
                     labels = a::appLabel,
                     installTimes = installTimes,
                     usageTimes = usageTimes,
@@ -722,6 +845,56 @@ internal fun Drawer(
                     onDrawerDrag = onDrawerDrag,
                     onDrawerDragEnd = onDrawerDragEnd
                 )
+            }
+        } else if (useLibrary) {
+            AnimatedContent(
+                targetState = libraryFolderId,
+                modifier = Modifier.weight(1f).fillMaxWidth().testTag("drawer_pages"),
+                transitionSpec = {
+                    if (a.reducedMotion) fadeIn(snap()) togetherWith fadeOut(snap())
+                    else (fadeIn(tween(180)) + scaleIn(tween(215, easing = FastOutSlowInEasing), initialScale = .96f)) togetherWith
+                        (fadeOut(tween(115)) + scaleOut(tween(155), targetScale = .98f))
+                },
+                label = "app library folder",
+            ) { target ->
+                val folder = folders.firstOrNull { it.id == target }
+                if (target == null) {
+                    AppLibraryFolders(a, folders, searchWallpaper, libraryScroll,
+                        modifier = Modifier.fillMaxSize(),
+                        onOpen = { libraryFolderId = it.id },
+                        onLaunch = { if (it.key in kabirDrawerKeys) onKabirApp(it) else onLaunch(it) },
+                        onHold = { if (it.key in kabirDrawerKeys) onKabirHold(it) else onHold(it) })
+                } else if (target == LIBRARY_HIDDEN && hiddenBioRequired && !hiddenUnlocked) {
+                    HiddenAppsLocked(onUnlock = {
+                        a.authenticateHiddenApps { success ->
+                            if (success && libraryFolderId == LIBRARY_HIDDEN) hiddenUnlocked = true
+                            else if (!success) a.message(uiString(R.string.hidden_apps_stayed_locked))
+                        }
+                    })
+                } else if (folder != null || target == LIBRARY_HIDDEN) {
+                    Column(Modifier.fillMaxSize().testTag("app_library_open_folder")) {
+                        val title = folder?.localizedLibraryTitle() ?: uiString(R.string.hidden_apps)
+                        Text(title, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+                            style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold,
+                            color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        val entries = folder?.apps ?: hiddenApps
+                        DrawerAppList(
+                            apps = entries.filterNot { it.key in kabirDrawerKeys },
+                            kabirApps = entries.filter { it.key in kabirDrawerKeys },
+                            onKabirLaunch = onKabirApp, onKabirHold = onKabirHold,
+                            config = when (target) {
+                                LIBRARY_SUGGESTIONS -> config.copy(sortMode = DrawerSortMode.CUSTOM, customOrder = entries.map { it.key })
+                                LIBRARY_RECENT_INSTALLS -> config.copy(sortMode = DrawerSortMode.NEWEST)
+                                else -> config
+                            },
+                            labels = a::appLabel, installTimes = installTimes, usageTimes = usageTimes,
+                            title = "", emptyText = if (target == LIBRARY_HIDDEN) "No hidden apps." else "No apps in this category yet.",
+                            showShelves = false, showKabirHeading = false,
+                            selecting = false, selectedApps = emptySet(), onToggleSelection = {},
+                            onLaunch = onLaunch, onHold = onHold, isSearching = true, isOpen = true, reducedMotion = a.reducedMotion
+                        )
+                    }
+                }
             }
         } else {
             HorizontalPager(
@@ -868,7 +1041,7 @@ internal fun Drawer(
                 }, enabled = selectedApps.isNotEmpty(), modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(uiString(R.string.hide_selected)) }
             }
         } else {
-            if (query.isBlank() && !searchFocused) {
+            if (!useLibrary && query.isBlank() && !searchFocused) {
                 val visiblePageCount = unifiedPages.count { it.category.id != "hidden" }.coerceAtLeast(1)
                 val isHiddenPage = unifiedPages.getOrNull(pager.currentPage)?.category?.id == "hidden"
                 KabirPageIndicators(
@@ -894,61 +1067,13 @@ internal fun Drawer(
                 ) { Text(uiString(R.string.search_everything), fontWeight = FontWeight.Medium) }
             }
 
-            Box(
+            if (!useLibrary) Box(
                 modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 10.dp),
                 contentAlignment = Alignment.Center
-            ) {
-                BasicTextField(
-                    value = search,
-                    onValueChange = { search = it },
-                    modifier = Modifier
-                        .launcherSearchPill(searchFocused || search.isNotEmpty(), searchFocused, a.highContrast, a.reducedMotion, wallpaper = searchWallpaper)
-                        .heightIn(min = 58.dp)
-                        .onFocusChanged { searchFocused = it.isFocused }
-                        .semantics { contentDescription = uiString(R.string.search_apps) }
-                        .testTag("drawer_search"),
-                    singleLine = true,
-                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = Color.White),
-                    cursorBrush = SolidColor(KabirDesign.chromeAccent),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    keyboardActions = KeyboardActions(onSearch = { submitSearch() }),
-                    decorationBox = { innerTextField ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 58.dp).padding(start = 18.dp, end = 5.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            IconSearch(color = Color.White.copy(alpha = 0.78f))
-                            Box(
-                                modifier = Modifier.weight(1f),
-                                contentAlignment = Alignment.CenterStart
-                            ) {
-                                if (search.isEmpty()) {
-                                    Text(
-                                        uiString(R.string.search),
-                                        modifier = Modifier.clearAndSetSemantics {},
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        color = Color.White.copy(alpha = 0.72f),
-                                        maxLines = 1
-                                    )
-                                }
-                                innerTextField()
-                            }
-                            if (query.isNotEmpty()) {
-                                PineGlassIconButton(
-                                    onClick = { search = "" },
-                                    modifier = Modifier
-                                        .size(48.dp)
-                                        .semantics { contentDescription = uiString(R.string.clear_app_search) }
-                                ) {
-                                    CloseGlyph(color = Color.White.copy(alpha = 0.85f), size = 14.dp)
-                                }
-                            }
-                        }
-                    }
-                )
-            }
+            ) { searchField() }
         }
+    }
+
     }
 
     if (categoryPicker) {
@@ -1821,10 +1946,7 @@ internal fun DrawerSettingsContent(a: MainActivity) {
     Column(Modifier.fillMaxWidth().padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(uiString(R.string.drawer_layout_and_categories_description), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(uiString(R.string.layout), style = MaterialTheme.typography.titleMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(config.viewMode == DrawerViewMode.GRID, { a.drawerConfigChanged { it.copy(viewMode = DrawerViewMode.GRID) } }, label = { Text(uiString(R.string.grid)) })
-            FilterChip(config.viewMode == DrawerViewMode.LIST, { a.drawerConfigChanged { it.copy(viewMode = DrawerViewMode.LIST) } }, label = { Text(uiString(R.string.list)) })
-        }
+        DrawerLayoutOptions(config.viewMode) { mode -> a.drawerConfigChanged { it.copy(viewMode = mode) } }
         Text(uiString(R.string.icon_size), style = MaterialTheme.typography.bodyLarge)
         DrawerIconSizeOptions(config.density) { density -> a.drawerConfigChanged { it.copy(density = density) } }
         Text(uiString(R.string.sort_apps), style = MaterialTheme.typography.bodyLarge)
@@ -1837,12 +1959,26 @@ internal fun DrawerSettingsContent(a: MainActivity) {
         DrawerToggleRow("Most used row", "Show your most used apps from the past week. Data stays on your device.", config.showMostUsed) { enabled ->
             a.drawerConfigChanged { it.copy(showMostUsed = enabled, sortMode = if (!enabled && it.sortMode == DrawerSortMode.MOST_USED) DrawerSortMode.NAME else it.sortMode) }
         }
-        DrawerToggleRow(uiString(R.string.drawer_category_buttons), uiString(R.string.drawer_category_buttons_sub), config.showCategoryButtons) { enabled ->
+        DrawerToggleRow(
+            uiString(if (config.viewMode == DrawerViewMode.LIBRARY) R.string.app_library_categories else R.string.drawer_category_buttons),
+            uiString(if (config.viewMode == DrawerViewMode.LIBRARY) R.string.app_library_categories_description else R.string.drawer_category_buttons_sub),
+            config.showCategoryButtons,
+        ) { enabled ->
             a.drawerConfigChanged { it.copy(showCategoryButtons = enabled) }
         }
         if (config.showMostUsed) {
             Text(if (usageAccess) uiString(R.string.usage_access_is_active) else uiString(R.string.enable_usage_access_in_android_settings_to_show_40436ffe), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             PineGlassSecondaryButton(onClick = { a.open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(if (usageAccess) uiString(R.string.manage_usage_access) else uiString(R.string.enable_usage_access)) }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun DrawerLayoutOptions(selected: DrawerViewMode, onSelect: (DrawerViewMode) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        DrawerViewMode.entries.forEach { mode ->
+            FilterChip(selected == mode, { onSelect(mode) }, label = { Text(uiString(mode.labelRes)) })
         }
     }
 }

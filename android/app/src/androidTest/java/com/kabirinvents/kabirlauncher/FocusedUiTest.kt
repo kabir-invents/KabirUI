@@ -695,6 +695,7 @@ class FocusedUiTest {
    apps.drop(5).take(8).forEachIndexed{i,app->a.items.add(HomeItem("qa-app-$i","app",key=app.key,x=i%4,y=3+i/4))}
    a.dock.clear();a.dock.addAll(apps.take(4).map{it.key})
    a.iconConfig=IconConfig()
+   a.drawerConfig=AppDrawerConfig()
   }
   show{Box(Modifier.fillMaxSize()){Image(wallpaper,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop);Launcher(a)}}
   fun shot(name:String){compose.waitForIdle();Thread.sleep(400);picture("qa-"+name)}
@@ -725,8 +726,14 @@ class FocusedUiTest {
   }
   compose.onRoot().performTouchInput{swipe(androidx.compose.ui.geometry.Offset(width*.5f,height*.82f),androidx.compose.ui.geometry.Offset(width*.5f,height*.40f),250)}
   compose.onNodeWithTag("app_drawer").assertExists()
-  compose.onNodeWithTag("drawer_category_all").assertIsSelected()
+  compose.onNodeWithTag("app_library_folders").assertIsDisplayed()
   shot("home-03-drawer")
+  compose.onNodeWithTag("app_library_folder_@suggestions").performClick()
+  compose.onNodeWithTag("app_library_open_folder").assertIsDisplayed()
+  shot("home-drawer-library-folder")
+  compose.onNodeWithTag("app_library_close").performClick()
+  compose.runOnIdle { a.drawerConfig = a.drawerConfig.copy(viewMode = DrawerViewMode.GRID) }
+  compose.onNodeWithTag("drawer_category_all").assertIsSelected()
   for (tab in listOf("communication","media","games","utilities","all")){
    compose.onNodeWithTag("drawer_category_$tab").performScrollTo().performClick().assertIsSelected()
    if(tab!="all") shot("home-drawer-$tab")

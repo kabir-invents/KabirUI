@@ -320,7 +320,7 @@ import org.junit.runner.RunWith
   }
  }
  @Test fun categoryTabsHaveTouchTargetsAndHideDuringGlobalSearch(){
-  compose.runOnIdle { compose.activity.drawerConfigChanged { it.copy(showCategoryButtons=true) } }
+  compose.runOnIdle { compose.activity.drawerConfigChanged { it.copy(showCategoryButtons=true,viewMode=DrawerViewMode.GRID) } }
   swipeUpToDrawer()
   val all=compose.onNodeWithTag("drawer_category_all",useUnmergedTree=true)
   val communication=compose.onNodeWithTag("drawer_category_communication",useUnmergedTree=true)
@@ -841,10 +841,16 @@ import org.junit.runner.RunWith
   compose.waitForIdle();compose.onNodeWithTag("quick_search").assertDoesNotExist()
  }
  @Test fun drawerShowsAllApps(){
+  compose.runOnIdle { compose.activity.drawerConfig=AppDrawerConfig() }
   swipeUpToDrawer()
-  compose.onNodeWithTag("drawer_pages").assertIsDisplayed()
-  compose.onNodeWithTag("drawer_search",useUnmergedTree=true).assertIsDisplayed()
-  compose.onAllNodesWithContentDescription(compose.activity.apps.first().label).onFirst().assertExists()
+  compose.onNodeWithTag("app_library_folders").assertIsDisplayed()
+  val search=compose.onNodeWithTag("drawer_search",useUnmergedTree=true).assertIsDisplayed()
+  Assert.assertTrue("App Library search belongs above the folders",
+   search.fetchSemanticsNode().boundsInRoot.bottom <= compose.onNodeWithTag("app_library_folders").fetchSemanticsNode().boundsInRoot.top)
+  search.performClick().assertIsFocused()
+  compose.onNodeWithTag("drawer_list").assertIsDisplayed()
+  compose.onNodeWithTag("app_library_close").performClick()
+  compose.onNodeWithTag("app_library_folders").assertIsDisplayed()
  }
  @Test fun wallpaperMarketIsInstalledByDefaultAndLaunchesFromTheDrawer(){
   swipeUpToDrawer()

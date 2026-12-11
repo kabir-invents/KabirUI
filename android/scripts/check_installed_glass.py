@@ -198,12 +198,21 @@ try:
     # or search-dismiss gesture still owns the touch would hit the wrong UI.
     return_home()
     adb("shell", "input", "swipe", "540", "1640", "540", "680", "350")
-    locate("Search apps")
+    _, drawer_search_y = locate("Search apps")
+    assert drawer_search_y < 600, f"App Library search is not at the top: {drawer_search_y}"
+    suggestions_x, suggestions_y = locate("Suggestions")
+    recent_x, recent_y = locate("Recently added")
+    assert suggestions_x < recent_x and abs(suggestions_y - recent_y) < 160, "App Library first row is not two columns"
     capture("fresh-drawer")
+    tap("Suggestions")
+    locate("Close")
+    capture("fresh-drawer-folder")
+    tap("Close")
+    locate("App drawer actions")
     tap("Search apps")
     wait_for_ime()
     adb("shell", "input", "text", "cal")
-    time.sleep(.6)
+    locate("Calendar")
     capture("fresh-drawer-ime")
     edit_home()
     tap("Widgets")
