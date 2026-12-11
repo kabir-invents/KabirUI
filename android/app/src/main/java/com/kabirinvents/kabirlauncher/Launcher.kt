@@ -279,10 +279,7 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
         var searchInputReady by remember { mutableStateOf(screen == LauncherDestination.SEARCH) }
         fun settleSearch(open: Boolean) {
             searchSettle?.cancel()
-            if (!open) {
-                searchHandoff = ""
-                searchInputReady = false
-            }
+            if (!open || screen != LauncherDestination.SEARCH) searchInputReady = false
             if (open != (searchProgress > .5f)) performLauncherHaptic(launcherHaptic, a, HapticFeedbackType.TextHandleMove)
             screen = if (open) LauncherDestination.SEARCH else LauncherDestination.HOME
             searchSettle = scope.launch {
@@ -291,6 +288,7 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
                 if (duration == 0) searchProgress = target
                 else animate(searchProgress, target, animationSpec = tween(duration, easing = FastOutSlowInEasing)) { value, _ -> searchProgress = value }
                 if (open) searchInputReady = true
+                else searchHandoff = ""
             }
         }
         var drawerProgress by remember { mutableFloatStateOf(if(screen == LauncherDestination.DRAWER) 1f else 0f) }
@@ -576,7 +574,7 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
         LaunchedEffect(a.apps) { a.initialize(); a.sanitizeWorkspace() }
         var observedHomeSignal by remember{mutableIntStateOf(a.homeSignal)}
         LaunchedEffect(a.homeSignal,a.onboarded) {
-            if(observedHomeSignal!=a.homeSignal){observedHomeSignal=a.homeSignal;widgetMenuId=null;widgetSettingsId=null;menu=null;openFolder = null; folderEditor = false; drawerSettle?.cancel(); drawerProgress = 0f; screen = LauncherDestination.HOME; editing = false; selected = null; searchSettle?.cancel(); searchProgress = 0f}
+            if(observedHomeSignal!=a.homeSignal){observedHomeSignal=a.homeSignal;widgetMenuId=null;widgetSettingsId=null;menu=null;openFolder = null; folderEditor = false; drawerSettle?.cancel(); drawerProgress = 0f; screen = LauncherDestination.HOME; editing = false; selected = null; searchSettle?.cancel(); searchProgress = 0f; searchInputReady = false; searchHandoff = ""}
         }
         LaunchedEffect(screen, editing, drawerVisible, searchVisible, openFolder, folderEditor, menu, widgetMenuId, widgetSettingsId, a.onboarded, a.pendingScheduledModeId) {
             a.homeInteractionActive = screen != LauncherDestination.HOME || !a.onboarded || editing || drawerVisible || searchVisible || openFolder != null || folderEditor || menu != null || widgetMenuId != null || widgetSettingsId != null
@@ -616,9 +614,17 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
         LaunchedEffect(showAurora, wallpaperLens) {
             homeBackdrop = if(showAurora) wallpaperLens ?: kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { LauncherWallpapers.bundledAurora(a) } else null
         }
+        val softenSearchWallpaper = searchVisible && a.searchFrosted && a.visualQuality.allowBlur &&
+            !a.highContrast && android.os.Build.VERSION.SDK_INT >= 31
+        val auroraSearchRadius = (a.visualQuality.blurPx * 1.3f).coerceIn(8f, 24f)
+        val auroraSearchEffect = remember(softenSearchWallpaper, auroraSearchRadius) {
+            if (softenSearchWallpaper) androidx.compose.ui.graphics.BlurEffect(auroraSearchRadius, auroraSearchRadius) else null
+        }
         Surface(color = Color.Transparent, contentColor = Color.White) {
             if (showAurora) homeBackdrop?.let {
-                Image(remember(it) { it.asImageBitmap() }, null, Modifier.fillMaxSize().testTag("home_app_aurora"),
+                Image(remember(it) { it.asImageBitmap() }, null,
+                    Modifier.fillMaxSize().testTag("home_app_aurora")
+                        .then(if (auroraSearchEffect != null) Modifier.graphicsLayer { renderEffect = auroraSearchEffect } else Modifier),
                     contentScale=androidx.compose.ui.layout.ContentScale.Crop)
             }
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = .15f), Color.Black.copy(alpha = .40f))))) {
@@ -1584,24 +1590,22 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
                                     run {
                                       if(searchVisible){
                                         Box(Modifier.fillMaxSize()
-                                            .then(if (searchVisible) Modifier.searchDismissGesture(
-                                                onStart = { searchSettle?.cancel() },
-                                                onDrag = { amount -> searchProgress = (searchProgress + amount / (screenHeightPx * .28f)).coerceIn(0f, 1f) },
-                                                onEnd = { velocity -> settleSearch(if(kotlin.math.abs(velocity) > 600f) velocity > 0f else searchProgress > .9f) }) else Modifier)
                                             .graphicsLayer {
                                                 translationY = searchMotion.offset(searchProgress, 20.dp.toPx())
                                                 scaleX = searchMotion.scale(searchProgress); scaleY = scaleX
-                                                transformOrigin = TransformOrigin(.5f,.22f)
+                                                transformOrigin = TransformOrigin(.5f,.92f)
                                                 alpha = searchProgress
                                             }
                                             .testTag("quick_search")
                                             .semantics { this[QuickSearchGestureProgress] = searchProgress }) {
-                                            Box(Modifier.fillMaxSize().background(
-                                                if (a.searchFrosted) KabirDesign.chromeBackground.copy(alpha = a.visualQuality.frostScrimAlpha)
-                                                else KabirDesign.glassFill.copy(alpha = .72f)
-                                            ))
-                                            if(searchVisible)Box(Modifier.fillMaxSize().clickable(interactionSource=remember{androidx.compose.foundation.interaction.MutableInteractionSource()},indication=null){settleSearch(false)})
-                                            Column(Modifier.fillMaxSize().imePadding()) {
+                                            // One full-screen scrim keeps the home context legible behind
+                                            // search. Only the editable pill draws a refractive surface.
+                                            val frosted = a.searchFrosted && visual.allowBlur && !a.highContrast
+                                            Box(Modifier.fillMaxSize().testTag("quick_search_backdrop")
+                                                .background(if (frosted) Brush.verticalGradient(
+                                                    listOf(Color(0xD60A0F17), Color(0x910A0F17), Color(0xBA080C12))
+                                                ) else Brush.verticalGradient(listOf(Color(0xFF10141A), Color(0xFF151B24)))))
+                                            Column(Modifier.fillMaxSize()) {
                                                 UniversalSearch(a, onBack = { settleSearch(false) }, onLaunch = { app ->
                                                     val kabirId = KabirUiFeatureModules.idForAppKey(app.key)?.takeIf { KabirUiFeatureModules.isVirtualAppKey(app.key) }
                                                     if (kabirId != null) {
@@ -1637,6 +1641,14 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
                                                     },
                                                     initialQuery = searchHandoff,
                                                     requestFocus = searchInputReady && screen == LauncherDestination.SEARCH,
+                                                    expandPill = screen == LauncherDestination.SEARCH,
+                                                    onDismissStart = { searchSettle?.cancel() },
+                                                    onDismissDrag = { amount ->
+                                                        searchProgress = (searchProgress + amount / (screenHeightPx * .28f)).coerceIn(0f, 1f)
+                                                    },
+                                                    onDismissEnd = { velocity ->
+                                                        settleSearch(if (kotlin.math.abs(velocity) > 600f) velocity > 0f else searchProgress > .9f)
+                                                    },
                                                     modifier = Modifier.weight(1f))
 
                                             }

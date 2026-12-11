@@ -2,6 +2,8 @@ package com.kabirinvents.kabirlauncher
 import androidx.activity.compose.setContent
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -409,13 +411,13 @@ import org.junit.runner.RunWith
   val automation=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation
   fun shell(command:String)=android.os.ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command)).bufferedReader().use{it.readText().trim()}
   val keyboardPref=shell("settings get secure show_ime_with_hard_keyboard")
-  val original=listOf(a.searchAppsEnabled,a.searchWebEnabled,a.searchPlayStoreEnabled,a.webFirst)
+  val original=listOf(a.searchAppsEnabled,a.searchWebEnabled,a.searchPlayStoreEnabled,a.webFirst,a.smartSuggestions)
   val originalItems=compose.runOnIdle{a.items.toList()}
-  fun capture(state:String){
+  fun capture(state:String, withIme:Boolean=true){
    compose.onNodeWithTag("home_quick_search",useUnmergedTree=true).assertDoesNotExist()
-   compose.onNodeWithTag("search_input").assertIsFocused()
+   if(withIme) compose.onNodeWithTag("search_input").assertIsFocused()
    compose.waitUntil(10000){compose.runOnIdle{
-    androidx.core.view.ViewCompat.getRootWindowInsets(a.window.decorView)?.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())==true
+    androidx.core.view.ViewCompat.getRootWindowInsets(a.window.decorView)?.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())==withIme
    }}
    compose.waitForIdle()
    // UiAutomation captures the display, which can lag the Compose semantics after input.
@@ -428,7 +430,7 @@ import org.junit.runner.RunWith
   try{
    shell("settings put secure show_ime_with_hard_keyboard 1")
    compose.runOnIdle{
-    a.searchAppsEnabled=true;a.searchWebEnabled=true;a.searchPlayStoreEnabled=true;a.webFirst=false
+    a.searchAppsEnabled=true;a.searchWebEnabled=true;a.searchPlayStoreEnabled=true;a.webFirst=false;a.smartSuggestions=true
     a.items.clear()
     a.items.add(HomeItem("qa-home-search","search_bar",x=0,y=2,w=a.columns,h=1))
    }
@@ -444,6 +446,12 @@ import org.junit.runner.RunWith
    compose.waitUntil(10000){compose.onAllNodes(hasTestTag("search_input") and isFocused()).fetchSemanticsNodes().isNotEmpty()}
    val input=compose.onNodeWithTag("search_input")
    capture("01-idle")
+   compose.onNodeWithTag("search_show_more").performClick()
+   compose.onNodeWithTag("quick_search_all_apps").assertIsDisplayed()
+   capture("01-expanded-apps", withIme=false)
+   compose.onNodeWithTag("search_show_more").performClick()
+   compose.onNodeWithTag("quick_search_all_apps").assertDoesNotExist()
+   input.performClick()
    val target=a.apps.firstOrNull{it.label=="Settings" && it.key !in a.hiddenApps}?:a.apps.first{it.label.length>1 && it.key !in a.hiddenApps}
    input.performTextInput(target.label.take(1))
    capture("02-typing")
@@ -457,7 +465,7 @@ import org.junit.runner.RunWith
    compose.onNodeWithTag("search_play_store").assertIsDisplayed()
    capture("04-no-local-match")
   }finally{
-   compose.runOnIdle{a.searchAppsEnabled=original[0];a.searchWebEnabled=original[1];a.searchPlayStoreEnabled=original[2];a.webFirst=original[3];a.items.clear();a.items.addAll(originalItems)}
+   compose.runOnIdle{a.searchAppsEnabled=original[0];a.searchWebEnabled=original[1];a.searchPlayStoreEnabled=original[2];a.webFirst=original[3];a.smartSuggestions=original[4];a.items.clear();a.items.addAll(originalItems)}
    shell(if(keyboardPref=="null")"settings delete secure show_ime_with_hard_keyboard" else "settings put secure show_ime_with_hard_keyboard $keyboardPref")
   }
  }
@@ -487,12 +495,12 @@ import org.junit.runner.RunWith
   dismissFrom("search_google")
   openQuickSearch();dismissFrom("search_results")
  }
- @Test fun quickSearchKeepsInputAboveResultsAndBothFieldsCanClear(){
+ @Test fun quickSearchKeepsInputBelowResultsAndBothFieldsCanClear(){
   val density=compose.activity.resources.displayMetrics.density
   openQuickSearch()
   val quickInput=compose.onNodeWithTag("search_input")
   val quickResults=compose.onNodeWithTag("search_results")
-  Assert.assertTrue(quickInput.fetchSemanticsNode().boundsInRoot.bottom <= quickResults.fetchSemanticsNode().boundsInRoot.top + 1f)
+  Assert.assertTrue(quickResults.fetchSemanticsNode().boundsInRoot.bottom <= quickInput.fetchSemanticsNode().boundsInRoot.top + 1f)
   Assert.assertTrue(quickInput.fetchSemanticsNode().boundsInRoot.height >= 58f*density-1f)
   quickInput.performTextReplacement("zzzz-no-matching-app")
   quickInput.assertTextEquals("zzzz-no-matching-app")
@@ -510,6 +518,173 @@ import org.junit.runner.RunWith
   compose.onNodeWithTag("drawer_search_everything").assertExists()
   compose.onNodeWithContentDescription(compose.activity.getString(R.string.clear_app_search)).performClick()
   compose.onNodeWithTag("drawer_search_everything").assertDoesNotExist()
+ }
+ @Test fun quickSearchExpandedListScrollsAndItsControlsStayReachable(){
+  val a=compose.activity
+  val oldSmart=a.smartSuggestions
+  val oldApps=a.searchAppsEnabled
+  try{
+   compose.runOnIdle{a.smartSuggestions=true;a.searchAppsEnabled=true}
+   openQuickSearch()
+   val suggestions=compose.onAllNodes(SemanticsMatcher("Quick Search suggested item"){ node ->
+    node.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("smart_icons_")==true
+   },useUnmergedTree=true)
+   Assert.assertTrue(suggestions.fetchSemanticsNodes().size in 2..4)
+   val trayToggle=compose.onNodeWithTag("search_show_more")
+   trayToggle.assertTextContains(uiString(R.string.quick_search_show_more)).performClick()
+   trayToggle.assertTextContains(uiString(R.string.quick_search_show_less))
+   val results=compose.onNodeWithTag("search_results")
+   compose.onNodeWithTag("quick_search_all_apps").assertIsDisplayed()
+   results.performTouchInput{swipeUp(startY=height*.8f,endY=height*.25f,durationMillis=360)}
+   compose.onNodeWithTag("quick_search").assertIsDisplayed()
+   results.performScrollToNode(hasTestTag("search_show_more"))
+   trayToggle.assertIsDisplayed().performClick()
+   compose.onNodeWithTag("quick_search_all_apps").assertDoesNotExist()
+   val input=compose.onNodeWithTag("search_input")
+   input.performClick()
+   val app=a.apps.first{it.key !in a.hiddenApps}
+   input.performTextReplacement(a.appLabel(app))
+   compose.onNodeWithTag("search_apps").assertIsDisplayed()
+   compose.onNodeWithTag("search_app_${app.key}",useUnmergedTree=true).assertIsDisplayed()
+   val actions=compose.onNodeWithTag("search_app_${app.key}",useUnmergedTree=true)
+   actions.performSemanticsAction(SemanticsActions.OnLongClick)
+   compose.onNodeWithTag("app_manage_popup_content").assertIsDisplayed()
+   androidx.test.espresso.Espresso.pressBack()
+   compose.onNodeWithTag("search_input").assertExists()
+  }finally{compose.runOnIdle{a.smartSuggestions=oldSmart;a.searchAppsEnabled=oldApps}}
+ }
+ @Test fun quickSearchAppTapsAndHistoryUseTheRightAppAndQuery(){
+  val a=compose.activity
+  val picked=java.util.concurrent.atomic.AtomicReference<String>()
+  val closed=java.util.concurrent.atomic.AtomicBoolean(false)
+  val history=a.getSharedPreferences("launcher_search_history",0)
+  val savedHistory=history.getStringSet("searches",null)?.toSet()
+  val oldSmart=a.smartSuggestions
+  val oldApps=a.searchAppsEnabled
+  try{
+   compose.runOnIdle{
+    a.smartSuggestions=true;a.searchAppsEnabled=true
+    history.edit().remove("searches").apply()
+    a.setContent{FocusedTheme(a){
+     UniversalSearch(a,{closed.set(true)},{picked.set(it.key)},{},
+      onLaunchShortcut={},onSaveShortcut={},requestFocus=false,expandPill=true)
+    }}
+   }
+   val suggestionMatcher=SemanticsMatcher("Suggested app tile"){ node ->
+    node.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("smart_icons_")==true
+   }
+   val firstTile=compose.onAllNodes(suggestionMatcher,useUnmergedTree=true).onFirst()
+   val key=firstTile.fetchSemanticsNode().config[SemanticsProperties.TestTag].removePrefix("smart_icons_")
+   firstTile.performClick()
+   compose.waitUntil(5000){picked.get()==key}
+   val app=a.apps.single{it.key==key}
+   val query=a.appLabel(app)
+   Assert.assertTrue(query.length>=2)
+   val input=compose.onNodeWithTag("search_input")
+   input.performTextReplacement(query)
+   picked.set(null)
+   compose.onNodeWithTag("search_app_$key",useUnmergedTree=true).performClick()
+   compose.waitUntil(5000){picked.get()==key}
+   compose.onNodeWithContentDescription(uiString(R.string.clear_search)).performClick()
+   val results=compose.onNodeWithTag("search_results")
+   results.performScrollToNode(hasTestTag("recent_search_chip_$query"))
+   compose.onNodeWithTag("recent_search_chip_$query").performClick()
+   input.assertTextEquals(query)
+   compose.onNodeWithContentDescription(uiString(R.string.clear_search)).performClick()
+   results.performScrollToNode(hasTestTag("search_history_clear"))
+   compose.onNodeWithTag("search_history_clear").performClick()
+   compose.onNodeWithTag("recent_search_chip_$query").assertDoesNotExist()
+   compose.onNodeWithContentDescription(uiString(R.string.close_search)).performClick()
+   Assert.assertTrue(closed.get())
+  }finally{
+   compose.runOnIdle{
+    history.edit().putStringSet("searches",savedHistory).apply()
+    a.smartSuggestions=oldSmart;a.searchAppsEnabled=oldApps
+   }
+  }
+ }
+ @Test fun quickSearchWebAndStoreButtonsOpenCorrectDestinations(){
+  val a=compose.activity
+  val oldWeb=a.searchWebEnabled
+  val oldPlay=a.searchPlayStoreEnabled
+  val oldEngine=a.webSearchEngine
+  val instrument=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
+  fun watch(host:String)=instrument.addMonitor(android.content.IntentFilter(android.content.Intent.ACTION_VIEW).apply {
+   addDataScheme("https");addDataAuthority(host,null)
+  },android.app.Instrumentation.ActivityResult(android.app.Activity.RESULT_CANCELED,null),true)
+  val google=watch("www.google.com")
+  val duck=watch("duckduckgo.com")
+  val play=watch("play.google.com")
+  try{
+   compose.runOnIdle{a.searchWebEnabled=true;a.searchPlayStoreEnabled=true;a.webSearchEngine=LauncherSearchEngine.GOOGLE}
+   openQuickSearch()
+   val input=compose.onNodeWithTag("search_input")
+   val list=compose.onNodeWithTag("search_results")
+   input.performTextReplacement("lunar atlas")
+   list.performScrollToNode(hasTestTag("search_google"))
+   Assert.assertEquals(0,google.hits)
+   compose.onNodeWithTag("search_google").performClick()
+   compose.waitUntil(5000){google.hits==1}
+   compose.runOnIdle{a.webSearchEngine=LauncherSearchEngine.DUCKDUCKGO}
+   val web=compose.onNodeWithTag("search_google")
+   web.assertTextContains("DuckDuckGo",substring=true).performClick()
+   compose.waitUntil(5000){duck.hits==1}
+   list.performScrollToNode(hasTestTag("search_play_store"))
+   compose.onNodeWithTag("search_play_store").performClick()
+   compose.waitUntil(5000){play.hits==1}
+   input.performTextReplacement("2+2")
+   list.performScrollToNode(hasTestTag("search_calculation"))
+   compose.onNodeWithTag("search_calculation").performClick()
+   compose.runOnIdle{
+    val clipboard=a.getSystemService(android.content.ClipboardManager::class.java)
+    Assert.assertEquals("4",clipboard?.primaryClip?.getItemAt(0)?.text?.toString())
+   }
+  }finally{
+   listOf(google,duck,play).forEach(instrument::removeMonitor)
+   compose.runOnIdle{a.searchWebEnabled=oldWeb;a.searchPlayStoreEnabled=oldPlay;a.webSearchEngine=oldEngine}
+  }
+ }
+ @Test fun quickSearchTapAnimatesAndReducedMotionSkipsTheAnimation(){
+  val a=compose.activity
+  val oldPower=a.power
+  val oldPreset=a.motionPresetId
+  val oldDisabled=a.systemMotionDisabled
+  try{
+   compose.runOnIdle{a.power=540;a.motionPresetId="balanced";a.systemMotionDisabled=false}
+   compose.waitForIdle()
+   compose.mainClock.autoAdvance=false
+   compose.onNodeWithTag("home_quick_search").performClick()
+   compose.mainClock.advanceTimeBy(48)
+   val search=compose.onNodeWithTag("quick_search")
+   fun progress()=search.fetchSemanticsNode().config[QuickSearchGestureProgress]
+   val early=progress()
+   Assert.assertTrue("The tapped pill should animate rather than pop: $early",early>0 && early<1)
+   compose.onNodeWithTag("home_quick_search").assertDoesNotExist()
+   compose.mainClock.advanceTimeBy(420)
+   Assert.assertEquals(1f,progress(),.001f)
+   compose.mainClock.autoAdvance=true
+   val field=compose.onNodeWithTag("search_input")
+   field.assertIsFocused()
+   val openedWidth=field.fetchSemanticsNode().boundsInRoot.width
+   val rootWidth=compose.onRoot().fetchSemanticsNode().boundsInRoot.width
+   Assert.assertTrue("The open pill must use the phone width",openedWidth>rootWidth*.80f)
+   compose.mainClock.autoAdvance=false
+   compose.onNodeWithContentDescription(uiString(R.string.close_search)).performClick()
+   compose.mainClock.advanceTimeBy(48)
+   val closing=progress()
+   Assert.assertTrue("Closing should animate back to Home: $closing",closing>0 && closing<1)
+   compose.mainClock.advanceTimeBy(420)
+   search.assertDoesNotExist()
+   compose.mainClock.autoAdvance=true
+   compose.runOnIdle{a.systemMotionDisabled=true}
+   compose.mainClock.autoAdvance=false
+   compose.onNodeWithTag("home_quick_search").performClick()
+   compose.mainClock.advanceTimeByFrame()
+   Assert.assertEquals(1f,progress(),.001f)
+  }finally{
+   compose.mainClock.autoAdvance=true
+   compose.runOnIdle{a.power=oldPower;a.motionPresetId=oldPreset;a.systemMotionDisabled=oldDisabled}
+  }
  }
  @Test fun drawerActionsKeepRealControlsWithoutAdvertisingMoveApps(){
   swipeUpToDrawer()

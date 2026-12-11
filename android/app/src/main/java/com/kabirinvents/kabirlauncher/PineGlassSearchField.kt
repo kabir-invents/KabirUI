@@ -31,8 +31,8 @@ internal fun Modifier.launcherSearchPill(
     wallpaper: Bitmap? = null,
 ): Modifier {
     val width by animateFloatAsState(
-        targetValue = if (expanded) 1f else if (quickSearch) .62f else .66f,
-        animationSpec = if (reducedMotion) snap() else tween(if (quickSearch) 165 else 140, easing = FastOutSlowInEasing),
+        targetValue = if (expanded) 1f else if (quickSearch) .42f else .66f,
+        animationSpec = if (reducedMotion) snap() else tween(if (quickSearch) 185 else 140, easing = FastOutSlowInEasing),
         label = "search_pill_width",
     )
     val shape = RoundedCornerShape(50)
@@ -53,7 +53,7 @@ internal fun Modifier.launcherSearchPill(
         .semantics { this[SearchPillOpticalLens] = optical }
         .border(
             if (highContrast) 2.dp else 1.dp,
-            Color.White.copy(alpha = if (highContrast) .85f else if (focused) .50f else if (optical) .33f else .15f),
+            Color.White.copy(alpha = if (highContrast) .85f else if (focused && quickSearch) .37f else if (focused) .50f else if (optical) .30f else .15f),
             shape,
         )
 }

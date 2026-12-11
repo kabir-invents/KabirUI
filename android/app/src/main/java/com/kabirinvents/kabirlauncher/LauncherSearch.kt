@@ -6,6 +6,7 @@ import android.content.IntentFilter
 import android.os.BatteryManager
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
@@ -67,6 +68,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import kotlinx.coroutines.Job
@@ -80,13 +82,22 @@ import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.math.roundToInt
 
-@Composable internal fun Modifier.searchDismissGesture(onStart: () -> Unit, onDrag: (Float) -> Unit, onEnd: (Float) -> Unit): Modifier {
+@Composable internal fun Modifier.searchDismissGesture(
+    canDismiss: () -> Boolean = { true },
+    onStart: () -> Unit,
+    onDrag: (Float) -> Unit,
+    onEnd: (Float) -> Unit,
+): Modifier {
+    val allow by rememberUpdatedState(canDismiss)
     val start by rememberUpdatedState(onStart)
     val drag by rememberUpdatedState(onDrag)
     val end by rememberUpdatedState(onEnd)
     return pointerInput(Unit) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+            // Choose the gesture owner at touch-down. A fling that reaches the
+            // last result should not suddenly turn into a close gesture.
+            if (!allow()) return@awaitEachGesture
             val tracker = VelocityTracker()
             tracker.addPosition(down.uptimeMillis, down.position)
             var previous = down.position
@@ -110,28 +121,118 @@ import kotlin.math.roundToInt
     }
 }
 
-private val LocalQuickPanelOptics = staticCompositionLocalOf { false }
+private val searchSidePadding = 16.dp
+private val searchTrayShape = RoundedCornerShape(26.dp)
+private val searchItemShape = RoundedCornerShape(12.dp)
 
 @Composable
-private fun quickPanelCardColor(fallback: Color, alpha: Float = .50f): Color =
-    if (LocalQuickPanelOptics.current) fallback.copy(alpha = alpha) else fallback
+private fun SearchRowDivider(contrast: Boolean) {
+    HorizontalDivider(
+        modifier = Modifier.padding(start = 52.dp, end = 4.dp),
+        color = Color.White.copy(alpha = if (contrast) .48f else .16f),
+    )
+}
 
-@Composable private fun SearchAppRow(app: DeviceApp, tag: String, onLaunch: (DeviceApp) -> Unit, onHold: (DeviceApp) -> Unit) {
-    val activity=androidx.activity.compose.LocalActivity.current as? MainActivity
+@Composable
+private fun SearchAppRow(app: DeviceApp, tag: String, onLaunch: (DeviceApp) -> Unit, onHold: (DeviceApp) -> Unit) {
+    val activity = LocalActivity.current as? MainActivity
     var anchor by remember { mutableStateOf(Rect.Zero) }
-    val contrast=activity?.highContrast==true
-    val larger=activity?.largeTouchTargets==true
-    val appLabel=activity?.appLabel(app)?:app.label
-    val openActions:()->Unit={activity?.appMenuAnchor=anchor;onHold(app)}
-    val iconAnchor=remember(app.key){LaunchIconAnchor()}
-    Surface(shape = RoundedCornerShape(14.dp), color = quickPanelCardColor(if (contrast) Color(0xFF222224) else Color(0xE51B1B1D)),
-        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight=if(larger)68.dp else 60.dp).onGloballyPositioned{anchor=it.boundsInWindow()}.testTag(tag).combinedClickable(onClick = { iconAnchor.capture(activity);onLaunch(app) }, onLongClick = openActions)) {
-        Row(Modifier.padding(start = if(larger)14.dp else 12.dp, end = 6.dp, top = 2.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-            AppIcon(app, true, Modifier.size(if(larger)48.dp else 42.dp).onGloballyPositioned{iconAnchor.coordinates=it})
-            Text(appLabel, modifier = Modifier.padding(start = if(larger)12.dp else 10.dp).weight(1f), maxLines = 1,color=Color.White,
-                overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium, fontWeight=FontWeight.SemiBold)
-            IconButton(onClick=openActions,modifier=Modifier.size(48.dp).semantics{contentDescription=uiFormat(R.string.actions_for_applabel, "appLabel" to appLabel)}.testTag("search_app_actions_${app.key}")) {
-                MoreVertGlyph(color=Color.White.copy(alpha=if(contrast).92f else .72f),size=18.dp)
+    val contrast = activity?.highContrast == true
+    val larger = activity?.largeTouchTargets == true
+    val appLabel = activity?.appLabel(app) ?: app.label
+    val openActions = { activity?.appMenuAnchor = anchor; onHold(app) }
+    val actionsLabel = uiFormat(R.string.actions_for_applabel, "appLabel" to appLabel)
+    val iconAnchor = remember(app.key) { LaunchIconAnchor() }
+    Column {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = if (larger) 68.dp else 56.dp)
+                .onGloballyPositioned { anchor = it.boundsInWindow() }.testTag(tag).clip(searchItemShape)
+                .combinedClickable(role = Role.Button, onClick = { iconAnchor.capture(activity); onLaunch(app) },
+                    onLongClickLabel = actionsLabel, onLongClick = openActions)
+                .padding(vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            AppIcon(app, activity?.round ?: true, Modifier.size(40.dp).onGloballyPositioned { iconAnchor.coordinates = it })
+            Text(appLabel, modifier = Modifier.padding(start = 12.dp).weight(1f), maxLines = 1,
+                color = Color.White, overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            IconButton(onClick = openActions, modifier = Modifier.size(48.dp)
+                .semantics { contentDescription = actionsLabel }.testTag("search_app_actions_${app.key}")) {
+                MoreVertGlyph(color = Color.White.copy(alpha = if (contrast) .98f else .78f), size = 18.dp)
+            }
+        }
+        SearchRowDivider(contrast)
+    }
+}
+
+@Composable
+private fun SearchAppTray(
+    a: MainActivity,
+    apps: List<DeviceApp>,
+    columns: Int,
+    heading: String,
+    trayTag: String,
+    itemPrefix: String,
+    showMore: Boolean? = null,
+    onToggle: (() -> Unit)? = null,
+    onLaunch: (DeviceApp) -> Unit,
+    onHold: (DeviceApp) -> Unit,
+) {
+    Column(Modifier.fillMaxWidth().testTag(trayTag)) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            SearchSectionHeading(heading, Modifier.weight(1f))
+            if (onToggle != null && showMore != null) {
+                val state = uiString(if (showMore) R.string.quick_search_expanded else R.string.quick_search_collapsed)
+                TextButton(
+                    onClick = onToggle,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("search_show_more")
+                        .semantics { stateDescription = state },
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+                ) {
+                    Text(uiString(if (showMore) R.string.quick_search_show_less else R.string.quick_search_show_more),
+                        color = if (a.highContrast) Color.White else Color(0xFFBFE5F0),
+                        style = MaterialTheme.typography.labelLarge)
+                }
+            }
+        }
+        Surface(shape = searchTrayShape, color = if (a.highContrast) Color(0xFF202631) else Color.White.copy(alpha = .11f)) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.Top,
+            ) {
+                apps.take(columns).forEach { app ->
+                    key(app.key) {
+                        var anchor by remember { mutableStateOf(Rect.Zero) }
+                        val launchAnchor = remember { LaunchIconAnchor() }
+                        val name = a.appLabel(app)
+                        val actionsLabel = uiFormat(R.string.actions_for_applabel, "appLabel" to name)
+                        val openActions = { a.appMenuAnchor = anchor; onHold(app) }
+                        Column(
+                            Modifier.weight(1f).clip(searchItemShape).heightIn(min = 72.dp)
+                                .onGloballyPositioned { anchor = it.boundsInWindow() }
+                                .testTag("$itemPrefix${app.key}").combinedClickable(
+                                    role = Role.Button,
+                                    onClick = { launchAnchor.capture(a); onLaunch(app) },
+                                    onLongClickLabel = actionsLabel,
+                                    onLongClick = openActions,
+                                )
+                                .padding(horizontal = 2.dp, vertical = 6.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            AppIcon(app, a.round, Modifier.size(if (columns < 4) 42.dp else 46.dp)
+                                .onGloballyPositioned { launchAnchor.coordinates = it })
+                            Text(name, Modifier.fillMaxWidth().padding(top = 6.dp), color = Color.White,
+                                maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
+                                style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                }
+                repeat((columns - apps.size).coerceAtLeast(0)) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
@@ -168,34 +269,33 @@ private fun quickPanelCardColor(fallback: Color, alpha: Float = .50f): Color =
     val contrast = a.highContrast
     val larger = a.largeTouchTargets
     val safeTag = shortcut.favoriteKey.replace(Regex("[^A-Za-z0-9_-]"), "_")
-    Surface(
-        shape = RoundedCornerShape(24.dp),
-        color = quickPanelCardColor(KabirDesign.chromeSurface.copy(alpha = if (contrast) .94f else .78f)),
-        border = BorderStroke(if (contrast) 1.5.dp else 1.dp, Color.White.copy(alpha = if (contrast) .28f else .10f)),
-        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = if (larger) 68.dp else 56.dp)
-            .testTag("search_shortcut_$safeTag").clickable { onLaunch(shortcut) }
-    ) {
-        Row(Modifier.padding(horizontal = if (larger) 12.dp else 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            SearchShortcutIcon(a, shortcut)
-            Column(Modifier.padding(start = 10.dp).weight(1f)) {
-                Text(shortcut.label, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Color.White, style = MaterialTheme.typography.titleSmall)
-                Text(
-                    if (shortcut.pinned) "${shortcut.appLabel} · ${uiString(R.string.pinned)}" else shortcut.appLabel,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    color = Color.White.copy(alpha = if (contrast) .94f else .72f), style = MaterialTheme.typography.bodySmall
-                )
+    Column {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = if (larger) 68.dp else 58.dp)
+                .testTag("search_shortcut_$safeTag").clip(searchItemShape)
+                .clickable(role = Role.Button) { onLaunch(shortcut) }.padding(vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) { SearchShortcutIcon(a, shortcut) }
+            Column(Modifier.padding(start = 12.dp).weight(1f)) {
+                Text(shortcut.label, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Color.White,
+                    style = MaterialTheme.typography.titleSmall)
+                Text(if (shortcut.pinned) "${shortcut.appLabel} · ${uiString(R.string.pinned)}" else shortcut.appLabel,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis, color = Color.White.copy(alpha = if (contrast) .96f else .78f),
+                    style = MaterialTheme.typography.bodySmall)
             }
             IconButton(
                 onClick = { onFavorite(shortcut) },
-                modifier = Modifier.size(40.dp).semantics { contentDescription = uiFormat(if (favorite) R.string.remove_wallpaper_favorite else R.string.save_wallpaper_favorite, "name" to shortcut.label) }
+                modifier = Modifier.size(48.dp).semantics { contentDescription = uiFormat(if (favorite) R.string.remove_wallpaper_favorite else R.string.save_wallpaper_favorite, "name" to shortcut.label) }
                     .testTag("search_shortcut_favorite_$safeTag")
-            ) { HeartGlyph(color = if (favorite) KabirDesign.chromeAccent else Color.White.copy(alpha = .72f), size = 18.dp) }
-            PineGlassIconButton(
+            ) { HeartGlyph(color = if (favorite) KabirDesign.chromeAccent else Color.White.copy(alpha = .78f), size = 18.dp) }
+            IconButton(
                 onClick = { onSaveToHome(shortcut) },
-                modifier = Modifier.size(40.dp).semantics { contentDescription = uiFormat(R.string.shortcut_add_named_to_home, "name" to shortcut.label) }
+                modifier = Modifier.size(48.dp).semantics { contentDescription = uiFormat(R.string.shortcut_add_named_to_home, "name" to shortcut.label) }
                     .testTag("search_shortcut_add_home_$safeTag")
             ) { SettingsNavGlyph(SettingsNavIcon.HOME, if (contrast) Color.White else Color.White.copy(alpha = .84f), Modifier.size(18.dp)) }
         }
+        SearchRowDivider(contrast)
     }
 }
 
@@ -204,81 +304,80 @@ private fun quickPanelCardColor(fallback: Color, alpha: Float = .50f): Color =
     subtitle: String,
     tag: String,
     icon: @Composable () -> Unit = { IconSearch(color = KabirDesign.chromeAccent) },
+    external: Boolean = false,
     onClick: () -> Unit,
 ) {
-    val activity=androidx.activity.compose.LocalActivity.current as? MainActivity
-    val contrast=activity?.highContrast==true
-    val larger=activity?.largeTouchTargets==true
-    Surface(shape = RoundedCornerShape(24.dp), color = quickPanelCardColor(KabirDesign.chromeSurface.copy(alpha = if (contrast) .94f else .78f)),
-        border = BorderStroke(if(contrast)1.5.dp else 1.dp,Color.White.copy(alpha=if(contrast).28f else .10f)),
-        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight=if(larger)68.dp else 52.dp).testTag(tag).clickable(onClick = onClick)) {
-        Row(Modifier.padding(horizontal = if(larger)14.dp else 12.dp, vertical = if(larger)12.dp else 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            icon()
-            Column(Modifier.padding(start = if(larger)12.dp else 10.dp).weight(1f)) {
-                Text(uiText(title), color = Color.White, style = MaterialTheme.typography.titleSmall)
-                Text(uiText(subtitle), maxLines = 1, overflow = TextOverflow.Ellipsis, color = Color.White.copy(alpha = if (contrast) .94f else .78f), style=MaterialTheme.typography.bodySmall)
+    val activity = LocalActivity.current as? MainActivity
+    val contrast = activity?.highContrast == true
+    val larger = activity?.largeTouchTargets == true
+    Column {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = if (larger) 68.dp else 56.dp).testTag(tag)
+                .clip(searchItemShape).clickable(role = Role.Button, onClick = onClick)
+                .padding(vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) { icon() }
+            Column(Modifier.padding(horizontal = 12.dp).weight(1f)) {
+                Text(uiText(title), color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                if (subtitle.isNotBlank()) {
+                    Text(uiText(subtitle), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        color = Color.White.copy(alpha = if (contrast) .96f else .78f), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            Box(Modifier.width(36.dp), contentAlignment = Alignment.Center) {
+                val ink = Color.White.copy(alpha = if (contrast) 1f else .76f)
+                if (external) {
+                    Canvas(Modifier.size(16.dp)) {
+                        val start = Offset(size.width * .23f, size.height * .77f)
+                        val end = Offset(size.width * .77f, size.height * .23f)
+                        val stroke = 1.7.dp.toPx()
+                        drawLine(ink, start, end, stroke, StrokeCap.Round)
+                        drawLine(ink, Offset(size.width * .36f, end.y), end, stroke, StrokeCap.Round)
+                        drawLine(ink, end, Offset(end.x, size.height * .64f), stroke, StrokeCap.Round)
+                    }
+                } else Chevron(color = ink)
             }
         }
+        SearchRowDivider(contrast)
     }
 }
 
-@Composable private fun SearchDestination(title:String, query:String, engine:LauncherSearchEngine?, onClick:()->Unit){
-    val web = engine != null
-    val shape = RoundedCornerShape(if(web) 18.dp else 12.dp)
-    Surface(onClick=onClick, shape=shape,
-        color=quickPanelCardColor(if(web) Color(0xFF233C33) else Color(0xF01A201E), .63f),
-        border=BorderStroke(1.dp,if(web) Color(0xFF4D695A) else Color(0xFF46504A)),
-        modifier=Modifier.fillMaxWidth().testTag(if(web) "search_google" else "search_play_store")){
-        Row(Modifier.heightIn(min=if(web) 62.dp else 48.dp).padding(horizontal=14.dp, vertical=8.dp),
-            horizontalArrangement=Arrangement.spacedBy(12.dp),verticalAlignment=Alignment.CenterVertically){
-            Box(Modifier.size(if(web) 36.dp else 28.dp),contentAlignment=Alignment.Center){SearchProviderMark(engine)}
-            if(web)Column(Modifier.weight(1f)){
-                Text(title,color=Color.White,style=MaterialTheme.typography.titleSmall)
-                Text(query,color=Color(0xFFD0DFD3),maxLines=1,overflow=TextOverflow.Ellipsis,style=MaterialTheme.typography.bodySmall)
-            }else Text(title,Modifier.weight(1f),color=Color.White,style=MaterialTheme.typography.labelLarge)
-            Text(if(web) "↗" else "›",Modifier.clearAndSetSemantics{},color=Color(0xFFBBCFC2),fontSize=19.sp)
-        }
-    }
+@Composable
+private fun SearchDestination(title: String, query: String, engine: LauncherSearchEngine?, onClick: () -> Unit) {
+    SearchAction(title, query, tag = if (engine != null) "search_google" else "search_play_store",
+        icon = { SearchProviderMark(engine) }, external = true, onClick = onClick)
 }
 
-@Composable private fun SearchStatus(message:String){
- val activity=androidx.activity.compose.LocalActivity.current as? MainActivity
- val contrast=activity?.highContrast==true
- Surface(Modifier.fillMaxWidth(),shape=RoundedCornerShape(24.dp),color=quickPanelCardColor(KabirDesign.chromeSurface.copy(alpha = if (contrast) .94f else .78f)),border=BorderStroke(1.dp,Color.White.copy(alpha=if(contrast).28f else .12f))){
-  Text(uiText(message),color=Color.White.copy(alpha=if(contrast).96f else .75f),fontSize=13.sp,modifier=Modifier.padding(horizontal=14.dp,vertical=10.dp))
- }
+@Composable
+private fun SearchStatus(message: String) {
+    Text(uiText(message), color = Color.White.copy(alpha = .86f), style = MaterialTheme.typography.bodyMedium,
+        modifier = Modifier.fillMaxWidth().padding(vertical = 14.dp))
 }
 
 @Composable
 private fun SearchSectionHeading(label: String, modifier: Modifier = Modifier) {
-    Row(
-        modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 2.dp)
-            .semantics { heading() },
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            label,
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.SemiBold,
-            color = Color.White.copy(alpha = .86f),
-        )
-        HorizontalDivider(Modifier.weight(1f), color = Color.White.copy(alpha = .16f))
-    }
+    Text(label, modifier = modifier.padding(top = 10.dp, bottom = 5.dp).semantics { heading() },
+        style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = Color.White)
 }
-
-private var searchScrollMemory = 0 to 0
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable internal fun UniversalSearch(a: MainActivity, onBack: () -> Unit, onLaunch: (DeviceApp) -> Unit, onHold: (DeviceApp) -> Unit,
     onLaunchShortcut: (InstalledAppShortcut) -> Unit, onSaveShortcut: (InstalledAppShortcut) -> Unit,
-    initialQuery: String = "", requestFocus: Boolean = true, modifier: Modifier = Modifier) {
+    initialQuery: String = "", requestFocus: Boolean = true, modifier: Modifier = Modifier,
+    expandPill: Boolean = requestFocus || initialQuery.isNotBlank(),
+    onDismissStart: () -> Unit = {},
+    onDismissDrag: (Float) -> Unit = {},
+    onDismissEnd: (Float) -> Unit = {},
+) {
     var query by remember(initialQuery) { mutableStateOf(initialQuery) }
     val focusRequester = remember { FocusRequester() }
     var inputFocused by remember { mutableStateOf(false) }
+    var showAllApps by rememberSaveable { mutableStateOf(false) }
     val searchFieldShape = RoundedCornerShape(50)
+    val searchInputLabel = uiString(R.string.search)
     val searchWallpaper = rememberControlLensWallpaper(a)
-    val opticalPanel = hasWallpaperLens(searchWallpaper)
     val hasQuery = query.isNotEmpty()
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
@@ -349,12 +448,13 @@ private var searchScrollMemory = 0 to 0
     val hasContactsPermission = remember(a.accessVersion) { androidx.core.content.ContextCompat.checkSelfPermission(context,
         android.Manifest.permission.READ_CONTACTS) == android.content.pm.PackageManager.PERMISSION_GRANTED }
     val rawQuery=query.trim()
-    val commandQuery=rawQuery.lowercase().removePrefix("open ").removePrefix("launch ").removePrefix("start ").removePrefix("apps ").removePrefix("web ").removePrefix("search web ").trim()
-    val indexedApps = remember(a.apps, a.hiddenApps.toList(), a.appCustomizations.toMap()) {
-        a.apps.asSequence()
-            .filter { it.key !in a.hiddenApps }
-            .map { Triple(it, it.label.lowercase(java.util.Locale.ROOT), a.appLabel(it).lowercase(java.util.Locale.ROOT)) }
-            .toList()
+    val commandQuery=rawQuery.lowercase(Locale.ROOT).removePrefix("open ").removePrefix("launch ").removePrefix("start ").removePrefix("apps ").removePrefix("web ").removePrefix("search web ").trim()
+    val visibleApps = remember(a.apps, a.hiddenApps.toList()) { a.apps.filter { it.key !in a.hiddenApps } }
+    val localAppNames = remember(visibleApps, a.appCustomizations.toMap()) {
+        visibleApps.associate { app -> app.key to a.appLabel(app) }
+    }
+    val browseApps = remember(visibleApps, localAppNames) {
+        visibleApps.sortedBy { localAppNames[it.key].orEmpty().lowercase(Locale.ROOT) }
     }
 
     val appLaunchesPrefs = remember(context) { context.getSharedPreferences("launcher_app_launches", android.content.Context.MODE_PRIVATE) }
@@ -382,21 +482,24 @@ private var searchScrollMemory = 0 to 0
         )
     }
 
-    val matchingApps = remember(commandQuery, indexedApps, a.installedKabirUiModules, appLaunchScores) {
-        val baseFiltered = if (commandQuery.isEmpty()) indexedApps.map { it.first }
-        else indexedApps.filter { (_, rawLower, customLower) ->
-            rawLower.contains(commandQuery) || customLower.contains(commandQuery)
-        }.map { it.first }
-
-        val sortedApps = baseFiltered.sortedWith(
-            comparator = compareByDescending<DeviceApp> { app ->
-                appLaunchScores[app.key] ?: appLaunchScores[app.key.substringBefore('/')] ?: 0L
-            }.thenBy { it.label }
-        )
-
-        val kabirApps = KabirUiFeatureModules.searchableApps(a.installedKabirUiModules, commandQuery, a::appLabel)
-            .filter { it.key !in a.hiddenApps }
-        sortedApps + kabirApps
+    val matchingApps = remember(commandQuery, a.searchAppsEnabled, visibleApps, localAppNames, a.installedKabirUiModules, appLaunchScores) {
+        if (commandQuery.isEmpty() || !a.searchAppsEnabled) emptyList()
+        else {
+            val kabirApps = KabirUiFeatureModules.searchableApps(a.installedKabirUiModules, commandQuery, a::appLabel)
+                .filter { it.key !in a.hiddenApps }
+            (visibleApps + kabirApps).asSequence().distinctBy { it.key }
+                .mapNotNull { app ->
+                    val label = localAppNames[app.key] ?: a.appLabel(app)
+                    val rank = quickSearchLabelRank(app.label, label, commandQuery) ?: return@mapNotNull null
+                    Triple(app, label, rank)
+                }
+                .sortedWith(compareBy<Triple<DeviceApp, String, Int>> { it.third }
+                    .thenByDescending { (app) -> appLaunchScores[app.key] ?: appLaunchScores[app.key.substringBefore('/')] ?: 0L }
+                    .thenBy { it.second.lowercase(Locale.ROOT) }
+                    .thenBy { it.first.key })
+                .map { it.first }
+                .toList()
+        }
     }
     val hiddenShortcutPackages = remember(a.hiddenApps.toList()) { a.hiddenApps.map { it.substringBefore('/') }.toSet() }
     LaunchedEffect(commandQuery, a.searchAppsEnabled, favoriteShortcutKeys, a.accessVersion, hiddenShortcutPackages) {
@@ -474,227 +577,118 @@ private var searchScrollMemory = 0 to 0
             contacts = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { a.queryContacts(contactQuery).distinctBy { it.name to it.number } }
         }
     }
-    val resultsEntrance=remember{Animatable(1f)}
-    LaunchedEffect(query.isNotBlank()){
-        if(query.isNotBlank() && !a.reducedMotion){resultsEntrance.snapTo(0f);resultsEntrance.animateTo(1f,tween(a.motionDuration(240),easing=FastOutSlowInEasing))}else resultsEntrance.snapTo(1f)
+    val showMatches = query.isNotBlank()
+    val resultsEntrance = remember { Animatable(1f) }
+    LaunchedEffect(showMatches, a.reducedMotion) {
+        if (showMatches && !a.reducedMotion) {
+            resultsEntrance.snapTo(.82f)
+            resultsEntrance.animateTo(1f, tween(a.motionDuration(150), easing = FastOutSlowInEasing))
+        } else resultsEntrance.snapTo(1f)
     }
     fun copyCalculation(result:String) {
         context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("KabirUI",result))
         a.message(uiString(R.string.copied))
     }
-    val visibleApps = remember(a.apps, a.hiddenApps.toList()) { a.apps.filter { it.key !in a.hiddenApps } }
     val suggestedApps = remember(a.smartSuggestions, a.searchAppsEnabled, smartPicks, visibleApps) {
-        if (!a.smartSuggestions || !a.searchAppsEnabled) return@remember emptyList<DeviceApp>()
-        val picked = smartPicks.mapNotNull { key -> visibleApps.find { it.key == key } }
-        if (picked.isNotEmpty()) {
-            val pickedKeys = picked.map { it.key }.toSet()
-            (picked + visibleApps.filterNot { it.key in pickedKeys }).take(8)
-        } else {
-            visibleApps.take(8)
-        }
+        if (!a.smartSuggestions || !a.searchAppsEnabled) emptyList()
+        else (smartPicks.mapNotNull { key -> visibleApps.firstOrNull { it.key == key } } + visibleApps)
+            .distinctBy { it.key }.take(4)
     }
-    val settingsTopics = remember { listOf("Wallpapers", "What's new", "Settings") }
-    val searchListState = androidx.compose.foundation.lazy.rememberLazyListState(
-        initialFirstVisibleItemIndex = searchScrollMemory.first,
-        initialFirstVisibleItemScrollOffset = searchScrollMemory.second
-    )
-    LaunchedEffect(searchListState.firstVisibleItemIndex, searchListState.firstVisibleItemScrollOffset) {
-        searchScrollMemory = searchListState.firstVisibleItemIndex to searchListState.firstVisibleItemScrollOffset
-    }
-    Column(modifier.fillMaxSize().systemBarsPadding().imePadding()) {
-        Box(
-            Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 6.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            MaterialOutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                placeholder = { Text(uiString(R.string.search), color = Color.White.copy(alpha = if (a.highContrast) .90f else .72f)) },
-                singleLine = true,
-                leadingIcon = { IconSearch(color = Color.White.copy(alpha = if (inputFocused || a.highContrast) .95f else .78f), modifier = Modifier.size(20.dp)) },
-                shape = searchFieldShape,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = submit@{
-                    if (rawQuery.isBlank()) return@submit
-                    keyboard?.hide(); focusManager.clearFocus()
-                    when {
-                        playCommand && a.searchPlayStoreEnabled && playQuery.isNotBlank() -> a.searchPlayStore(playQuery)
-                        webCommand && a.searchWebEnabled && webQuery.isNotBlank() -> a.searchWeb(webQuery)
-                        calculatorResult != null -> copyCalculation(calculatorResult)
-                        showWebFirst && a.searchWebEnabled && webQuery.isNotBlank() -> a.searchWeb(webQuery)
-                        a.searchAppsEnabled && matchingApps.isNotEmpty() -> launch(matchingApps.first())
-                        a.searchAppsEnabled && shortcutResults.isNotEmpty() -> launchShortcut(shortcutResults.first())
-                        a.searchSettingsEnabled && settingsMatches.isNotEmpty() -> a.openDeviceSetting(settingsMatches.first().action)
-                        a.searchWebEnabled && webQuery.isNotBlank() -> a.searchWeb(webQuery)
-                        a.searchPlayStoreEnabled && rawQuery.isNotBlank() -> a.searchPlayStore(rawQuery)
+    val searchListState = androidx.compose.foundation.lazy.rememberLazyListState()
+    LaunchedEffect(rawQuery, showAllApps) { searchListState.scrollToItem(0) }
+    BoxWithConstraints(modifier.fillMaxSize().systemBarsPadding().imePadding()) {
+        val columns = quickSearchTrayColumns((maxWidth - searchSidePadding * 2).value, LocalDensity.current.fontScale, a.largeTouchTargets)
+        val suggestedTray = suggestedApps.take(columns)
+        val appTray = matchingApps.take(columns)
+        val suggestedKeys = remember(suggestedTray) { suggestedTray.map { it.key }.toSet() }
+        val featuredKeys = remember(appTray) { appTray.map { it.key }.toSet() }
+        val browse = remember(browseApps, suggestedKeys) { browseApps.filterNot { it.key in suggestedKeys } }
+        Column(Modifier.fillMaxSize()) {
+            LazyColumn(
+                Modifier.weight(1f).fillMaxWidth()
+                    .searchDismissGesture(canDismiss = { (!showAllApps || query.isNotBlank()) && !searchListState.canScrollForward },
+                        onStart = onDismissStart, onDrag = onDismissDrag, onEnd = onDismissEnd)
+                    .graphicsLayer {
+                        alpha = resultsEntrance.value
+                        translationY = 10.dp.toPx() * (1f - resultsEntrance.value)
                     }
-                }),
-                trailingIcon = {
-                    IconButton(
-                        onClick = {
-                            if (hasQuery) {
-                                query = ""
-                                focusRequester.requestFocus()
-                                keyboard?.show()
-                            } else onBack()
-                        },
-                        modifier = Modifier.semantics {
-                            contentDescription = if (hasQuery) uiString(R.string.clear_search) else uiString(R.string.close_search)
-                        }
-                    ) {
-                        Box(
-                            modifier = Modifier.size(28.dp).background(
-                                Color.White.copy(alpha = if (hasQuery) .13f else .07f),
-                                CircleShape
-                            ),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            CloseGlyph(color = Color.White.copy(alpha = .9f), size = 14.dp)
+                    .testTag("search_results"),
+                state = searchListState,
+                contentPadding = PaddingValues(start = searchSidePadding, end = searchSidePadding, top = 6.dp, bottom = 12.dp),
+            ) {
+                if (query.isBlank()) {
+                    if (suggestedTray.isNotEmpty()) {
+                        item("suggested_apps_card") {
+                            SearchAppTray(a, suggestedTray, columns, uiString(R.string.quick_search_suggestions), "smart_icons",
+                                itemPrefix = "smart_icons_", showMore = showAllApps.takeIf { browse.isNotEmpty() }, onToggle = {
+                                    showAllApps = !showAllApps
+                                    if (showAllApps) { keyboard?.hide(); focusManager.clearFocus() }
+                                }, onLaunch = ::launch, onHold = ::manage)
                         }
                     }
-                },
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = Color.Transparent,
-                    unfocusedContainerColor = Color.Transparent,
-                    focusedBorderColor = Color.Transparent,
-                    unfocusedBorderColor = Color.Transparent,
-                    focusedTextColor = Color.White,
-                    unfocusedTextColor = Color.White,
-                    cursorColor = KabirDesign.chromeAccent
-                ),
-                modifier = Modifier
-                    .launcherSearchPill(inputFocused || hasQuery, inputFocused, a.highContrast, a.reducedMotion, quickSearch = true, wallpaper = searchWallpaper)
-                    .heightIn(min = if (a.largeTouchTargets) 64.dp else 58.dp)
-                    .focusRequester(focusRequester)
-                    .onFocusChanged { inputFocused = it.isFocused }
-                    .testTag("search_input")
-            )
-        }
-        val shellShape = RoundedCornerShape(24.dp)
-        val shellInset = if (opticalPanel) 10.dp else 0.dp
-        Box(Modifier.fillMaxWidth().weight(1f).padding(horizontal = shellInset).padding(bottom = if (opticalPanel) 6.dp else 0.dp)) {
-            if (opticalPanel) {
-                Box(Modifier.matchParentSize().testTag("quick_search_optical_panel")
-                    .wallpaperLensSurface(searchWallpaper, shellShape, Color(0xFF0C141C).copy(alpha = .62f), 24.dp)
-                    .border(1.dp, Color.White.copy(alpha = .27f), shellShape))
-            }
-            CompositionLocalProvider(LocalQuickPanelOptics provides opticalPanel) {
-        LazyColumn(Modifier.fillMaxSize().graphicsLayer{
-            alpha=resultsEntrance.value;translationY=14.dp.toPx()*(1f-resultsEntrance.value)
-            scaleX=.98f+.02f*resultsEntrance.value;scaleY=scaleX;transformOrigin=TransformOrigin(.5f,1f)
-        }.testTag("search_results"),
-            state = searchListState,
-            contentPadding = PaddingValues(start = 16.dp - shellInset, top = 8.dp, end = 16.dp - shellInset, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if(query.isBlank()) {
-                if (recentSearches.isNotEmpty()) {
-                    item("recent_searches_section") {
-                        Column(
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = uiText("Recent searches"),
-                                    modifier = Modifier.semantics { heading() },
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = Color.White.copy(alpha = 0.85f)
-                                )
-                                TextButton(onClick = { clearSearchHistory() }) {
-                                    Text(
-                                        text = "Clear",
-                                        fontSize = 12.sp,
-                                        color = KabirDesign.chromeAccent
-                                    )
-                                }
+                    if (showAllApps && suggestedTray.isNotEmpty() && browse.isNotEmpty()) {
+                        item("browse_apps_heading") {
+                            Box(Modifier.testTag("quick_search_all_apps")
+                                .animateItem(fadeInSpec = if (a.reducedMotion) null else tween(a.motionDuration(150)),
+                                    placementSpec = null, fadeOutSpec = null)) {
+                                SearchSectionHeading(uiString(R.string.apps))
                             }
-                            LazyRow(
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                modifier = Modifier.fillMaxWidth()
+                        }
+                        items(browse, key = { "browse_${it.key}" }) { app ->
+                            Box(Modifier.animateItem(fadeInSpec = if (a.reducedMotion) null else tween(a.motionDuration(150)),
+                                placementSpec = null, fadeOutSpec = null)) {
+                                SearchAppRow(app, "search_browse_${app.key}", ::launch, ::manage)
+                            }
+                        }
+                    }
+                    if (recentSearches.isNotEmpty()) {
+                        item("recent_searches_section") {
+                            Column(
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                items(recentSearches, key = { "recent_$it" }) { item ->
-                                    Surface(
-                                        shape = RoundedCornerShape(16.dp),
-                                        color = quickPanelCardColor(KabirDesign.chromeSurface.copy(alpha = 0.82f)),
-                                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)),
-                                        modifier = Modifier.clickable { query = item }.testTag("recent_search_chip_$item")
-                                    ) {
-                                        Row(
-                                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                        ) {
-                                            IconSearch(color = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(14.dp))
-                                            Text(
-                                                text = item,
-                                                fontSize = 13.sp,
-                                                color = Color.White
-                                            )
-                                        }
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = uiText("Recent searches"),
+                                        modifier = Modifier.semantics { heading() },
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = Color.White.copy(alpha = 0.85f)
+                                    )
+                                    TextButton(onClick = { clearSearchHistory() }, modifier = Modifier.testTag("search_history_clear")) {
+                                        Text(
+                                            text = uiString(R.string.clear),
+                                            fontSize = 12.sp,
+                                            color = KabirDesign.chromeAccent
+                                        )
                                     }
                                 }
-                            }
-                        }
-                    }
-                }
-                if (suggestedApps.isNotEmpty()) {
-                    item("suggested_apps_card") {
-                        Column(
-                            modifier = Modifier.fillMaxWidth().testTag("smart_icons"),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            SearchSectionHeading(uiText("Suggested apps"))
-                            Surface(
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(18.dp),
-                                color = quickPanelCardColor(if (a.highContrast) Color(0xFF222224) else Color(0xED171719))
-                            ) {
-                                Box(Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
-                                    BoxWithConstraints(Modifier.fillMaxWidth()) {
-                                        val columns = if (maxWidth < 288.dp || a.largeTouchTargets) 3 else 4
-                                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                            suggestedApps.chunked(columns).forEach { rowApps ->
-                                                Row(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                                ) {
-                                                    rowApps.forEach { app ->
-                                                        var anchor by remember(app.key) { mutableStateOf(Rect.Zero) }
-                                                        val iconAnchor = remember(app.key) { LaunchIconAnchor() }
-                                                        Column(
-                                                            horizontalAlignment = Alignment.CenterHorizontally,
-                                                            modifier = Modifier
-                                                                .weight(1f)
-                                                                .clip(RoundedCornerShape(16.dp))
-                                                                .onGloballyPositioned { anchor = it.boundsInWindow() }
-                                                                .combinedClickable(
-                                                                    onClick = { iconAnchor.capture(a);launch(app) },
-                                                                    onLongClick = { a.appMenuAnchor = anchor; manage(app) }
-                                                                )
-                                                                .padding(vertical = 4.dp)
-                                                                .testTag("smart_icons_${app.key}")
-                                                        ) {
-                                                            AppIcon(app, a.round, Modifier.size(if (a.largeTouchTargets) 46.dp else 40.dp)
-                                                                .onGloballyPositioned{iconAnchor.coordinates=it})
-                                                            Text(
-                                                                text = a.appLabel(app),
-                                                                fontSize = 12.sp,
-                                                                color = Color.White,
-                                                                maxLines = 1,
-                                                                overflow = TextOverflow.Ellipsis,
-                                                                textAlign = TextAlign.Center,
-                                                                modifier = Modifier.padding(top = 6.dp).fillMaxWidth()
-                                                            )
-                                                        }
-                                                    }
-                                                    repeat(columns - rowApps.size) {
-                                                        Spacer(Modifier.weight(1f))
-                                                    }
-                                                }
+                                LazyRow(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    items(recentSearches, key = { "recent_$it" }) { item ->
+                                        Surface(
+                                            shape = RoundedCornerShape(16.dp),
+                                            color = Color.White.copy(alpha = .10f),
+                                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)),
+                                            modifier = Modifier.heightIn(min = 48.dp).clickable { query = item }.testTag("recent_search_chip_$item")
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                            ) {
+                                                IconSearch(color = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(14.dp))
+                                                Text(
+                                                    text = item,
+                                                    fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                                    modifier = Modifier.widthIn(max = 168.dp), color = Color.White
+                                                )
                                             }
                                         }
                                     }
@@ -702,143 +696,194 @@ private var searchScrollMemory = 0 to 0
                             }
                         }
                     }
-                }
-                if (shortcutResults.isNotEmpty()) {
-                    item("favorite_shortcuts_card") {
-                        Surface(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(24.dp),
-                            color = quickPanelCardColor(KabirDesign.chromeSurface),
-                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.10f))
-                        ) {
-                            Column(
-                                modifier = Modifier.fillMaxWidth().padding(16.dp),
-                                verticalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                Text(
-                                    text = uiString(R.string.favorites_2),
-                                    modifier = Modifier.semantics { heading() },
-                                    fontSize = 16.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = Color.White
-                                )
-                                shortcutResults.forEach { shortcut ->
-                                    SearchShortcutRow(
-                                        a, shortcut, shortcut.favoriteKey in favoriteShortcutKeys,
-                                        onLaunch = ::launchShortcut,
-                                        onFavorite = ::toggleShortcutFavorite,
-                                        onSaveToHome = onSaveShortcut
-                                    )
+                    if (shortcutResults.isNotEmpty()) {
+                        item("favorite_shortcuts_heading") { SearchSectionHeading(uiString(R.string.favorites_2)) }
+                        items(shortcutResults, key = { "favorite_${it.favoriteKey}" }) { shortcut ->
+                            SearchShortcutRow(a, shortcut, shortcut.favoriteKey in favoriteShortcutKeys,
+                                onLaunch = ::launchShortcut, onFavorite = ::toggleShortcutFavorite, onSaveToHome = onSaveShortcut)
+                        }
+                    }
+                    val visibleSavedFavorites = favoriteShortcutKeys.filter { it.substringBefore('\u001f') !in hiddenShortcutPackages }.toSet()
+                    val availableSavedFavorites = shortcutResults.map { it.favoriteKey }.toSet()
+                    if (a.searchAppsEnabled && visibleSavedFavorites.isNotEmpty()) {
+                        if (!shortcutAccessAvailable) item("shortcut_access_unavailable") { SearchStatus(uiString(R.string.shortcut_access_unavailable)) }
+                        else if (visibleSavedFavorites.any { it !in availableSavedFavorites }) item("shortcut_saved_unavailable") { SearchStatus(uiString(R.string.shortcut_saved_unavailable)) }
+                    }
+                } else {
+                    fun addWebResults() {
+                        if (a.searchWebEnabled && webQuery.isNotBlank()) {
+                            if(webCommand) items(webPicks, key = { "web_suggestion_$it" }) { suggestion ->
+                                SearchAction(suggestion, searchWebLabel, "web_suggestion_$suggestion", icon = { SearchProviderMark(webEngine) }, external = true) {
+                                    a.searchWeb(suggestion)
                                 }
                             }
-                        }
-                    }
-                }
-                val visibleSavedFavorites = favoriteShortcutKeys.filter { it.substringBefore('\u001f') !in hiddenShortcutPackages }.toSet()
-                val availableSavedFavorites = shortcutResults.map { it.favoriteKey }.toSet()
-                if (a.searchAppsEnabled && visibleSavedFavorites.isNotEmpty()) {
-                    if (!shortcutAccessAvailable) item("shortcut_access_unavailable") { SearchStatus(uiString(R.string.shortcut_access_unavailable)) }
-                    else if (visibleSavedFavorites.any { it !in availableSavedFavorites }) item("shortcut_saved_unavailable") { SearchStatus(uiString(R.string.shortcut_saved_unavailable)) }
-                }
-            } else {
-                fun addWebResults() {
-                    if (a.searchWebEnabled && webQuery.isNotBlank()) {
-                        if(webCommand) items(webPicks, key = { "web_suggestion_$it" }) { suggestion ->
-                            SearchAction(suggestion, searchWebLabel, "web_suggestion_$suggestion", icon = { SearchProviderMark(webEngine) }) {
-                                a.searchWeb(suggestion)
+                            item("google") {
+                                SearchDestination(searchWebLabel, webQuery, webEngine) { a.searchWeb(webQuery) }
                             }
                         }
-                        item("google") {
-                            SearchDestination(searchWebLabel, webQuery, webEngine) { a.searchWeb(webQuery) }
-                        }
                     }
-                }
 
-                val storeQuery = if (playCommand) playQuery else webQuery
-                fun addStoreResult() {
-                    if (a.searchPlayStoreEnabled && storeQuery.isNotBlank()) item("play_store") {
-                        SearchDestination(uiString(R.string.search_play_store), storeQuery, null) { a.searchPlayStore(storeQuery) }
+                    val storeQuery = if (playCommand) playQuery else webQuery
+                    fun addStoreResult() {
+                        if (a.searchPlayStoreEnabled && storeQuery.isNotBlank()) item("play_store") {
+                            SearchDestination(uiString(R.string.search_play_store), storeQuery, null) { a.searchPlayStore(storeQuery) }
+                        }
                     }
-                }
-                if(a.searchAppsEnabled && matchingApps.isEmpty() && !playCommand && !webCommand &&
-                    (a.searchWebEnabled || a.searchPlayStoreEnabled)){
-                    item("no_matching_apps"){SearchSectionHeading(uiString(R.string.quick_no_apps))}
-                }
-                if (playCommand) addStoreResult()
-                if(calculatorResult!=null) item("calculation") {
-                    SearchAction("$rawQuery = $calculatorResult", uiString(R.string.copy), "search_calculation") { copyCalculation(calculatorResult) }
-                }
-                if (showWebFirst) addWebResults()
-                if (a.searchAppsEnabled && matchingApps.isNotEmpty()) {
-                    item("apps_heading") {
-                        SearchSectionHeading(uiString(R.string.quick_installed_apps), Modifier.testTag("search_apps"))
+                    if(a.searchAppsEnabled && matchingApps.isEmpty() && !playCommand && !webCommand &&
+                        (a.searchWebEnabled || a.searchPlayStoreEnabled)){
+                        item("no_matching_apps"){SearchSectionHeading(uiString(R.string.quick_no_apps))}
                     }
-                    items(matchingApps, key = { "app_${it.key}" }) { app ->
-                        SearchAppRow(app, "search_app_${app.key}", { found -> launch(found) }, ::manage)
+                    if (playCommand) addStoreResult()
+                    if(calculatorResult!=null) item("calculation") {
+                        SearchAction("$rawQuery = $calculatorResult", uiString(R.string.copy), "search_calculation") { copyCalculation(calculatorResult) }
                     }
-                }
-                if (a.searchAppsEnabled && shortcutResults.isNotEmpty()) {
-                    item("shortcuts_heading") {
-                        SearchSectionHeading(uiString(R.string.app_shortcuts), Modifier.testTag("search_shortcuts"))
+                    if (showWebFirst) addWebResults()
+                    if (a.searchAppsEnabled && appTray.isNotEmpty()) {
+                        item("featured_search_apps") {
+                            SearchAppTray(a, appTray, columns, uiString(R.string.quick_search_top_matches), "search_apps",
+                                itemPrefix = "search_app_", onLaunch = ::launch, onHold = ::manage)
+                        }
+                        val remaining = matchingApps.filterNot { it.key in featuredKeys }
+                        if (remaining.isNotEmpty()) {
+                            item("other_search_apps") { SearchSectionHeading(uiString(R.string.quick_installed_apps)) }
+                            items(remaining, key = { "app_${it.key}" }) { app ->
+                                SearchAppRow(app, "search_app_${app.key}", ::launch, ::manage)
+                            }
+                        }
                     }
-                    items(shortcutResults, key = { "shortcut_${it.favoriteKey}" }) { shortcut ->
-                        SearchShortcutRow(
-                            a, shortcut, shortcut.favoriteKey in favoriteShortcutKeys,
-                            onLaunch = ::launchShortcut,
-                            onFavorite = ::toggleShortcutFavorite,
-                            onSaveToHome = onSaveShortcut
-                        )
+                    if (a.searchAppsEnabled && shortcutResults.isNotEmpty()) {
+                        item("shortcuts_heading") {
+                            SearchSectionHeading(uiString(R.string.app_shortcuts), Modifier.testTag("search_shortcuts"))
+                        }
+                        items(shortcutResults, key = { "shortcut_${it.favoriteKey}" }) { shortcut ->
+                            SearchShortcutRow(
+                                a, shortcut, shortcut.favoriteKey in favoriteShortcutKeys,
+                                onLaunch = ::launchShortcut,
+                                onFavorite = ::toggleShortcutFavorite,
+                                onSaveToHome = onSaveShortcut
+                            )
+                        }
                     }
-                }
-                if (!showWebFirst) addWebResults()
-                if (!playCommand && a.webFirst) addStoreResult()
+                    if (!showWebFirst) addWebResults()
+                    if (!playCommand && a.webFirst) addStoreResult()
 
-                if (a.searchContactsEnabled && hasContactsPermission && contacts.isNotEmpty()) {
-                    item("contacts_heading") {
-                        SearchSectionHeading(uiString(R.string.contacts), Modifier.testTag("search_contacts"))
-                    }
-                    contacts.forEach { contact ->
-                        val contactKey = "${contact.name}_${contact.number}"
-                        if (contactMode != "message") item("contact_call_$contactKey") {
-                            SearchAction("Call ${contact.name}", contact.number, "search_contact_call_$contactKey") { a.dialPhone(contact.number) }
+                    if (a.searchContactsEnabled && hasContactsPermission && contacts.isNotEmpty()) {
+                        item("contacts_heading") {
+                            SearchSectionHeading(uiString(R.string.contacts), Modifier.testTag("search_contacts"))
                         }
-                        if (contactMode != "call") item("contact_message_$contactKey") {
-                            SearchAction("Message ${contact.name}", contact.number, "search_contact_message_$contactKey") { a.messageContact(contact.number) }
+                        contacts.forEach { contact ->
+                            val contactKey = "${contact.name}_${contact.number}"
+                            if (contactMode != "message") item("contact_call_$contactKey") {
+                                SearchAction("Call ${contact.name}", contact.number, "search_contact_call_$contactKey") { a.dialPhone(contact.number) }
+                            }
+                            if (contactMode != "call") item("contact_message_$contactKey") {
+                                SearchAction("Message ${contact.name}", contact.number, "search_contact_message_$contactKey") { a.messageContact(contact.number) }
+                            }
                         }
                     }
-                }
-                val dialQuery=if(contactMode=="call")contactQuery else query
-                val showDialAction=a.searchContactsEnabled && !webCommand && !playCommand && calculatorResult==null && contactMode!="message" && dialQuery.trim().matches(Regex("^\\+?[0-9][0-9 ()-]{2,}$"))
-                if(showDialAction) item("dial") { SearchAction("Call this number", dialQuery, "search_dial") { a.dialPhone(dialQuery) } }
-                if(a.searchSettingsEnabled && settingsMatches.isNotEmpty()) {
-                    item("settings_heading") { SearchSectionHeading(uiString(R.string.device_settings)) }
-                    items(settingsMatches, key = { "device_setting_${it.action}" }) { setting ->
-                        SearchAction(setting.localizedName(), "Open this setting", "device_setting_${setting.name}") { a.openDeviceSetting(setting.action) }
+                    val dialQuery=if(contactMode=="call")contactQuery else query
+                    val showDialAction=a.searchContactsEnabled && !webCommand && !playCommand && calculatorResult==null && contactMode!="message" && dialQuery.trim().matches(Regex("^\\+?[0-9][0-9 ()-]{2,}$"))
+                    if(showDialAction) item("dial") { SearchAction("Call this number", dialQuery, "search_dial") { a.dialPhone(dialQuery) } }
+                    if(a.searchSettingsEnabled && settingsMatches.isNotEmpty()) {
+                        item("settings_heading") { SearchSectionHeading(uiString(R.string.device_settings)) }
+                        items(settingsMatches, key = { "device_setting_${it.action}" }) { setting ->
+                            SearchAction(setting.localizedName(), "Open this setting", "device_setting_${setting.name}") { a.openDeviceSetting(setting.action) }
+                        }
                     }
-                }
-                if (a.searchFilesEnabled && files.isNotEmpty()) {
-                    item("files_heading") {
-                        SearchSectionHeading(uiString(R.string.files))
+                    if (a.searchFilesEnabled && files.isNotEmpty()) {
+                        item("files_heading") {
+                            SearchSectionHeading(uiString(R.string.files))
+                        }
+                        items(files, key = { "file_${it.uri}" }) { file ->
+                            SearchAction(file.name, file.path.ifBlank { file.mime }, "search_file_${file.uri}") { a.openSearchFile(file) }
+                        }
                     }
-                    items(files, key = { "file_${it.uri}" }) { file ->
-                        SearchAction(file.name, file.path.ifBlank { file.mime }, "search_file_${file.uri}") { a.openSearchFile(file) }
-                    }
+                    if (!playCommand && !a.webFirst) addStoreResult()
+                    val hasResult =
+                        (a.searchAppsEnabled && matchingApps.isNotEmpty()) ||
+                        (a.searchAppsEnabled && shortcutResults.isNotEmpty()) ||
+                        calculatorResult != null ||
+                        (a.searchWebEnabled && webQuery.isNotBlank()) ||
+                        (a.searchContactsEnabled && ((hasContactsPermission && contacts.isNotEmpty()) || showDialAction)) ||
+                        (a.searchSettingsEnabled && settingsMatches.isNotEmpty()) ||
+                        (a.searchFilesEnabled && files.isNotEmpty()) ||
+                        (a.searchPlayStoreEnabled && storeQuery.isNotBlank())
+                    if (!hasResult) item("no_results") { SearchStatus(uiString(R.string.quick_search_no_results)) }
                 }
-                if (!playCommand && !a.webFirst) addStoreResult()
-                val hasResult =
-                    (a.searchAppsEnabled && matchingApps.isNotEmpty()) ||
-                    (a.searchAppsEnabled && shortcutResults.isNotEmpty()) ||
-                    calculatorResult != null ||
-                    (a.searchWebEnabled && webQuery.isNotBlank()) ||
-                    (a.searchContactsEnabled && ((hasContactsPermission && contacts.isNotEmpty()) || showDialAction)) ||
-                    (a.searchSettingsEnabled && settingsMatches.isNotEmpty()) ||
-                    (a.searchFilesEnabled && files.isNotEmpty()) ||
-                    (a.searchPlayStoreEnabled && storeQuery.isNotBlank())
-                if (!hasResult) item("no_results") { SearchStatus(uiString(R.string.quick_search_no_results)) }
             }
-        }
+
+            Box(
+                Modifier.fillMaxWidth().padding(start = searchSidePadding, end = searchSidePadding, top = 6.dp, bottom = 8.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                MaterialOutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    placeholder = { Text(uiString(R.string.search), color = Color.White.copy(alpha = if (a.highContrast) .90f else .72f)) },
+                    singleLine = true,
+                    leadingIcon = { IconSearch(color = Color.White.copy(alpha = if (inputFocused || a.highContrast) .95f else .78f), modifier = Modifier.size(20.dp)) },
+                    shape = searchFieldShape,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                    keyboardActions = KeyboardActions(onSearch = submit@{
+                        if (rawQuery.isBlank()) return@submit
+                        keyboard?.hide(); focusManager.clearFocus()
+                        when {
+                            playCommand && a.searchPlayStoreEnabled && playQuery.isNotBlank() -> a.searchPlayStore(playQuery)
+                            webCommand && a.searchWebEnabled && webQuery.isNotBlank() -> a.searchWeb(webQuery)
+                            calculatorResult != null -> copyCalculation(calculatorResult)
+                            showWebFirst && a.searchWebEnabled && webQuery.isNotBlank() -> a.searchWeb(webQuery)
+                            a.searchAppsEnabled && matchingApps.isNotEmpty() -> launch(matchingApps.first())
+                            a.searchAppsEnabled && shortcutResults.isNotEmpty() -> launchShortcut(shortcutResults.first())
+                            a.searchSettingsEnabled && settingsMatches.isNotEmpty() -> a.openDeviceSetting(settingsMatches.first().action)
+                            a.searchWebEnabled && webQuery.isNotBlank() -> a.searchWeb(webQuery)
+                            a.searchPlayStoreEnabled && rawQuery.isNotBlank() -> a.searchPlayStore(rawQuery)
+                        }
+                    }),
+                    trailingIcon = {
+                        val actionLabel = uiString(if (hasQuery) R.string.clear_search else R.string.close_search)
+                        IconButton(
+                            onClick = {
+                                if (hasQuery) {
+                                    query = ""
+                                    focusRequester.requestFocus()
+                                    keyboard?.show()
+                                } else onBack()
+                            },
+                            modifier = Modifier.size(48.dp).testTag("quick_search_clear_or_close").semantics {
+                                contentDescription = actionLabel
+                            }
+                        ) {
+                            Box(
+                                modifier = Modifier.size(28.dp).background(
+                                    Color.White.copy(alpha = if (hasQuery) .16f else .09f),
+                                    CircleShape
+                                ),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                CloseGlyph(color = Color.White.copy(alpha = .9f), size = 14.dp)
+                            }
+                        }
+                    },
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = Color.Transparent,
+                        unfocusedContainerColor = Color.Transparent,
+                        focusedBorderColor = Color.Transparent,
+                        unfocusedBorderColor = Color.Transparent,
+                        focusedTextColor = Color.White,
+                        unfocusedTextColor = Color.White,
+                        cursorColor = KabirDesign.chromeAccent
+                    ),
+                    modifier = Modifier
+                        .searchDismissGesture(onStart = onDismissStart, onDrag = onDismissDrag, onEnd = onDismissEnd)
+                        .launcherSearchPill(expandPill || inputFocused, inputFocused, a.highContrast,
+                            a.reducedMotion, quickSearch = true, wallpaper = searchWallpaper)
+                        .heightIn(min = if (a.largeTouchTargets) 64.dp else 58.dp)
+                        .semantics { contentDescription = searchInputLabel }
+                        .focusRequester(focusRequester)
+                        .onFocusChanged { inputFocused = it.isFocused }
+                        .testTag("search_input")
+                )
             }
         }
     }
 }
-

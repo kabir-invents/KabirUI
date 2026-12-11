@@ -643,7 +643,8 @@ class FocusedUiTest {
    pill.performClick()
    compose.waitUntil(10000) { compose.onAllNodes(hasTestTag("search_input") and isFocused()).fetchSemanticsNodes().isNotEmpty() }
    compose.onNodeWithTag("home_quick_search",useUnmergedTree=true).assertDoesNotExist()
-   compose.onNodeWithTag("quick_search_optical_panel").assertIsDisplayed()
+   compose.onNodeWithTag("quick_search_backdrop").assertIsDisplayed()
+   compose.onNodeWithTag("quick_search_optical_panel").assertDoesNotExist()
    val opticalPill=SemanticsMatcher.expectValue(SearchPillOpticalLens,true)
    val quickInput=compose.onNodeWithTag("search_input").assert(opticalPill).assertIsFocused()
    quickInput.performTextReplacement("Settings")

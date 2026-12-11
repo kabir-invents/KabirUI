@@ -176,6 +176,21 @@ try:
     tap("Search")
     wait_for_ime()
     capture("fresh-search-ime")
+    tap("Show more")
+    locate("Show less")
+    for _ in range(15):
+        if "mInputShown=true" not in adb("shell", "dumpsys", "input_method"):
+            break
+        time.sleep(.3)
+    else:
+        raise AssertionError("Expanded app list left the keyboard open")
+    _, field_y = locate("Search")
+    assert field_y > 1750, f"Search field is not anchored near the bottom: {field_y}"
+    capture("fresh-search-more")
+    tap("Show less")
+    locate("Show more")
+    tap("Search")
+    wait_for_ime()
     adb("shell", "input", "text", "cal")
     locate("Calendar")
     capture("fresh-search-results")
