@@ -19,16 +19,20 @@ def capture(name):
         subprocess.run([ADB, "exec-out", "screencap", "-p"], stdout=target, check=True)
 
 
-def locate(label, scroll=False):
+def locate_any(labels, scroll=False, return_center=False):
     for attempt in range(5):
         xml = dump_ui()
-        hit = find_node(xml, text=label, partial=False) or find_node(xml, desc=label, partial=False)
-        if hit:
-            return hit[:2]
+        for label in labels:
+            hit = find_node(xml, text=label, partial=False) or find_node(xml, desc=label, partial=False)
+            if hit:
+                return hit[:2] if return_center else label
         if scroll and attempt >= 1:
             adb("shell", "input", "swipe", "530", "1640", "530", "920", "300")
-    raise AssertionError(f"Missing {label!r}: {re.findall('text=\"([^\"]+)\"', xml)}")
+    raise AssertionError(f"Missing {labels!r}: {re.findall('text="([^"]+)"', xml)}")
 
+
+def locate(label, scroll=False):
+    return locate_any((label,), scroll, return_center=True)
 
 def tap(label, scroll=False):
     print(f"Tap {label}", flush=True)
@@ -68,8 +72,10 @@ def setup(label):
         raise AssertionError("No visible app in setup")
     tap("Arrange apps")
     tap("Use this layout", scroll=True)
-    tap("Next")
-    tap("Next")
+    for screen in ("Clock widget", "Battery widget"):
+        locate(screen)
+        tap("Next")
+    locate("Weather widget")
     if label == "fresh":
         locate("Choose a city in widget settings")
         capture("fresh-weather-setup")
@@ -78,25 +84,31 @@ def setup(label):
     elif label == "tight":
         tap("4×4", scroll=True)
     tap("Next")
-    for _ in range(10):
-        xml = dump_ui()
-        if find_node(xml, text="Make changes", partial=False):
-            break
-        for action in ("Next", "Continue"):
-            hit = find_node(xml, text=action, partial=False)
-            if hit:
-                tap_xy(*hit[:2])
-                time.sleep(.7)
-                break
-        else:
-            raise AssertionError("No setup action: " + xml[-2400:])
+    # The installed APK goes through all six clock and all five icon pages. Check
+    # each title so a missed tap cannot move the rest of the test out of sync.
+    for screen in ("Time format", "Clock details", "Weather", "Text color", "Clock layout"):
+        locate(screen)
+        tap("Next")
+    locate("Clock typeface")
+    tap("Continue")
+    for screen in ("Weather city", "Other widgets", "Icon shape", "Icon size", "App labels", "Icon pack"):
+        locate(screen)
+        tap("Next")
+    locate("Notification badges")
+    tap("Continue")
+    locate("Wallpaper Market")
+    tap("Continue")
+    locate("Make changes")
     if label == "tight":
         locate("Weather won’t fit in this layout. Choose a smaller widget or change the layout.")
         capture("tight-review")
     tap("Apply")
-    tap("Continue")
-    if find_node(dump_ui(), text="Do later", partial=False):
+    # New installs prompt to become Home before showing the summary.
+    first = locate_any(("Do later", "All set"))
+    if first == "Do later":
         tap("Do later")
+        locate("All set")
+    tap("Continue")
     adb("shell", "cmd", "package", "set-home-activity", ACTIVITY)
     adb("shell", "input", "keyevent", "KEYCODE_HOME")
     center = locate("Search")
@@ -137,7 +149,7 @@ try:
     adb("shell", "cmd", "power", "set-mode", "0")
     adb("shell", "dumpsys", "battery", "reset")
     tap("Choose a city in widget settings")
-    locate("City and temperature unit.")
+    locate("City and temperature unit")
     capture("fresh-weather-settings")
     adb("shell", "input", "keyevent", "4")
     tap("Search")
