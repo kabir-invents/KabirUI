@@ -16,6 +16,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -25,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -142,19 +144,21 @@ internal fun OptionalFeatureSettingRow(
     val largeTouchTargets = activity?.largeTouchTargets == true
     val shape = if (grouped) androidx.compose.ui.graphics.RectangleShape else KabirDesign.shape(KabirDesign.Radii.md)
 
+    val glass = if (grouped) null else launcherControlGlass(shape, enabled, radius = KabirDesign.Radii.md)
+    val subtitleInk = glass?.ink?.copy(alpha = .82f) ?: colors.onSurfaceVariant
     Surface(
         modifier = modifier
             .fillMaxWidth()
             .padding(bottom = if (grouped) 0.dp else 6.dp)
             .defaultMinSize(minHeight = if (largeTouchTargets) 76.dp else 68.dp)
-            .clip(shape)
+            .then(glass?.draw ?: Modifier.clip(shape))
             .clickable(enabled = enabled, role = Role.Button, onClick = onOpen),
         shape = shape,
-        contentColor = colors.onSurface,
-        color = if (grouped) colors.surface else colors.surfaceVariant,
+        contentColor = glass?.ink ?: colors.onSurface,
+        color = if (glass != null) Color.Transparent else if (grouped) colors.surface else colors.surfaceVariant,
         border = if (grouped) null else BorderStroke(
             if (highContrast) 1.5.dp else 1.dp,
-            colors.onSurface.copy(alpha = if (highContrast) .24f else .06f)
+            glass?.edge ?: colors.onSurface.copy(alpha = if (highContrast) .24f else .06f)
         )
     ) {
         Row(
@@ -164,10 +168,10 @@ internal fun OptionalFeatureSettingRow(
             Surface(
                 modifier = Modifier.size(if (largeTouchTargets) 40.dp else 36.dp),
                 shape = KabirDesign.shape(KabirDesign.Radii.iconWell),
-                color = colors.onSurface.copy(alpha = if (highContrast) .12f else .06f)
+                color = (glass?.ink ?: colors.onSurface).copy(alpha = if (highContrast) .12f else .06f)
             ) {
                 androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
-                    SettingsNavGlyph(icon, colors.onSurface.copy(alpha = .88f))
+                    SettingsNavGlyph(icon, (glass?.ink ?: colors.onSurface).copy(alpha = .88f))
                 }
             }
             Spacer(Modifier.width(12.dp))
@@ -178,7 +182,7 @@ internal fun OptionalFeatureSettingRow(
                         description,
                         fontSize = 12.sp,
                         lineHeight = 16.sp,
-                        color = colors.onSurfaceVariant,
+                        color = subtitleInk,
                         modifier = Modifier.padding(top = 2.dp),
                         maxLines = 2
                     )
@@ -187,12 +191,14 @@ internal fun OptionalFeatureSettingRow(
             Spacer(Modifier.width(8.dp))
             Chevron()
             Spacer(Modifier.width(8.dp))
-            Switch(
-                checked = value,
-                onCheckedChange = onChange,
-                enabled = enabled,
-                modifier = switchModifier
-            )
+            CompositionLocalProvider(LocalOnOpticalCard provides (glass != null)) {
+                Switch(
+                    checked = value,
+                    onCheckedChange = onChange,
+                    enabled = enabled,
+                    modifier = switchModifier
+                )
+            }
         }
     }
 }

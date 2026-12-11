@@ -209,6 +209,8 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
   BackHandler(onBack=onBack)
   BackHandler(enabled = openStorePreview != null) { openStorePreview = null }
   val sheetShape=RoundedCornerShape(topStart=24.dp,topEnd=24.dp)
+  val sheetColors=MaterialTheme.colorScheme
+  val storeGlass=if (sheetColors.surface.luminance() < .40f) launcherControlGlass(sheetShape, radius=24.dp) else null
   BoxWithConstraints(Modifier.fillMaxSize()){
    val storeColumns = if (maxWidth >= 284.dp && LocalDensity.current.fontScale <= 1.35f) 2 else 1
    val appCardWidth = if (storeColumns == 2) minOf(156.dp, (minOf(maxWidth, 680.dp) - 44.dp) / 2) else minOf(216.dp, maxWidth - 32.dp)
@@ -223,10 +225,13 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
      .align(Alignment.BottomCenter)
      .widthIn(max=680.dp)
      .fillMaxWidth()
-     .fillMaxHeight(0.88f),
+     .fillMaxHeight(0.88f)
+     .then(storeGlass?.draw ?: Modifier)
+     .semantics { if (storeGlass != null) launcherGlassMaterial = true },
     shape=sheetShape,
-    color=MaterialTheme.colorScheme.surface,
-    border=BorderStroke(1.dp,MaterialTheme.colorScheme.onSurface.copy(alpha=0.10f))
+    color=if (storeGlass != null) Color.Transparent else sheetColors.surface,
+    contentColor=storeGlass?.ink ?: sheetColors.onSurface,
+    border=BorderStroke(1.dp,storeGlass?.edge ?: sheetColors.onSurface.copy(alpha=0.10f))
    ){
     Column(Modifier.fillMaxSize().navigationBarsPadding().imePadding().padding(horizontal=16.dp)){
      Box(Modifier.fillMaxWidth().padding(top=12.dp,bottom=8.dp),contentAlignment=Alignment.Center){

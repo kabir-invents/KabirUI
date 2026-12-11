@@ -11,6 +11,7 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.Density
@@ -168,6 +169,10 @@ class AppearanceCompletionUiTest {
         var active by mutableStateOf(false)
         var slider by mutableFloatStateOf(.56f)
         var pressed by mutableStateOf(false)
+        var query by mutableStateOf("")
+        var checked by mutableStateOf(false)
+        var radio by mutableStateOf(false)
+        val glassSurface = SemanticsMatcher.expectValue(LauncherGlassMaterial, true)
         show(dark=true) {
             CompositionLocalProvider(LocalLauncherOptics provides optical) {
                 FocusedPage("Liquid Glass","App controls on the Aurora wallpaper",onBack={},footer={
@@ -179,6 +184,11 @@ class AppearanceCompletionUiTest {
                     Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                         FilterChip(selected=active,onClick={active=!active},label={Text("Categories")})
                         TextButton(onClick={pressed=true}) { Text("More options") }
+                    }
+                    OutlinedTextField(query,{query=it},modifier=Modifier.fillMaxWidth().testTag("optical_form"))
+                    Row {
+                        Checkbox(checked,{checked=it},Modifier.testTag("optical_checkbox"))
+                        RadioButton(radio,{radio=true},Modifier.testTag("optical_radio"))
                     }
                 }
             }
@@ -193,6 +203,10 @@ class AppearanceCompletionUiTest {
         compose.onNodeWithText("Icon size: 73%").assertIsDisplayed()
         compose.onNodeWithText("Continue").performClick()
         compose.runOnIdle { Assert.assertTrue(pressed) }
+        compose.onNodeWithTag("optical_form").assert(glassSurface).performTextReplacement("Aurora")
+        compose.onNodeWithTag("optical_checkbox").assert(glassSurface).performClick().assertIsOn()
+        compose.onNodeWithTag("optical_radio").assert(glassSurface).performClick().assertIsSelected()
+        compose.runOnIdle { Assert.assertEquals("Aurora",query) }
         picture("shared-glass-controls")
         show(dark=true) {
             CompositionLocalProvider(LocalLauncherOptics provides optical) {
@@ -206,6 +220,8 @@ class AppearanceCompletionUiTest {
                 WidgetsScreen(a,0,onBack={})
             }
         }
+        compose.onNodeWithTag("widget_search").assert(glassSurface)
+        compose.onAllNodes(glassSurface).fetchSemanticsNodes().also { Assert.assertTrue(it.size >= 2) }
         picture("shared-glass-widget-picker")
     }
 

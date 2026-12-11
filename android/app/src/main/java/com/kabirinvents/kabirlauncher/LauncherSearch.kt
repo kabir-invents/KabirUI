@@ -27,6 +27,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.pager.*
 import androidx.compose.foundation.shape.*
 import androidx.compose.material3.*
+import androidx.compose.material3.OutlinedTextField as MaterialOutlinedTextField
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
@@ -505,7 +506,7 @@ private var searchScrollMemory = 0 to 0
             Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 6.dp),
             contentAlignment = Alignment.Center,
         ) {
-            OutlinedTextField(
+            MaterialOutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
                 placeholder = { Text(uiString(R.string.search), color = Color.White.copy(alpha = if (a.highContrast) .90f else .72f)) },

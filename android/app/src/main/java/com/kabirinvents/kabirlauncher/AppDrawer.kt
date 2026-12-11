@@ -154,11 +154,12 @@ private fun DrawerCategoryStrip(
 ) {
     val builtInCount = categories.count { it.builtIn && it.id != "hidden" }.coerceAtLeast(1)
     val shape = RoundedCornerShape(24.dp)
+    val categoryGlass = launcherControlGlass(shape, radius = 24.dp)
     BoxWithConstraints(
         modifier
-            .clip(shape)
-            .background(Color(0xE6202227))
+            .then(categoryGlass?.draw ?: Modifier.clip(shape).background(Color(0xE6202227)))
             .selectableGroup()
+            .semantics { if (categoryGlass != null) launcherGlassMaterial = true }
             .testTag("drawer_category_strip"),
     ) {
         val iconWidth = (maxWidth / builtInCount).coerceIn(48.dp, 68.dp)
