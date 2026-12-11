@@ -134,7 +134,9 @@ def setup(label):
             tap("Done")
             locate("Home screen preview")
         tap("Finish setup")
-        tap("Do later")
+        gate = locate_any(("Do later", "Search"))
+        if gate == "Do later":
+            tap("Do later")
         screen = dump_ui()
         assert not find_node(screen, text="All set", partial=False), "Quick setup must not add a second completion page"
         assert any(i["kind"] == "app" for i in json.loads(workspace()["workspace_v2"]))
