@@ -49,6 +49,8 @@ internal const val LIBRARY_SUGGESTIONS = "@suggestions"
 internal const val LIBRARY_RECENT_INSTALLS = "@recently-added"
 internal const val LIBRARY_HIDDEN = "@hidden"
 private const val LIBRARY_CREATIVITY = "@creativity"
+private val appLibraryMail = setOf("com.google.android.gm", "com.microsoft.office.outlook")
+private val appLibraryCameras = setOf("com.android.camera2", "com.google.android.googlecamera", "com.sec.android.app.camera")
 
 internal data class AppLibraryFolder(val id: String, val title: String, val apps: List<DeviceApp>)
 
@@ -78,15 +80,23 @@ internal fun appLibraryFolders(
             .thenBy { label(it).lowercase(Locale.ROOT) }.thenBy { it.key })
         .distinctBy { it.key.substringBefore('/') }.take(7).toList()
     val buckets = sorted.groupBy { app ->
-        safe.categoryOverrides[app.key.substringBefore('/')] ?: if (app.category == 3) LIBRARY_CREATIVITY
-        else AppDrawerStore.autoCategoryId(app)
+        val pkg = app.key.substringBefore('/').lowercase(Locale.ROOT)
+        safe.categoryOverrides[app.key.substringBefore('/')] ?: when {
+            pkg in appLibraryMail -> "communication"
+            app.category == 3 || pkg in appLibraryCameras -> LIBRARY_CREATIVITY
+            else -> AppDrawerStore.autoCategoryId(app)
+        }
     }
     return buildList {
         if (suggestions.isNotEmpty()) add(AppLibraryFolder(LIBRARY_SUGGESTIONS, "", suggestions))
         if (newest.isNotEmpty()) add(AppLibraryFolder(LIBRARY_RECENT_INSTALLS, "", newest))
         if (safe.showCategoryButtons) {
             val categories = AppDrawerStore.categories(safe).filter { it.id != "all" }
-            categories.forEach { category ->
+            val defaultLibraryOrder = listOf("communication", "utilities", "media", "games")
+            val ordered = if (safe.pageOrder == AppDrawerConfig.DEFAULT_PAGE_ORDER) {
+                defaultLibraryOrder.mapNotNull { id -> categories.firstOrNull { it.id == id } }
+            } else categories
+            ordered.forEach { category ->
                 buckets[category.id]?.let { add(AppLibraryFolder(category.id, category.title, it)) }
                 if (category.id == "utilities") {
                     buckets[LIBRARY_CREATIVITY]?.let { add(AppLibraryFolder(LIBRARY_CREATIVITY, "", it)) }
@@ -108,6 +118,16 @@ internal fun AppLibraryFolder.localizedLibraryTitle(): String = when (id) {
     "communication" -> uiString(R.string.app_library_social)
     "media" -> uiString(R.string.app_library_entertainment)
     else -> DrawerCategory(id, title, id in AppDrawerConfig.DEFAULT_PAGE_ORDER).localizedTitle()
+}
+
+/** Smooth once per wallpaper; reuse the same texture across all the refractive controls. */
+@Composable
+internal fun rememberAppLibraryLens(wallpaper: Bitmap?): Bitmap? = remember(wallpaper) {
+    val source = wallpaper ?: return@remember null
+    fun height(width: Int) = ((source.height.toLong() * width) / source.width).toInt().coerceAtLeast(1)
+    // Upsampling with interpolation keeps the native lens from magnifying hard texel edges.
+    val coarse = Bitmap.createScaledBitmap(source, 56, height(56), true)
+    Bitmap.createScaledBitmap(coarse, 360, height(360), true)
 }
 
 @Composable
@@ -138,14 +158,6 @@ internal fun AppLibraryFolders(
     onLaunch: (DeviceApp) -> Unit,
     onHold: (DeviceApp) -> Unit,
 ) {
-    // Reuse one softened texture for the visible folder lenses; never blur every icon.
-    // Keep enough source detail for the native refraction while subduing wallpaper texture.
-    val folderWallpaper = remember(wallpaper) {
-        wallpaper?.let {
-            val w = minOf(it.width, 72)
-            Bitmap.createScaledBitmap(it, w, (w.toFloat() * it.height / it.width).toInt().coerceAtLeast(1), true)
-        }
-    }
     val narrow = LocalConfiguration.current.screenWidthDp < 340
     val sidePadding = if (narrow) 14.dp else 20.dp
     val tilePadding = if (narrow) 10.dp else 12.dp
@@ -162,9 +174,9 @@ internal fun AppLibraryFolders(
             val open = { onOpen(folder) }
             val openLabel = uiString(R.string.app_library_open_folder)
             val shape = RoundedCornerShape(26.dp)
-            val nativeGlass = !a.highContrast && hasWallpaperLens(folderWallpaper)
+            val nativeGlass = !a.highContrast && hasWallpaperLens(wallpaper)
             val material = if (nativeGlass) Modifier.wallpaperLensSurface(
-                folderWallpaper, shape, Color(0xFF1A1D27).copy(alpha = .43f), 26.dp,
+                wallpaper, shape, Color(0xFF1A1D27).copy(alpha = .43f), 26.dp,
             ) else Modifier.background(if (a.highContrast) Color(0xFF222222) else Color(0xFF2B2D34), shape)
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Column(

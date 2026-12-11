@@ -48,4 +48,15 @@ class AppLibraryTest {
         assertEquals(listOf(camera), folders(config)[1].apps)
         assertEquals(listOf(LIBRARY_SUGGESTIONS, "all"), folders(config.copy(showCategoryButtons = false)).map { it.id })
     }
+    @Test fun defaultFoldersPutMailWithSocialAndCameraWithCreativity() {
+        val mail = DeviceApp("com.google.android.gm/.Main", "Gmail")
+        val camera = DeviceApp("com.android.camera2/.Main", "Camera", 1)
+        val music = app("music", 1)
+        val calculator = app("calculator", 7)
+        val folders = appLibraryFolders(listOf(mail, camera, music, calculator), emptySet(), AppDrawerConfig(),
+            DeviceApp::label, emptyList(), emptyMap(), emptyMap())
+        assertEquals(listOf("communication", "utilities", "@creativity", "media"), folders.drop(1).map { it.id })
+        assertEquals(listOf(mail, calculator, camera, music), folders.drop(1).map { it.apps.single() })
+    }
+
 }

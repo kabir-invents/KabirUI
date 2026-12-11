@@ -546,6 +546,8 @@ internal fun Drawer(
 
     val searchWallpaper = rememberControlLensWallpaper(a)
     val useLibrary = config.viewMode == DrawerViewMode.LIBRARY && !selecting
+    val libraryLens = rememberAppLibraryLens(if (useLibrary) searchWallpaper else null)
+    val drawerMaterial = if (useLibrary) remember(libraryLens) { LauncherOpticalMaterial(libraryLens) } else LocalLauncherOptics.current
     val libraryScroll = rememberLazyGridState()
     val visibleKabir = kabirDrawerApps.filterNot { it.key in a.hiddenApps }
     val usageSuggestions = remember(allApps, usageTimes, config.showMostUsed) {
@@ -702,7 +704,7 @@ internal fun Drawer(
             value = search,
             onValueChange = { search = it },
             modifier = Modifier
-                .launcherSearchPill(useLibrary || searchFocused || search.isNotEmpty(), searchFocused, a.highContrast, a.reducedMotion, wallpaper = searchWallpaper)
+                .launcherSearchPill(useLibrary || searchFocused || search.isNotEmpty(), searchFocused, a.highContrast, a.reducedMotion, wallpaper = if (useLibrary) libraryLens else searchWallpaper)
                 .heightIn(min = 58.dp)
                 .onFocusChanged { searchFocused = it.isFocused }
                 .semantics { contentDescription = uiString(R.string.search_apps) }
@@ -746,13 +748,15 @@ internal fun Drawer(
                             innerTextField()
                         }
                         if (query.isNotEmpty()) {
-                            PineGlassIconButton(
-                                onClick = { search = "" },
-                                modifier = Modifier
-                                    .size(48.dp).testTag("drawer_search_clear")
-                                    .semantics { contentDescription = uiString(R.string.clear_app_search) }
-                            ) {
-                                CloseGlyph(color = Color.White.copy(alpha = 0.85f), size = 14.dp)
+                            val clear = Modifier.size(48.dp).testTag("drawer_search_clear")
+                                .semantics { contentDescription = uiString(R.string.clear_app_search) }
+                            if (useLibrary) {
+                                // Keep Clear inside the field without a second glass ring.
+                                androidx.compose.material3.IconButton(onClick = { search = "" }, modifier = clear) {
+                                    CloseGlyph(color = Color.White.copy(alpha = .87f), size = 16.dp)
+                                }
+                            } else PineGlassIconButton(onClick = { search = "" }, modifier = clear) {
+                                CloseGlyph(color = Color.White.copy(alpha = .85f), size = 14.dp)
                             }
                         }
                     }
@@ -760,6 +764,7 @@ internal fun Drawer(
             }
         )
     }
+    CompositionLocalProvider(LocalLauncherOptics provides drawerMaterial) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         if (useLibrary) AppLibraryBackdrop(searchWallpaper)
         Column(
@@ -775,11 +780,22 @@ internal fun Drawer(
                 Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { searchField() }
                 if (query.isBlank() && !searchFocused && libraryFolderId == null) actions()
                 else PineGlassIconButton(
-                    onClick = { keyboard?.hide(); focusManager.clearFocus(); search = ""; closeLibraryFolder() },
+                    onClick = {
+                        if (searchFocused || search.isNotBlank()) {
+                            keyboard?.hide()
+                            focusManager.clearFocus()
+                            search = ""
+                        } else closeLibraryFolder()
+                    },
                     modifier = Modifier.size(48.dp).semantics {
-                        contentDescription = uiString(R.string.close)
+                        contentDescription = uiString(R.string.back)
                     }.testTag("app_library_close")
-                ) { CloseGlyph(color = Color.White, size = 18.dp) }
+                ) {
+                    Chevron(
+                        back = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Ltr,
+                        color = Color.White
+                    )
+                }
             }
         }
         if (selecting) {
@@ -859,7 +875,7 @@ internal fun Drawer(
             ) { target ->
                 val folder = folders.firstOrNull { it.id == target }
                 if (target == null) {
-                    AppLibraryFolders(a, folders, searchWallpaper, libraryScroll,
+                    AppLibraryFolders(a, folders, libraryLens, libraryScroll,
                         modifier = Modifier.fillMaxSize(),
                         onOpen = { libraryFolderId = it.id },
                         onLaunch = { if (it.key in kabirDrawerKeys) onKabirApp(it) else onLaunch(it) },
@@ -1074,6 +1090,7 @@ internal fun Drawer(
         }
     }
 
+    }
     }
 
     if (categoryPicker) {

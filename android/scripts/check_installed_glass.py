@@ -205,9 +205,9 @@ try:
     assert suggestions_x < recent_x and abs(suggestions_y - recent_y) < 160, "App Library first row is not two columns"
     capture("fresh-drawer")
     tap("Suggestions")
-    locate("Close")
+    locate("Back")
     capture("fresh-drawer-folder")
-    tap("Close")
+    tap("Back")
     locate("App drawer actions")
     tap("Search apps")
     wait_for_ime()

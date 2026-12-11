@@ -93,15 +93,25 @@ class AppLibraryUiTest {
 
     @Test fun folderTransitionsRunWithMotionAndSettleImmediatelyWithoutIt() {
         show()
-        compose.runOnIdle { a.systemMotionDisabled = false; a.power = 0 }
-        assertFalse(a.reducedMotion)
-        compose.mainClock.autoAdvance = false
+        val oldPower = a.power
+        val oldPreset = a.motionPresetId
+        val oldSystemMotion = a.systemMotionDisabled
         try {
+            compose.runOnIdle {
+                // Scores 0 and 1 explicitly select reduced motion even if
+                // the system and preset allow animations.
+                a.power = 540
+                a.motionPresetId = MotionPresetCatalog.DEFAULT_ID
+                a.systemMotionDisabled = false
+            }
+            assertFalse("The normal-motion test must use the normal-motion branch", a.reducedMotion)
+            compose.mainClock.autoAdvance = false
             val width = compose.onNodeWithTag("drawer_pages").fetchSemanticsNode().boundsInRoot.width
             expand.performClick()
             compose.mainClock.advanceTimeBy(82)
             val opening = folder.assertExists().fetchSemanticsNode().boundsInRoot.width
-            assertTrue("Folder scales into place", opening > width * .94f && opening < width - 1f)
+            assertTrue("Folder scales into place: opening=$opening, settled=$width",
+                opening > width * .94f && opening < width - 1f)
             compose.mainClock.advanceTimeBy(300)
             val open = folder.assertIsDisplayed().fetchSemanticsNode().boundsInRoot.width
             assertEquals(width, open, 2f)
@@ -123,7 +133,11 @@ class AppLibraryUiTest {
             folder.assertDoesNotExist()
         } finally {
             compose.mainClock.autoAdvance = true
-            compose.runOnIdle { a.systemMotionDisabled = true }
+            compose.runOnIdle {
+                a.power = oldPower
+                a.motionPresetId = oldPreset
+                a.systemMotionDisabled = oldSystemMotion
+            }
         }
     }
 }
