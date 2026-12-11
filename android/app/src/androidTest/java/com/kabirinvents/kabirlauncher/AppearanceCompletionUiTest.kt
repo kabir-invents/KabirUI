@@ -122,7 +122,8 @@ class AppearanceCompletionUiTest {
         val expected = a.getString(R.string.language_search_placeholder)
         val field = compose.onNodeWithTag("language_search")
         field.assertContentDescriptionEquals(expected)
-        field.performTextReplacement("Spanish").assertContentDescriptionEquals(expected)
+        field.performTextReplacement("Spanish")
+        field.assertContentDescriptionEquals(expected)
     }
 
     @Test fun pageIndicatorsNameTheirPagesAndSelectWithFullSizeTargets() {
