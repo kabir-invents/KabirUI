@@ -493,7 +493,8 @@ internal fun Drawer(
     onDrawerDragEnd: () -> Unit,
     kabirApps: List<DeviceApp> = emptyList(),
     onKabirApp: (DeviceApp) -> Unit = onLaunch,
-    onKabirHold: (DeviceApp) -> Unit = onHold
+    onKabirHold: (DeviceApp) -> Unit = onHold,
+    appLibraryWallpaper: android.graphics.Bitmap? = null,
 ) {
     val config = a.drawerConfig
     val compactDrawerText = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 450 || androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.6f
@@ -546,7 +547,7 @@ internal fun Drawer(
 
     val searchWallpaper = rememberControlLensWallpaper(a)
     val useLibrary = config.viewMode == DrawerViewMode.LIBRARY && !selecting
-    val libraryLens = rememberAppLibraryLens(if (useLibrary) searchWallpaper else null)
+    val libraryLens = appLibraryWallpaper.takeIf { useLibrary }
     val drawerMaterial = if (useLibrary) remember(libraryLens) { LauncherOpticalMaterial(libraryLens) } else LocalLauncherOptics.current
     val libraryScroll = rememberLazyGridState()
     val visibleKabir = kabirDrawerApps.filterNot { it.key in a.hiddenApps }
@@ -766,7 +767,7 @@ internal fun Drawer(
     }
     CompositionLocalProvider(LocalLauncherOptics provides drawerMaterial) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        if (useLibrary) AppLibraryBackdrop(searchWallpaper)
+        if (useLibrary) AppLibraryBackdrop(libraryLens)
         Column(
         Modifier.then(if (useLibrary) Modifier.widthIn(max = 540.dp) else Modifier)
             .fillMaxSize().systemBarsPadding().imePadding().padding(top = 4.dp, bottom = 6.dp)

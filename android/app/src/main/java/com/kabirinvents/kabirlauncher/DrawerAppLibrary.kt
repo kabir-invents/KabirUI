@@ -23,7 +23,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
@@ -43,6 +42,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 // Use IDs outside the saved category namespace for virtual folders; they aren't move targets.
 internal const val LIBRARY_SUGGESTIONS = "@suggestions"
@@ -120,14 +121,19 @@ internal fun AppLibraryFolder.localizedLibraryTitle(): String = when (id) {
     else -> DrawerCategory(id, title, id in AppDrawerConfig.DEFAULT_PAGE_ORDER).localizedTitle()
 }
 
-/** Smooth once per wallpaper; reuse the same texture across all the refractive controls. */
+/** Build one small texture per wallpaper off the UI thread, not every time the drawer opens. */
 @Composable
-internal fun rememberAppLibraryLens(wallpaper: Bitmap?): Bitmap? = remember(wallpaper) {
-    val source = wallpaper ?: return@remember null
-    fun height(width: Int) = ((source.height.toLong() * width) / source.width).toInt().coerceAtLeast(1)
-    // Upsampling with interpolation keeps the native lens from magnifying hard texel edges.
-    val coarse = Bitmap.createScaledBitmap(source, 56, height(56), true)
-    Bitmap.createScaledBitmap(coarse, 360, height(360), true)
+internal fun rememberAppLibraryLens(wallpaper: Bitmap?): Bitmap? = key(wallpaper) {
+    val image by produceState<Bitmap?>(null) {
+        val source = wallpaper ?: return@produceState
+        value = withContext(Dispatchers.Default) {
+            fun height(width: Int) = ((source.height.toLong() * width) / source.width).toInt().coerceIn(1, 920)
+            // The upsample avoids hard texel edges in the lens and softens the static backdrop.
+            val coarse = Bitmap.createScaledBitmap(source, 56, height(56), true)
+            Bitmap.createScaledBitmap(coarse, 360, height(360), true)
+        }
+    }
+    image
 }
 
 @Composable
@@ -135,7 +141,7 @@ internal fun AppLibraryBackdrop(wallpaper: Bitmap?) {
     Box(Modifier.fillMaxSize().background(Color(0xFF121417))) {
         if (wallpaper != null) {
             val image = remember(wallpaper) { wallpaper.asImageBitmap() }
-            Image(image, null, Modifier.fillMaxSize().blur(24.dp), contentScale = ContentScale.Crop)
+            Image(image, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         }
         Box(Modifier.fillMaxSize().background(
             Brush.verticalGradient(

@@ -458,28 +458,26 @@ private fun SearchSectionHeading(label: String, modifier: Modifier = Modifier) {
     }
 
     val appLaunchesPrefs = remember(context) { context.getSharedPreferences("launcher_app_launches", android.content.Context.MODE_PRIVATE) }
-    var appLaunchScores by remember(context, a.accessVersion) {
-        mutableStateOf(
+    var appLaunchScores by remember(context) { mutableStateOf<Map<String, Long>>(emptyMap()) }
+    LaunchedEffect(context, a.accessVersion) {
+        appLaunchScores = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             runCatching {
-                val map = mutableMapOf<String, Long>()
-                val counts = appLaunchesPrefs.all
-                for ((k, v) in counts) {
-                    if (v is Number) map[k] = v.toLong()
+                val scores = mutableMapOf<String, Long>()
+                for ((key, count) in appLaunchesPrefs.all) {
+                    if (count is Number) scores[key] = count.toLong()
                 }
                 if (a.hasUsageAccess()) {
                     val now = System.currentTimeMillis()
-                    val stats = (context.getSystemService(android.content.Context.USAGE_STATS_SERVICE) as? android.app.usage.UsageStatsManager)
-                        ?.queryAndAggregateUsageStats(now - 7L * 86400000, now) ?: emptyMap()
+                    val stats = context.getSystemService(android.app.usage.UsageStatsManager::class.java)
+                        ?.queryAndAggregateUsageStats(now - 7L * 86400000, now).orEmpty()
                     for ((pkg, stat) in stats) {
-                        val fgTime = stat.totalTimeInForeground
-                        if (fgTime > 0) {
-                            map[pkg] = (map[pkg] ?: 0L) + (fgTime / 1000)
-                        }
+                        val foreground = stat.totalTimeInForeground
+                        if (foreground > 0) scores[pkg] = (scores[pkg] ?: 0L) + (foreground / 1000)
                     }
                 }
-                map
+                scores
             }.getOrDefault(emptyMap())
-        )
+        }
     }
 
     val matchingApps = remember(commandQuery, a.searchAppsEnabled, visibleApps, localAppNames, a.installedKabirUiModules, appLaunchScores) {

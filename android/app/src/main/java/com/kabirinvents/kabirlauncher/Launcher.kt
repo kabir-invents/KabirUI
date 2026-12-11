@@ -36,6 +36,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.CornerRadius
@@ -614,6 +615,9 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
         LaunchedEffect(showAurora, wallpaperLens) {
             homeBackdrop = if(showAurora) wallpaperLens ?: kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { LauncherWallpapers.bundledAurora(a) } else null
         }
+        val appLibraryWallpaper = rememberAppLibraryLens(
+            wallpaperLens.takeIf { a.onboarded && a.drawerConfig.viewMode == DrawerViewMode.LIBRARY }
+        )
         val softenSearchWallpaper = searchVisible && a.searchFrosted && a.visualQuality.allowBlur &&
             !a.highContrast && android.os.Build.VERSION.SDK_INT >= 31
         val auroraSearchRadius = (a.visualQuality.blurPx * 1.3f).coerceIn(8f, 24f)
@@ -669,15 +673,12 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
                             val homeRadius by animateFloatAsState(if (isOverlayOpen) with(density) { 24.dp.toPx() } else 0f, tween(a.motionDuration(200)))
 
                             Box(Modifier.fillMaxSize()) {
+                                // Only Home scales behind sheets. Focusing an input or scrolling
+                                // results must not invalidate a full-screen blur on the foreground.
                                 Box(Modifier.fillMaxSize().graphicsLayer {
-                                    scaleX = homeScale; scaleY = homeScale; clip = homeRadius > 0f; shape = RoundedCornerShape(homeRadius)
-                                    val frostDrawer = visual.allowBlur && drawerVisible && drawerProgress > .94f
-                                    val frostSearch = visual.allowBlur && a.searchFrosted && searchVisible && searchProgress > .94f
-                                    renderEffect = if ((frostDrawer || frostSearch) && android.os.Build.VERSION.SDK_INT >= 31) {
-                                        val amount = visual.blurPx.coerceIn(2f, 30f)
-                                        androidx.compose.ui.graphics.BlurEffect(amount, amount)
-                                    } else null
-                                    alpha = if (frostDrawer) (1f - .12f * drawerProgress * visual.glassEdgeFactor.coerceIn(.5f, 1.2f)) else 1f
+                                    scaleX = homeScale; scaleY = homeScale
+                                    clip = homeRadius > 0f
+                                    if (homeRadius > 0f) shape = RoundedCornerShape(homeRadius)
                                 }) {
                                     val gestureModifier = Modifier.pointerInput(editing, screen, todayPageActive, a.swipeDownAction, a.swipeUpAction) {
                                         if (!editing && screen == LauncherDestination.HOME && !todayPageActive) {
@@ -1542,7 +1543,8 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
 
                                     }
 
-                                    // OVERLAYS (AnimatedVisibility)
+                                }
+                                    // Overlays are siblings of the Home graphics layer.
                                     run {
                                         val dismissConnection = remember(screenHeightPx, drawerMotion) {
                                             object : NestedScrollConnection {
@@ -1571,6 +1573,7 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
                                                 }
                                             }
                                         }
+                                        val drawerChrome = KabirDesign.chromeBackground
                                         Box(Modifier.fillMaxSize().graphicsLayer {
                                             translationY = if (!drawerVisible) screenHeightPx * 2f else drawerMotion.offset(drawerProgress, screenHeightPx * .22f)
                                             alpha = drawerProgress.coerceIn(0f, 1f)
@@ -1578,13 +1581,15 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
                                             scaleX = s
                                             scaleY = s
                                         }.then(if (drawerVisible) Modifier.testTag("app_drawer") else Modifier.clearAndSetSemantics { })
-                                            .background(KabirDesign.chromeBackground.copy(alpha = (if (visual.allowBlur) .53f else .66f) * drawerProgress))
+                                            .drawBehind {
+                                                drawRect(drawerChrome.copy(alpha = (if (visual.allowBlur) .53f else .66f) * drawerProgress))
+                                            }
                                             .nestedScroll(dismissConnection)) {
                                             Drawer(a, isOpen = drawerVisible, onBack = { settleDrawer(false) }, onLaunch = { a.launch(it) }, onHold = { showAppMenu(it) }, onSearchEverything = { query -> searchHandoff = query; settleDrawer(false); settleSearch(true) }, onOpenSettings = { settleDrawer(false); openSettings(SettingsPage.APP_DRAWER) }, onDrawerDrag = { amount -> drawerSettle?.cancel(); drawerProgress = (drawerProgress - amount / (screenHeightPx * .18f)).coerceIn(0f, 1f) }, onDrawerDragEnd = { settleDrawer(drawerProgress > .80f) }, kabirApps = KabirUiFeatureModules.drawerApps(a.installedKabirUiModules), onKabirApp = { app ->
                                                 val id=KabirUiFeatureModules.idForAppKey(app.key)
                                                 settleDrawer(false)
                                                 if(id!=null)openKabirUiApp(id,LauncherDestination.HOME)
-                                            }, onKabirHold = { app -> showAppMenu(app) })
+                                            }, onKabirHold = { app -> showAppMenu(app) }, appLibraryWallpaper = appLibraryWallpaper)
                                         }
                                     }
                                     run {
@@ -1724,7 +1729,7 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
                                             }
                                         }
                                     }
-                                }
+                            }
                         }
                     }
                 }
