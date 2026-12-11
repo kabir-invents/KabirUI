@@ -115,7 +115,7 @@ def home_setup_choice(xml: str) -> bool:
 
 
 def manual_app_picker(xml: str) -> bool:
-    return all(has_text(xml, label) for label in ("Pick your apps", "Arrange apps"))
+    return has_text(xml, "Pick your apps") and (has_text(xml, "Arrange apps") or has_text(xml, "Done"))
 
 
 def wait_for_screen(xml, matches, attempts: int = 3) -> str:
@@ -214,15 +214,21 @@ def main() -> int:
         tap_text("Start setup", wait=1.2)
         xml = dump_ui()
     # KabirUI 6 opens the setup choice, not the retired tier reveal.
-    xml = wait_for_screen(xml, home_setup_choice)
-    choice = home_setup_choice(xml)
+    def setup_landing(candidate: str) -> bool:
+        return home_setup_choice(candidate) or all(
+            has_text(candidate, label) for label in ("Home screen preview", "Choose apps", "Finish setup")
+        )
+
+    xml = wait_for_screen(xml, setup_landing)
+    choice = setup_landing(xml)
     record(
         "home_setup_choice_visible",
         choice,
-        "guided and manual app choices shown" if choice else f"texts={visible_texts(xml)}",
+        "starter preview or guided/manual choices shown" if choice else f"texts={visible_texts(xml)}",
     )
 
-    manual = find_node(xml, text="Choose myself", partial=False) if choice else None
+    manual = (find_node(xml, text="Choose apps", partial=False) or
+              find_node(xml, text="Choose myself", partial=False)) if choice else None
     if manual:
         tap_xy(manual[0], manual[1])
         xml = wait_for_screen(dump_ui(), manual_app_picker)
@@ -230,7 +236,7 @@ def main() -> int:
     record(
         "setup_manual_app_picker_reachable",
         picker,
-        "Choose myself opens the app picker" if picker else f"texts={visible_texts(xml)}",
+        "app picker opens from setup" if picker else f"texts={visible_texts(xml)}",
     )
 
     p = pidof()
@@ -267,7 +273,7 @@ def main() -> int:
     if tap_text("Settings", wait=1.5) or tap_text("Performance", wait=1.0):
         xml = dump_ui()
     def recognized_launcher_screen(candidate: str) -> bool:
-        return home_setup_choice(candidate) or manual_app_picker(candidate) or any(
+        return setup_landing(candidate) or manual_app_picker(candidate) or any(
             has_text(candidate, label)
             for label in ("Settings", "Visual effects", "Performance", "Performance score", "Language")
         )

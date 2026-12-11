@@ -1864,7 +1864,7 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
 
 private var startupLoadingShown = false
 
-@Composable private fun Intro(a:MainActivity){HomeSetup(a,onCancel={a.startManualHome()})}
+@Composable private fun Intro(a:MainActivity){HomeSetup(a,onCancel={a.finish()},quickFirstRun=true)}
 
 @Composable internal fun SettingsSection(title: String) {
     Text(title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary,

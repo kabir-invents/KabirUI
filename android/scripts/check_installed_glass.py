@@ -80,56 +80,64 @@ def setup(label):
     launch()
     locate("Continue")
     capture(label + "-setup")
-    for action in ("Continue", "Next", "Continue", "I agree to the Privacy Policy",
-                   "I agree to the Terms of Use", "Agree and continue", "Continue",
-                   "Continue", "Start setup", "Choose myself"):
-        tap(action, scroll=action.startswith("I agree") or action == "Agree and continue")
-    for app in ("Calendar", "Camera", "Chrome", "Clock", "Contacts"):
-        hit = find_node(dump_ui(), text=app, partial=False)
-        if hit:
-            tap_xy(*hit[:2])
-            break
+    if label == "baseline":
+        for action in ("Continue", "Next", "Continue", "I agree to the Privacy Policy",
+                       "I agree to the Terms of Use", "Agree and continue", "Continue",
+                       "Continue", "Start setup", "Choose myself"):
+            tap(action, scroll=action.startswith("I agree") or action == "Agree and continue")
+        for app in ("Calendar", "Camera", "Chrome", "Clock", "Contacts"):
+            hit = find_node(dump_ui(), text=app, partial=False)
+            if hit:
+                tap_xy(*hit[:2])
+                break
+        else:
+            raise AssertionError("No visible app in setup")
+        tap("Arrange apps")
+        tap("Use this layout", scroll=True)
+        for screen in ("Clock widget", "Battery widget"):
+            locate(screen)
+            tap("Next")
+        locate("Weather widget")
+        tap("Next")
+        # The installed APK goes through all six clock and all five icon pages. Check
+        # each title so a missed tap cannot move the rest of the test out of sync.
+        for screen in ("Time format", "Clock details", "Weather", "Text color", "Clock layout"):
+            locate(screen)
+            tap("Next")
+        locate("Clock typeface")
+        tap("Continue")
+        for screen in ("Weather city", "Other widgets", "Icon shape", "Icon size", "App labels", "Icon pack"):
+            locate(screen)
+            tap("Next")
+        locate("Notification badges")
+        tap("Continue")
+        locate("Wallpaper Market")
+        tap("Continue")
+        locate("Make changes")
+        tap("Apply")
+        # New installs prompt to become Home before showing the summary.
+        first = locate_any(("Do later", "All set"))
+        if first == "Do later":
+            tap("Do later")
+            locate("All set")
+        tap("Continue")
     else:
-        raise AssertionError("No visible app in setup")
-    tap("Arrange apps")
-    tap("Use this layout", scroll=True)
-    for screen in ("Clock widget", "Battery widget"):
-        locate(screen)
+        tap("Continue")
         tap("Next")
-    locate("Weather widget")
-    if label == "fresh":
-        locate("Choose a city in widget settings")
-        capture("fresh-weather-setup")
-    elif label == "disabled":
-        tap("Show weather widget")
-    elif label == "tight":
-        tap("4×4", scroll=True)
-    tap("Next")
-    # The installed APK goes through all six clock and all five icon pages. Check
-    # each title so a missed tap cannot move the rest of the test out of sync.
-    for screen in ("Time format", "Clock details", "Weather", "Text color", "Clock layout"):
-        locate(screen)
-        tap("Next")
-    locate("Clock typeface")
-    tap("Continue")
-    for screen in ("Weather city", "Other widgets", "Icon shape", "Icon size", "App labels", "Icon pack"):
-        locate(screen)
-        tap("Next")
-    locate("Notification badges")
-    tap("Continue")
-    locate("Wallpaper Market")
-    tap("Continue")
-    locate("Make changes")
-    if label == "tight":
-        locate("Weather won’t fit in this layout. Choose a smaller widget or change the layout.")
-        capture("tight-review")
-    tap("Apply")
-    # New installs prompt to become Home before showing the summary.
-    first = locate_any(("Do later", "All set"))
-    if first == "Do later":
+        for action in ("I agree to the Privacy Policy", "I agree to the Terms of Use", "Agree and continue"):
+            tap(action, scroll=True)
+        locate("Home screen preview")
+        capture(label + "-preview")
+        if label == "custom":
+            tap("Choose apps")
+            locate("Pick your apps")
+            tap("Done")
+            locate("Home screen preview")
+        tap("Finish setup")
         tap("Do later")
-        locate("All set")
-    tap("Continue")
+        screen = dump_ui()
+        assert not find_node(screen, text="All set", partial=False), "Quick setup must not add a second completion page"
+        assert any(i["kind"] == "app" for i in json.loads(workspace()["workspace_v2"]))
     adb("shell", "cmd", "package", "set-home-activity", ACTIVITY)
     adb("shell", "input", "keyevent", "KEYCODE_HOME")
     center = locate("Search")
@@ -227,11 +235,10 @@ try:
     tap("Settings")
     locate("Home screen")
     capture("fresh-settings")
-    for variant in ("disabled", "tight"):
-        adb("shell", "pm", "clear", PKG)
-        setup(variant)
-        assert not any(i["kind"] == "weather" for i in json.loads(workspace()["workspace_v2"]))
-    print("PASS offline setup, package asset, baseline reproduction, in-place upgrade, system wallpaper, Weather tap, keyboard and drawer")
+    adb("shell", "pm", "clear", PKG)
+    setup("custom")
+    assert any(i["kind"] == "weather" for i in json.loads(workspace()["workspace_v2"]))
+    print("PASS short offline setup, optional app selection, package asset, in-place upgrade, system wallpaper, Weather tap, keyboard and drawer")
 except Exception:
     capture("failure")
     raise

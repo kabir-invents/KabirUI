@@ -239,6 +239,7 @@ def main() -> int:
             xml,
             "Set wallpaper",
             "Finish setup",
+            "Do later",
             "Use this home mode",
             "Start setup",
             "Continue with KabirUI",
