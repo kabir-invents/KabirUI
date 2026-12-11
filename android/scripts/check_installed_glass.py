@@ -49,6 +49,7 @@ def wallpaper_id():
 
 
 def setup(label):
+    print(f"Setup through MainActivity: {label}", flush=True)
     launch()
     locate("Continue")
     capture(label + "-setup")
@@ -70,6 +71,10 @@ def setup(label):
     if label == "fresh":
         locate("Choose a city in widget settings")
         capture("fresh-weather-setup")
+    elif label == "disabled":
+        tap("Show weather widget")
+    elif label == "tight":
+        tap("4×4", scroll=True)
     tap("Next")
     for _ in range(10):
         xml = dump_ui()
@@ -83,13 +88,17 @@ def setup(label):
                 break
         else:
             raise AssertionError("No setup action: " + xml[-2400:])
+    if label == "tight":
+        locate("Weather won’t fit in this layout. Choose a smaller widget or change the layout.")
+        capture("tight-review")
     tap("Apply")
     tap("Continue")
     if find_node(dump_ui(), text="Do later", partial=False):
         tap("Do later")
     adb("shell", "cmd", "package", "set-home-activity", ACTIVITY)
     adb("shell", "input", "keyevent", "KEYCODE_HOME")
-    locate("Search")
+    center = locate("Search")
+    (output / (label + "-pill.json")).write_text(json.dumps(center))
     capture(label + "-home")
 
 
@@ -118,7 +127,15 @@ try:
     setup("fresh")
     assert wallpaper_id() == original_wallpaper
     assert any(i["kind"] == "weather" for i in json.loads(workspace()["workspace_v2"]))
+    adb("shell", "dumpsys", "battery", "unplug")
+    adb("shell", "cmd", "power", "set-mode", "1")
+    time.sleep(1)
+    locate("Search")
+    capture("fresh-home-power-save")
+    adb("shell", "cmd", "power", "set-mode", "0")
+    adb("shell", "dumpsys", "battery", "reset")
     tap("Choose a city in widget settings")
+    locate("City and temperature unit.")
     capture("fresh-weather-settings")
     adb("shell", "input", "keyevent", "4")
     tap("Search")
@@ -136,6 +153,31 @@ try:
     adb("shell", "input", "swipe", "540", "1750", "540", "700", "320")
     locate("All Apps")
     capture("fresh-drawer")
+    tap("Search apps")
+    adb("shell", "input", "text", "cal")
+    time.sleep(.6)
+    capture("fresh-drawer-ime")
+    adb("shell", "input", "keyevent", "KEYCODE_HOME")
+    def edit_home():
+        locate("Search")
+        adb("shell", "input", "swipe", "541", "1790", "541", "1790", "900")
+    edit_home()
+    tap("Widgets")
+    locate("Built-in")
+    capture("fresh-widget-store")
+    tap("Search apps and widgets")
+    adb("shell", "input", "text", "battery")
+    time.sleep(.6)
+    capture("fresh-widget-store-ime")
+    adb("shell", "input", "keyevent", "KEYCODE_HOME")
+    edit_home()
+    tap("Settings")
+    locate("Home screen")
+    capture("fresh-settings")
+    for variant in ("disabled", "tight"):
+        adb("shell", "pm", "clear", PKG)
+        setup(variant)
+        assert not any(i["kind"] == "weather" for i in json.loads(workspace()["workspace_v2"]))
     print("PASS offline setup, package asset, baseline reproduction, in-place upgrade, system wallpaper, Weather tap, keyboard and drawer")
 except Exception:
     capture("failure")

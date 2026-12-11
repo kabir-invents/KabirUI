@@ -89,3 +89,32 @@ jobs:
         with:
           name: installed-launcher-captures
           path: installed-captures
+      - name: Inspect Home pill pixels and emit review images
+        if: always()
+        run: |
+          python3 -m venv "$RUNNER_TEMP/install-review"
+          "$RUNNER_TEMP/install-review/bin/pip" -q install Pillow
+          "$RUNNER_TEMP/install-review/bin/python" - <<'PY'
+          from pathlib import Path
+          import base64, io, json
+          from PIL import Image
+          root = Path('installed-captures')
+          for path in sorted(root.glob('*.png')):
+              with Image.open(path) as raw:
+                  assert raw.size == (1080,2340), (path,raw.size)
+                  thumb=raw.convert('RGB')
+                  thumb.thumbnail((360,780))
+                  buf=io.BytesIO()
+                  thumb.save(buf,'JPEG',quality=83)
+                  data=base64.b64encode(buf.getvalue()).decode()
+                  for pos in range(0,len(data),4000):
+                      print('INSTALL_REVIEW',path.stem,pos,data[pos:pos+4000])
+          for name,positions,solid in [('baseline-home','baseline',True),('fresh-home','fresh',False),('fresh-home-power-save','fresh',True)]:
+              x,y=json.loads((root/f'{positions}-pill.json').read_text())
+              with Image.open(root/f'{name}.png') as im:
+                  # Interior between the label and pill edge, away from the outline.
+                  pixels=[im.getpixel((x+dx,y+dy))[:3] for dx in range(68,81) for dy in range(-6,7)]
+              ratio=sum(p==(32,35,41) for p in pixels)/len(pixels)
+              print(name,'solid fallback pixel fraction',ratio)
+              assert (ratio>.95 if solid else ratio<.05), (name,ratio)
+          PY

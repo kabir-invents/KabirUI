@@ -45,10 +45,12 @@ internal object LauncherWallpapers {
         intArrayOf(0xFF333D55.toInt(), 0xFF0B101C.toInt(), 0xFF536A86.toInt())
     )
 
-    fun bundledAurora(context: Context): Bitmap =
-        context.assets.open("wallpapers/aurora.webp").use {
+    private var auroraTexture: Bitmap? = null
+
+    @Synchronized fun bundledAurora(context: Context): Bitmap =
+        auroraTexture ?: context.assets.open("wallpapers/aurora.webp").use {
             checkNotNull(BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = 4 }))
-        }
+        }.also { auroraTexture = it }
 
     fun bitmap(context: Context, index: Int, width: Int, height: Int): Bitmap =
         loadBitmap(context, index, width, height, includePendingPhoto = true)

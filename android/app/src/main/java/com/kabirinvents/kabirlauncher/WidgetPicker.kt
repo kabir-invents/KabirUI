@@ -233,7 +233,6 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
     contentColor=storeGlass?.ink ?: sheetColors.onSurface,
     border=BorderStroke(1.dp,sheetColors.onSurface.copy(alpha=0.10f))
    ){
-    CompositionLocalProvider(LocalLauncherOptics provides LauncherOpticalMaterial(null)) {
     Column(Modifier.fillMaxSize().navigationBarsPadding().imePadding().padding(horizontal=16.dp)){
      Box(Modifier.fillMaxWidth().padding(top=12.dp,bottom=8.dp),contentAlignment=Alignment.Center){
       Box(Modifier.width(36.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(MaterialTheme.colorScheme.onSurface.copy(alpha=0.22f)))
@@ -270,6 +269,8 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
       shape=KabirDesign.shape(KabirDesign.Radii.field),
       modifier=Modifier.fillMaxWidth().padding(bottom=8.dp).testTag("widget_search")
      )
+     // The sheet and search field supply the optics; scrolling tiles keep their own faces.
+     CompositionLocalProvider(LocalLauncherOptics provides remember { LauncherOpticalMaterial(null) }) {
      if(importWidgetId==null) Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
       FilterChip(tab==0&&!favoritesOnly,onClick={tab=0;favoritesOnly=false},label={Text(uiString(R.string.built_in))},modifier=Modifier.weight(1f).testTag("widget_tab_built_in"))
       FilterChip(tab==1&&!favoritesOnly,onClick={tab=1;favoritesOnly=false},label={Text(uiString(R.string.apps))},modifier=Modifier.weight(1f).testTag("widget_tab_apps"))

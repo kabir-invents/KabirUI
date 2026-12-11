@@ -138,7 +138,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
  }
  if(large){
   Column(Modifier.fillMaxSize()){
-   Preview(Modifier.fillMaxWidth().weight(1f))
+   Box(Modifier.fillMaxWidth().weight(1f)) { Preview(Modifier.fillMaxSize()) }
    if(weather && layout.none { it.kind == "weather" })
     Text(uiString(R.string.setup_weather_no_space), color=Color.White,
      modifier=Modifier.fillMaxWidth().background(Color.Black).padding(12.dp))
