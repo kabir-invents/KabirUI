@@ -8,6 +8,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.*
@@ -60,6 +61,46 @@ class AppearanceCompletionUiTest {
                 .getOrElse { ui.takeScreenshot() ?: throw it }
         File(compose.activity.getExternalFilesDir(null),"completion-$name.png").outputStream().use { image.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) }
     }
+    @Test fun qaCaptureLiquidGlassControlTrial() {
+        org.junit.Assume.assumeTrue(android.os.Build.VERSION.SDK_INT >= 33)
+        val a = compose.activity
+        val pixels = a.assets.open("wallpapers/aurora.webp").use {
+            checkNotNull(android.graphics.BitmapFactory.decodeStream(
+                it, null, android.graphics.BitmapFactory.Options().apply { inSampleSize = 2 }
+            ))
+        }.asImageBitmap()
+        val ui = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation
+        var clicks = 0
+        listOf("current", "lens", "optics").forEach { state ->
+            show(dark = true) {
+                LiquidGlassControlTrial(pixels, useLens = state != "current", opticalGrid = state == "optics") {
+                    clicks++
+                }
+            }
+            val button = compose.onNodeWithText("Continue").assertIsDisplayed().assertHasClickAction()
+            val slider = compose.onNodeWithTag("liquid_trial_slider").assertIsDisplayed()
+            val before = clicks
+            button.performClick()
+            compose.runOnIdle {
+                Assert.assertEquals(before + 1, clicks)
+                Assert.assertTrue(a.window.decorView.isHardwareAccelerated)
+            }
+            compose.waitUntil(12_000) {
+                ui.dismissPixelLauncherAnr()
+                ui.rootInActiveWindow?.packageName?.toString() == a.packageName
+            }
+            val image = checkNotNull(ui.takeScreenshot())
+            File(a.getExternalFilesDir(null), "liquid-glass-trial-$state.png").outputStream().use {
+                check(image.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it))
+            }
+            slider.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetProgress) {
+                Assert.assertTrue(it(.76f))
+            }
+            compose.waitForIdle()
+            compose.onNodeWithText("76%").assertIsDisplayed()
+        }
+    }
+
     @Test fun everySettingsDestinationInBothAppearancesAndLargeText(){
         val a=compose.activity
         listOf(false,true).forEach { dark -> listOf(1f,2f).forEach { scale ->
