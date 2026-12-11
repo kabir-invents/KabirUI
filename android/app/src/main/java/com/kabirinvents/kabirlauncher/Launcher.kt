@@ -1732,7 +1732,6 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
                             }
                         }
                     }
-                }
 
                 widgetMenuId?.let { id ->
                     a.items.find{it.id==id}?.let{widget->
