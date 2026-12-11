@@ -155,6 +155,15 @@ class AppearanceCompletionUiTest {
         }
     }
 
+    @Test fun qaCaptureEverySettingsDestination() {
+        val a = compose.activity
+        for (page in SettingsPage.entries) {
+            show(dark = true) { SettingsScreen(a, {}, {}, {}, {}, initialPage = page) }
+            compose.onNodeWithTag("page_title").assertIsDisplayed()
+            picture("page-index-${page.name.lowercase()}")
+        }
+    }
+
     @Test fun everySettingsDestinationInBothAppearancesAndLargeText(){
         val a=compose.activity
         listOf(false,true).forEach { dark -> listOf(1f,2f).forEach { scale ->

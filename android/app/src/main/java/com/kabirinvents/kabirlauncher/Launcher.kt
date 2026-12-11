@@ -304,6 +304,9 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
         val dockIconScale = a.iconConfig.scale.coerceIn(.8f, 1.3f)
         val dockHeight = (62.dp * dockIconScale + 30.dp).coerceAtLeast(84.dp)
         val dockAreaHeight = if (a.showHomeDock) dockHeight + 4.dp else 0.dp
+        val searchFooterScreenHeight = LocalConfiguration.current.screenHeightDp
+        val searchFooterOnCurrentPage = homeSearchPillUsesFooter(a.items, pager.currentPage - 1, searchFooterScreenHeight)
+        val searchFooterArea = if (searchFooterOnCurrentPage) HOME_SEARCH_PILL_AREA else 0.dp
         val dockContent: @Composable () -> Unit = {
             val dockHighlight = dockDragOver
             BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -1281,7 +1284,8 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
                                                     }
                                                 }
 
-                                                Spacer(Modifier.height(dockAreaHeight + KabirPageIndicatorTarget))
+                                                val homeSearchSpace = if (homeSearchPillUsesFooter(a.items, page - 1, searchFooterScreenHeight)) HOME_SEARCH_PILL_AREA else 0.dp
+                                                Spacer(Modifier.height(dockAreaHeight + homeSearchSpace + KabirPageIndicatorTarget))
                                                 } // Home page
                                             } // HorizontalPager
                                             if ((pager.currentPage <= a.homePageCount || (editing && pager.currentPage < pager.pageCount)) && workspacePageProgress > .001f) {
@@ -1295,9 +1299,21 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
                                                     modifier = Modifier
                                                         .align(Alignment.BottomCenter)
                                                         .fillMaxWidth()
-                                                        .padding(bottom = dockAreaHeight)
+                                                        .padding(bottom = dockAreaHeight + searchFooterArea)
                                                         .graphicsLayer { alpha = workspacePageProgress }
                                                         .zIndex(16f)
+                                                )
+                                            }
+                                            if (searchFooterOnCurrentPage && screen == LauncherDestination.HOME &&
+                                                pager.currentPage in 1..a.homePageCount && !editing && !searchVisible && !drawerVisible &&
+                                                openFolder == null && menu == null && widgetMenuId == null && widgetSettingsId == null) {
+                                                HomeQuickSearchPill(
+                                                    a,
+                                                    onClick = { settleSearch(true) },
+                                                    modifier = Modifier.align(Alignment.BottomCenter)
+                                                        .padding(bottom = dockAreaHeight + 3.dp)
+                                                        .graphicsLayer { alpha = workspacePageProgress }
+                                                        .zIndex(16f),
                                                 )
                                             }
                                             if (a.showHomeDock && pager.currentPage <= a.homePageCount && (workspacePageProgress > .001f || dockDragActive || pager.isScrollInProgress)) {

@@ -563,6 +563,70 @@ class FocusedUiTest {
    edit.apply()
   }
  }
+ @Test fun qaCaptureHomeGlassSearchPill() {
+  org.junit.Assume.assumeTrue(android.os.Build.VERSION.SDK_INT >= 33)
+  val a=compose.activity
+  val apps=a.apps.filter{it.key !in a.hiddenApps}.take(12)
+  Assert.assertTrue(apps.size >= 8)
+  val aurora=a.assets.open("wallpapers/aurora.webp").use {
+   checkNotNull(android.graphics.BitmapFactory.decodeStream(it,null,
+    android.graphics.BitmapFactory.Options().apply { inSampleSize=2 }))
+  }
+  val image=aurora.asImageBitmap()
+  val oldDockVisibility=compose.runOnIdle { a.homeDockVisibilityOverride }
+  val oldItems=compose.runOnIdle { a.items.toList() }
+  val oldDock=compose.runOnIdle { a.dock.toList() }
+  val oldHighContrast=compose.runOnIdle { a.highContrast }
+  try {
+   compose.runOnIdle {
+    a.highContrast=false
+    a.onboarded=true; a.defaultLauncherGatePending=false; a.legalConsentAccepted=true; a.dismissWhatsNewBanner()
+    a.items.clear()
+    a.items.add(HomeItem("glass-home-clock","clock",x=0,y=0,w=4,h=2))
+    apps.take(8).forEachIndexed { index, app ->
+     a.items.add(HomeItem("glass-home-$index","app",key=app.key,x=index%4,y=2+index/4))
+    }
+    a.dock.clear(); a.dock.addAll(apps.take(4).map { it.key }); a.setHomeDockVisibility(false)
+   }
+   show {
+    Box(Modifier.fillMaxSize()) {
+     Image(image,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop)
+     CompositionLocalProvider(LocalHomeSearchTestWallpaper provides aurora) { Launcher(a) }
+    }
+   }
+   compose.waitUntil(20000) {
+    compose.onAllNodesWithTag("startup_loading_screen",useUnmergedTree=true).fetchSemanticsNodes().isEmpty() &&
+     compose.onAllNodesWithTag("home_search_refraction",useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()
+   }
+   val pill=compose.onNodeWithTag("home_quick_search").assertIsDisplayed().assertHasClickAction()
+   val firstBounds=pill.fetchSemanticsNode().boundsInRoot
+   val rootBounds=compose.onRoot().fetchSemanticsNode().boundsInRoot
+   val pxPerDp=a.resources.displayMetrics.density
+   Assert.assertTrue(firstBounds.height >= 48f * pxPerDp - 1f)
+   Assert.assertEquals(rootBounds.center.x,firstBounds.center.x,2f)
+   pictureForegroundWindow("qa-home-glass-search-no-dock")
+   compose.runOnIdle { a.setHomeDockVisibility(true) }
+   val dock=compose.onNodeWithTag("home_dock").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+   Assert.assertTrue("Quick Search must be above the dock",pill.fetchSemanticsNode().boundsInRoot.bottom < dock.top)
+   pictureForegroundWindow("qa-home-glass-search-with-dock")
+   pill.performClick()
+   compose.waitUntil(10000) { compose.onAllNodes(hasTestTag("search_input") and isFocused()).fetchSemanticsNodes().isNotEmpty() }
+   compose.onNodeWithTag("home_quick_search",useUnmergedTree=true).assertDoesNotExist()
+   compose.runOnIdle { a.onBackPressedDispatcher.onBackPressed() }
+   compose.waitUntil(10000) { compose.onAllNodesWithTag("home_quick_search").fetchSemanticsNodes().size == 1 }
+   compose.runOnIdle { a.highContrast=true }
+   compose.onNodeWithTag("home_search_refraction",useUnmergedTree=true).assertDoesNotExist()
+   compose.onNodeWithTag("home_quick_search").assertIsDisplayed().assertHasClickAction()
+   pictureForegroundWindow("qa-home-glass-search-solid-fallback")
+   compose.runOnIdle { a.items.add(HomeItem("glass-before-old-search","search_bar",x=0,y=4,w=4,h=1)) }
+   compose.onAllNodesWithTag("home_quick_search",useUnmergedTree=true).assertCountEquals(1)
+  } finally {
+   compose.runOnIdle {
+    a.items.clear();a.items.addAll(oldItems);a.dock.clear();a.dock.addAll(oldDock)
+    a.setHomeDockVisibility(oldDockVisibility);a.highContrast=oldHighContrast
+   }
+  }
+ }
  @Test fun qaCaptureLiveLauncher(){
   val a=compose.activity
   val apps=a.apps.filter{it.key !in a.hiddenApps}

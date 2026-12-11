@@ -105,6 +105,16 @@ internal object LauncherWallpapers {
         return result
     }
 
+    // Record only the system identity, not an extra copy of the image. If the
+    // wallpaper changes outside KabirUI, the Home lens must use its solid fallback.
+    private fun recordHomeLensWallpaper(context: Context, id: Int) {
+        context.getSharedPreferences("home_lens_wallpaper", Context.MODE_PRIVATE).edit().putInt("id", id).apply()
+    }
+
+    fun ownsHomeLensWallpaper(context: Context, systemId: Int): Boolean =
+        systemId > 0 && context.getSharedPreferences("home_lens_wallpaper", Context.MODE_PRIVATE)
+            .getInt("id", -1) == systemId
+
     fun apply(context: Context, index: Int, width: Int = 1080, height: Int = 1920) {
         val activeId = context.getSharedPreferences(HomeModeRepository.PREFERENCES, Context.MODE_PRIVATE)
             .getString(HomeModeRepository.KEY_ACTIVE, HomeModeRepository.EVERYDAY_ID) ?: HomeModeRepository.EVERYDAY_ID
@@ -132,7 +142,8 @@ internal object LauncherWallpapers {
             }
         } else bitmap(context, index, width, height)
         try {
-            WallpaperManager.getInstance(context).setBitmap(image, null, true, WallpaperManager.FLAG_SYSTEM)
+            recordHomeLensWallpaper(context,
+                WallpaperManager.getInstance(context).setBitmap(image, null, true, WallpaperManager.FLAG_SYSTEM))
         } finally {
             image.recycle()
         }
@@ -142,7 +153,8 @@ internal object LauncherWallpapers {
         val image = BitmapFactory.decodeFile(file.absolutePath)
             ?: throw java.io.IOException("Downloaded wallpaper could not be decoded")
         try {
-            WallpaperManager.getInstance(context).setBitmap(image, null, true, WallpaperManager.FLAG_SYSTEM)
+            recordHomeLensWallpaper(context,
+                WallpaperManager.getInstance(context).setBitmap(image, null, true, WallpaperManager.FLAG_SYSTEM))
         } finally { image.recycle() }
     }
 
@@ -150,7 +162,8 @@ internal object LauncherWallpapers {
         val image = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
             ?: throw java.io.IOException("Wallpaper image could not be decoded")
         try {
-            WallpaperManager.getInstance(context).setBitmap(image, null, true, WallpaperManager.FLAG_SYSTEM)
+            recordHomeLensWallpaper(context,
+                WallpaperManager.getInstance(context).setBitmap(image, null, true, WallpaperManager.FLAG_SYSTEM))
         } finally { image.recycle() }
     }
 
