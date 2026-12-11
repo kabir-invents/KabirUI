@@ -166,11 +166,14 @@ internal fun KabirGlassSurface(
     val baseFill = if (strong) KabirDesign.glassFill else KabirDesign.glassFillSoft
     val fill = baseFill.copy(alpha = (baseFill.alpha * fillFactor).coerceIn(0.04f, 0.92f))
     val edgeAlpha = (0.10f * edgeFactor).coerceIn(0.04f, 0.28f)
-    val border = BorderStroke(1.dp, Color.White.copy(alpha = edgeAlpha))
+    val shape = KabirDesign.shape(radius)
+    val glass = launcherControlGlass(shape, selected = strong, radius = radius)
+    val border = BorderStroke(1.dp, glass?.edge ?: Color.White.copy(alpha = edgeAlpha))
     Surface(
-        modifier = modifier,
-        shape = KabirDesign.shape(radius),
-        color = if (tint.alpha > 0f) fill.compositeOver(tint.copy(alpha = (tint.alpha * edgeFactor).coerceIn(0f, .18f))) else fill,
+        modifier = if (glass == null) modifier else modifier.then(glass.draw),
+        shape = shape,
+        color = if (glass != null) Color.Transparent else if (tint.alpha > 0f) fill.compositeOver(tint.copy(alpha = (tint.alpha * edgeFactor).coerceIn(0f, .18f))) else fill,
+        contentColor = glass?.ink ?: androidx.compose.material3.LocalContentColor.current,
         border = border,
         content = content
     )

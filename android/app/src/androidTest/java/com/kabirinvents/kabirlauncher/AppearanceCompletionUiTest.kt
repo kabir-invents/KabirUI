@@ -155,6 +155,60 @@ class AppearanceCompletionUiTest {
         }
     }
 
+    @Test fun qaCaptureSharedOpticalControls() {
+        org.junit.Assume.assumeTrue(android.os.Build.VERSION.SDK_INT >= 33)
+        val a=compose.activity
+        val image=a.assets.open("wallpapers/aurora.webp").use {
+            checkNotNull(android.graphics.BitmapFactory.decodeStream(
+                it,null,android.graphics.BitmapFactory.Options().apply{inSampleSize=2}
+            ))
+        }
+        val optical=LauncherOpticalMaterial(image)
+        var enabled by mutableStateOf(false)
+        var active by mutableStateOf(false)
+        var slider by mutableFloatStateOf(.56f)
+        var pressed by mutableStateOf(false)
+        show(dark=true) {
+            CompositionLocalProvider(LocalLauncherOptics provides optical) {
+                FocusedPage("Liquid Glass","App controls on the Aurora wallpaper",onBack={},footer={
+                    PremiumButton("Continue",{pressed=true})
+                }) {
+                    FocusToggle("Show dock",enabled,"Change the switch without changing its behavior",onChange={enabled=it})
+                    SelectionCard("Rounded icons",active,{active=true})
+                    FocusSlider("Icon size",slider,0f..1f,{slider=it})
+                    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                        FilterChip(selected=active,onClick={active=!active},label={Text("Categories")})
+                        TextButton(onClick={pressed=true}) { Text("More options") }
+                    }
+                }
+            }
+        }
+        val toggle=compose.onNodeWithText("Show dock").assertIsOff()
+        toggle.performClick().assertIsOn()
+        compose.onNodeWithText("Rounded icons").performClick().assertIsSelected()
+        compose.onNodeWithText("Categories").assertIsSelected()
+        compose.onNodeWithContentDescription("Icon size").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetProgress) {
+            Assert.assertTrue(it(.73f))
+        }
+        compose.onNodeWithText("Icon size: 73%").assertIsDisplayed()
+        compose.onNodeWithText("Continue").performClick()
+        compose.runOnIdle { Assert.assertTrue(pressed) }
+        picture("shared-glass-controls")
+        show(dark=true) {
+            CompositionLocalProvider(LocalLauncherOptics provides optical) {
+                SettingsScreen(a, {}, {}, {}, {}, initialPage=SettingsPage.ROOT)
+            }
+        }
+        compose.onNodeWithTag("page_title").assertIsDisplayed()
+        picture("shared-glass-settings")
+        show(dark=true) {
+            CompositionLocalProvider(LocalLauncherOptics provides optical) {
+                WidgetsScreen(a,0,onBack={})
+            }
+        }
+        picture("shared-glass-widget-picker")
+    }
+
     @Test fun qaCaptureEverySettingsDestination() {
         val a = compose.activity
         for (page in SettingsPage.entries) {

@@ -120,8 +120,13 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
     val kabirTypeface=remember(a.universalFontIndex){kabirFont(a.universalFontIndex)}
     val typography=remember(kabirTypeface){KabirDesign.typography.withKabirFont(kabirTypeface)}
 
+    val wallpaperLens = rememberControlLensWallpaper(a)
+    val opticalMaterial = remember(wallpaperLens) { LauncherOpticalMaterial(wallpaperLens) }
     MaterialTheme(colorScheme = launcherColors, typography = typography) {
-      CompositionLocalProvider(LocalDensity provides accessibilityDensity,LocalKabirFont provides kabirTypeface) {
+      CompositionLocalProvider(
+          LocalDensity provides accessibilityDensity, LocalKabirFont provides kabirTypeface,
+          LocalLauncherOptics provides opticalMaterial
+      ) {
         val pageStates=androidx.compose.runtime.saveable.rememberSaveableStateHolder()
         var screen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(LauncherDestination.HOME) }
         var settingsStartPage by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(SettingsPage.ROOT) }

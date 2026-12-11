@@ -75,8 +75,10 @@ internal fun PineGlassButton(
     }
 
     val lens = LocalSetupControlLens.current
-    val glassShape = if (lens != null && enabled) RoundedCornerShape(28.dp) else shape
-    val glass = if (enabled) lens?.surface(glassShape, pressed) else null
+    val optical = lens != null || LocalLauncherOptics.current?.image != null
+    val glassShape = if (optical && enabled) RoundedCornerShape(28.dp) else shape
+    val glass = if (enabled) lens?.surface(glassShape, pressed)
+        ?: launcherControlGlass(glassShape, selected = pressed || primary) else null
     val visibleInk = glass?.ink ?: ink
     val visibleOutline = if (glass != null) {
         if (strongOutline) visibleInk else glass.edge

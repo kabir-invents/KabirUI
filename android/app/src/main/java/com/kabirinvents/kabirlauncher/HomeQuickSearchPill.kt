@@ -108,6 +108,7 @@ internal fun rememberControlLensWallpaper(a: MainActivity): Bitmap? {
         a.getSystemService(PowerManager::class.java)?.isPowerSaveMode != true
     if (!supported) return null
     if (sample != null) return sample
+    LocalLauncherOptics.current?.let { return it.image }
 
     var changed by remember { mutableIntStateOf(0) }
     DisposableEffect(a) {
@@ -170,11 +171,15 @@ internal fun Modifier.wallpaperLensSurface(
 @RequiresApi(33)
 private fun Modifier.wallpaperLensPaint(image: Bitmap, bounds: Rect, window: IntSize, tint: Color, radius: Dp? = null): Modifier {
     // Keep one native shader and texture per visible surface, even while the pill expands.
-    val shader = remember { RuntimeShader(HOME_SEARCH_LENS_AGSL) }
-    val texture = remember(image) { BitmapShader(image, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP) }
-    val paint = remember(shader) { Paint(Paint.ANTI_ALIAS_FLAG).apply { this.shader = shader } }
+    val cachedShader = remember { lazy(LazyThreadSafetyMode.NONE) { RuntimeShader(HOME_SEARCH_LENS_AGSL) } }
+    val texture = remember(image) { lazy(LazyThreadSafetyMode.NONE) { BitmapShader(image, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP) } }
+    val cachedPaint = remember(cachedShader) {
+        lazy(LazyThreadSafetyMode.NONE) { Paint(Paint.ANTI_ALIAS_FLAG).apply { shader = cachedShader.value } }
+    }
     return drawWithCache {
-        shader.setInputShader("wallpaper", texture)
+        val shader = cachedShader.value
+        val paint = cachedPaint.value
+        shader.setInputShader("wallpaper", texture.value)
         val scale = maxOf(window.width.toFloat() / image.width, window.height.toFloat() / image.height)
         val sourceLeft = (window.width - image.width * scale) * .5f
         val sourceTop = (window.height - image.height * scale) * .5f
