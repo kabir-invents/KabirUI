@@ -102,6 +102,16 @@ import kotlin.math.roundToInt
 // Gesture completion is independent of reduced-motion transforms.
 internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSearchGestureProgress")
 
+internal fun launcherStatusBarNeedsDarkBackdrop(
+    destination: LauncherDestination,
+    showSetupFlow: Boolean,
+    drawerVisible: Boolean,
+): Boolean = showSetupFlow || when (destination) {
+    LauncherDestination.SETUP, LauncherDestination.WELCOME, LauncherDestination.DRAWER -> true
+    LauncherDestination.HOME -> drawerVisible
+    else -> false
+}
+
 @Composable fun Launcher(a: MainActivity) {
     val launcherColors = rememberLauncherColors(a)
     val accent = launcherColors.primary
@@ -483,6 +493,11 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
         val showWhatsNewBanner = updateUiVisible && !showUpdateBanner && !showKofiCard && !a.whatsNewBannerDismissed
         val darkAppearance=androidx.compose.foundation.isSystemInDarkTheme()
         val opaquePage=screen !in setOf(LauncherDestination.HOME,LauncherDestination.SEARCH) || !a.onboarded
+        val darkStatusBackdrop = launcherStatusBarNeedsDarkBackdrop(
+            destination = screen,
+            showSetupFlow = !a.onboarded || a.defaultLauncherGatePending || a.setupCelebration,
+            drawerVisible = drawerVisible,
+        )
         SideEffect {
             // Older Android versions retain the explicit navigation-bar background.
             // Match its ink and fill together when entering or leaving an opaque page.
@@ -491,7 +506,8 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                 a.window.navigationBarColor=(if(opaquePage&&!darkAppearance)launcherColors.background else KabirDesign.background).toArgb()
             }
             androidx.core.view.WindowCompat.getInsetsController(a.window,a.window.decorView).apply {
-                isAppearanceLightStatusBars=opaquePage&&!darkAppearance
+                // The setup and drawer can stay dark even when Android uses a light theme.
+                isAppearanceLightStatusBars = !darkStatusBackdrop && opaquePage && !darkAppearance
                 isAppearanceLightNavigationBars=opaquePage&&!darkAppearance
             }
         }
@@ -1265,7 +1281,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                     }
                                                 }
 
-                                                Spacer(Modifier.height(dockAreaHeight + 22.dp))
+                                                Spacer(Modifier.height(dockAreaHeight + KabirPageIndicatorTarget))
                                                 } // Home page
                                             } // HorizontalPager
                                             if ((pager.currentPage <= a.homePageCount || (editing && pager.currentPage < pager.pageCount)) && workspacePageProgress > .001f) {
@@ -1760,6 +1776,15 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                         release = updateRelease,
                         onUpdate = a::openLauncherUpdate,
                         onLater = a::deferImportantLauncherUpdate
+                    )
+                }
+                if (darkStatusBackdrop) {
+                    // Cover only the status inset: a bright user wallpaper must not wash out white icons.
+                    Box(
+                        Modifier.align(Alignment.TopCenter)
+                            .fillMaxWidth()
+                            .windowInsetsTopHeight(WindowInsets.statusBars)
+                            .background(Color.Black.copy(alpha = .58f))
                     )
                 }
                 var showStartupLoading by remember { mutableStateOf(!startupLoadingShown) }

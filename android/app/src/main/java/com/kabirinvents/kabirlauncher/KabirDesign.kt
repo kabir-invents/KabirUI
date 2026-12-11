@@ -3,7 +3,10 @@ package com.kabirinvents.kabirlauncher
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
@@ -19,11 +22,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
 
 /**
  * Shared launcher color tokens. App chrome uses an AMOLED black and neutral gray scale;
@@ -168,7 +176,9 @@ internal fun KabirGlassSurface(
     )
 }
 
-/** Soft pill page dots used on home and inside folders. */
+internal val KabirPageIndicatorTarget = 48.dp
+
+/** Small visual dots inside non-overlapping, individually accessible page controls. */
 @Composable
 internal fun KabirPageIndicators(
     count: Int,
@@ -182,117 +192,75 @@ internal fun KabirPageIndicators(
 ) {
     if (count <= 0) return
 
-    val density = LocalDensity.current
-    
-    // Dot sizing & spacing measurements
     val dotWidth = 7.dp
     val dotHeight = if (roundDots) dotWidth else 6.dp
     val selectedWidth = if (roundDots) dotWidth else 22.dp
     val todayWidth = 10.dp
-    val spacing = 7.dp // 3.5.dp horizontal padding on each side of dot = 7.dp total gap between dots approx
-
-    val dotWidthPx = with(density) { dotWidth.toPx() }
-    val selectedWidthPx = with(density) { selectedWidth.toPx() }
-    val todayWidthPx = with(density) { todayWidth.toPx() }
-    val spacingPx = with(density) { spacing.toPx() }
-
-    // Calculate resting offsets for each dot index (each dot in the Row has horizontal padding = spacingPx / 2)
-    val offsets = remember(count, selected, dotWidthPx, selectedWidthPx, todayWidthPx, spacingPx, todayIndex) {
-        val list = FloatArray(count)
-        var currentOffset = spacingPx / 2f
-        for (i in 0 until count) {
-            list[i] = currentOffset
-            val w = when {
-                i == selected -> selectedWidthPx
-                i == todayIndex -> todayWidthPx
-                else -> dotWidthPx
-            }
-            currentOffset += w + spacingPx
-        }
-        list
-    }
-
-    val targetOffset = if (selected in offsets.indices) offsets[selected] else 0f
-    val targetWidth = when {
-        selected == todayIndex -> todayWidth
-        else -> selectedWidth
-    }
-
-    val animatedOffset by animateFloatAsState(
-        targetValue = targetOffset,
-        animationSpec = if (reducedMotion) snap() else spring(
-            dampingRatio = 0.80f,
-            stiffness = 460f
-        ),
-        label = "kabir_pill_offset"
+    val scroll = rememberScrollState()
+    val motion: AnimationSpec<Dp> = if (reducedMotion) snap() else spring(dampingRatio = .8f, stiffness = 460f)
+    val activeCenter by animateDpAsState(
+        targetValue = KabirPageIndicatorTarget * (selected.coerceAtLeast(0) + .5f),
+        animationSpec = motion,
+        label = "kabir_pill_center"
     )
-
-    val animatedWidth by animateDpAsState(
-        targetValue = targetWidth,
-        animationSpec = if (reducedMotion) snap() else spring(
-            dampingRatio = 0.80f,
-            stiffness = 460f
-        ),
+    val activeWidth by animateDpAsState(
+        targetValue = if (selected == todayIndex) todayWidth else selectedWidth,
+        animationSpec = motion,
         label = "kabir_pill_width"
     )
 
-    Box(
-        modifier = modifier
-            .height(22.dp)
-            .wrapContentWidth(unbounded = true)
-    ) {
-        Box(
-            modifier = Modifier
-                .height(22.dp)
-                .fillMaxWidth()
-        ) {
-            // Background dots / inactive indicators
-            Row(
-                modifier = Modifier
-                    .height(22.dp),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                repeat(count) { i ->
-                    val isSelected = i == selected
-                    val isToday = i == todayIndex
-                    val w = when {
-                        isSelected -> selectedWidth
-                        isToday -> todayWidth
-                        else -> dotWidth
-                    }
+    BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
+        val density = LocalDensity.current
+        val rowWidth = KabirPageIndicatorTarget * count
+        val viewport = maxWidth
+        LaunchedEffect(selected, count, viewport, scroll.maxValue, density, reducedMotion) {
+            if (selected !in 0 until count || rowWidth <= viewport || scroll.maxValue == Int.MAX_VALUE) {
+                return@LaunchedEffect
+            }
+            val start = with(density) { (KabirPageIndicatorTarget * selected).toPx() }
+            val end = start + with(density) { KabirPageIndicatorTarget.toPx() }
+            val viewportPx = with(density) { viewport.toPx() }
+            if (start < scroll.value || end > scroll.value + viewportPx) {
+                val target = ((start + end - viewportPx) / 2f).roundToInt().coerceIn(0, scroll.maxValue)
+                if (reducedMotion) scroll.scrollTo(target) else scroll.animateScrollTo(target)
+            }
+        }
+        // On unusually long page lists the row scrolls instead of cutting off or shrinking targets.
+        val rowModifier = if (rowWidth > viewport) Modifier.horizontalScroll(scroll) else Modifier
+        Box(rowModifier) {
+            Row(Modifier.selectableGroup(), verticalAlignment = Alignment.CenterVertically) {
+                repeat(count) { index ->
+                    val isSelected = index == selected
+                    val isToday = index == todayIndex
+                    val label = stringResource(R.string.page_indicator_position, index + 1, count)
                     Box(
-                        Modifier
-                            .padding(horizontal = 3.5.dp, vertical = 4.dp)
-                            .width(w)
-                            .height(dotHeight)
-                            .clip(KabirDesign.shape(KabirDesign.Radii.pill))
-                            .background(
-                                when {
-                                    isSelected && isToday -> accent
-                                    isSelected -> Color.Transparent // Sliding pill covers selected spot
-                                    isToday -> accent.copy(alpha = .50f)
-                                    else -> Color.White.copy(alpha = if (roundDots) .52f else .28f)
-                                }
+                        Modifier.size(KabirPageIndicatorTarget)
+                            .selectable(selected = isSelected, role = Role.Tab, onClick = { onSelect(index) })
+                            .semantics { contentDescription = label },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        if (!isSelected) {
+                            Box(
+                                Modifier.width(if (isToday) todayWidth else dotWidth).height(dotHeight)
+                                    .clip(KabirDesign.shape(KabirDesign.Radii.pill))
+                                    .background(
+                                        if (isToday) accent.copy(alpha = .50f)
+                                        else Color.White.copy(alpha = if (roundDots) .52f else .28f)
+                                    )
                             )
-                            .clickable { onSelect(i) }
-                    )
+                        }
+                    }
                 }
             }
 
-            // Sliding active white pill / indicator
-            if (count > 0 && selected in 0 until count) {
+            if (selected in 0 until count) {
                 Box(
-                    modifier = Modifier
-                        .align(Alignment.CenterStart)
-                        .offset(x = with(density) { animatedOffset.toDp() })
-                        .padding(vertical = 4.dp)
-                        .width(animatedWidth)
+                    modifier = Modifier.align(Alignment.CenterStart)
+                        .offset(x = activeCenter - activeWidth / 2f)
+                        .width(activeWidth)
                         .height(dotHeight)
                         .clip(KabirDesign.shape(KabirDesign.Radii.pill))
-                        .background(
-                            if (selected == todayIndex) accent else Color.White.copy(alpha = .92f)
-                        )
+                        .background(if (selected == todayIndex) accent else Color.White.copy(alpha = .92f))
                 )
             }
         }

@@ -40,6 +40,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -445,8 +447,9 @@ internal fun LanguagePickerContent(
             onValueChange = { query = it },
             singleLine = true,
             leadingIcon = { IconSearch(MaterialTheme.colorScheme.onSurfaceVariant) },
-            placeholder = { Text(searchPlaceholder) },
-            modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp).testTag("language_search")
+            placeholder = { Text(searchPlaceholder, modifier = Modifier.clearAndSetSemantics {}) },
+            modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
+                .semantics { contentDescription = searchPlaceholder }.testTag("language_search")
         )
         LazyColumn(
             modifier = Modifier.weight(1f).fillMaxWidth(),

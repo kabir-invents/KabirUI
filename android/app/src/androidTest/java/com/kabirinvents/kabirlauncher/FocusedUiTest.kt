@@ -425,8 +425,18 @@ class FocusedUiTest {
      compose.onAllNodesWithText("All set").fetchSemanticsNodes().isNotEmpty()
     }
     compose.onNodeWithText("All set").assertIsDisplayed()
+    compose.onNodeWithText("1 app added to your home screen").assertIsDisplayed()
+    fun waitForCompletionBackdrop() {
+     compose.waitUntil(timeoutMillis=10_000) {
+      compose.onAllNodesWithTag("setup_aurora_backdrop",useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()
+     }
+     compose.onNodeWithTag("setup_aurora_backdrop",useUnmergedTree=true).assertIsDisplayed()
+    }
+    waitForCompletionBackdrop()
     shot("setup-30-all-set")
     show{FocusedTheme(a){DefaultLauncherGate(a)}}
+    waitForCompletionBackdrop()
+    compose.onNodeWithText("Set KabirUI as default").assertIsDisplayed()
     shot("setup-31-default-launcher")
     return
    }

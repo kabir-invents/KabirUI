@@ -473,11 +473,22 @@ import org.junit.runner.RunWith
   compose.onNodeWithTag("quick_search").assertDoesNotExist()
   swipeUpToDrawer()
   val drawer=compose.onNodeWithTag("drawer_search",useUnmergedTree=true)
+  val drawerSearchLabel=uiString(R.string.search_apps)
   Assert.assertTrue(drawer.fetchSemanticsNode().boundsInRoot.height >= 58f*density-1f)
+  drawer.assertContentDescriptionEquals(drawerSearchLabel)
   drawer.performTextReplacement("zzzz-no-matching-app")
+  drawer.assertContentDescriptionEquals(drawerSearchLabel)
   compose.onNodeWithTag("drawer_search_everything").assertExists()
   compose.onNodeWithContentDescription(compose.activity.getString(R.string.clear_app_search)).performClick()
   compose.onNodeWithTag("drawer_search_everything").assertDoesNotExist()
+ }
+ @Test fun drawerActionsKeepRealControlsWithoutAdvertisingMoveApps(){
+  swipeUpToDrawer()
+  compose.onNodeWithContentDescription(uiString(R.string.app_drawer_actions)).performClick()
+  compose.onNodeWithText("Move apps").assertDoesNotExist()
+  compose.onNodeWithText(uiString(R.string.organize_categories)).assertIsDisplayed()
+  compose.onNodeWithText(uiString(R.string.select_apps)).assertIsDisplayed()
+  compose.onNodeWithText(uiString(R.string.app_drawer_settings)).assertIsDisplayed()
  }
  @Test fun searchResultGroupsAndRecentAppPreferencesPersist(){
   val oldCount=compose.activity.recentAppCount;val oldIcons=compose.activity.recentAppsAsIcons;val oldRecents=compose.activity.recentApps.toList()

@@ -85,6 +85,12 @@ class AppearanceCompletionUiTest {
         compose.onNodeWithTag("settings_search_input").performTextReplacement("search")
         compose.onNodeWithText("Quick search").performScrollTo().assertIsDisplayed()
         picture("grouped-settings-results")
+        val clearLabel = a.getString(R.string.settings_clear_search_cd)
+        val clear = compose.onNodeWithContentDescription(clearLabel)
+        clear.assertHasClickAction()
+        Assert.assertTrue(clear.fetchSemanticsNode().boundsInRoot.height >= 48f * density - 1f)
+        clear.performClick().assertDoesNotExist()
+        compose.onNodeWithTag("settings_search_input").performTextReplacement("search")
         compose.onNodeWithText("Quick search").performClick()
         compose.onNodeWithText(a.getString(R.string.result_types)).performScrollTo().assertIsDisplayed()
         picture("grouped-settings-quick-search")
@@ -108,6 +114,34 @@ class AppearanceCompletionUiTest {
         compose.onNodeWithText("List").performScrollTo().performClick()
         compose.onNode(hasTestTag("settings_drawer_layout_preview") and hasAnyDescendant(hasText("Layout: List")))
             .performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun languageSearchKeepsItsLabelWhileTyping() {
+        val a = compose.activity
+        show(dark = true) { SettingsScreen(a, {}, {}, {}, {}, initialPage = SettingsPage.LANGUAGE) }
+        val expected = a.getString(R.string.language_search_placeholder)
+        val field = compose.onNodeWithTag("language_search")
+        field.assertContentDescriptionEquals(expected)
+        field.performTextReplacement("Spanish").assertContentDescriptionEquals(expected)
+    }
+
+    @Test fun pageIndicatorsNameTheirPagesAndSelectWithFullSizeTargets() {
+        val a = compose.activity
+        val activePage = mutableIntStateOf(0)
+        show(dark = true) {
+            KabirPageIndicators(4, activePage.intValue, KabirDesign.chromeAccent,
+                onSelect = { activePage.intValue = it }, reducedMotion = true,
+                modifier = Modifier.fillMaxWidth())
+        }
+        val first = compose.onNodeWithContentDescription(a.getString(R.string.page_indicator_position, 1, 4))
+        val second = compose.onNodeWithContentDescription(a.getString(R.string.page_indicator_position, 2, 4))
+        first.assertIsSelected().assertHasClickAction()
+        second.assertIsNotSelected().assertHasClickAction()
+        val bounds = second.fetchSemanticsNode().boundsInRoot
+        val expected = 48f * a.resources.displayMetrics.density - 1f
+        Assert.assertTrue(bounds.width >= expected && bounds.height >= expected)
+        second.performClick().assertIsSelected()
+        first.assertIsNotSelected()
     }
 
     @Test fun appMenuHasOnlyOneModalAndCustomizationIsAccessible(){

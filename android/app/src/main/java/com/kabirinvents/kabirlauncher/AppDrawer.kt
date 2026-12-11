@@ -72,6 +72,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -676,22 +677,6 @@ internal fun Drawer(
                     ) { MoreVertGlyph(color = Color.White, size = 20.dp) }
                     DropdownMenu(expanded = drawerActionsExpanded, onDismissRequest = { drawerActionsExpanded = false }) {
                         DropdownMenuItem(
-                            text = {
-                                Column {
-                                    Text("Move apps")
-                                    Text(
-                                        "Moving apps is coming soon",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                            },
-                            onClick = {
-                                drawerActionsExpanded = false
-                                a.message("Moving apps is coming soon")
-                            }
-                        )
-                        DropdownMenuItem(
                             text = { Text(if (config.sortMode == DrawerSortMode.NEWEST) uiString(R.string.sort_a_to_z) else uiString(R.string.sort_recently_added_first)) },
                             onClick = {
                                 drawerActionsExpanded = false
@@ -918,6 +903,7 @@ internal fun Drawer(
                         .launcherSearchPill(searchFocused || search.isNotEmpty(), searchFocused, a.highContrast, a.reducedMotion)
                         .heightIn(min = 58.dp)
                         .onFocusChanged { searchFocused = it.isFocused }
+                        .semantics { contentDescription = uiString(R.string.search_apps) }
                         .testTag("drawer_search"),
                     singleLine = true,
                     textStyle = MaterialTheme.typography.bodyLarge.copy(color = Color.White),
@@ -938,6 +924,7 @@ internal fun Drawer(
                                 if (search.isEmpty()) {
                                     Text(
                                         uiString(R.string.search),
+                                        modifier = Modifier.clearAndSetSemantics {},
                                         style = MaterialTheme.typography.bodyLarge,
                                         color = Color.White.copy(alpha = 0.72f),
                                         maxLines = 1
@@ -1837,11 +1824,7 @@ internal fun DrawerSettingsContent(a: MainActivity) {
             FilterChip(config.viewMode == DrawerViewMode.LIST, { a.drawerConfigChanged { it.copy(viewMode = DrawerViewMode.LIST) } }, label = { Text(uiString(R.string.list)) })
         }
         Text(uiString(R.string.icon_size), style = MaterialTheme.typography.bodyLarge)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(DrawerDensity.COMPACT to "Compact", DrawerDensity.COMFORTABLE to "Comfortable", DrawerDensity.LARGE to "Large").forEach { (density, label) ->
-                FilterChip(config.density == density, { a.drawerConfigChanged { it.copy(density = density) } }, label = { Text(label) })
-            }
-        }
+        DrawerIconSizeOptions(config.density) { density -> a.drawerConfigChanged { it.copy(density = density) } }
         Text(uiString(R.string.sort_apps), style = MaterialTheme.typography.bodyLarge)
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             DrawerRadio("Custom order", config.sortMode == DrawerSortMode.CUSTOM) { a.drawerConfigChanged { it.copy(sortMode = DrawerSortMode.CUSTOM) } }
@@ -1858,6 +1841,24 @@ internal fun DrawerSettingsContent(a: MainActivity) {
         if (config.showMostUsed) {
             Text(if (usageAccess) uiString(R.string.usage_access_is_active) else uiString(R.string.enable_usage_access_in_android_settings_to_show_40436ffe), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             PineGlassSecondaryButton(onClick = { a.open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(if (usageAccess) uiString(R.string.manage_usage_access) else uiString(R.string.enable_usage_access)) }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun DrawerIconSizeOptions(selected: DrawerDensity, onSelect: (DrawerDensity) -> Unit) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        listOf(
+            DrawerDensity.COMPACT to R.string.compact,
+            DrawerDensity.COMFORTABLE to R.string.comfortable,
+            DrawerDensity.LARGE to R.string.large,
+        ).forEach { (density, label) ->
+            FilterChip(selected = selected == density, onClick = { onSelect(density) }, label = { Text(uiString(label)) })
         }
     }
 }

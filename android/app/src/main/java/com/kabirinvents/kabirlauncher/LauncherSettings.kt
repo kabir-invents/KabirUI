@@ -195,12 +195,21 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
       singleLine = true,
       leadingIcon = { IconSearch(color = colors.onSurfaceVariant) },
       trailingIcon = {
-       if (settingsQuery.isNotBlank()) {
-        PineGlassIconButton(onClick = { settingsQuery = "" },modifier=Modifier.semantics{contentDescription=clearSearchCd}) { CloseGlyph(color = colors.onSurfaceVariant, size = 13.dp) }
+       val target = if (a.largeTouchTargets) 60.dp else 48.dp
+       Box(Modifier.size(target), contentAlignment = Alignment.Center) {
+        if (settingsQuery.isNotBlank()) {
+         IconButton(
+          onClick = { settingsQuery = "" },
+          modifier = Modifier.fillMaxSize().semantics { contentDescription = clearSearchCd }
+         ) {
+          CloseGlyph(color = colors.onSurfaceVariant, size = 16.dp)
+         }
+        }
        }
       },
       shape = KabirDesign.shape(KabirDesign.Radii.field),
-      modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp).testTag("settings_search_input")
+      modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp)
+       .semantics { contentDescription = searchPlaceholder }.testTag("settings_search_input")
      )
      var showMoreSettings by rememberSaveable { mutableStateOf(false) }
      val entries = listOf(

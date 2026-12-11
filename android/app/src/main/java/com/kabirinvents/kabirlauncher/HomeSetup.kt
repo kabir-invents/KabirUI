@@ -612,7 +612,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
   }
  }
 }
-@Composable private fun SetupAuroraBackdrop(a: MainActivity) {
+@Composable internal fun SetupAuroraBackdrop(a: MainActivity) {
  val photo by produceState<ImageBitmap?>(null, a) {
   value = withContext(Dispatchers.IO) {
    a.assets.open("wallpapers/aurora.webp").use { stream ->

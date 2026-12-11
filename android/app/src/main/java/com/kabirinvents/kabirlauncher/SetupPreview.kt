@@ -152,8 +152,32 @@ internal fun setupPreviewWeatherReading():WeatherReading{
  }
 }
 
+/** Ordered unique launchable app keys in the layout that was just applied. */
+internal fun setupPlacedAppKeys(items: List<HomeItem>, dock: List<String>, availableKeys: Set<String>): List<String> =
+ (items.asSequence().filter { it.kind == "app" }.map { it.key } + dock.asSequence())
+  .filter { it.isNotBlank() && it in availableKeys }
+  .distinct()
+  .toList()
+
+@Composable private fun SetupCompletionFrame(
+ a: MainActivity,
+ dimBand: ClosedFloatingPointRange<Float>,
+ modifier: Modifier = Modifier,
+ content: @Composable BoxScope.() -> Unit
+) {
+ Box(Modifier.fillMaxSize().then(modifier).background(Color.Black)) {
+  SetupAuroraBackdrop(a)
+  Box(Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 26.dp), contentAlignment = Alignment.Center) {
+   DataPixelArc(power = a.power, reducedMotion = a.reducedMotion, modifier = Modifier.fillMaxSize(), dimBands = listOf(dimBand))
+   content()
+  }
+ }
+}
+
 @Composable internal fun SetupCelebration(a:MainActivity){
- val appCount=a.items.count{it.kind=="app"}
+ val appsByKey = remember(a.apps) { a.apps.associateBy { it.key } }
+ val placedApps = setupPlacedAppKeys(a.items, a.dock, appsByKey.keys).mapNotNull(appsByKey::get)
+ val appCount = placedApps.size
  val reveal=remember{Animatable(0f)}
  val opacity=remember{Animatable(1f)}
  val scope=rememberCoroutineScope()
@@ -173,8 +197,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
  LaunchedEffect(Unit){
   reveal.animateTo(1f,if(a.reducedMotion)snap()else tween(a.motionDuration(550),easing=FastOutSlowInEasing))
  }
- Box(Modifier.fillMaxSize().graphicsLayer{alpha=opacity.value}.background(Color.Black).systemBarsPadding().padding(horizontal=26.dp),contentAlignment=Alignment.Center){
-  DataPixelArc(power=a.power,reducedMotion=a.reducedMotion,modifier=Modifier.fillMaxSize(),dimBands=listOf(0.36f..0.66f))
+ SetupCompletionFrame(a, 0.36f..0.66f, Modifier.graphicsLayer { alpha = opacity.value }) {
   Column(Modifier.fillMaxWidth().graphicsLayer{
    alpha=reveal.value
    cameraDistance=18f*density
@@ -187,7 +210,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
    val addedAppsText = uiFormat(R.string.appcount_apps_added_to_your_home_screen,"appCount" to appCount).let { if (appCount == 1) it.replace("1 apps ", "1 app ") else it }
    Text(addedAppsText,fontSize=14.sp,color=Color.White.copy(alpha=.70f),modifier=Modifier.padding(top=10.dp))
    Row(Modifier.padding(top=22.dp),horizontalArrangement=Arrangement.spacedBy(12.dp)){
-    a.items.filter{it.kind=="app"}.take(5).forEach{item->a.apps.firstOrNull{it.key==item.key}?.let{app->AppIcon(app,a.round,Modifier.size(42.dp))}}
+    placedApps.take(5).forEach { app -> AppIcon(app, a.round, Modifier.size(42.dp)) }
    }
    Spacer(Modifier.height(32.dp))
    PineGlassButton(
@@ -206,8 +229,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
 
 @Composable internal fun DefaultLauncherGate(a:MainActivity){
  BackHandler{}
- Box(Modifier.fillMaxSize().background(Color.Black).systemBarsPadding().padding(horizontal=26.dp),contentAlignment=Alignment.Center){
-  DataPixelArc(power=a.power,reducedMotion=a.reducedMotion,modifier=Modifier.fillMaxSize(),dimBands=listOf(0.34f..0.66f))
+ SetupCompletionFrame(a, 0.34f..0.66f) {
   Column(Modifier.verticalScroll(rememberScrollState()),horizontalAlignment=Alignment.CenterHorizontally){
    Image(painter=androidx.compose.ui.res.painterResource(R.drawable.kabirui_secondary_lockup),contentDescription="KabirUI",contentScale=androidx.compose.ui.layout.ContentScale.Fit,modifier=Modifier.width(112.dp).padding(vertical=8.dp))
    Text(uiString(R.string.set_kabirui_as_default),fontSize=26.sp,fontWeight=FontWeight.Medium,color=MaterialTheme.colorScheme.onSurface,textAlign=androidx.compose.ui.text.style.TextAlign.Center,modifier=Modifier.padding(top=24.dp))
