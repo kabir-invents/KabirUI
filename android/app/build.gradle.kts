@@ -95,8 +95,8 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.json)
     androidTestImplementation(platform(libs.androidx.compose.bom))
-    // Test-only optical control trial. No Backdrop dependency in the launcher APK.
-    androidTestImplementation("io.github.kyant0:backdrop:1.0.6")
+    // Only the QA debug app has the optional, intent-gated Setup lens.
+    debugImplementation("io.github.kyant0:backdrop:1.0.6")
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.*
 import org.junit.runner.RunWith
@@ -98,6 +99,59 @@ class AppearanceCompletionUiTest {
             }
             compose.waitForIdle()
             compose.onNodeWithText("76%").assertIsDisplayed()
+        }
+    }
+
+    @Test fun qaCaptureAdaptiveLensInRealSetup() {
+        org.junit.Assume.assumeTrue(android.os.Build.VERSION.SDK_INT >= 33)
+        val a = compose.activity
+        compose.runOnUiThread {
+            a.intent.putExtra(EXTRA_ENABLE_SETUP_LENS_PREVIEW, true)
+            a.highContrast = false
+        }
+        try {
+            show(dark = true) { HomeSetup(a, showIntro = true) }
+            val label = a.getString(R.string.language_continue)
+            compose.waitUntil(15_000) {
+                compose.onAllNodesWithTag("setup_adaptive_glass_scene").fetchSemanticsNodes().isNotEmpty()
+            }
+            val continueButton = compose.onNodeWithText(label).assertIsDisplayed().assertHasClickAction()
+            picture("setup-adaptive-lens")
+            continueButton.performClick()
+            compose.waitForIdle()
+
+            var sliderValue by mutableFloatStateOf(.55f)
+            show(dark = true) {
+                SetupLensPreviewScope(a) {
+                    Box(Modifier.fillMaxSize()) {
+                        SetupAuroraBackdrop(a)
+                        Column(Modifier.fillMaxSize().padding(26.dp),
+                            verticalArrangement = Arrangement.Center) {
+                            FocusSlider("Icon size", sliderValue, 0f..1f, onChange = { sliderValue = it })
+                        }
+                    }
+                }
+            }
+            compose.waitUntil(15_000) {
+                compose.onAllNodesWithTag("setup_adaptive_glass_scene").fetchSemanticsNodes().isNotEmpty()
+            }
+            val slider = compose.onNodeWithContentDescription("Icon size").assertIsDisplayed()
+            picture("adaptive-lens-slider")
+            slider.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetProgress) {
+                Assert.assertTrue(it(.73f))
+            }
+            compose.waitForIdle()
+            compose.onNodeWithText("Icon size: 73%").assertIsDisplayed()
+
+            compose.runOnUiThread { a.highContrast = true }
+            show(dark = true) { HomeSetup(a, showIntro = true) }
+            compose.onNodeWithTag("setup_adaptive_glass_scene").assertDoesNotExist()
+            compose.onNodeWithText(label).assertIsDisplayed().assertHasClickAction()
+        } finally {
+            compose.runOnUiThread {
+                a.highContrast = false
+                a.intent.removeExtra(EXTRA_ENABLE_SETUP_LENS_PREVIEW)
+            }
         }
     }
 

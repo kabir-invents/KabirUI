@@ -515,13 +515,15 @@ internal enum class SettingsNavIcon {
   steps=steps,
   onValueChangeFinished=onValueChangeFinished,
   thumb={
+   val glass=if(enabled) LocalSetupControlLens.current?.surface(CircleShape,pressed=false,isThumb=true) else null
+   val thumbPaint=glass?.draw ?: Modifier.liquidGlass(a)
+     .background(Brush.verticalGradient(listOf(Color.White,Color(0xFFBDBDBD))))
    Box(
     Modifier
-     .size(24.dp)
+     .size(if(glass==null)24.dp else 36.dp,24.dp)
      .clip(CircleShape)
-     .liquidGlass(a)
-     .background(Brush.verticalGradient(listOf(Color.White,Color(0xFFBDBDBD))))
-     .border(1.dp,Color.White.copy(alpha=0.85f),CircleShape)
+     .then(thumbPaint)
+     .border(1.dp,glass?.edge ?: Color.White.copy(alpha=0.85f),CircleShape)
    )
   },
   track={

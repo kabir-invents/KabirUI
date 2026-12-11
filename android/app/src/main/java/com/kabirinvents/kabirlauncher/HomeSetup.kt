@@ -65,6 +65,10 @@ internal fun previousSetupPage(history:MutableList<String>,current:SetupPage):Se
 }
 private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={restoreSetupPage(it)})
 @Composable internal fun HomeSetup(a:MainActivity,onComplete:()->Unit={},onCancel:(()->Unit)?=null,showIntro:Boolean=false,creatingMode:Boolean=false){
+ SetupLensPreviewScope(a){ HomeSetupContent(a,onComplete,onCancel,showIntro,creatingMode) }
+}
+
+@Composable private fun HomeSetupContent(a:MainActivity,onComplete:()->Unit,onCancel:(()->Unit)?,showIntro:Boolean,creatingMode:Boolean){
  var page by rememberSaveable(stateSaver=setupPageStateSaver){mutableStateOf(if(a.onboarded && !showIntro)SetupPage.CHOICE else SetupPage.LANGUAGE)}
  var skipAfterLegal by rememberSaveable { mutableStateOf(false) }
  var modeName by rememberSaveable { mutableStateOf("") }
@@ -613,6 +617,9 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
  }
 }
 @Composable internal fun SetupAuroraBackdrop(a: MainActivity) {
+ val controlLens = LocalSetupControlLens.current
+ if (controlLens != null) { controlLens.Scene(); return }
+
  val photo by produceState<ImageBitmap?>(null, a) {
   value = withContext(Dispatchers.IO) {
    a.assets.open("wallpapers/aurora.webp").use { stream ->
