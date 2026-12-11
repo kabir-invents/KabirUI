@@ -103,12 +103,22 @@ internal fun HomeQuickSearchPill(a: MainActivity, onClick: () -> Unit, modifier:
 @Composable
 internal fun rememberControlLensWallpaper(a: MainActivity): Bitmap? {
     val sample = LocalHomeSearchTestWallpaper.current
+    LocalLauncherOptics.current?.let { return it.image }
+    var savingPower by remember(a) { mutableStateOf(a.getSystemService(PowerManager::class.java)?.isPowerSaveMode == true) }
+    DisposableEffect(a) {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                savingPower = a.getSystemService(PowerManager::class.java)?.isPowerSaveMode == true
+            }
+        }
+        ContextCompat.registerReceiver(a, receiver, IntentFilter(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED), ContextCompat.RECEIVER_NOT_EXPORTED)
+        onDispose { a.unregisterReceiver(receiver) }
+    }
     val supported = Build.VERSION.SDK_INT >= 33 && !a.highContrast &&
         (sample != null || a.visualQuality.allowBlur) &&
-        a.getSystemService(PowerManager::class.java)?.isPowerSaveMode != true
+        !savingPower
     if (!supported) return null
     if (sample != null) return sample
-    LocalLauncherOptics.current?.let { return it.image }
 
     var changed by remember { mutableIntStateOf(0) }
     DisposableEffect(a) {
@@ -123,12 +133,12 @@ internal fun rememberControlLensWallpaper(a: MainActivity): Bitmap? {
     val image by produceState<Bitmap?>(null, listOf(a.activeHomeModeId, style, size, changed, a.wallpaperPhotoRevision)) {
         value = null
         value = withContext(Dispatchers.IO) {
-            if (style < 0 || size.width == 0 || size.height == 0) return@withContext null
+            if (size.width == 0 || size.height == 0) return@withContext null
             runCatching {
                 val id = WallpaperManager.getInstance(a).getWallpaperId(WallpaperManager.FLAG_SYSTEM)
-                if (!LauncherWallpapers.ownsHomeLensWallpaper(a, id)) null
+                if (style == -1 || !LauncherWallpapers.ownsHomeLensWallpaper(a, id)) null
                 else LauncherWallpapers.selectedPreview(a, style, 360, (360f * size.height / size.width).toInt().coerceIn(200, 920))
-            }.getOrNull()
+            }.getOrNull() ?: LauncherWallpapers.bundledAurora(a)
         }
     }
     return image

@@ -97,7 +97,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
  var weatherHeight by rememberSaveable{mutableIntStateOf(1)}
  var searchBar by rememberSaveable{mutableStateOf(false)}
  var quickApps by rememberSaveable{mutableStateOf(false)}
- var wallpaper by rememberSaveable{mutableIntStateOf(-1)}
+ var wallpaper by rememberSaveable{mutableIntStateOf(if(!a.onboarded && !creatingMode) LauncherWallpapers.APP_AURORA else -1)}
  var resolution by rememberSaveable{mutableIntStateOf(a.wallpaperResolution)}
  var placementStyle by rememberSaveable{mutableIntStateOf(0)}
  var showPlacementOptions by rememberSaveable{mutableStateOf(true)}
@@ -149,7 +149,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
     draftMode = checkNotNull(a.homeModeRepository.create(modeName))
    }
    val wallpaperMode = draftMode?.id ?: originalMode
-   if(wallpaper!=-1){val res=wallpaperResolutions[resolution.coerceIn(0,wallpaperResolutions.lastIndex)];phase="set system wallpaper";withContext(Dispatchers.IO){when{wallpaper==PersonalWallpaper.STYLE->{if (wallpaperMode != originalMode) {
+   if(wallpaper!=-1 && wallpaper!=LauncherWallpapers.APP_AURORA){val res=wallpaperResolutions[resolution.coerceIn(0,wallpaperResolutions.lastIndex)];phase="set system wallpaper";withContext(Dispatchers.IO){when{wallpaper==PersonalWallpaper.STYLE->{if (wallpaperMode != originalMode) {
       a.pendingWallpaperPhotoFile(originalMode).copyTo(PersonalWallpaper.pendingFile(a, wallpaperMode), overwrite = true)
       val sourcePhoto = PersonalWallpaper.sourceFile(a, originalMode)
       if (sourcePhoto.isFile) sourcePhoto.copyTo(PersonalWallpaper.sourceFile(a, wallpaperMode), overwrite = true)
@@ -164,12 +164,12 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
    a.weatherSource=weatherSource;a.weatherPlace=weatherPlace;a.manualWeatherPlace=weatherPlace
    a.updateWeatherRefresh(weatherRefreshMinutes)
    a.wallpaperResolution=resolution
-   if(wallpaper!=-1 || creatingMode)a.wallpaperStyle=wallpaper
+   if(wallpaper==LauncherWallpapers.APP_AURORA || !a.onboarded) a.chooseAppAurora(wallpaper==LauncherWallpapers.APP_AURORA)
+   if(wallpaper!=LauncherWallpapers.APP_AURORA && (wallpaper!=-1 || creatingMode))a.wallpaperStyle=wallpaper
    if(wallpaper!=PersonalWallpaper.STYLE)a.pendingWallpaperPhotoFile(a.activeHomeModeId).delete()
    a.setupCelebrationWidgets=selectedWidgets.toList()
    a.setupCelebration=true
-   val hasWeatherCity = (weatherSource == "auto" && a.deviceWeatherPlace != null) || weatherPlace != null
-   phase="build home layout";a.applyGuidedHome(slots.toList(),if(clock)clockStyle else null,if(battery)batteryStyle else null,searchBar,quickApps,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,preservePreviousModeWidgets=creatingMode,showWeather=weather && hasWeatherCity,weatherWidth=weatherWidth,weatherHeight=weatherHeight,gridColumns=gridColumns,gridRows=gridRows,gridDockSlots=gridDockSlots,chosenPresetName=if(creatingMode) null else chosenPresetName)
+   phase="build home layout";a.applyGuidedHome(slots.toList(),if(clock)clockStyle else null,if(battery)batteryStyle else null,searchBar,quickApps,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,preservePreviousModeWidgets=creatingMode,showWeather=weather,weatherWidth=weatherWidth,weatherHeight=weatherHeight,gridColumns=gridColumns,gridRows=gridRows,gridDockSlots=gridDockSlots,chosenPresetName=if(creatingMode) null else chosenPresetName)
    a.save()
    onComplete()
   }catch(e:CancellationException){throw e}catch(e:Exception){android.util.Log.e("HomeSetup","Failed during $phase (wallpaperApplied=$wallpaperApplied)",e);applyError=when{wallpaperApplied->uiText("Your wallpaper was applied, but home setup did not finish. Your choices are saved; tap Finish to retry.");wallpaper==-1->uiText("Home setup did not finish. Your choices are saved; tap Finish to retry.");else->uiString(R.string.setup_wallpaper_apply_error)};applying=false}finally{
@@ -216,7 +216,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
  }
  if(page==SetupPage.ICONS){editorStates.SaveableStateProvider("icons"){IconSettingsScreen(a,onBack={back()},preview={preview()},onContinue={go(SetupPage.WALLPAPER)},config=icons,badges=badges,pack=pack,labels=labels,onConfig={iconJson=it.toJson().toString()},onBadges={badgeJson=it.toJson().toString()},onPack={pack=it},onLabels={labels=it},backdrop=setupBackdrop)};return}
  if(page==SetupPage.CLOCK_OPTIONS){editorStates.SaveableStateProvider("clock"){ClockSettings(a,onBack={back()},onContinue={go(if(weather || clockConfig.showWeather)SetupPage.PLACE_CITY else SetupPage.EXTRAS)},config=clockConfig,onConfigChange={clockJson=it.toJson().toString()},source=weatherSource,place=weatherPlace,backdrop=setupBackdrop)};return}
-  if(page==SetupPage.WALLPAPER){WallpaperMarketContent(a,wallpaper,{wallpaper=it},{id,res->wallpaper=id;resolution=wallpaperResolutions.indexOf(res).coerceAtLeast(0)},onBack={back()},onPickPhoto={a.chooseWallpaperPhoto()},resolution=resolution,onResolution={resolution=it},backdrop=setupBackdrop,footer={PremiumButton(uiString(R.string.s_continue),{go(SetupPage.REVIEW)})});return}
+  if(page==SetupPage.WALLPAPER){WallpaperMarketContent(a,wallpaper,{wallpaper=it},{id,res->wallpaper=id;resolution=wallpaperResolutions.indexOf(res).coerceAtLeast(0)},onBack={back()},onPickPhoto={a.chooseWallpaperPhoto()},resolution=resolution,onResolution={resolution=it},offerAppAurora=!a.onboarded,backdrop=setupBackdrop,footer={PremiumButton(uiString(R.string.s_continue),{go(SetupPage.REVIEW)})});return}
   if(page==SetupPage.HOME_FEATURE){
    FocusedTheme(a){
     androidx.activity.compose.BackHandler{back()}
@@ -485,7 +485,6 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
     if(battery)WidgetSizeChoice(batteryWidth,batteryHeight){w,h->batteryWidth=w;batteryHeight=h}
    }
    SetupPage.WEATHER->Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())){
-    val sampleWeather=remember{setupPreviewWeatherReading()}
     val previewPlace=if(weatherSource=="auto")a.deviceWeatherPlace?:weatherPlace else weatherPlace
     FocusToggle(uiString(R.string.show_weather_widget),weather,onChange={weather=it})
     if(weather){
@@ -503,9 +502,9 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
        val tileHeight=minOf(240.dp,72.dp*weatherHeight)
        Box(Modifier.size(tileWidth,tileHeight)){
         WeatherWidget(
-         a.weather?:sampleWeather,
+         remember(previewPlace) { previewPlace?.let { WeatherService.cached(a,it) } },
          WeatherWidgetSettings(
-          place=previewPlace?:WeatherPlace(uiString(R.string.weather_nearby_location),0.0,0.0),
+          place=previewPlace,
           fahrenheit=clockConfig.fahrenheit,
           source=weatherSource
          ),
@@ -620,6 +619,12 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
  val controlLens = LocalSetupControlLens.current
  if (controlLens != null) { controlLens.Scene(); return }
 
+ val material = LocalLauncherOptics.current?.image
+ if (material != null) {
+  Image(remember(material) { material.asImageBitmap() }, null, Modifier.fillMaxSize().testTag("setup_aurora_backdrop"),
+   contentScale=androidx.compose.ui.layout.ContentScale.Crop, alpha=.44f)
+  return
+ }
  val photo by produceState<ImageBitmap?>(null, a) {
   value = withContext(Dispatchers.IO) {
    a.assets.open("wallpapers/aurora.webp").use { stream ->
@@ -685,6 +690,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
   value=withContext(Dispatchers.IO){
    runCatching{
     when{
+     wallpaperId==LauncherWallpapers.APP_AURORA->LauncherWallpapers.bundledAurora(a).asImageBitmap()
      wallpaperId==PersonalWallpaper.STYLE->LauncherWallpapers.bitmap(a,wallpaperId,360,640).asImageBitmap()
      wallpaperId>0->{
       if(RemoteWallpapers.entries.isEmpty())RemoteWallpapers.restoreCache(a)
@@ -700,7 +706,8 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
  val appsByKey=remember(a.apps){a.apps.associateBy{it.key}}
  val configuration=LocalConfiguration.current
  val now=remember{Date()}
- val sampleWeather=remember{setupPreviewWeatherReading()}
+ val presetPlace=if(a.weatherSource=="auto")a.deviceWeatherPlace?:a.weatherPlace else a.weatherPlace
+ val presetReading=remember(presetPlace){presetPlace?.let{WeatherService.cached(a,it)}}
  val widgetCount=listOf(preset.clock,preset.battery,preset.weather,preset.searchBar).count{it}
  Surface(onClick=select,shape=RoundedCornerShape(22.dp),color=Color(0xFF111111),border=BorderStroke(1.dp,Color.White.copy(alpha=0.14f))){
   Row(Modifier.fillMaxWidth().padding(14.dp),horizontalArrangement=Arrangement.spacedBy(14.dp),verticalAlignment=Alignment.CenterVertically){
@@ -720,7 +727,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
        when(item.kind){
         "clock"->ClockStyleFace(item.style,now,72)
         "battery"->BatteryChoicePreview(item.style)
-        "weather"->WeatherWidget(a.weather?:sampleWeather,WeatherWidgetSettings(place=a.weatherPlace?:WeatherPlace(uiString(R.string.weather_nearby_location),0.0,0.0),fahrenheit=a.clockConfig.fahrenheit,source=a.weatherSource),reducedMotion=true)
+        "weather"->WeatherWidget(presetReading,WeatherWidgetSettings(place=presetPlace,fahrenheit=a.clockConfig.fahrenheit,source=a.weatherSource),reducedMotion=true)
         "app"->appsByKey[item.key]?.let{app->Column(horizontalAlignment=Alignment.CenterHorizontally){AppIcon(app,a.round,Modifier.size(if(preset.columns>=5) 48.dp else 56.dp));if(a.labels)Text(a.appLabel(app),fontSize=13.sp,lineHeight=15.sp,color=Color.White,maxLines=1,overflow=TextOverflow.Ellipsis,modifier=Modifier.fillMaxWidth().padding(top=3.dp),textAlign=TextAlign.Center)}}
         "search_bar"->Surface(Modifier.fillMaxWidth().padding(6.dp),shape=RoundedCornerShape(30.dp),color=Color.White.copy(alpha=.16f)){Text(uiString(R.string.search_apps_and_more),color=Color.White,modifier=Modifier.padding(14.dp))}
        }

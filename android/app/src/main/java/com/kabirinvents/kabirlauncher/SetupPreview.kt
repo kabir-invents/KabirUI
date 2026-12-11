@@ -49,13 +49,12 @@ internal fun setupPreviewWeatherReading():WeatherReading{
  val previewClock=LocalPreviewClock.current?:a.clockConfig
  val previewLabels=LocalPreviewLabels.current?:a.labels
  val resolvedWeatherPlace=if(weatherSource=="auto")a.deviceWeatherPlace?:weatherPlace else weatherPlace
- val previewHasWeather=weather && resolvedWeatherPlace!=null
- val sampleWeather=remember{setupPreviewWeatherReading()}
+ val reading = remember(resolvedWeatherPlace) { resolvedWeatherPlace?.let { WeatherService.cached(a,it) } }
  val cols=columns.coerceIn(3,6)
  val rws=rows.coerceIn(4,8)
  val dockCount=dockSlots.coerceIn(3,6)
  val docklessSetup=!a.onboarded && a.homeDockVisibilityOverride != true
- val workspace=remember(slots,clock,battery,previewHasWeather,search,quick,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,weatherWidth,weatherHeight,cols,rws,dockCount,docklessSetup,previewClock,weatherSource,resolvedWeatherPlace){
+ val workspace=remember(slots,clock,battery,weather,search,quick,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,weatherWidth,weatherHeight,cols,rws,dockCount,docklessSetup,previewClock,weatherSource,resolvedWeatherPlace){
   HomeModePresets.buildWorkspace(
    slots=slots,
    columns=cols,
@@ -69,7 +68,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
    clockHeight=clockHeight,
    batteryWidth=batteryWidth,
    batteryHeight=batteryHeight,
-   showWeather=previewHasWeather,
+   showWeather=weather,
    weatherWidth=weatherWidth,
    weatherHeight=weatherHeight,
    clockConfig=previewClock,
@@ -88,6 +87,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
   produceState<ImageBitmap?>(null){
    value=withContext(Dispatchers.IO){runCatching{
     when {
+     wallpaper==LauncherWallpapers.APP_AURORA -> LauncherWallpapers.bundledAurora(a)
      wallpaper==-1 -> LauncherWallpapers.selectedPreview(a,currentStyle,width,height)
      wallpaper==PersonalWallpaper.STYLE -> LauncherWallpapers.bitmap(a,wallpaper,width,height)
      wallpaper==0 -> LauncherWallpapers.selectedPreview(a,0,width,height)
@@ -118,10 +118,10 @@ internal fun setupPreviewWeatherReading():WeatherReading{
     Box(Modifier.offset(12.dp+cellWidth*item.x,cellHeight*item.y).size(cellWidth*item.w,cellHeight*item.h),contentAlignment=Alignment.Center){
      when(item.kind){
       "clock"->ClockStyleFace(item.style,now,BATTERY_PREVIEW_PERCENT,configOverride=previewClock,
-       weatherOverride=if(resolvedWeatherPlace!=null)a.weather?:sampleWeather else null,
+       weatherOverride=reading,
        placeOverride=resolvedWeatherPlace,instanceScoped=true)
       "battery"->BatteryChoicePreview(item.style)
-      "weather"->WeatherWidget(a.weather?:sampleWeather,WeatherWidgetSettings(place=resolvedWeatherPlace?:WeatherPlace(uiString(R.string.weather_nearby_location),0.0,0.0),fahrenheit=previewClock.fahrenheit,source=weatherSource),reducedMotion=true)
+      "weather"->WeatherWidget(reading,WeatherWidgetSettings(place=resolvedWeatherPlace,fahrenheit=previewClock.fahrenheit,source=weatherSource),reducedMotion=true)
       "app"->a.apps.find{it.key==item.key}?.let{app->Column(horizontalAlignment=Alignment.CenterHorizontally){AppIcon(app,a.round,Modifier.size(if(cols>=5) 48.dp else 56.dp));if(previewLabels && (a.appCustomizations[app.key]?.showLabel!=false))Text(a.appLabel(app),fontSize=(14*previewIcons.textScale).sp,lineHeight=(16*previewIcons.textScale).sp,color=Color.White,maxLines=1,overflow=TextOverflow.Ellipsis,modifier=Modifier.fillMaxWidth().padding(top=4.dp),textAlign=androidx.compose.ui.text.style.TextAlign.Center)}}
       "search_bar"->Surface(Modifier.fillMaxWidth().padding(6.dp),shape=RoundedCornerShape(30.dp),color=Color.White.copy(alpha=.16f)){Text(uiString(R.string.search_apps_and_more),color=Color.White,modifier=Modifier.padding(14.dp))}
       "quick_apps"->Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly){dockKeys.filter{it.isNotBlank()}.take(dockCount).forEach{key->a.apps.find{it.key==key}?.let{AppIcon(it,a.round,Modifier.size(36.dp))}}}
@@ -136,7 +136,15 @@ internal fun setupPreviewWeatherReading():WeatherReading{
  }
  }
  }
- if(large){ Preview(Modifier.fillMaxSize());return }
+ if(large){
+  Column(Modifier.fillMaxSize()){
+   Preview(Modifier.fillMaxWidth().weight(1f))
+   if(weather && layout.none { it.kind == "weather" })
+    Text(uiString(R.string.setup_weather_no_space), color=Color.White,
+     modifier=Modifier.fillMaxWidth().background(Color.Black).padding(12.dp))
+  }
+  return
+ }
  fun frame(height:Dp)=Modifier.height(height).aspectRatio(portraitRatio).clip(RoundedCornerShape(22.dp)).clickable{expanded=true}
  Column(Modifier.fillMaxWidth(),horizontalAlignment=Alignment.CenterHorizontally){
   Preview(frame(previewHeight.coerceIn(120.dp,190.dp)))

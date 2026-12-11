@@ -39,6 +39,34 @@ import org.junit.runner.RunWith
    a.onboarded=true;a.save()
   }
  }
+ @Test fun guidedWeatherRespectsSelectionSpaceAndCachedCity() {
+  val a=compose.activity
+  val place=WeatherPlace("Oslo",59.91,10.75)
+  val cache=a.getSharedPreferences("weather_cache",0)
+  val key="${place.latitude},${place.longitude}"
+  val old=cache.getString(key,null)
+  try {
+   cache.edit().putString(key,org.json.JSONObject().put("temperature",7.0).put("code",2)
+    .put("updated",System.currentTimeMillis()).toString()).commit()
+   Assert.assertEquals(7.0,requireNotNull(WeatherService.current(a,place)).celsius,0.01)
+   compose.runOnIdle {
+    fun setup(enabled:Boolean,clockHeight:Int=2){
+     a.applyGuidedHome(emptyList(),0,null,false,false,clockWidth=4,clockHeight=clockHeight,
+      gridColumns=4,gridRows=4,showWeather=enabled)
+    }
+    a.weatherSource="manual";a.weatherPlace=null
+    setup(true)
+    Assert.assertNull(a.weatherWidgetSettings(a.items.single { it.kind=="weather" }).place)
+    setup(false)
+    Assert.assertFalse(a.items.any { it.kind=="weather" })
+    setup(true,4)
+    Assert.assertFalse(a.items.any { it.kind=="weather" })
+    a.weatherPlace=place
+    setup(true)
+    Assert.assertEquals(place,a.weatherWidgetSettings(a.items.single { it.kind=="weather" }).place)
+   }
+  } finally { cache.edit().putString(key,old).commit() }
+ }
  @Test fun setupDoesNotAddGoogleWidgetWithoutASelection(){
   val a=compose.activity
   val shell=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation

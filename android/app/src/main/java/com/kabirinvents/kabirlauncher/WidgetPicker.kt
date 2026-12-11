@@ -229,10 +229,11 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
      .then(storeGlass?.draw ?: Modifier)
      .semantics { if (storeGlass != null) launcherGlassMaterial = true },
     shape=sheetShape,
-    color=if (storeGlass != null) Color.Transparent else sheetColors.surface,
+    color=if (storeGlass != null) sheetColors.surface.copy(alpha=.84f) else sheetColors.surface,
     contentColor=storeGlass?.ink ?: sheetColors.onSurface,
-    border=BorderStroke(1.dp,storeGlass?.edge ?: sheetColors.onSurface.copy(alpha=0.10f))
+    border=BorderStroke(1.dp,sheetColors.onSurface.copy(alpha=0.10f))
    ){
+    CompositionLocalProvider(LocalLauncherOptics provides LauncherOpticalMaterial(null)) {
     Column(Modifier.fillMaxSize().navigationBarsPadding().imePadding().padding(horizontal=16.dp)){
      Box(Modifier.fillMaxWidth().padding(top=12.dp,bottom=8.dp),contentAlignment=Alignment.Center){
       Box(Modifier.width(36.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(MaterialTheme.colorScheme.onSurface.copy(alpha=0.22f)))
@@ -405,6 +406,7 @@ private fun AppWidgetGalleryAdd(title:String,sizeLabel:String,onAdd:()->Unit){
        else if(favoritesOnly&&!loading&&!failed&&query.isNotBlank()&&visibleBuiltInCount==0&&filtered.isEmpty())item{Surface(Modifier.fillMaxWidth().testTag("widget_empty_saved_search"),shape=KabirDesign.shape(KabirDesign.Radii.md),color=MaterialTheme.colorScheme.surfaceVariant){Text(uiString(R.string.no_widgets_match_your_search),modifier=Modifier.padding(16.dp),fontSize=14.sp)}}
       }
      }
+    }
     }
    }
   }

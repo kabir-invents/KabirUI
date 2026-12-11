@@ -72,6 +72,7 @@ internal fun WallpaperMarketContent(
     applying: Boolean = false,
     applyError: String? = null,
     onPreviewChange: () -> Unit = {},
+    offerAppAurora: Boolean = false,
     backdrop: (@Composable BoxScope.() -> Unit)? = null
 ) {
     val marketPrefs = remember(a) { a.getSharedPreferences("wallpaper_market_memory", android.content.Context.MODE_PRIVATE) }
@@ -187,6 +188,10 @@ internal fun WallpaperMarketContent(
                         WallpaperFilters(category, listOf("All", "Favorites") + catalogItems.map { it.category }.distinct()) {
                             category = it
                         }
+                        if (offerAppAurora) WallpaperSourceAction(
+                            "Aurora", selected == LauncherWallpapers.APP_AURORA, !applying,
+                            { onSelect(LauncherWallpapers.APP_AURORA) }, Modifier.fillMaxWidth()
+                        )
                         Row(
                             Modifier.fillMaxWidth().padding(bottom = 4.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)

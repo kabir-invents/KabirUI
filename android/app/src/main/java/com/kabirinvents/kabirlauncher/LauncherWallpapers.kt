@@ -6,6 +6,9 @@ import android.graphics.*
 import java.io.File
 
 internal object LauncherWallpapers {
+    // Setup choice only. Never passed to Android or persisted as a wallpaper style.
+    const val APP_AURORA = -3
+
     data class MarketItem(val id: Int, val name: String, val category: String, val subtitle: String)
 
     // IDs are contiguous because they are also persisted as wallpaper_style.
@@ -41,6 +44,11 @@ internal object LauncherWallpapers {
         intArrayOf(0xFFC2AA87.toInt(), 0xFF66503E.toInt(), 0xFFE5D8BD.toInt()),
         intArrayOf(0xFF333D55.toInt(), 0xFF0B101C.toInt(), 0xFF536A86.toInt())
     )
+
+    fun bundledAurora(context: Context): Bitmap =
+        context.assets.open("wallpapers/aurora.webp").use {
+            checkNotNull(BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = 4 }))
+        }
 
     fun bitmap(context: Context, index: Int, width: Int, height: Int): Bitmap =
         loadBitmap(context, index, width, height, includePendingPhoto = true)
@@ -106,7 +114,7 @@ internal object LauncherWallpapers {
     }
 
     // Record only the system identity, not an extra copy of the image. If the
-    // wallpaper changes outside KabirUI, the Home lens must use its solid fallback.
+    // wallpaper changes outside KabirUI, the controls use their own bundled Aurora surface.
     private fun recordHomeLensWallpaper(context: Context, id: Int) {
         context.getSharedPreferences("home_lens_wallpaper", Context.MODE_PRIVATE).edit().putInt("id", id).apply()
     }

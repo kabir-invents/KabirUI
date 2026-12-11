@@ -595,7 +595,32 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
             }
         }
 
+        val appAurora = a.appAuroraWallpaperId
+        val showAurora = appAurora != null && a.wallpaperStyle == -1 && a.activeHomeModeId == HomeModeRepository.EVERYDAY_ID
+        var homeBackdrop by remember(appAurora) { mutableStateOf<android.graphics.Bitmap?>(null) }
+        DisposableEffect(showAurora, appAurora) {
+            fun matches() = runCatching {
+                android.app.WallpaperManager.getInstance(a).getWallpaperId(android.app.WallpaperManager.FLAG_SYSTEM) == appAurora
+            }.getOrDefault(false)
+            val receiver = object : android.content.BroadcastReceiver() {
+                override fun onReceive(context: android.content.Context, intent: android.content.Intent) {
+                    if (!matches()) a.chooseAppAurora(false)
+                }
+            }
+            if (showAurora) {
+                androidx.core.content.ContextCompat.registerReceiver(a, receiver, android.content.IntentFilter(android.content.Intent.ACTION_WALLPAPER_CHANGED), androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
+                if (!matches()) a.chooseAppAurora(false)
+            }
+            onDispose { if (showAurora) a.unregisterReceiver(receiver) }
+        }
+        LaunchedEffect(showAurora, wallpaperLens) {
+            homeBackdrop = if(showAurora) wallpaperLens ?: kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { LauncherWallpapers.bundledAurora(a) } else null
+        }
         Surface(color = Color.Transparent, contentColor = Color.White) {
+            if (showAurora) homeBackdrop?.let {
+                Image(remember(it) { it.asImageBitmap() }, null, Modifier.fillMaxSize().testTag("home_app_aurora"),
+                    contentScale=androidx.compose.ui.layout.ContentScale.Crop)
+            }
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = .15f), Color.Black.copy(alpha = .40f))))) {
                 PowerBackdrop(
                     a,
@@ -1061,7 +1086,7 @@ internal fun launcherStatusBarNeedsDarkBackdrop(
                                                                             showChargingIndicator = settings.showChargingIndicator,
                                                                             surfaceAlpha = settings.surfaceAlpha)
                                                                     }
-                                                                    "weather" -> {val settings=a.weatherWidgetSettings(item);WeatherWidget(a.widgetWeather[item.id],settings.copy(place=if(settings.source=="auto")a.deviceWeatherPlace?:settings.place else settings.place), a.widgetWeatherError[item.id]?:false,a.reducedMotion,Modifier.fillMaxSize().clickable { if(editing)selected=item.id else a.openWeatherApp() })}
+                                                                    "weather" -> {val settings=a.weatherWidgetSettings(item);WeatherWidget(a.widgetWeather[item.id],settings.copy(place=if(settings.source=="auto")a.deviceWeatherPlace?:settings.place else settings.place), a.widgetWeatherError[item.id]?:false,a.reducedMotion,Modifier.fillMaxSize().clickable { if(editing)selected=item.id else if (settings.place == null && (settings.source != "auto" || a.deviceWeatherPlace == null)) openWidgetSettings(item.id) else a.openWeatherApp() })}
                                                                     "changelog" -> WhatsNewWidget(a.changelogVersionName,Modifier.fillMaxSize()){changelogReturnScreen=LauncherDestination.HOME;screen=LauncherDestination.CHANGELOG}
                                                                     "search_bar" -> if (!searchVisible) Box(Modifier.fillMaxSize().testTag("home_quick_search").clickable { if (editing) selected = item.id else settleSearch(true) }) { SearchWidget() }
                                                                     "quick_apps" -> Box(Modifier.fillMaxSize().clickable { if (editing) selected = item.id }) { QuickAppsWidget(a) }

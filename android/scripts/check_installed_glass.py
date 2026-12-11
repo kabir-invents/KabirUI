@@ -1,0 +1,146 @@
+"""Exercise two ordinary, same-key APKs offline on the disposable Actions emulator."""
+import json
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from zipfile import ZipFile
+
+from emu_smoke_test import ADB, ACTIVITY, PKG, adb, dump_ui, find_node, launch, tap_xy
+
+old, new, output = map(Path, sys.argv[1:])
+output.mkdir(parents=True, exist_ok=True)
+
+
+def capture(name):
+    with (output / (name + ".png")).open("wb") as target:
+        subprocess.run([ADB, "exec-out", "screencap", "-p"], stdout=target, check=True)
+
+
+def locate(label, scroll=False):
+    for attempt in range(5):
+        xml = dump_ui()
+        hit = find_node(xml, text=label, partial=False) or find_node(xml, desc=label, partial=False)
+        if hit:
+            return hit[:2]
+        if scroll and attempt >= 1:
+            adb("shell", "input", "swipe", "530", "1640", "530", "920", "300")
+    raise AssertionError(f"Missing {label!r}: {re.findall('text=\"([^\"]+)\"', xml)}")
+
+
+def tap(label, scroll=False):
+    tap_xy(*locate(label, scroll))
+    time.sleep(.6)
+
+
+def workspace():
+    xml = ET.fromstring(adb("shell", "run-as", PKG, "cat", "shared_prefs/launcher.xml"))
+    prefs = {node.get("name"): node.text or node.get("value") for node in xml}
+    return {key: prefs[key] for key in ("workspace_v2", "dock_v2", "wallpaper_style")}
+
+
+def wallpaper_id():
+    state = adb("shell", "dumpsys", "wallpaper")
+    ids = re.findall(r'(?:mWallpaperId|wallpaperId|mId)=(\d+)', state)
+    assert ids, state[:1200]
+    return ids[0]
+
+
+def setup(label):
+    launch()
+    locate("Continue")
+    capture(label + "-setup")
+    for action in ("Continue", "Next", "Continue", "I agree to the Privacy Policy",
+                   "I agree to the Terms of Use", "Agree and continue", "Continue",
+                   "Continue", "Start setup", "Choose myself"):
+        tap(action, scroll=action.startswith("I agree") or action == "Agree and continue")
+    for app in ("Calendar", "Camera", "Chrome", "Clock", "Contacts"):
+        hit = find_node(dump_ui(), text=app, partial=False)
+        if hit:
+            tap_xy(*hit[:2])
+            break
+    else:
+        raise AssertionError("No visible app in setup")
+    tap("Arrange apps")
+    tap("Use this layout", scroll=True)
+    tap("Next")
+    tap("Next")
+    if label == "fresh":
+        locate("Choose a city in widget settings")
+        capture("fresh-weather-setup")
+    tap("Next")
+    for _ in range(10):
+        xml = dump_ui()
+        if find_node(xml, text="Make changes", partial=False):
+            break
+        for action in ("Next", "Continue"):
+            hit = find_node(xml, text=action, partial=False)
+            if hit:
+                tap_xy(*hit[:2])
+                time.sleep(.7)
+                break
+        else:
+            raise AssertionError("No setup action: " + xml[-2400:])
+    tap("Apply")
+    tap("Continue")
+    if find_node(dump_ui(), text="Do later", partial=False):
+        tap("Do later")
+    adb("shell", "cmd", "package", "set-home-activity", ACTIVITY)
+    adb("shell", "input", "keyevent", "KEYCODE_HOME")
+    locate("Search")
+    capture(label + "-home")
+
+
+try:
+    adb("shell", "wm", "size", "1080x2340")
+    adb("shell", "wm", "density", "440")
+    adb("shell", "cmd", "connectivity", "airplane-mode", "enable")
+    adb("shell", "svc", "wifi", "disable")
+    adb("shell", "svc", "data", "disable")
+    with ZipFile(new) as package:
+        asset = "assets/wallpapers/aurora.webp"
+        assert package.read(asset) == Path("android/app/src/main/assets-app/wallpapers/aurora.webp").read_bytes()
+    adb("install", str(old))
+    original_wallpaper = wallpaper_id()
+    setup("baseline")
+    before = workspace()
+    assert not any(i["kind"] == "weather" for i in json.loads(before["workspace_v2"]))
+    assert wallpaper_id() == original_wallpaper
+    adb("install", "-r", str(new))
+    launch()
+    locate("Search")
+    assert workspace() == before and wallpaper_id() == original_wallpaper
+    capture("upgrade-home")
+    adb("uninstall", PKG)
+    adb("install", str(new))
+    setup("fresh")
+    assert wallpaper_id() == original_wallpaper
+    assert any(i["kind"] == "weather" for i in json.loads(workspace()["workspace_v2"]))
+    tap("Choose a city in widget settings")
+    capture("fresh-weather-settings")
+    adb("shell", "input", "keyevent", "4")
+    tap("Search")
+    for _ in range(15):
+        if "mInputShown=true" in adb("shell", "dumpsys", "input_method"):
+            break
+        time.sleep(.3)
+    else:
+        raise AssertionError("Quick Search did not open the IME")
+    capture("fresh-search-ime")
+    adb("shell", "input", "text", "cal")
+    time.sleep(.4)
+    capture("fresh-search-results")
+    adb("shell", "input", "keyevent", "KEYCODE_HOME")
+    adb("shell", "input", "swipe", "540", "1750", "540", "700", "320")
+    locate("All Apps")
+    capture("fresh-drawer")
+    print("PASS offline setup, package asset, baseline reproduction, in-place upgrade, system wallpaper, Weather tap, keyboard and drawer")
+except Exception:
+    capture("failure")
+    raise
+finally:
+    adb("shell", "cmd", "connectivity", "airplane-mode", "disable")
+    adb("shell", "svc", "wifi", "enable")
+    adb("shell", "svc", "data", "enable")

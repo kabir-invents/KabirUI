@@ -104,6 +104,15 @@ class MainActivity: AppCompatActivity() {
   runCatching { packageManager.getPackageInfo(packageName, 0).versionName }
    .getOrNull()?.takeIf { it.isNotBlank() } ?: KabirUIChangelog.VERSION_NAME
  }
+ internal var appAuroraWallpaperId by mutableStateOf<Int?>(null)
+  private set
+ internal fun chooseAppAurora(enabled: Boolean) {
+  val id = if(enabled) runCatching { android.app.WallpaperManager.getInstance(this).getWallpaperId(android.app.WallpaperManager.FLAG_SYSTEM) }.getOrNull() else null
+  appAuroraWallpaperId=id
+  getSharedPreferences("home_lens_wallpaper", MODE_PRIVATE).edit().apply {
+   if(id==null) remove("app_aurora_id") else putInt("app_aurora_id",id)
+  }.apply()
+ }
  var wallpaperStyle by mutableIntStateOf(-1)
  var wallpaperResolution by mutableIntStateOf(1)
  internal var wallpaperFavorites by mutableStateOf<Set<Int>>(emptySet())
@@ -323,6 +332,8 @@ class MainActivity: AppCompatActivity() {
  private fun setLegacyNavigationBarColor(){window.navigationBarColor=android.graphics.Color.BLACK}
  override fun onCreate(state:Bundle?){
   super.onCreate(state)
+  val opticsPrefs=getSharedPreferences("home_lens_wallpaper", MODE_PRIVATE)
+  if(opticsPrefs.contains("app_aurora_id")) appAuroraWallpaperId=opticsPrefs.getInt("app_aurora_id",-1)
   KabirLanguages.applyStored(this)
   LegacyAssistantRemoval.cleanupLauncherState(this);lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO){LegacyAssistantRemoval.purgeStoredData(applicationContext)};NativeSettingsMigration.apply(this);homeModeRepository.migrateGeistSansDefault();homeModeRepository.encryptLegacyPrivateModes();homeModeRepository.restorePublicModeAfterProcessRestart();window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);enableEdgeToEdge();androidx.core.view.WindowCompat.getInsetsController(window,window.decorView).apply{isAppearanceLightStatusBars=false;isAppearanceLightNavigationBars=false};if(android.os.Build.VERSION.SDK_INT<android.os.Build.VERSION_CODES.Q)setLegacyNavigationBarColor()else window.isNavigationBarContrastEnforced=false
   state?.getStringArrayList("widget_queue")?.forEach{widgetQueue.add(it)}
@@ -961,7 +972,6 @@ class MainActivity: AppCompatActivity() {
   val cols=gridColumns.coerceIn(3,6)
   val rws=gridRows.coerceIn(4,8)
   val dockCount=gridDockSlots.coerceIn(3,6)
-  val hasWeatherCity = (weatherSource == "auto" && deviceWeatherPlace != null) || weatherPlace != null
   val workspace=HomeModePresets.buildWorkspace(
    slots=slots,
    columns=cols,
@@ -975,7 +985,7 @@ class MainActivity: AppCompatActivity() {
    clockHeight=clockHeight,
    batteryWidth=batteryWidth,
    batteryHeight=batteryHeight,
-   showWeather=showWeather && hasWeatherCity,
+   showWeather=showWeather,
    weatherWidth=weatherWidth,
    weatherHeight=weatherHeight,
    clockConfig=clockConfig,

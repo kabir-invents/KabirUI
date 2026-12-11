@@ -135,14 +135,19 @@ internal object WeatherService {
         val array=json("https://geocoding-api.open-meteo.com/v1/search?name=${URLEncoder.encode(query,"UTF-8")}&count=5&language=en&format=json").optJSONArray("results")?:return emptyList()
         return (0 until array.length()).map{index->val j=array.getJSONObject(index);WeatherPlace(j.getString("name"),j.getDouble("latitude"),j.getDouble("longitude"),listOf(j.optString("admin1"),j.optString("country")).filter{it.isNotBlank()}.distinct().joinToString(", "))}
     }
-    fun current(context:Context,place:WeatherPlace,refreshAfterMs:Long=15*60*1000L):WeatherReading? {
+    fun cached(context:Context,place:WeatherPlace):WeatherReading? {
         val prefs=context.getSharedPreferences("weather_cache",Context.MODE_PRIVATE)
         val key="${place.latitude},${place.longitude}"
-        val cached=runCatching{JSONObject(prefs.getString(key,null)?:return@runCatching null).let{json->
+        return runCatching{JSONObject(prefs.getString(key,null)?:return@runCatching null).let{json->
             val forecast=json.optJSONArray("nextHours")
             val hours=if(forecast==null)emptyList() else (0 until forecast.length()).mapNotNull{index->runCatching{forecast.getJSONObject(index).let{WeatherHour(it.getLong("time"),it.getDouble("temperature"),it.getInt("code"))}}.getOrNull()}
             WeatherReading(json.getDouble("temperature"),json.getInt("code"),json.getLong("updated"),json.optInt("humidity"),json.optInt("cloudCover"),json.optDouble("precipitation"),json.optDouble("windSpeed"),json.optInt("windDirection"),json.optDouble("windGust"),json.optLong("sunrise"),json.optLong("sunset"),json.optString("timezone"),json.optBoolean("rainSoon"),json.optInt("rainChancePercent",-1).takeIf{chance->chance in 0..100},hours)
         }}.getOrNull()
+    }
+    fun current(context:Context,place:WeatherPlace,refreshAfterMs:Long=15*60*1000L):WeatherReading? {
+        val prefs=context.getSharedPreferences("weather_cache",Context.MODE_PRIVATE)
+        val key="${place.latitude},${place.longitude}"
+        val cached=cached(context,place)
         if(cached!=null && System.currentTimeMillis()-cached.updated<refreshAfterMs)return cached
         return try {
             val response=json("https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,weather_code,relative_humidity_2m,cloud_cover,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,weather_code,precipitation,precipitation_probability&forecast_days=2&daily=sunrise,sunset&timezone=auto")
