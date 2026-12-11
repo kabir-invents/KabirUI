@@ -203,11 +203,16 @@ class AppearanceCompletionUiTest {
         compose.onNodeWithText("Icon size: 73%").assertIsDisplayed()
         compose.onNodeWithText("Continue").performClick()
         compose.runOnIdle { Assert.assertTrue(pressed) }
-        compose.onNodeWithTag("optical_form").assert(glassSurface).performTextReplacement("Aurora")
-        compose.onNodeWithTag("optical_checkbox").assert(glassSurface).performClick().assertIsOn()
-        compose.onNodeWithTag("optical_radio").assert(glassSurface).performClick().assertIsSelected()
-        compose.runOnIdle { Assert.assertEquals("Aurora",query) }
+        // Exercise the visible controls before focusing the text field opens the IME.
+        // Otherwise the keyboard shrinks this short sheet enough to clip the checkbox row.
+        compose.onNodeWithTag("optical_checkbox").assert(glassSurface).assertIsDisplayed()
+            .performTouchInput { click() }.assertIsOn()
+        compose.onNodeWithTag("optical_radio").assert(glassSurface).assertIsDisplayed()
+            .performTouchInput { click() }.assertIsSelected()
+        val form = compose.onNodeWithTag("optical_form").assert(glassSurface).assertIsDisplayed()
         picture("shared-glass-controls")
+        form.performTextReplacement("Aurora")
+        compose.runOnIdle { Assert.assertEquals("Aurora",query) }
         show(dark=true) {
             CompositionLocalProvider(LocalLauncherOptics provides optical) {
                 SettingsScreen(a, {}, {}, {}, {}, initialPage=SettingsPage.ROOT)
@@ -221,7 +226,7 @@ class AppearanceCompletionUiTest {
             }
         }
         compose.onNodeWithTag("widget_search").assert(glassSurface)
-        compose.onAllNodes(glassSurface).fetchSemanticsNodes().also { Assert.assertTrue(it.size >= 2) }
+        compose.onAllNodes(glassSurface, useUnmergedTree = true).fetchSemanticsNodes().also { Assert.assertTrue(it.size >= 2) }
         picture("shared-glass-widget-picker")
     }
 
