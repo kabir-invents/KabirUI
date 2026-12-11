@@ -37,11 +37,16 @@ class DrawerDogfoodUiTest {
         val large = compose.onNodeWithText(largeLabel).assertIsDisplayed()
         assertTrue(large.fetchSemanticsNode().boundsInRoot.top > first.boundsInRoot.top)
 
-        val layouts = mutableListOf<TextLayoutResult>()
-        compose.onNodeWithText(largeLabel, useUnmergedTree = true)
-            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
-        assertEquals(1, layouts.single().lineCount)
-        assertFalse(layouts.single().hasVisualOverflow)
+        for (label in listOf(compactLabel, uiString(R.string.comfortable), largeLabel)) {
+            val layouts = mutableListOf<TextLayoutResult>()
+            compose.onNodeWithText(label, useUnmergedTree = true)
+                .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
+            val layout = layouts.single()
+            assertEquals("Chip label wraps: $label", 1, layout.lineCount)
+            assertFalse("Chip label clips: $label (size=${layout.size}, " +
+                "text=${layout.multiParagraph.width} x ${layout.multiParagraph.height})",
+                layout.hasVisualOverflow)
+        }
 
         large.assertHasClickAction().performClick()
         compose.runOnIdle { assertEquals(DrawerDensity.LARGE, clickedDensity) }
