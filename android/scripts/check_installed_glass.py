@@ -31,6 +31,7 @@ def locate(label, scroll=False):
 
 
 def tap(label, scroll=False):
+    print(f"Tap {label}", flush=True)
     tap_xy(*locate(label, scroll))
     time.sleep(.6)
 
@@ -43,7 +44,8 @@ def workspace():
 
 def wallpaper_id():
     state = adb("shell", "dumpsys", "wallpaper")
-    ids = re.findall(r'(?:mWallpaperId|wallpaperId|mId)=(\d+)', state)
+    section = state.partition('System wallpaper state:')[2].partition('Lock wallpaper state:')[0]
+    ids = re.findall(r'User 0: id=(\d+):', section)
     assert ids, state[:1200]
     return ids[0]
 
