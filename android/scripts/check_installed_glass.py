@@ -34,10 +34,31 @@ def locate_any(labels, scroll=False, return_center=False):
 def locate(label, scroll=False):
     return locate_any((label,), scroll, return_center=True)
 
+
 def tap(label, scroll=False):
     print(f"Tap {label}", flush=True)
     tap_xy(*locate(label, scroll))
     time.sleep(.6)
+
+
+def wait_for_ime():
+    for _ in range(15):
+        if "mInputShown=true" in adb("shell", "dumpsys", "input_method"):
+            time.sleep(.6)
+            return
+        time.sleep(.3)
+    raise AssertionError("Search did not open the IME")
+
+
+def return_home():
+    adb("shell", "input", "keyevent", "KEYCODE_HOME")
+    _, y = locate("Search")
+    assert y > 1750, f"Home search pill did not return: y={y}"
+
+
+def edit_home():
+    return_home()
+    adb("shell", "input", "swipe", "541", "1790", "541", "1790", "900")
 
 
 def workspace():
@@ -153,37 +174,31 @@ try:
     capture("fresh-weather-settings")
     adb("shell", "input", "keyevent", "4")
     tap("Search")
-    for _ in range(15):
-        if "mInputShown=true" in adb("shell", "dumpsys", "input_method"):
-            break
-        time.sleep(.3)
-    else:
-        raise AssertionError("Quick Search did not open the IME")
+    wait_for_ime()
     capture("fresh-search-ime")
     adb("shell", "input", "text", "cal")
-    time.sleep(.4)
+    locate("Calendar")
     capture("fresh-search-results")
-    adb("shell", "input", "keyevent", "KEYCODE_HOME")
-    adb("shell", "input", "swipe", "540", "1750", "540", "700", "320")
-    locate("All Apps")
+    # Wait for Home to be visible before swiping; a swipe while the keyboard
+    # or search-dismiss gesture still owns the touch would hit the wrong UI.
+    return_home()
+    adb("shell", "input", "swipe", "540", "1640", "540", "680", "350")
+    locate("Search apps")
     capture("fresh-drawer")
     tap("Search apps")
+    wait_for_ime()
     adb("shell", "input", "text", "cal")
     time.sleep(.6)
     capture("fresh-drawer-ime")
-    adb("shell", "input", "keyevent", "KEYCODE_HOME")
-    def edit_home():
-        locate("Search")
-        adb("shell", "input", "swipe", "541", "1790", "541", "1790", "900")
     edit_home()
     tap("Widgets")
     locate("Built-in")
     capture("fresh-widget-store")
     tap("Search apps and widgets")
+    wait_for_ime()
     adb("shell", "input", "text", "battery")
     time.sleep(.6)
     capture("fresh-widget-store-ime")
-    adb("shell", "input", "keyevent", "KEYCODE_HOME")
     edit_home()
     tap("Settings")
     locate("Home screen")

@@ -209,7 +209,11 @@ internal object HomeModePresets {
                 h = weatherHeight.coerceIn(1, rws),
                 settingsJson = WeatherWidgetSettings(weatherPlace, clockConfig.fahrenheit, source = weatherSource).toJson().toString()
             )
-            WorkspaceGrid.vacant(weatherItem, items, cols, rws, 0)?.let(items::add)
+            // Guided setup previews page zero. Don't silently hide the selected
+            // Weather widget on another page when that preview is full.
+            WorkspaceGrid.vacant(weatherItem, items, cols, rws, 0)
+                ?.takeIf { it.page == 0 }
+                ?.let(items::add)
         }
         if (searchBar) addWidget("search_bar", cols, 1)
         if (quickApps) addWidget("quick_apps", cols, 1)

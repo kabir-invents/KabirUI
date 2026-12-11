@@ -49,22 +49,23 @@ import org.junit.runner.RunWith
    cache.edit().putString(key,org.json.JSONObject().put("temperature",7.0).put("code",2)
     .put("updated",System.currentTimeMillis()).toString()).commit()
    Assert.assertEquals(7.0,requireNotNull(WeatherService.current(a,place)).celsius,0.01)
-   compose.runOnIdle {
-    fun setup(enabled:Boolean,clockHeight:Int=2){
-     a.applyGuidedHome(emptyList(),0,null,false,false,clockWidth=4,clockHeight=clockHeight,
-      gridColumns=4,gridRows=4,showWeather=enabled)
-    }
-    a.weatherSource="manual";a.weatherPlace=null
-    setup(true)
-    Assert.assertNull(a.weatherWidgetSettings(a.items.single { it.kind=="weather" }).place)
-    setup(false)
-    Assert.assertFalse(a.items.any { it.kind=="weather" })
-    setup(true,4)
-    Assert.assertFalse(a.items.any { it.kind=="weather" })
-    a.weatherPlace=place
-    setup(true)
-    Assert.assertEquals(place,a.weatherWidgetSettings(a.items.single { it.kind=="weather" }).place)
-   }
+   // Use the same planner as guided setup and its preview without changing
+   // the activity's persisted grid or layout used by the gesture tests.
+   fun plan(enabled:Boolean,clockHeight:Int=2,city:WeatherPlace?=null)=
+    HomeModePresets.buildWorkspace(
+     slots=emptyList(),columns=4,rows=4,dockSlots=4,clockStyle=0,batteryStyle=null,
+     searchBar=false,quickApps=false,clockWidth=4,clockHeight=clockHeight,
+     batteryWidth=2,batteryHeight=1,showWeather=enabled,weatherWidth=2,weatherHeight=1,
+     weatherSource="manual",weatherPlace=city
+    ).items
+   val fallback=WeatherWidgetSettings(place=null,source="manual")
+   fun weather(items:List<HomeItem>)=items.single { it.kind=="weather" }
+   val default=weather(plan(true))
+   Assert.assertEquals(0,default.page)
+   Assert.assertNull(WeatherWidgetSettings.fromJson(default.settingsJson,fallback).place)
+   Assert.assertFalse(plan(false).any { it.kind=="weather" })
+   Assert.assertFalse(plan(true,clockHeight=4).any { it.kind=="weather" })
+   Assert.assertEquals(place,WeatherWidgetSettings.fromJson(weather(plan(true,city=place)).settingsJson,fallback).place)
   } finally { cache.edit().putString(key,old).commit() }
  }
  @Test fun setupDoesNotAddGoogleWidgetWithoutASelection(){
