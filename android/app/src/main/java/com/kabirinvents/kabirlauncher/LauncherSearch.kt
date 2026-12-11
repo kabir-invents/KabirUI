@@ -109,6 +109,12 @@ import kotlin.math.roundToInt
     }
 }
 
+private val LocalQuickPanelOptics = staticCompositionLocalOf { false }
+
+@Composable
+private fun quickPanelCardColor(fallback: Color, alpha: Float = .50f): Color =
+    if (LocalQuickPanelOptics.current) fallback.copy(alpha = alpha) else fallback
+
 @Composable private fun SearchAppRow(app: DeviceApp, tag: String, onLaunch: (DeviceApp) -> Unit, onHold: (DeviceApp) -> Unit) {
     val activity=androidx.activity.compose.LocalActivity.current as? MainActivity
     var anchor by remember { mutableStateOf(Rect.Zero) }
@@ -117,7 +123,7 @@ import kotlin.math.roundToInt
     val appLabel=activity?.appLabel(app)?:app.label
     val openActions:()->Unit={activity?.appMenuAnchor=anchor;onHold(app)}
     val iconAnchor=remember(app.key){LaunchIconAnchor()}
-    Surface(shape = RoundedCornerShape(14.dp), color = if (contrast) Color(0xFF222224) else Color(0xE51B1B1D),
+    Surface(shape = RoundedCornerShape(14.dp), color = quickPanelCardColor(if (contrast) Color(0xFF222224) else Color(0xE51B1B1D)),
         modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight=if(larger)68.dp else 60.dp).onGloballyPositioned{anchor=it.boundsInWindow()}.testTag(tag).combinedClickable(onClick = { iconAnchor.capture(activity);onLaunch(app) }, onLongClick = openActions)) {
         Row(Modifier.padding(start = if(larger)14.dp else 12.dp, end = 6.dp, top = 2.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
             AppIcon(app, true, Modifier.size(if(larger)48.dp else 42.dp).onGloballyPositioned{iconAnchor.coordinates=it})
@@ -163,7 +169,7 @@ import kotlin.math.roundToInt
     val safeTag = shortcut.favoriteKey.replace(Regex("[^A-Za-z0-9_-]"), "_")
     Surface(
         shape = RoundedCornerShape(24.dp),
-        color = KabirDesign.chromeSurface.copy(alpha = if (contrast) .94f else .78f),
+        color = quickPanelCardColor(KabirDesign.chromeSurface.copy(alpha = if (contrast) .94f else .78f)),
         border = BorderStroke(if (contrast) 1.5.dp else 1.dp, Color.White.copy(alpha = if (contrast) .28f else .10f)),
         modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = if (larger) 68.dp else 56.dp)
             .testTag("search_shortcut_$safeTag").clickable { onLaunch(shortcut) }
@@ -202,7 +208,7 @@ import kotlin.math.roundToInt
     val activity=androidx.activity.compose.LocalActivity.current as? MainActivity
     val contrast=activity?.highContrast==true
     val larger=activity?.largeTouchTargets==true
-    Surface(shape = RoundedCornerShape(24.dp), color = KabirDesign.chromeSurface.copy(alpha = if (contrast) .94f else .78f),
+    Surface(shape = RoundedCornerShape(24.dp), color = quickPanelCardColor(KabirDesign.chromeSurface.copy(alpha = if (contrast) .94f else .78f)),
         border = BorderStroke(if(contrast)1.5.dp else 1.dp,Color.White.copy(alpha=if(contrast).28f else .10f)),
         modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight=if(larger)68.dp else 52.dp).testTag(tag).clickable(onClick = onClick)) {
         Row(Modifier.padding(horizontal = if(larger)14.dp else 12.dp, vertical = if(larger)12.dp else 10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -219,7 +225,7 @@ import kotlin.math.roundToInt
     val web = engine != null
     val shape = RoundedCornerShape(if(web) 18.dp else 12.dp)
     Surface(onClick=onClick, shape=shape,
-        color=if(web) Color(0xFF233C33) else Color(0xF01A201E),
+        color=quickPanelCardColor(if(web) Color(0xFF233C33) else Color(0xF01A201E), .63f),
         border=BorderStroke(1.dp,if(web) Color(0xFF4D695A) else Color(0xFF46504A)),
         modifier=Modifier.fillMaxWidth().testTag(if(web) "search_google" else "search_play_store")){
         Row(Modifier.heightIn(min=if(web) 62.dp else 48.dp).padding(horizontal=14.dp, vertical=8.dp),
@@ -237,7 +243,7 @@ import kotlin.math.roundToInt
 @Composable private fun SearchStatus(message:String){
  val activity=androidx.activity.compose.LocalActivity.current as? MainActivity
  val contrast=activity?.highContrast==true
- Surface(Modifier.fillMaxWidth(),shape=RoundedCornerShape(24.dp),color=KabirDesign.chromeSurface.copy(alpha = if (contrast) .94f else .78f),border=BorderStroke(1.dp,Color.White.copy(alpha=if(contrast).28f else .12f))){
+ Surface(Modifier.fillMaxWidth(),shape=RoundedCornerShape(24.dp),color=quickPanelCardColor(KabirDesign.chromeSurface.copy(alpha = if (contrast) .94f else .78f)),border=BorderStroke(1.dp,Color.White.copy(alpha=if(contrast).28f else .12f))){
   Text(uiText(message),color=Color.White.copy(alpha=if(contrast).96f else .75f),fontSize=13.sp,modifier=Modifier.padding(horizontal=14.dp,vertical=10.dp))
  }
 }
@@ -270,6 +276,8 @@ private var searchScrollMemory = 0 to 0
     val focusRequester = remember { FocusRequester() }
     var inputFocused by remember { mutableStateOf(false) }
     val searchFieldShape = RoundedCornerShape(50)
+    val searchWallpaper = rememberControlLensWallpaper(a)
+    val opticalPanel = hasWallpaperLens(searchWallpaper)
     val hasQuery = query.isNotEmpty()
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
@@ -554,19 +562,28 @@ private var searchScrollMemory = 0 to 0
                     cursorColor = KabirDesign.chromeAccent
                 ),
                 modifier = Modifier
-                    .launcherSearchPill(inputFocused || hasQuery, inputFocused, a.highContrast, a.reducedMotion, quickSearch = true)
+                    .launcherSearchPill(inputFocused || hasQuery, inputFocused, a.highContrast, a.reducedMotion, quickSearch = true, wallpaper = searchWallpaper)
                     .heightIn(min = if (a.largeTouchTargets) 64.dp else 58.dp)
                     .focusRequester(focusRequester)
                     .onFocusChanged { inputFocused = it.isFocused }
                     .testTag("search_input")
             )
         }
-        LazyColumn(Modifier.fillMaxWidth().weight(1f).graphicsLayer{
+        val shellShape = RoundedCornerShape(24.dp)
+        val shellInset = if (opticalPanel) 10.dp else 0.dp
+        Box(Modifier.fillMaxWidth().weight(1f).padding(horizontal = shellInset).padding(bottom = if (opticalPanel) 6.dp else 0.dp)) {
+            if (opticalPanel) {
+                Box(Modifier.matchParentSize().testTag("quick_search_optical_panel")
+                    .wallpaperLensSurface(searchWallpaper, shellShape, Color(0xFF0C141C).copy(alpha = .62f), 24.dp)
+                    .border(1.dp, Color.White.copy(alpha = .27f), shellShape))
+            }
+            CompositionLocalProvider(LocalQuickPanelOptics provides opticalPanel) {
+        LazyColumn(Modifier.fillMaxSize().graphicsLayer{
             alpha=resultsEntrance.value;translationY=14.dp.toPx()*(1f-resultsEntrance.value)
             scaleX=.98f+.02f*resultsEntrance.value;scaleY=scaleX;transformOrigin=TransformOrigin(.5f,1f)
         }.testTag("search_results"),
             state = searchListState,
-            contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            contentPadding = PaddingValues(start = 16.dp - shellInset, top = 8.dp, end = 16.dp - shellInset, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if(query.isBlank()) {
                 if (recentSearches.isNotEmpty()) {
                     item("recent_searches_section") {
@@ -601,7 +618,7 @@ private var searchScrollMemory = 0 to 0
                                 items(recentSearches, key = { "recent_$it" }) { item ->
                                     Surface(
                                         shape = RoundedCornerShape(16.dp),
-                                        color = KabirDesign.chromeSurface.copy(alpha = 0.82f),
+                                        color = quickPanelCardColor(KabirDesign.chromeSurface.copy(alpha = 0.82f)),
                                         border = BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)),
                                         modifier = Modifier.clickable { query = item }.testTag("recent_search_chip_$item")
                                     ) {
@@ -633,7 +650,7 @@ private var searchScrollMemory = 0 to 0
                             Surface(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(18.dp),
-                                color = if (a.highContrast) Color(0xFF222224) else Color(0xED171719)
+                                color = quickPanelCardColor(if (a.highContrast) Color(0xFF222224) else Color(0xED171719))
                             ) {
                                 Box(Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
                                     BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -690,7 +707,7 @@ private var searchScrollMemory = 0 to 0
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(24.dp),
-                            color = KabirDesign.chromeSurface,
+                            color = quickPanelCardColor(KabirDesign.chromeSurface),
                             border = BorderStroke(1.dp, Color.White.copy(alpha = 0.10f))
                         ) {
                             Column(
@@ -817,6 +834,8 @@ private var searchScrollMemory = 0 to 0
                     (a.searchFilesEnabled && files.isNotEmpty()) ||
                     (a.searchPlayStoreEnabled && storeQuery.isNotBlank())
                 if (!hasResult) item("no_results") { SearchStatus(uiString(R.string.quick_search_no_results)) }
+            }
+        }
             }
         }
     }

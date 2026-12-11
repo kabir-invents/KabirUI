@@ -28,6 +28,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.nativeCanvas
@@ -39,6 +40,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -55,7 +57,7 @@ internal fun homeSearchPillUsesFooter(items: List<HomeItem>, savedPage: Int, scr
 
 @Composable
 internal fun HomeQuickSearchPill(a: MainActivity, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val pixels = rememberHomeLensWallpaper(a)
+    val pixels = rememberControlLensWallpaper(a)
     val window = LocalWindowInfo.current.containerSize
     var bounds by remember { mutableStateOf(Rect.Zero) }
     val interactions = remember { MutableInteractionSource() }
@@ -66,7 +68,7 @@ internal fun HomeQuickSearchPill(a: MainActivity, onClick: () -> Unit, modifier:
     }
     val palette = setupLensPalette(brightness, pressed)
     val paint = if (glass && pixels != null && Build.VERSION.SDK_INT >= 33) {
-        Modifier.homeLensPaint(pixels, bounds, window, palette.tint)
+        Modifier.wallpaperLensPaint(pixels, bounds, window, palette.tint)
     } else {
         Modifier.background(if (pressed) Color(0xFF34373D) else Color(0xFF202329))
     }
@@ -99,7 +101,7 @@ internal fun HomeQuickSearchPill(a: MainActivity, onClick: () -> Unit, modifier:
 }
 
 @Composable
-private fun rememberHomeLensWallpaper(a: MainActivity): Bitmap? {
+internal fun rememberControlLensWallpaper(a: MainActivity): Bitmap? {
     val sample = LocalHomeSearchTestWallpaper.current
     val supported = Build.VERSION.SDK_INT >= 33 && !a.highContrast &&
         (sample != null || a.visualQuality.allowBlur) &&
@@ -145,40 +147,69 @@ private fun homeLensSampleLuminance(image: Bitmap, box: Rect, window: IntSize): 
     return light / 9f
 }
 
+internal fun hasWallpaperLens(image: Bitmap?): Boolean =
+    image != null && Build.VERSION.SDK_INT >= 33
+
+/** Bends the wallpaper layer behind the surface, never the labels or scrolling content above it. */
+@Composable
+internal fun Modifier.wallpaperLensSurface(
+    image: Bitmap?,
+    shape: Shape,
+    tint: Color,
+    radius: Dp? = null,
+): Modifier {
+    if (image == null || Build.VERSION.SDK_INT < 33) return this
+    val window = LocalWindowInfo.current.containerSize
+    if (window.width == 0 || window.height == 0) return this
+    var bounds by remember { mutableStateOf(Rect.Zero) }
+    return clip(shape).onGloballyPositioned { bounds = it.boundsInWindow() }
+        .wallpaperLensPaint(image, bounds, window, tint, radius)
+}
+
+@Composable
 @RequiresApi(33)
-private fun Modifier.homeLensPaint(image: Bitmap, bounds: Rect, window: IntSize, tint: Color): Modifier =
-    drawWithCache {
-        val shader = RuntimeShader(HOME_SEARCH_LENS_AGSL)
-        shader.setInputShader("wallpaper", BitmapShader(image, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP))
+private fun Modifier.wallpaperLensPaint(image: Bitmap, bounds: Rect, window: IntSize, tint: Color, radius: Dp? = null): Modifier {
+    // Keep one native shader and texture per visible surface, even while the pill expands.
+    val shader = remember { RuntimeShader(HOME_SEARCH_LENS_AGSL) }
+    val texture = remember(image) { BitmapShader(image, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP) }
+    val paint = remember(shader) { Paint(Paint.ANTI_ALIAS_FLAG).apply { this.shader = shader } }
+    return drawWithCache {
+        shader.setInputShader("wallpaper", texture)
         val scale = maxOf(window.width.toFloat() / image.width, window.height.toFloat() / image.height)
         val sourceLeft = (window.width - image.width * scale) * .5f
         val sourceTop = (window.height - image.height * scale) * .5f
         shader.setFloatUniform("extent", size.width, size.height)
+        shader.setFloatUniform("cornerRadius", radius?.toPx() ?: minOf(size.width, size.height) * .5f)
         shader.setFloatUniform("origin", bounds.left - sourceLeft, bounds.top - sourceTop)
         shader.setFloatUniform("scaleFactor", scale)
         shader.setFloatUniform("tint", tint.red, tint.green, tint.blue, tint.alpha)
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.shader = shader }
         onDrawBehind {
             if (bounds.width <= 0f) drawRect(tint)
             else drawIntoCanvas { it.nativeCanvas.drawRect(0f, 0f, size.width, size.height, paint) }
         }
     }
+}
 
 private const val HOME_SEARCH_LENS_AGSL = """
 uniform shader wallpaper;
 uniform float2 extent;
 uniform float2 origin;
 uniform float scaleFactor;
+uniform float cornerRadius;
 uniform half4 tint;
 
 half4 main(float2 p) {
     float2 centered = p - extent * 0.5;
-    float radius = min(extent.x, extent.y) * 0.5;
-    float2 axisPoint = float2(clamp(centered.x, -extent.x*0.5+radius, extent.x*0.5-radius), 0);
-    float2 offset = centered - axisPoint;
-    float fromEdge = max(radius - length(offset), 0.0);
-    float edge = 1.0 - smoothstep(0.0, radius*0.72, fromEdge);
-    float2 normal = offset / max(length(offset), 0.1);
+    float radius = clamp(cornerRadius, 0.1, min(extent.x, extent.y) * 0.5);
+    float2 inner = max(extent * 0.5 - radius, 0.0);
+    float2 q = abs(centered) - inner;
+    float2 rounded = max(q, 0.0);
+    float roundLength = length(rounded);
+    float distanceToEdge = min(max(q.x, q.y), 0.0) + roundLength - radius;
+    float edge = 1.0 - smoothstep(0.0, radius * 0.72, max(-distanceToEdge, 0.0));
+    float2 normal = roundLength > 0.1
+        ? (rounded / roundLength * sign(centered))
+        : (q.x > q.y ? float2(sign(centered.x), 0.0) : float2(0.0, sign(centered.y)));
     float2 displaced = p - normal * edge * radius * 0.43;
     half3 source = wallpaper.eval((displaced + origin) / max(scaleFactor, 0.001)).rgb;
     half3 finalColor = mix(source * 0.79, tint.rgb, tint.a);

@@ -563,6 +563,35 @@ class FocusedUiTest {
    edit.apply()
   }
  }
+ private fun captureSettledAuroraSearchHome(name: String) {
+  val ui=InstrumentationRegistry.getInstrumentation().uiAutomation
+  var capture: android.graphics.Bitmap?=null
+  // Compose semantics can be idle one frame before the display compositor.
+  // Require the known Aurora backdrop, not just disappearance of the splash node.
+  compose.waitUntil(12000) {
+   ui.dismissPixelLauncherAnr()
+   if(ui.rootInActiveWindow?.packageName?.toString()!=compose.activity.packageName) return@waitUntil false
+   val frame=ui.takeScreenshot() ?: return@waitUntil false
+   val auroraSamples=(1..8).sumOf { column ->
+    (1..6).count { row ->
+     val c=frame.getPixel(frame.width*column/9,frame.height*row/14)
+     val ri=android.graphics.Color.red(c)
+     val gi=android.graphics.Color.green(c)
+     val bi=android.graphics.Color.blue(c)
+     maxOf(ri,gi,bi)-minOf(ri,gi,bi)>18 && maxOf(gi,bi)>30
+    }
+   }
+   if(auroraSamples>=10) {
+    capture=frame
+    true
+   } else {
+    frame.recycle()
+    false
+   }
+  }
+  val frame=checkNotNull(capture)
+  try { savePicture(name,frame) } finally { frame.recycle() }
+ }
  @Test fun qaCaptureHomeGlassSearchPill() {
   org.junit.Assume.assumeTrue(android.os.Build.VERSION.SDK_INT >= 33)
   val a=compose.activity
@@ -577,9 +606,11 @@ class FocusedUiTest {
   val oldItems=compose.runOnIdle { a.items.toList() }
   val oldDock=compose.runOnIdle { a.dock.toList() }
   val oldHighContrast=compose.runOnIdle { a.highContrast }
+  val oldSwipeUp=compose.runOnIdle { a.swipeUpAction }
   try {
    compose.runOnIdle {
     a.highContrast=false
+    a.swipeUpAction="drawer"
     a.onboarded=true; a.defaultLauncherGatePending=false; a.legalConsentAccepted=true; a.dismissWhatsNewBanner()
     a.items.clear()
     a.items.add(HomeItem("glass-home-clock","clock",x=0,y=0,w=4,h=2))
@@ -604,14 +635,34 @@ class FocusedUiTest {
    val pxPerDp=a.resources.displayMetrics.density
    Assert.assertTrue(firstBounds.height >= 48f * pxPerDp - 1f)
    Assert.assertEquals(rootBounds.center.x,firstBounds.center.x,2f)
-   pictureForegroundWindow("qa-home-glass-search-no-dock")
+   captureSettledAuroraSearchHome("qa-home-glass-search-no-dock")
    compose.runOnIdle { a.setHomeDockVisibility(true) }
    val dock=compose.onNodeWithTag("home_dock").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
    Assert.assertTrue("Quick Search must be above the dock",pill.fetchSemanticsNode().boundsInRoot.bottom < dock.top)
-   pictureForegroundWindow("qa-home-glass-search-with-dock")
+   captureSettledAuroraSearchHome("qa-home-glass-search-with-dock")
    pill.performClick()
    compose.waitUntil(10000) { compose.onAllNodes(hasTestTag("search_input") and isFocused()).fetchSemanticsNodes().isNotEmpty() }
    compose.onNodeWithTag("home_quick_search",useUnmergedTree=true).assertDoesNotExist()
+   compose.onNodeWithTag("quick_search_optical_panel").assertIsDisplayed()
+   val opticalPill=SemanticsMatcher.expectValue(SearchPillOpticalLens,true)
+   val quickInput=compose.onNodeWithTag("search_input").assert(opticalPill).assertIsFocused()
+   quickInput.performTextReplacement("Settings")
+   compose.onNodeWithTag("search_apps").assertIsDisplayed()
+   android.os.SystemClock.sleep(250)
+   pictureForegroundWindow("qa-glass-quick-search-panel")
+   compose.runOnIdle { a.onBackPressedDispatcher.onBackPressed() }
+   compose.waitUntil(10000) { compose.onAllNodesWithTag("home_quick_search").fetchSemanticsNodes().size == 1 }
+   compose.onRoot().performTouchInput {
+    swipe(androidx.compose.ui.geometry.Offset(width*.52f,height*.78f),androidx.compose.ui.geometry.Offset(width*.52f,height*.32f),300)
+   }
+   compose.waitUntil(10000) { compose.onAllNodesWithTag("app_drawer").fetchSemanticsNodes().isNotEmpty() }
+   val drawerInput=compose.onNodeWithTag("drawer_search",useUnmergedTree=true).assertIsDisplayed().assert(opticalPill)
+   android.os.SystemClock.sleep(250)
+   pictureForegroundWindow("qa-glass-drawer-search-idle")
+   drawerInput.performTextReplacement("cal")
+   drawerInput.assertIsFocused().assert(opticalPill)
+   android.os.SystemClock.sleep(250)
+   pictureForegroundWindow("qa-glass-drawer-search-expanded")
    compose.runOnIdle { a.onBackPressedDispatcher.onBackPressed() }
    compose.waitUntil(10000) { compose.onAllNodesWithTag("home_quick_search").fetchSemanticsNodes().size == 1 }
    compose.runOnIdle { a.highContrast=true }
@@ -623,7 +674,7 @@ class FocusedUiTest {
   } finally {
    compose.runOnIdle {
     a.items.clear();a.items.addAll(oldItems);a.dock.clear();a.dock.addAll(oldDock)
-    a.setHomeDockVisibility(oldDockVisibility);a.highContrast=oldHighContrast
+    a.setHomeDockVisibility(oldDockVisibility);a.highContrast=oldHighContrast;a.swipeUpAction=oldSwipeUp
    }
   }
  }

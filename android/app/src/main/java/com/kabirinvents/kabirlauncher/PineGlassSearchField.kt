@@ -1,5 +1,7 @@
 package com.kabirinvents.kabirlauncher
 
+import android.graphics.Bitmap
+
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
@@ -13,8 +15,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.SemanticsPropertyKey
+import androidx.compose.ui.semantics.semantics
 
-/** One matte surface and one width transition; no shader, live blur, or replacement text field. */
+internal val SearchPillOpticalLens = SemanticsPropertyKey<Boolean>("SearchPillOpticalLens")
+
+/** Keep the same editable control and width motion; only replace its material. */
 @Composable
 internal fun Modifier.launcherSearchPill(
     expanded: Boolean,
@@ -22,6 +28,7 @@ internal fun Modifier.launcherSearchPill(
     highContrast: Boolean,
     reducedMotion: Boolean,
     quickSearch: Boolean = false,
+    wallpaper: Bitmap? = null,
 ): Modifier {
     val width by animateFloatAsState(
         targetValue = if (expanded) 1f else if (quickSearch) .62f else .66f,
@@ -35,11 +42,18 @@ internal fun Modifier.launcherSearchPill(
         focused -> Color(0xFF242424)
         else -> Color(0xF0383838)
     }
+    val optical = !highContrast && hasWallpaperLens(wallpaper)
+    val fill = if (optical) {
+        Modifier.wallpaperLensSurface(
+            wallpaper, shape, Color(0xFF111A20).copy(alpha = if (focused) .63f else .58f)
+        )
+    } else Modifier.background(surface, shape)
     return fillMaxWidth(width)
-        .background(surface, shape)
+        .then(fill)
+        .semantics { this[SearchPillOpticalLens] = optical }
         .border(
             if (highContrast) 2.dp else 1.dp,
-            Color.White.copy(alpha = if (highContrast) .85f else if (focused) .34f else .15f),
+            Color.White.copy(alpha = if (highContrast) .85f else if (focused) .50f else if (optical) .33f else .15f),
             shape,
         )
 }

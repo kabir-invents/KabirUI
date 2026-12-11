@@ -535,6 +535,7 @@ internal fun Drawer(
         return
     }
 
+    val searchWallpaper = rememberControlLensWallpaper(a)
     val columns = 4
     val compactHeight = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 450
     val rows = if (compactHeight) 3 else 5
@@ -900,7 +901,7 @@ internal fun Drawer(
                     value = search,
                     onValueChange = { search = it },
                     modifier = Modifier
-                        .launcherSearchPill(searchFocused || search.isNotEmpty(), searchFocused, a.highContrast, a.reducedMotion)
+                        .launcherSearchPill(searchFocused || search.isNotEmpty(), searchFocused, a.highContrast, a.reducedMotion, wallpaper = searchWallpaper)
                         .heightIn(min = 58.dp)
                         .onFocusChanged { searchFocused = it.isFocused }
                         .semantics { contentDescription = uiString(R.string.search_apps) }
