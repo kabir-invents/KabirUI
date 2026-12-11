@@ -43,9 +43,14 @@ class DrawerDogfoodUiTest {
                 .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
             val layout = layouts.single()
             assertEquals("Chip label wraps: $label", 1, layout.lineCount)
-            assertFalse("Chip label clips: $label (size=${layout.size}, " +
-                "text=${layout.multiParagraph.width} x ${layout.multiParagraph.height})",
-                layout.hasVisualOverflow)
+            assertFalse("Chip label is ellipsized: $label", layout.isLineEllipsized(0))
+            assertEquals("Chip label is truncated: $label", label.trimEnd().length, layout.getLineEnd(0, visibleEnd = true))
+            // Semantics re-lays out simple Text; its paragraph width can be the
+            // allotted width, not the width occupied by the rendered label.
+            val lineWidth = layout.getLineRight(0) - layout.getLineLeft(0)
+            val lineHeight = layout.getLineBottom(0) - layout.getLineTop(0)
+            assertTrue("Chip label exceeds its bounds: $label (${lineWidth} x ${lineHeight} in ${layout.size})",
+                lineWidth <= layout.size.width + 1f && lineHeight <= layout.size.height + 1f)
         }
 
         large.assertHasClickAction().performClick()

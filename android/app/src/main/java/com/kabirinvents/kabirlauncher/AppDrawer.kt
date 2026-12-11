@@ -79,7 +79,6 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -1849,7 +1848,6 @@ internal fun DrawerSettingsContent(a: MainActivity) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun DrawerIconSizeOptions(selected: DrawerDensity, onSelect: (DrawerDensity) -> Unit) {
-    val textMeasurer = rememberTextMeasurer()
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1860,21 +1858,7 @@ internal fun DrawerIconSizeOptions(selected: DrawerDensity, onSelect: (DrawerDen
             DrawerDensity.COMFORTABLE to R.string.comfortable,
             DrawerDensity.LARGE to R.string.large,
         ).forEach { (density, label) ->
-            FilterChip(
-                selected = selected == density,
-                onClick = { onSelect(density) },
-                label = {
-                    val text = uiString(label)
-                    val style = LocalTextStyle.current
-                    val displayDensity = LocalDensity.current
-                    val naturalSize = textMeasurer.measure(text, style = style, softWrap = false).size
-                    // Reserve the full label before the flow places the chip, plus a pixel
-                    // for rounding. sizeIn still lets very narrow screens wrap long labels.
-                    val minWidth = with(displayDensity) { (naturalSize.width + 1).toDp() }
-                    val minHeight = with(displayDensity) { (naturalSize.height + 1).toDp() }
-                    Text(text, modifier = Modifier.sizeIn(minWidth = minWidth, minHeight = minHeight))
-                },
-            )
+            FilterChip(selected = selected == density, onClick = { onSelect(density) }, label = { Text(uiString(label)) })
         }
     }
 }
