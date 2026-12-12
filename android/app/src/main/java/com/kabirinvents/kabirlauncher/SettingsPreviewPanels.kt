@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -108,7 +107,7 @@ internal fun SettingsLayoutPreview(a: MainActivity, drawer: Boolean) {
     val layoutText = uiString(R.string.layout)
     val previewText = if (drawer) uiString(R.string.preview) else uiString(R.string.home_screen_preview)
     val detail = if (drawer) {
-        uiString(if (a.drawerConfig.viewMode == DrawerViewMode.GRID) R.string.grid else R.string.list)
+        uiString(a.drawerConfig.viewMode.labelRes)
     } else {
         "${a.columns} × ${a.rows}"
     }
@@ -202,12 +201,29 @@ private fun DrawerSettingsMiniature(a: MainActivity, modifier: Modifier) {
         DrawerDensity.COMFORTABLE -> 13.dp
         DrawerDensity.LARGE -> 16.dp
     }
+    val library = config.viewMode == DrawerViewMode.LIBRARY
     val sample = a.apps.filterNot { it.key in a.hiddenApps }.take(if (list) 4 else 12)
     Column(
         modifier.background(settingsDeepPine, RoundedCornerShape(14.dp)).clearAndSetSemantics { }.padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        if (list) sample.forEach { app ->
+        if (library) {
+            Box(Modifier.fillMaxWidth().height(9.dp).background(Color(0xFF416E58), RoundedCornerShape(6.dp)))
+            sample.chunked(8).firstOrNull()?.chunked(4)?.let { groups ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    groups.forEach { apps ->
+                        Column(Modifier.weight(1f).background(Color(0xFF274337), RoundedCornerShape(9.dp)).padding(4.dp),
+                            verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            apps.chunked(2).forEach { row ->
+                                Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                                    row.forEach { AppIcon(it, a.round, Modifier.size(10.dp)) }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else if (list) sample.forEach { app ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 AppIcon(app, a.round, Modifier.size(iconSize))
                 Text(a.appLabel(app), color = Color.White, style = MaterialTheme.typography.labelSmall,
@@ -221,6 +237,6 @@ private fun DrawerSettingsMiniature(a: MainActivity, modifier: Modifier) {
             }
         }
         Spacer(Modifier.weight(1f))
-        Box(Modifier.fillMaxWidth().height(9.dp).background(Color(0xFF416E58), RoundedCornerShape(6.dp)))
+        if (!library) Box(Modifier.fillMaxWidth().height(9.dp).background(Color(0xFF416E58), RoundedCornerShape(6.dp)))
     }
 }

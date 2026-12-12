@@ -49,7 +49,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
  val previewClock=LocalPreviewClock.current?:a.clockConfig
  val previewLabels=LocalPreviewLabels.current?:a.labels
  val resolvedWeatherPlace=if(weatherSource=="auto")a.deviceWeatherPlace?:weatherPlace else weatherPlace
- val previewHasWeather=weather && resolvedWeatherPlace!=null
+ val previewHasWeather=weather
  val sampleWeather=remember{setupPreviewWeatherReading()}
  val cols=columns.coerceIn(3,6)
  val rws=rows.coerceIn(4,8)
@@ -121,7 +121,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
        weatherOverride=if(resolvedWeatherPlace!=null)a.weather?:sampleWeather else null,
        placeOverride=resolvedWeatherPlace,instanceScoped=true)
       "battery"->BatteryChoicePreview(item.style)
-      "weather"->WeatherWidget(a.weather?:sampleWeather,WeatherWidgetSettings(place=resolvedWeatherPlace?:WeatherPlace(uiString(R.string.weather_nearby_location),0.0,0.0),fahrenheit=previewClock.fahrenheit,source=weatherSource),reducedMotion=true)
+      "weather"->WeatherWidget(if(resolvedWeatherPlace!=null)a.weather?:sampleWeather else null,WeatherWidgetSettings(place=resolvedWeatherPlace,fahrenheit=previewClock.fahrenheit,source=weatherSource),reducedMotion=true)
       "app"->a.apps.find{it.key==item.key}?.let{app->Column(horizontalAlignment=Alignment.CenterHorizontally){AppIcon(app,a.round,Modifier.size(if(cols>=5) 48.dp else 56.dp));if(previewLabels && (a.appCustomizations[app.key]?.showLabel!=false))Text(a.appLabel(app),fontSize=(14*previewIcons.textScale).sp,lineHeight=(16*previewIcons.textScale).sp,color=Color.White,maxLines=1,overflow=TextOverflow.Ellipsis,modifier=Modifier.fillMaxWidth().padding(top=4.dp),textAlign=androidx.compose.ui.text.style.TextAlign.Center)}}
       "search_bar"->Surface(Modifier.fillMaxWidth().padding(6.dp),shape=RoundedCornerShape(30.dp),color=Color.White.copy(alpha=.16f)){Text(uiString(R.string.search_apps_and_more),color=Color.White,modifier=Modifier.padding(14.dp))}
       "quick_apps"->Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly){dockKeys.filter{it.isNotBlank()}.take(dockCount).forEach{key->a.apps.find{it.key==key}?.let{AppIcon(it,a.round,Modifier.size(36.dp))}}}

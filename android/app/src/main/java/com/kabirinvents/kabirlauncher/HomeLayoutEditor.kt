@@ -52,7 +52,7 @@ internal fun HomeLayoutEditor(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = KabirDesign.chromeBackground,
+        containerColor = if (LocalLauncherOptics.current == null) KabirDesign.chromeBackground else Color(0xDC222222),
         contentColor = Color.White,
         dragHandle = { BottomSheetDefaults.DragHandle(color = Color.White.copy(alpha = .36f)) }
     ) {

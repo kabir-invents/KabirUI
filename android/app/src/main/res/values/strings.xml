@@ -209,7 +209,7 @@
     <string name="check_your_connection_and_try_again">Check your connection and try again.</string>
     <string name="choose_a_city">Choose a city</string>
     <string name="choose_a_city_in_widget_settings">Choose a city in widget settings</string>
-    <string name="choose_a_clear_or_frosted_background_when_search_is_open_you">Choose a clear or frosted background when search is open. You can change this anytime in Settings.</string>
+    <string name="choose_a_clear_or_frosted_background_when_search_is_open_you">Choose a lighter or darker backdrop when search is open. You can change this anytime in Settings.</string>
     <string name="choose_a_future_time">Choose a future time.</string>
     <string name="choose_a_layout">Choose a home</string>
     <string name="choose_a_photo_to_preview">Choose a photo to preview</string>
@@ -1727,8 +1727,8 @@
     <string name="battery_status_ready">Ready</string>
     <string name="battery_status_unknown">Status unavailable</string>
     <string name="frosted_label">Frosted</string>
-    <string name="blurred_background_description">Blurred background.</string>
-    <string name="transparent_background_description">Transparent background.</string>
+    <string name="blurred_background_description">Darker glass backdrop.</string>
+    <string name="transparent_background_description">Lighter glass backdrop.</string>
     <string name="new_folder_title">New folder</string>
     <string name="folder_app_count">Apps: $count</string>
     <string name="current_home_mode_accessibility">Current home mode: $name. Choose a home mode.</string>
@@ -2479,4 +2479,12 @@
     <string name="motion_tuning_expanded">Expanded</string>
     <string name="motion_tuning_collapsed">Collapsed</string>
     <string name="wallpaper_aurora_preview">Aurora preview</string>
+    <string name="app_library">App Library</string>
+    <string name="app_library_suggestions">Suggestions</string>
+    <string name="app_library_social">Social</string>
+    <string name="app_library_creativity">Creativity</string>
+    <string name="app_library_entertainment">Entertainment</string>
+    <string name="app_library_open_folder">Open folder</string>
+    <string name="app_library_categories">Category folders</string>
+    <string name="app_library_categories_description">Group apps into folders. Turn off to show one All Apps folder instead.</string>
 </resources>

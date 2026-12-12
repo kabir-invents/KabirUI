@@ -5,6 +5,8 @@ import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -107,4 +109,61 @@ internal object SuggestedAppRoles {
    }
   }
  }
+}
+
+
+internal fun mergeSuggestedFirstRunApps(
+    selected: List<String>, suggested: List<String>, visibleKeys: Set<String>
+): List<String> = firstRunAppKeys(selected + suggested, visibleKeys)
+
+@Composable
+internal fun FirstRunAutoPick(
+    a: MainActivity, apps: List<DeviceApp>, selected: List<String>, onChoose: (List<String>) -> Unit
+) {
+    var busy by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+    val currentApps by rememberUpdatedState(apps)
+    val currentSelection by rememberUpdatedState(selected)
+    val updateSelection by rememberUpdatedState(onChoose)
+    fun pick() {
+        if (busy || currentApps.isEmpty() || !a.hasUsageAccess()) return
+        busy = true
+        message = null
+        val snapshot = currentApps
+        scope.launch {
+            try {
+                val suggested = withContext(Dispatchers.IO) { a.suggestApps(snapshot, 8) }
+                val combined = mergeSuggestedFirstRunApps(currentSelection, suggested, currentApps.mapTo(HashSet()) { it.key })
+                updateSelection(combined)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                message = uiString(R.string.auto_pick_apps_failed)
+            } finally {
+                busy = false
+            }
+        }
+    }
+    val settingsRequest = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        if (a.hasUsageAccess()) pick()
+        else message = uiString(R.string.turn_on_usage_access_to_rank_apps_from_the_last_seven_days)
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        PremiumButton(
+            uiString(if (busy) R.string.finding_your_apps else R.string.auto_pick_digital_wellbeing),
+            {
+                if (a.hasUsageAccess()) pick()
+                else try {
+                    settingsRequest.launch(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+                } catch (_: android.content.ActivityNotFoundException) {
+                    message = uiString(R.string.auto_pick_apps_failed)
+                }
+            },
+            modifier = Modifier.fillMaxWidth().testTag("setup_auto_digital_wellbeing"),
+            enabled = !busy && apps.isNotEmpty() && selected.size < 14,
+            secondary = true
+        )
+        message?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+    }
 }

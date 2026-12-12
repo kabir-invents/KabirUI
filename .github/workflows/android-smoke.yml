@@ -2,7 +2,7 @@ name: Android Emulator Smoke Test
 
 on:
   push:
-    branches: [qa/visual-polish-6, qa/pine-glass-actions, qa/visual-discovery-6]
+    branches: [qa/visual-polish-6, qa/pine-glass-actions, qa/visual-discovery-6, qa/liquid-glass-dec12]
   workflow_dispatch:
     inputs:
       api_level:
@@ -67,7 +67,7 @@ jobs:
           PYTHON
 
       - name: Save visual discovery debug APK
-        if: github.ref_name == 'qa/visual-discovery-6'
+        if: github.ref_name == 'qa/visual-discovery-6' || github.ref_name == 'qa/liquid-glass-dec12'
         uses: actions/upload-artifact@v4
         with:
           name: kabirui-6-visual-discovery-test-apk
@@ -141,7 +141,7 @@ jobs:
           script: bash ./android/scripts/run_emulator_checks.sh
 
       - name: Record Android test counts
-        if: always() && (github.ref_name == 'qa/pine-glass-actions' || github.ref_name == 'qa/visual-discovery-6')
+        if: always() && (github.ref_name == 'qa/pine-glass-actions' || github.ref_name == 'qa/visual-discovery-6' || github.ref_name == 'qa/liquid-glass-dec12')
         run: |
           python3 - <<'PYTHON'
           from pathlib import Path

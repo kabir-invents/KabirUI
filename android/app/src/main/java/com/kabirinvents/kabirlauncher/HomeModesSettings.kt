@@ -29,19 +29,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -147,7 +139,7 @@ internal fun HomeModeSelector(a: MainActivity, modifier: Modifier = Modifier, on
                 Text("▾", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        GlassDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             modes.forEach { mode ->
                 DropdownMenuItem(
                     text = { Text(if (mode.id == a.activeHomeModeId) "✓  ${mode.name}" else mode.name, maxLines = 1) },
@@ -691,7 +683,7 @@ private fun SmartHomeModePicker(
             onClick = { onExpandedMenuChange(key) },
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("smart_trigger_$key")
         ) { Text("$label: $selectedName", maxLines = 1, overflow = TextOverflow.Ellipsis) }
-        DropdownMenu(expanded = expandedMenu == key, onDismissRequest = { onExpandedMenuChange(null) }) {
+        GlassDropdownMenu(expanded = expandedMenu == key, onDismissRequest = { onExpandedMenuChange(null) }) {
             publicModes.forEach { mode ->
                 DropdownMenuItem(text = { Text(mode.name) }, onClick = { onSelected(mode.id); onExpandedMenuChange(null) })
             }
@@ -798,7 +790,7 @@ private fun AddSmartHomeTriggerDialog(
                                 PineGlassSecondaryButton(onClick = { expandedMenu = "calendar" }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("smart_trigger_calendar_target")) {
                                     Text(selected?.label ?: uiString(R.string.smart_trigger_choose_calendar), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
-                                DropdownMenu(expanded = expandedMenu == "calendar", onDismissRequest = { expandedMenu = null }) {
+                                GlassDropdownMenu(expanded = expandedMenu == "calendar", onDismissRequest = { expandedMenu = null }) {
                                     calendarOptions.forEach { option -> DropdownMenuItem(text = { Text(option.label) }, onClick = { selectedCalendarId = option.id; expandedMenu = null }) }
                                 }
                             }
@@ -870,7 +862,7 @@ private fun AddModeScheduleDialog(a: MainActivity, modes: List<HomeMode>, onDism
                 Text(uiString(R.string.switch_to), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 androidx.compose.foundation.layout.Box {
                     PineGlassSecondaryButton(onClick = { modeMenuOpen = true }, modifier = Modifier.fillMaxWidth().testTag("home_mode_schedule_target")) { Text(modes.firstOrNull { it.id == selectedModeId }?.name ?: uiString(R.string.choose_mode)) }
-                    DropdownMenu(expanded = modeMenuOpen, onDismissRequest = { modeMenuOpen = false }) {
+                    GlassDropdownMenu(expanded = modeMenuOpen, onDismissRequest = { modeMenuOpen = false }) {
                         modes.forEach { mode -> DropdownMenuItem(text = { Text(mode.name) }, onClick = { selectedModeId = mode.id; modeMenuOpen = false }) }
                     }
                 }

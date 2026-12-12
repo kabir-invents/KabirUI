@@ -63,8 +63,21 @@ internal fun previousSetupPage(history:MutableList<String>,current:SetupPage):Se
  return if(history.isEmpty())null else restoreSetupPage(history.removeAt(history.lastIndex))
 }
 private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={restoreSetupPage(it)})
+internal fun initialHomeSetupPage(onboarded: Boolean, showIntro: Boolean, creatingMode: Boolean) = when {
+ !onboarded && !showIntro && !creatingMode -> SetupPage.WELCOME
+ onboarded && !showIntro -> SetupPage.CHOICE
+ else -> SetupPage.LANGUAGE
+}
+
+internal fun firstRunAppSelectionPage(legalAccepted: Boolean) =
+ if (legalAccepted) SetupPage.APPS else SetupPage.LEGAL
+
+internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<String>): List<String> =
+ chosen.asSequence().filter { it in installedVisibleKeys }.distinct().take(14).toList()
+
 @Composable internal fun HomeSetup(a:MainActivity,onComplete:()->Unit={},onCancel:(()->Unit)?=null,showIntro:Boolean=false,creatingMode:Boolean=false){
- var page by rememberSaveable(stateSaver=setupPageStateSaver){mutableStateOf(if(a.onboarded && !showIntro)SetupPage.CHOICE else SetupPage.LANGUAGE)}
+ val quickFirstRun = !a.onboarded && !showIntro && !creatingMode
+ var page by rememberSaveable(stateSaver=setupPageStateSaver){mutableStateOf(initialHomeSetupPage(a.onboarded,showIntro,creatingMode))}
  var skipAfterLegal by rememberSaveable { mutableStateOf(false) }
  var modeName by rememberSaveable { mutableStateOf("") }
  val validModeName = !creatingMode || (modeName.isNotBlank() && a.homeModes.none { it.name.equals(modeName.trim(), true) } && a.homeModes.size < HomeModeRepository.MAX_MODES)
@@ -119,8 +132,29 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
  val entrance=remember{Animatable(1f)}
  val scope=rememberCoroutineScope();val now=remember{Date()}
  val remaining=chosen.filter{key->key !in slots && apps.any{it.key==key}}
- fun back(){if(applying || placing)return;val previous=previousSetupPage(history,page);if(previous!=null)page=previous else onCancel?.invoke()}
- BackHandler{back()}
+ fun back(){
+  if(applying || placing)return
+  if(quickFirstRun){
+   when(page){
+    SetupPage.APPS,SetupPage.LEGAL->go(SetupPage.WELCOME)
+    else->Unit
+   }
+   return
+  }
+  val previous=previousSetupPage(history,page)
+  if(previous!=null)page=previous else onCancel?.invoke()
+ }
+ BackHandler(enabled = !quickFirstRun || page != SetupPage.WELCOME){back()}
+ LaunchedEffect(quickFirstRun,page,a.legalConsentAccepted){
+  if (quickFirstRun) {
+   val restored = when (page) {
+    SetupPage.WELCOME, SetupPage.LEGAL -> page
+    SetupPage.LANGUAGE -> SetupPage.WELCOME
+    else -> firstRunAppSelectionPage(a.legalConsentAccepted)
+   }
+   if (restored != page) page = restored
+  }
+ }
  LaunchedEffect(a.wallpaperPhotoRevision){if(a.pendingWallpaperPhotoFile(a.activeHomeModeId).isFile)wallpaper=PersonalWallpaper.STYLE}
  LaunchedEffect(page){if(page==SetupPage.EXTRAS && androidWidgets.isEmpty()){
   providerLoading=true
@@ -162,8 +196,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
    if(wallpaper!=PersonalWallpaper.STYLE)a.pendingWallpaperPhotoFile(a.activeHomeModeId).delete()
    a.setupCelebrationWidgets=selectedWidgets.toList()
    a.setupCelebration=true
-   val hasWeatherCity = (weatherSource == "auto" && a.deviceWeatherPlace != null) || weatherPlace != null
-   phase="build home layout";a.applyGuidedHome(slots.toList(),if(clock)clockStyle else null,if(battery)batteryStyle else null,searchBar,quickApps,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,preservePreviousModeWidgets=creatingMode,showWeather=weather && hasWeatherCity,weatherWidth=weatherWidth,weatherHeight=weatherHeight,gridColumns=gridColumns,gridRows=gridRows,gridDockSlots=gridDockSlots,chosenPresetName=if(creatingMode) null else chosenPresetName)
+   phase="build home layout";a.applyGuidedHome(slots.toList(),if(clock)clockStyle else null,if(battery)batteryStyle else null,searchBar,quickApps,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,preservePreviousModeWidgets=creatingMode,showWeather=weather,weatherWidth=weatherWidth,weatherHeight=weatherHeight,gridColumns=gridColumns,gridRows=gridRows,gridDockSlots=gridDockSlots,chosenPresetName=if(creatingMode) null else chosenPresetName)
    a.save()
    onComplete()
   }catch(e:CancellationException){throw e}catch(e:Exception){android.util.Log.e("HomeSetup","Failed during $phase (wallpaperApplied=$wallpaperApplied)",e);applyError=when{wallpaperApplied->uiText("Your wallpaper was applied, but home setup did not finish. Your choices are saved; tap Finish to retry.");wallpaper==-1->uiText("Home setup did not finish. Your choices are saved; tap Finish to retry.");else->uiString(R.string.setup_wallpaper_apply_error)};applying=false}finally{
@@ -192,7 +225,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
        }
       }
      }
-     Column(Modifier.fillMaxWidth().background(Color.Black).navigationBarsPadding()
+     Column(Modifier.fillMaxWidth().opticalChrome(RoundedCornerShape(topStart=20.dp,topEnd=20.dp), Color.Black).navigationBarsPadding()
       .verticalScroll(rememberScrollState()).padding(horizontal=16.dp,vertical=8.dp),
       horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(6.dp)){
       if(a.onboarded && !creatingMode)Text(uiString(R.string.this_will_replace_your_current_home_screen_layout),color=Color.White,fontSize=13.sp)
@@ -218,7 +251,41 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
    }
    return
   }
- fun next(){when(page){
+ fun finishFirstRun(){
+  if(applying)return
+  if(!a.legalConsentAccepted){go(SetupPage.LEGAL);return}
+  val keys = firstRunAppKeys(chosen,apps.mapTo(HashSet()){it.key})
+  if(keys.isEmpty())return
+  applying=true
+  try {
+   val everyday = HomeModePresets.all.first { it.id == HomeModeRepository.EVERYDAY_ID }
+   a.setupCelebrationWidgets=emptyList()
+   a.setupCelebration=true
+   a.applyGuidedHome(keys,everyday.clockStyle.takeIf{everyday.clock},everyday.batteryStyle.takeIf{everyday.battery},
+    searchBar=everyday.searchBar,quickApps=everyday.quickApps,
+    clockWidth=everyday.clockWidth,clockHeight=everyday.clockHeight,
+    batteryWidth=everyday.batteryWidth,batteryHeight=everyday.batteryHeight,
+    showWeather=everyday.weather,weatherWidth=everyday.weatherWidth,weatherHeight=everyday.weatherHeight,
+    gridColumns=everyday.columns,gridRows=everyday.rows,gridDockSlots=everyday.dockSlots,promptForDefaultHome=false)
+   onComplete()
+  } catch(e:Exception) {
+   a.setupCelebration=false
+   android.util.Log.e("HomeSetup","Failed to apply Everyday setup",e)
+   applyError=uiText("Home setup did not finish. Your choices are saved; tap Finish to retry.")
+  } finally {
+   applying=false
+  }
+ }
+ fun next(){
+  if(quickFirstRun){
+   when(page){
+    SetupPage.WELCOME,SetupPage.LEGAL->go(firstRunAppSelectionPage(a.legalConsentAccepted))
+    SetupPage.APPS->finishFirstRun()
+    else->go(SetupPage.WELCOME)
+   }
+   return
+  }
+  when(page){
    SetupPage.LANGUAGE->go(SetupPage.WELCOME);SetupPage.OPTIMIZE->go(SetupPage.WELCOME);SetupPage.WELCOME->go(SetupPage.WHATS_NEW);SetupPage.WHATS_NEW->go(if(a.legalConsentAccepted)SetupPage.HOME_FEATURE else SetupPage.LEGAL);SetupPage.LEGAL->go(SetupPage.HOME_FEATURE);SetupPage.HOME_FEATURE->go(SetupPage.SUGGEST);SetupPage.PHILOSOPHY->go(SetupPage.SUGGEST);SetupPage.SEARCH_INTRO->go(SetupPage.SUGGEST);SetupPage.SHOWCASE,SetupPage.HOME_MODES_INTRO,SetupPage.SEARCH_APPEARANCE->go(SetupPage.SUGGEST)
   SetupPage.SUGGEST->go(SetupPage.APPS)
   SetupPage.APPS->{chosen.removeAll{key->apps.none{it.key==key}};val valid=chosen.toSet();for(i in slots.indices)if(slots[i] !in valid)slots[i]=null;while(slots.size<maxOf(8,chosen.size))slots.add(null);slot=slots.indexOfFirst{it==null}.coerceAtLeast(0);go(if(chosen.all{it in slots})SetupPage.WALLPAPER else SetupPage.PLACE)}
@@ -226,8 +293,8 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
  }}
  if(page==SetupPage.WELCOME){
   FocusedTheme(a){
-   androidx.activity.compose.BackHandler{back()}
-   WelcomeScreen(a,onBack={back()},onNext={skipAfterLegal=false;next()})
+   androidx.activity.compose.BackHandler(enabled = !quickFirstRun){back()}
+   WelcomeScreen(a,onBack=if(quickFirstRun)null else ::back,onNext={skipAfterLegal=false;next()})
   }
   return
  }
@@ -258,7 +325,7 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
   val setupFooter:(@Composable ()->Unit)?=when {
    page in listOf(SetupPage.CHOICE,SetupPage.PLACE,SetupPage.OPTIMIZE,SetupPage.LEGAL) || compactAppSelection -> null
    page==SetupPage.WHATS_NEW -> {{PremiumButton(continueLabel,{next()})}}
-   else -> {{PremiumButton(when(page){SetupPage.LANGUAGE->continueLabel;SetupPage.SEARCH_INTRO->uiString(R.string.setup_start_guided);SetupPage.SHOWCASE,SetupPage.HOME_MODES_INTRO,SetupPage.SEARCH_APPEARANCE->startSetupLabel;SetupPage.APPS->arrangeAppsLabel;else->nextLabel},{next()},enabled=!applying && !placing && (page!=SetupPage.APPS || chosen.isNotEmpty()))}}
+   else -> {{PremiumButton(when(page){SetupPage.LANGUAGE->continueLabel;SetupPage.SEARCH_INTRO->uiString(R.string.setup_start_guided);SetupPage.SHOWCASE,SetupPage.HOME_MODES_INTRO,SetupPage.SEARCH_APPEARANCE->startSetupLabel;SetupPage.APPS->if(quickFirstRun)uiString(R.string.s_continue)else arrangeAppsLabel;else->nextLabel},{next()},enabled=!applying && !placing && (page!=SetupPage.APPS || chosen.isNotEmpty()))}}
   }
   FocusedTheme(a){Box(Modifier.fillMaxSize()){CompositionLocalProvider(LocalPreviewClock provides clockConfig){FocusedPage(setupTitle,setupDescription,onBack={back()},footer=setupFooter){
   @OptIn(ExperimentalSharedTransitionApi::class)
@@ -362,15 +429,19 @@ private val setupPageStateSaver=Saver<SetupPage,Any>(save={it.name},restore={res
     onManual={go(SetupPage.APPS)}
    )
    SetupPage.APPS->Column(Modifier.fillMaxSize()){
+       applyError?.let { Text(it,color=MaterialTheme.colorScheme.error) }
        val selectionScroll=rememberLazyListState()
        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
         Text(uiFormat(R.string.setup_selected_apps_limit,"count" to chosen.size,"max" to 14),modifier=Modifier.weight(1f),fontWeight=FontWeight.Medium)
         if(compactAppSelection){
          if(chosen.isNotEmpty())TextButton(onClick={scope.launch{selectionScroll.animateScrollToItem(0)}}){Text(uiString(R.string.view_selected))}
-         PineGlassButton(onClick={next()},enabled=chosen.isNotEmpty()&&!applying,modifier=Modifier.heightIn(min=48.dp),shape=RoundedCornerShape(15.dp),contentPadding=PaddingValues(horizontal=16.dp,vertical=8.dp)){Text(uiString(R.string.arrange_apps),fontSize=13.sp,fontWeight=FontWeight.SemiBold)}
+         PineGlassButton(onClick={next()},enabled=chosen.isNotEmpty()&&!applying,modifier=Modifier.heightIn(min=48.dp),shape=RoundedCornerShape(15.dp),contentPadding=PaddingValues(horizontal=16.dp,vertical=8.dp)){Text(uiString(if(quickFirstRun)R.string.s_continue else R.string.arrange_apps),fontSize=13.sp,fontWeight=FontWeight.SemiBold)}
         }else if(chosen.isNotEmpty())TextButton(onClick={scope.launch{selectionScroll.animateScrollToItem(0)}}){Text(uiString(R.string.view_selected))}
        }
        LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("setup_app_selection_list"),state=selectionScroll,verticalArrangement=Arrangement.spacedBy(10.dp)){
+        if(quickFirstRun) item("setup_auto_pick"){
+         FirstRunAutoPick(a,apps,chosen.toList()) { keys -> chosen.clear();chosen.addAll(keys) }
+        }
         item("selected_apps"){
          if(chosen.isEmpty()){Spacer(Modifier.height(2.dp))}
          else Surface(Modifier.fillMaxWidth().animateContentSize(tween(a.motionDuration(180))),shape=RoundedCornerShape(22.dp),color=MaterialTheme.colorScheme.surfaceVariant,border=BorderStroke(1.dp,MaterialTheme.colorScheme.primary.copy(alpha=.25f))){

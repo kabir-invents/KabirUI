@@ -38,7 +38,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -140,7 +139,7 @@ private fun Morph3DStage(
 @Composable
 internal fun WelcomeScreen(
     a: MainActivity,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)?,
     onNext: () -> Unit
 ) {
     val title = uiString(R.string.intro_introducing)
@@ -173,13 +172,15 @@ internal fun WelcomeScreen(
             0f to Color.Black.copy(alpha = .17f), .45f to Color.Black.copy(alpha = .56f), 1f to Color.Black
         )))
         Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 18.dp, vertical = 8.dp)) {
-            val back = uiString(R.string.back)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                PineGlassIconButton(onClick = onBack,
-                    modifier = Modifier.testTag("intro_welcome_back").semantics { contentDescription = back }) {
-                    Chevron(back = true, color = Color.White)
+            if (onBack != null) {
+                val back = uiString(R.string.back)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    PineGlassIconButton(onClick = onBack,
+                        modifier = Modifier.testTag("intro_welcome_back").semantics { contentDescription = back }) {
+                        Chevron(back = true, color = Color.White)
+                    }
+                    Text(back, Modifier.padding(start = 10.dp), color = Color.White)
                 }
-                Text(back, Modifier.padding(start = 10.dp), color = Color.White)
             }
             BoxWithConstraints(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                 val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)

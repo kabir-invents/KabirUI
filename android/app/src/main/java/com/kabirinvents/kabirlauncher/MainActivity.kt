@@ -476,7 +476,7 @@ class MainActivity: AppCompatActivity() {
   androidx.core.content.ContextCompat.registerReceiver(this,homeModeReceiver,IntentFilter(HomeModeRepository.ACTION_PENDING_MODE),androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
   HomeModeScheduler.cancel(this);SmartHomeTriggerScheduler.sync(this)
   restoreCachedLauncherRelease()
-   AppCatalog.load(this);setContent{if(!onboarded || legalConsentAccepted)Launcher(this)else LegalConsentScreen(this,::acceptLegalConsent)}
+   AppCatalog.load(this);setContent{if(!onboarded || legalConsentAccepted)Launcher(this)else androidx.compose.runtime.CompositionLocalProvider(LocalLauncherOptics provides rememberLauncherOpticalMaterial(this)) { LegalConsentScreen(this,::acceptLegalConsent) }}
  }
 
  fun initialize(){if(!onboarded||prefs.getBoolean("initialized_v2",false)||apps.isEmpty())return
@@ -956,12 +956,11 @@ class MainActivity: AppCompatActivity() {
   }
   save();recordHomeEdit(before)
  }
- fun applyGuidedHome(slots:List<String?>,clockStyle:Int?,batteryStyle:Int?,searchBar:Boolean,quickApps:Boolean,placementStyle:Int=0,clockWidth:Int=4,clockHeight:Int=2,batteryWidth:Int=2,batteryHeight:Int=1,preservePreviousModeWidgets:Boolean=false,showWeather:Boolean=true,weatherWidth:Int=2,weatherHeight:Int=1,gridColumns:Int=4,gridRows:Int=6,gridDockSlots:Int=4,chosenPresetName:String?=null){
+ fun applyGuidedHome(slots:List<String?>,clockStyle:Int?,batteryStyle:Int?,searchBar:Boolean,quickApps:Boolean,placementStyle:Int=0,clockWidth:Int=4,clockHeight:Int=2,batteryWidth:Int=2,batteryHeight:Int=1,preservePreviousModeWidgets:Boolean=false,showWeather:Boolean=true,weatherWidth:Int=2,weatherHeight:Int=1,gridColumns:Int=4,gridRows:Int=6,gridDockSlots:Int=4,chosenPresetName:String?=null,promptForDefaultHome:Boolean=true){
   clearHomeEditHistory()
   val cols=gridColumns.coerceIn(3,6)
   val rws=gridRows.coerceIn(4,8)
   val dockCount=gridDockSlots.coerceIn(3,6)
-  val hasWeatherCity = (weatherSource == "auto" && deviceWeatherPlace != null) || weatherPlace != null
   val workspace=HomeModePresets.buildWorkspace(
    slots=slots,
    columns=cols,
@@ -975,7 +974,7 @@ class MainActivity: AppCompatActivity() {
    clockHeight=clockHeight,
    batteryWidth=batteryWidth,
    batteryHeight=batteryHeight,
-   showWeather=showWeather && hasWeatherCity,
+   showWeather=showWeather,
    weatherWidth=weatherWidth,
    weatherHeight=weatherHeight,
    clockConfig=clockConfig,
@@ -987,7 +986,11 @@ class MainActivity: AppCompatActivity() {
   )
   if(!preservePreviousModeWidgets)items.filter{it.kind=="widget"}.forEach{widgetHost.deleteAppWidgetId(it.widgetId)}
   items.clear();items.addAll(workspace.items);dock.clear();dock.addAll(workspace.dock)
-  columns=cols;rows=rws;homePageCount=3;dockSlots=dockCount;locked=false;if(!onboarded)requireDefaultHome();onboarded=true;prefs.edit().putBoolean("initialized_v2",true).apply();refreshKofiReminder();save()
+  columns=cols;rows=rws;homePageCount=3;dockSlots=dockCount;locked=false
+  if (!onboarded) {
+   if(promptForDefaultHome)requireDefaultHome() else dismissDefaultLauncherPrompt()
+  }
+  onboarded=true;prefs.edit().putBoolean("initialized_v2",true).apply();refreshKofiReminder();save()
  }
  private fun isGoogleSearchProvider(info:AppWidgetProviderInfo):Boolean =
   GoogleSearchWidget.matches(info.provider.packageName,info.provider.className,info.label.orEmpty())

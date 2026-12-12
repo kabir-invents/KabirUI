@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-/** One matte surface and one width transition; no shader, live blur, or replacement text field. */
+/** Shared glass surface and one width transition; the input and its semantics stay native. */
 @Composable
 internal fun Modifier.launcherSearchPill(
     expanded: Boolean,
@@ -35,11 +35,12 @@ internal fun Modifier.launcherSearchPill(
         focused -> Color(0xFF242424)
         else -> Color(0xF0383838)
     }
+    val glass = if (highContrast) null else launcherControlGlass(shape, selected = focused)
     return fillMaxWidth(width)
-        .background(surface, shape)
+        .then(glass?.draw ?: Modifier.background(surface, shape))
         .border(
             if (highContrast) 2.dp else 1.dp,
-            Color.White.copy(alpha = if (highContrast) .85f else if (focused) .34f else .15f),
+            Color.White.copy(alpha = if (highContrast) .85f else if (focused) .25f else .16f),
             shape,
         )
 }

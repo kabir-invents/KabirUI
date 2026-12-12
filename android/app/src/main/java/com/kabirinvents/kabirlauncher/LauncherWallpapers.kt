@@ -1,6 +1,5 @@
 package com.kabirinvents.kabirlauncher
 
-import android.app.WallpaperManager
 import android.content.Context
 import android.graphics.*
 import java.io.File
@@ -132,7 +131,7 @@ internal object LauncherWallpapers {
             }
         } else bitmap(context, index, width, height)
         try {
-            WallpaperManager.getInstance(context).setBitmap(image, null, true, WallpaperManager.FLAG_SYSTEM)
+            context.setLauncherWallpaper(image)
         } finally {
             image.recycle()
         }
@@ -142,7 +141,7 @@ internal object LauncherWallpapers {
         val image = BitmapFactory.decodeFile(file.absolutePath)
             ?: throw java.io.IOException("Downloaded wallpaper could not be decoded")
         try {
-            WallpaperManager.getInstance(context).setBitmap(image, null, true, WallpaperManager.FLAG_SYSTEM)
+            context.setLauncherWallpaper(image)
         } finally { image.recycle() }
     }
 
@@ -150,7 +149,7 @@ internal object LauncherWallpapers {
         val image = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
             ?: throw java.io.IOException("Wallpaper image could not be decoded")
         try {
-            WallpaperManager.getInstance(context).setBitmap(image, null, true, WallpaperManager.FLAG_SYSTEM)
+            context.setLauncherWallpaper(image)
         } finally { image.recycle() }
     }
 

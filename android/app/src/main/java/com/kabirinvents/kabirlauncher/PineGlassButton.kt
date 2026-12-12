@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -73,13 +74,22 @@ internal fun PineGlassButton(
         else -> null
     }
 
+    val lens = LocalSetupControlLens.current
+    val optical = lens != null || LocalLauncherOptics.current != null
+    val glassShape = if (optical && enabled) RoundedCornerShape(28.dp) else shape
+    val glass = if (enabled) lens?.surface(glassShape, pressed)
+        ?: launcherControlGlass(glassShape, selected = pressed || primary) else null
+    val visibleInk = glass?.ink ?: ink
+    val visibleOutline = if (glass != null) {
+        if (strongOutline) visibleInk else glass.edge
+    } else outline
     Row(
         modifier
             .widthIn(min = touchSize)
             .heightIn(min = touchSize)
-            .clip(shape)
-            .background(buttonFill, shape)
-            .then(if (outline != null) Modifier.border(if (strongOutline) 2.dp else 1.dp, outline, shape) else Modifier)
+            .clip(glassShape)
+            .then(glass?.draw ?: Modifier.background(buttonFill, glassShape))
+            .then(if (visibleOutline != null) Modifier.border(if (strongOutline) 2.dp else 1.dp, visibleOutline, glassShape) else Modifier)
             .clickable(
                 interactionSource = interactions,
                 indication = null,
@@ -91,7 +101,7 @@ internal fun PineGlassButton(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        CompositionLocalProvider(LocalContentColor provides ink) {
+        CompositionLocalProvider(LocalContentColor provides visibleInk) {
             ProvideTextStyle(textStyle, content = { content() })
         }
     }

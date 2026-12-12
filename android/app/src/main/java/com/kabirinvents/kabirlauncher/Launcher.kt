@@ -111,7 +111,8 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
     val typography=remember(kabirTypeface){KabirDesign.typography.withKabirFont(kabirTypeface)}
 
     MaterialTheme(colorScheme = launcherColors, typography = typography) {
-      CompositionLocalProvider(LocalDensity provides accessibilityDensity,LocalKabirFont provides kabirTypeface) {
+      val optics = rememberLauncherOpticalMaterial(a)
+      CompositionLocalProvider(LocalDensity provides accessibilityDensity,LocalKabirFont provides kabirTypeface, LocalLauncherOptics provides optics) {
         val pageStates=androidx.compose.runtime.saveable.rememberSaveableStateHolder()
         var screen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(LauncherDestination.HOME) }
         var settingsStartPage by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(SettingsPage.ROOT) }
@@ -306,12 +307,14 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                     .coerceIn(0.dp, (62.dp * dockIconScale + 16.dp).coerceAtLeast(48.dp))
             } else 72.dp
             val slotHeight = dockHeight - 8.dp
+            val dockShape = KabirDesign.shape(KabirDesign.Radii.dock)
             Surface(
                 Modifier.wrapContentWidth().widthIn(min = 140.dp).height(dockHeight).testTag("home_dock"),
-                shape = KabirDesign.shape(KabirDesign.Radii.dock),
+                shape = dockShape,
                 color = when {
                     dockHighlight -> Color.White.copy(alpha = .20f)
                     a.highContrast -> Color.White.copy(alpha = .16f)
+                    dockApps.isNotEmpty() && LocalLauncherOptics.current != null -> KabirDesign.chromeSurface
                     else -> Color.Transparent
                 },
                 border = when {
@@ -616,13 +619,8 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                             Box(Modifier.fillMaxSize()) {
                                 Box(Modifier.fillMaxSize().graphicsLayer {
                                     scaleX = homeScale; scaleY = homeScale; clip = homeRadius > 0f; shape = RoundedCornerShape(homeRadius)
-                                    val frostDrawer = visual.allowBlur && drawerVisible && drawerProgress > .94f
-                                    val frostSearch = visual.allowBlur && a.searchFrosted && searchVisible && searchProgress > .94f
-                                    renderEffect = if ((frostDrawer || frostSearch) && android.os.Build.VERSION.SDK_INT >= 31) {
-                                        val amount = visual.blurPx.coerceIn(2f, 30f)
-                                        androidx.compose.ui.graphics.BlurEffect(amount, amount)
-                                    } else null
-                                    alpha = if (frostDrawer) (1f - .12f * drawerProgress * visual.glassEdgeFactor.coerceIn(.5f, 1.2f)) else 1f
+                                    // Keep wallpaper visible, not a second copy of Home app icons or widgets.
+                                    alpha = if (searchVisible) 1f - searchProgress.coerceIn(0f, 1f) else 1f
                                 }) {
                                     val gestureModifier = Modifier.pointerInput(editing, screen, todayPageActive, a.swipeDownAction, a.swipeUpAction) {
                                         if (!editing && screen == LauncherDestination.HOME && !todayPageActive) {
@@ -1037,7 +1035,19 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                                             showChargingIndicator = settings.showChargingIndicator,
                                                                             surfaceAlpha = settings.surfaceAlpha)
                                                                     }
-                                                                    "weather" -> {val settings=a.weatherWidgetSettings(item);WeatherWidget(a.widgetWeather[item.id],settings.copy(place=if(settings.source=="auto")a.deviceWeatherPlace?:settings.place else settings.place), a.widgetWeatherError[item.id]?:false,a.reducedMotion,Modifier.fillMaxSize().clickable { if(editing)selected=item.id else a.openWeatherApp() })}
+                                                                    "weather" -> {
+                                                                        val settings = a.weatherWidgetSettings(item)
+                                                                        val city = if (settings.source == "auto") a.deviceWeatherPlace ?: settings.place else settings.place
+                                                                        WeatherWidget(a.widgetWeather[item.id], settings.copy(place = city),
+                                                                            a.widgetWeatherError[item.id] ?: false, a.reducedMotion,
+                                                                            Modifier.fillMaxSize().clickable {
+                                                                                when {
+                                                                                    editing -> selected = item.id
+                                                                                    city == null -> openWidgetSettings(item.id)
+                                                                                    else -> a.openWeatherApp()
+                                                                                }
+                                                                            })
+                                                                    }
                                                                     "changelog" -> WhatsNewWidget(a.changelogVersionName,Modifier.fillMaxSize()){changelogReturnScreen=LauncherDestination.HOME;screen=LauncherDestination.CHANGELOG}
                                                                     "search_bar" -> Box(Modifier.fillMaxSize().testTag("home_quick_search").clickable { if (editing) selected = item.id else settleSearch(true) }) { SearchWidget() }
                                                                     "quick_apps" -> Box(Modifier.fillMaxSize().clickable { if (editing) selected = item.id }) { QuickAppsWidget(a) }
@@ -1351,7 +1361,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                         Box(
                                                             Modifier
                                                                 .clip(RoundedCornerShape(999.dp))
-                                                                .background(Color(0xFF0A0A0A))
+                                                                .opticalChrome(RoundedCornerShape(999.dp), Color(0xFF0A0A0A))
                                                                 .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(999.dp))
                                                                 .clickable {
                                                                     importWidgetId = null
@@ -1374,7 +1384,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                     Box(
                                                         Modifier
                                                             .clip(RoundedCornerShape(999.dp))
-                                                            .background(Color(0xFF0A0A0A))
+                                                            .opticalChrome(RoundedCornerShape(999.dp), Color(0xFF0A0A0A))
                                                             .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(999.dp))
                                                             .clickable {
                                                                 wallpaperHubReturnScreen = LauncherDestination.HOME
@@ -1395,7 +1405,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                     Box(
                                                         Modifier
                                                             .clip(RoundedCornerShape(999.dp))
-                                                            .background(Color(0xFF0A0A0A))
+                                                            .opticalChrome(RoundedCornerShape(999.dp), Color(0xFF0A0A0A))
                                                             .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(999.dp))
                                                             .clickable { openSettings() }
                                                             .padding(horizontal = 16.dp, vertical = 10.dp)
@@ -1414,7 +1424,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                     Box(
                                                         Modifier
                                                             .clip(RoundedCornerShape(999.dp))
-                                                            .background(Color(0xFF0A0A0A))
+                                                            .opticalChrome(RoundedCornerShape(999.dp), Color(0xFF0A0A0A))
                                                             .border(1.dp, Color.White.copy(alpha = 0.70f), RoundedCornerShape(999.dp))
                                                             .clickable { exitEditMode() }
                                                             .semantics { contentDescription = doneLabel }
@@ -1510,8 +1520,8 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                             scaleX = s
                                             scaleY = s
                                         }.then(if (drawerVisible) Modifier.testTag("app_drawer") else Modifier.clearAndSetSemantics { })
-                                            .background(KabirDesign.chromeBackground.copy(alpha = (if (visual.allowBlur) .53f else .66f) * drawerProgress))
                                             .nestedScroll(dismissConnection)) {
+                                            GlassPageBackdrop(KabirDesign.chromeBackground.copy(alpha = .66f), alpha = .47f)
                                             Drawer(a, isOpen = drawerVisible, onBack = { settleDrawer(false) }, onLaunch = { a.launch(it) }, onHold = { showAppMenu(it) }, onSearchEverything = { query -> searchHandoff = query; settleDrawer(false); settleSearch(true) }, onOpenSettings = { settleDrawer(false); openSettings(SettingsPage.APP_DRAWER) }, onDrawerDrag = { amount -> drawerSettle?.cancel(); drawerProgress = (drawerProgress - amount / (screenHeightPx * .18f)).coerceIn(0f, 1f) }, onDrawerDragEnd = { settleDrawer(drawerProgress > .80f) }, kabirApps = KabirUiFeatureModules.drawerApps(a.installedKabirUiModules), onKabirApp = { app ->
                                                 val id=KabirUiFeatureModules.idForAppKey(app.key)
                                                 settleDrawer(false)
@@ -1535,8 +1545,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                             .testTag("quick_search")
                                             .semantics { this[QuickSearchGestureProgress] = searchProgress }) {
                                             Box(Modifier.fillMaxSize().background(
-                                                if (a.searchFrosted) KabirDesign.chromeBackground.copy(alpha = a.visualQuality.frostScrimAlpha)
-                                                else KabirDesign.glassFill.copy(alpha = .72f)
+                                                Color.Black.copy(alpha = if (a.highContrast) .90f else if (a.searchFrosted) .52f else .29f)
                                             ))
                                             if(searchVisible)Box(Modifier.fillMaxSize().clickable(interactionSource=remember{androidx.compose.foundation.interaction.MutableInteractionSource()},indication=null){settleSearch(false)})
                                             Column(Modifier.fillMaxSize().imePadding()) {
@@ -1589,7 +1598,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                         ChangeLogScreen(a, onBack = { screen = changelogReturnScreen })
                                     }
                                     androidx.compose.animation.AnimatedVisibility(visible = screen == LauncherDestination.SETTINGS, enter = overlayEnter, exit = overlayExit) {
-                                        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.65f))) {
+                                        Box(Modifier.fillMaxSize()) {
                                             pageStates.SaveableStateProvider("launcher_settings_${settingsStartPage.name}"){
                                                 SettingsScreen(
                                                     a,
@@ -1791,6 +1800,6 @@ private var startupLoadingShown = false
  val label=options.firstOrNull{it.first==selected}?.second?:options.first().second
  Row(Modifier.fillMaxWidth().padding(vertical=6.dp),verticalAlignment=Alignment.CenterVertically){Text(uiText(title),modifier=Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge);Box{
   PineGlassSecondaryButton(onClick={expanded=true}){Text(uiText(label))}
-  DropdownMenu(expanded=expanded,onDismissRequest={expanded=false}){options.forEach{(value,text)->DropdownMenuItem(text={Text(uiText(text))},onClick={expanded=false;onSelect(value)})}}
+  GlassDropdownMenu(expanded=expanded,onDismissRequest={expanded=false}){options.forEach{(value,text)->DropdownMenuItem(text={Text(uiText(text))},onClick={expanded=false;onSelect(value)})}}
  }}
 }

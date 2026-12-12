@@ -451,7 +451,7 @@ internal val storeWidgets: List<StoreWidget> = WidgetStyleCatalog.pickerBatteryS
    if (open) {
     Column(
      Modifier.matchParentSize().padding(if (pine) 3.dp else 0.dp).clip(shape)
-      .background(Color(0xF51A1A1D)).border(1.dp, Color.White.copy(alpha = .16f), shape)
+      .opticalChrome(shape, Color(0xF51A1A1D))
       .padding(horizontal = 4.dp).testTag("${tag}_overlay"),
      verticalArrangement = Arrangement.Center,
      horizontalAlignment = Alignment.CenterHorizontally

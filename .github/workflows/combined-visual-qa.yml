@@ -1,13 +1,13 @@
 name: KabirUI 6 visual QA
 on:
   push:
-    branches: [qa/visual-polish-6, qa/pine-glass-actions, qa/visual-discovery-6]
+    branches: [qa/visual-polish-6, qa/pine-glass-actions, qa/visual-discovery-6, qa/liquid-glass-dec12]
 permissions:
   contents: read
 jobs:
   screenshots:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -33,7 +33,7 @@ jobs:
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: bash ./android/scripts/run_combined_visual_qa.sh
       - name: Build capture inventory and contact sheets
-        if: always() && (github.ref_name == 'qa/pine-glass-actions' || github.ref_name == 'qa/visual-discovery-6')
+        if: always() && (github.ref_name == 'qa/pine-glass-actions' || github.ref_name == 'qa/visual-discovery-6' || github.ref_name == 'qa/liquid-glass-dec12')
         run: |
           python3 -m venv "$RUNNER_TEMP/pine-glass-review"
           "$RUNNER_TEMP/pine-glass-review/bin/pip" -q install Pillow
