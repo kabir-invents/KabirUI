@@ -367,7 +367,7 @@ internal fun AdaptiveWeatherFace(
                     .padding(horizontal = inset, vertical = minOf(9.dp, h * .088f)),
                 verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically)
             ) {
-                val short = h < 79.dp
+                val short = h < 95.dp
                 val smallIcon = minOf(20.dp, w * .14f, h * .24f)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically) {
@@ -375,16 +375,21 @@ internal fun AdaptiveWeatherFace(
                         Modifier.weight(1f).testTag("weather_wide_city"), color = widgetFaceSecondary)
                     Symbol(smallIcon)
                 }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    Hero(minOf(33f, w.value * .23f, h.value * .33f))
-                    Box(Modifier.weight(1f)) {
+                Row(
+                    Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Hero(minOf(32f, w.value * .21f, h.value * if (short) .30f else .33f))
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Condition(minOf(12f, w.value * .071f, h.value * .14f), lines = if (short) 1 else 2,
                             modifier = Modifier.testTag("weather_wide_condition"))
+                        if (short) Range(minOf(11.5f, w.value * .064f, h.value * .14f))
                     }
                 }
-                Range(minOf(11.5f, h.value * if (short) .13f else .15f))
-                if (h >= 94.dp) Stale()
+                if (!short) {
+                    Range(minOf(11.5f, h.value * .15f))
+                    if (h >= 110.dp) Stale()
+                }
             }
             WidgetFaceShape.TALL -> Column(
                 Modifier.fillMaxSize().padding(horizontal = inset),

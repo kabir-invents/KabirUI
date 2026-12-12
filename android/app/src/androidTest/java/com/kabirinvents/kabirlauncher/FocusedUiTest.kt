@@ -886,8 +886,10 @@ class FocusedUiTest {
   val id = "today_page"
   try {
    compose.runOnUiThread {
-    a.installedKabirUiModules = emptySet()
-    a.getSharedPreferences("launcher", 0).edit().remove(KabirUiFeatureModules.PREF_KEY).apply()
+    val testModules = original - id
+    a.installedKabirUiModules = testModules
+    a.getSharedPreferences("launcher", 0).edit()
+     .putString(KabirUiFeatureModules.PREF_KEY, KabirUiFeatureModules.encode(testModules)).apply()
    }
    show { SettingsScreen(a, {}, {}, {}, {}, initialPage = SettingsPage.FEATURES) }
    val toggle = compose.onNodeWithTag("settings_feature_toggle_$id")

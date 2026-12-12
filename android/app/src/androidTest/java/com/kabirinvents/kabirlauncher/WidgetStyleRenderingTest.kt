@@ -201,12 +201,18 @@ class WidgetStyleRenderingTest {
                 val metrics = compose.onNodeWithTag("weather_metrics_row", useUnmergedTree = true)
                 if (w == 2 && h == 1) {
                     val textLayout = mutableListOf<TextLayoutResult>()
-                    compose.onNodeWithTag("weather_temperature_range", useUnmergedTree = true)
+                    val range = compose.onNodeWithTag("weather_temperature_range", useUnmergedTree = true)
                         .assertTextEquals("H 24°  L 20°").assertIsDisplayed()
                         .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { getLayout ->
                             check(getLayout(textLayout))
-                        }
-                    check(!textLayout.single().isLineEllipsized(0)) { "Wide weather range is clipped" }
+                        }.fetchSemanticsNode().boundsInRoot
+                    val frame = compose.onNodeWithTag("weather_face_wide", useUnmergedTree = true)
+                        .fetchSemanticsNode().boundsInRoot
+                    compose.onNodeWithTag("weather_wide_city", useUnmergedTree = true)
+                        .assertTextEquals("Singapore").assertIsDisplayed()
+                    check(!textLayout.single().isLineEllipsized(0) && range.bottom < frame.bottom - frame.height * .06f) {
+                        "Wide weather range is clipped"
+                    }
                 }
                 if (w == 3 && h == 3) {
                     forecast.assertIsDisplayed()

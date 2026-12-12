@@ -638,7 +638,6 @@ class MainActivity: AppCompatActivity() {
      val pid = android.os.Process.myPid()
      runCatching { ProcessBuilder("su", "-c", "echo -900 > /proc/$pid/oom_score_adj; renice -n -10 -p $pid").start().waitFor() }
     }
-    val nextModules = KabirUiFeatureModules.decode(prefs.getString(KabirUiFeatureModules.PREF_KEY, null))
     val nextPendingModeId: String? = null
     val nextSystemMotionDisabled = runCatching {
      android.provider.Settings.Global.getFloat(
@@ -658,6 +657,9 @@ class MainActivity: AppCompatActivity() {
     )
     checkLauncherVersion()
     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+     // A toggle can change while checkLauncherVersion suspends. Read the current
+     // preference on the UI thread so a resume cannot restore an older selection.
+     val nextModules = KabirUiFeatureModules.decode(prefs.getString(KabirUiFeatureModules.PREF_KEY, null))
      val modulesChanged = installedKabirUiModules != nextModules
      if (modulesChanged) installedKabirUiModules = nextModules
      if (pendingScheduledModeId != nextPendingModeId) pendingScheduledModeId = nextPendingModeId
