@@ -2449,8 +2449,8 @@
     <string name="setup_optional_choose_layout">Optional: Choose a layout</string>
     <string name="setup_pick_apps_or_layout">Pick spots for your apps or choose a preset layout.</string>
     <string name="changelog_at_a_glance">At a glance</string>
-    <string name="changelog_visual_battery">Two battery styles</string>
-    <string name="changelog_visual_battery_sub">Choose a round gauge or a classic horizontal bar.</string>
+    <string name="changelog_visual_battery">Three battery styles</string>
+    <string name="changelog_visual_battery_sub">Choose a ring, a dial, or a horizontal bar.</string>
     <string name="changelog_pine_glass">Pine Glass</string>
     <string name="changelog_classic_bar">Classic Bar</string>
     <string name="changelog_visual_drawer_sub">Open All Apps and search from the bottom bar.</string>
@@ -2481,6 +2481,10 @@
     <string name="wallpaper_aurora_preview">Aurora preview</string>
     <string name="app_library">App Library</string>
     <string name="app_library_suggestions">Suggestions</string>
+    <string name="quick_show_more">Show more</string>
+    <string name="quick_show_less">Show less</string>
+    <string name="liquid_glass_controls">Liquid Glass controls</string>
+    <string name="liquid_glass_controls_summary">Bend the wallpaper through controls when available.</string>
     <string name="app_library_social">Social</string>
     <string name="app_library_creativity">Creativity</string>
     <string name="app_library_entertainment">Entertainment</string>

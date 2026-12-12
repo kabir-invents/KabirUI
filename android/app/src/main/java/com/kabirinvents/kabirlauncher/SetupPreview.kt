@@ -115,7 +115,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
    BoxWithConstraints(Modifier.fillMaxSize().then(if(large)Modifier.statusBarsPadding() else Modifier)){
    val cellWidth=(maxWidth-24.dp)/cols;val cellHeight=((maxHeight-if(large && docklessSetup)0.dp else 92.dp)/rws).coerceAtLeast(1.dp)
    layout.filter{it.page==0}.forEach{item->
-    Box(Modifier.offset(12.dp+cellWidth*item.x,cellHeight*item.y).size(cellWidth*item.w,cellHeight*item.h),contentAlignment=Alignment.Center){
+    Box(Modifier.offset(12.dp+cellWidth*item.x,cellHeight*item.y).size(cellWidth*item.w,cellHeight*item.h).padding(4.dp),contentAlignment=Alignment.Center){
      when(item.kind){
       "clock"->ClockStyleFace(item.style,now,BATTERY_PREVIEW_PERCENT,configOverride=previewClock,
        weatherOverride=if(resolvedWeatherPlace!=null)a.weather?:sampleWeather else null,
@@ -153,7 +153,8 @@ internal fun setupPreviewWeatherReading():WeatherReading{
 }
 
 @Composable internal fun SetupCelebration(a:MainActivity){
- val appCount=a.items.count{it.kind=="app"}
+ val addedKeys=(a.dock.filter{it.isNotBlank()}+a.items.filter{it.kind=="app"}.map{it.key}).distinct()
+ val appCount=addedKeys.size
  val reveal=remember{Animatable(0f)}
  val opacity=remember{Animatable(1f)}
  val scope=rememberCoroutineScope()
@@ -187,7 +188,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
    val addedAppsText = uiFormat(R.string.appcount_apps_added_to_your_home_screen,"appCount" to appCount).let { if (appCount == 1) it.replace("1 apps ", "1 app ") else it }
    Text(addedAppsText,fontSize=14.sp,color=Color.White.copy(alpha=.70f),modifier=Modifier.padding(top=10.dp))
    Row(Modifier.padding(top=22.dp),horizontalArrangement=Arrangement.spacedBy(12.dp)){
-    a.items.filter{it.kind=="app"}.take(5).forEach{item->a.apps.firstOrNull{it.key==item.key}?.let{app->AppIcon(app,a.round,Modifier.size(42.dp))}}
+    addedKeys.take(5).forEach{key->a.apps.firstOrNull{it.key==key}?.let{app->AppIcon(app,a.round,Modifier.size(42.dp))}}
    }
    Spacer(Modifier.height(32.dp))
    PineGlassButton(

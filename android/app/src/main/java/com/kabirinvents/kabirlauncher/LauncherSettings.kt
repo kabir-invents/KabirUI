@@ -504,6 +504,9 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
      SettingsSectionHeading(uiString(R.string.search_background))
      Text(uiString(R.string.choose_how_the_background_looks_when_search_is_open),fontSize=13.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=4.dp,bottom=10.dp))
      SearchAppearancePreviews(a.searchFrosted){a.searchFrosted=it;a.save()}
+     SettingToggle(uiString(R.string.liquid_glass_controls), uiString(R.string.liquid_glass_controls_summary), a.liquidGlassControls) {
+      a.liquidGlassControls=it; a.save()
+     }
      Spacer(Modifier.height(16.dp))
 
      SettingsTaskGroup("") {

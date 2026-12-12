@@ -8,6 +8,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -35,5 +36,20 @@ class LegalConsentUiTest {
         compose.onNodeWithContentDescription("Agree to the Terms of Use").performClick()
         continueButton.assertIsEnabled().performClick()
         assertTrue(accepted.get())
+    }
+    @Test fun largeTextCanReachDoLaterOnTheDefaultLauncherGate() {
+        compose.runOnUiThread {
+            val a = compose.activity
+            a.defaultLauncherGatePending = true
+            a.systemMotionDisabled = true
+            a.setContent {
+                val density = androidx.compose.ui.platform.LocalDensity.current
+                androidx.compose.runtime.CompositionLocalProvider(
+                    androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density.density, 2f)
+                ) { DefaultLauncherGate(a) }
+            }
+        }
+        compose.onNodeWithText("Do later").performScrollTo().assertIsDisplayed().performClick()
+        compose.runOnIdle { assertTrue(!compose.activity.defaultLauncherGatePending) }
     }
 }

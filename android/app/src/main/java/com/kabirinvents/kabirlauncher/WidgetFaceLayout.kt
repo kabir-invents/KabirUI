@@ -318,7 +318,7 @@ internal fun AdaptiveWeatherFace(
                 if (place == null) {
                     WidgetFaceText(uiString(R.string.weather), 14f, weight = FontWeight.SemiBold, align = TextAlign.Center)
                     if (shape != WidgetFaceShape.MINI) WidgetFaceText(
-                        uiString(R.string.choose_a_city_in_widget_settings), 11f, color = widgetFaceSecondary,
+                        uiString(R.string.choose_a_city), 11f, color = widgetFaceSecondary,
                         align = TextAlign.Center, lines = 2
                     )
                 } else WidgetFaceText(
@@ -367,44 +367,30 @@ internal fun AdaptiveWeatherFace(
                     .padding(horizontal = inset, vertical = minOf(9.dp, h * .088f)),
                 verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically)
             ) {
-                val cityVisible = h >= (if (stale) 106.dp else 88.dp)
+                val short = h < 79.dp
                 val smallIcon = minOf(20.dp, w * .14f, h * .24f)
-                if (cityVisible) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalAlignment = Alignment.CenterVertically) {
-                        WidgetFaceText(place.name, minOf(12f, w.value * .076f),
-                            Modifier.weight(1f).testTag("weather_wide_city"), color = widgetFaceSecondary)
-                        Symbol(smallIcon)
-                    }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    WidgetFaceText(place.name, minOf(12f, w.value * .076f, h.value * .17f),
+                        Modifier.weight(1f).testTag("weather_wide_city"), color = widgetFaceSecondary)
+                    Symbol(smallIcon)
                 }
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(7.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
                     Hero(minOf(33f, w.value * .23f, h.value * .33f))
                     Box(Modifier.weight(1f)) {
-                        Condition(minOf(12f, w.value * .073f), lines = 2,
+                        Condition(minOf(12f, w.value * .071f, h.value * .14f), lines = if (short) 1 else 2,
                             modifier = Modifier.testTag("weather_wide_condition"))
                     }
                 }
-                if (range != null || !cityVisible) {
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Range(minOf(11.5f, h.value * .15f))
-                        if (!cityVisible) {
-                            Spacer(Modifier.weight(1f))
-                            Symbol(smallIcon)
-                        }
-                    }
-                }
-                Stale()
+                Range(minOf(11.5f, h.value * if (short) .13f else .15f))
+                if (h >= 94.dp) Stale()
             }
             WidgetFaceShape.TALL -> Column(
                 Modifier.fillMaxSize().padding(horizontal = inset),
-                verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
+                verticalArrangement = Arrangement.spacedBy(minOf(16.dp, h * .065f), Alignment.CenterVertically)
             ) {
-                Symbol(minOf(42.dp, w * .49f))
+                Symbol(minOf(48.dp, w * .56f))
                 Hero(minOf(w.value * .42f, h.value * .29f))
                 Condition(detail, lines = 2)
                 Range(detail * .87f)

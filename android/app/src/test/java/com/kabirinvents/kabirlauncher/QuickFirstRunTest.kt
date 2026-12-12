@@ -40,4 +40,28 @@ class QuickFirstRunTest {
         assertEquals(null, WeatherWidgetSettings.fromJson(weather.settingsJson, WeatherWidgetSettings()).place)
         assertEquals(listOf("a", "b"), layout.items.filter { it.kind == "app" }.map { it.key })
     }
+    @Test fun freshEverydayKeepsOneClearRowAboveTheDock() {
+        val keys = (1..12).map { "app-$it" }
+        val layout = HomeModePresets.buildWorkspace(
+            slots = keys, columns = 4, rows = 5, dockSlots = 4, clockStyle = 0,
+            batteryStyle = 0, searchBar = false, quickApps = false, clockWidth = 4, clockHeight = 2,
+            batteryWidth = 2, batteryHeight = 1, showWeather = true, weatherWidth = 2,
+            weatherHeight = 1, includeChangelog = false, freshEveryday = true
+        )
+        assertEquals(keys.take(4), layout.dock)
+        assertEquals(keys.slice(4..7), layout.items.filter { it.kind == "app" && it.page == 0 }.map { it.key })
+        assertEquals(keys.drop(8), layout.items.filter { it.kind == "app" && it.page == 1 }.map { it.key })
+        assertEquals(setOf(3), layout.items.filter { it.kind == "app" && it.page == 0 }.map { it.y }.toSet())
+        assertEquals(setOf(2), layout.items.filter { it.kind in setOf("battery", "weather") }.map { it.y }.toSet())
+        assertEquals(0, layout.items.single { it.kind == "clock" }.y)
+        assertEquals(2, layout.items.single { it.kind == "clock" }.h)
+        assertEquals(false, layout.items.any { it.page == 0 && it.y == 4 })
+    }
+
+    @Test fun searchPrefersExactPrefixAndWordPrefixToSubstring() {
+        assertEquals(0, quickSearchMatchRank("app", "original", "app"))
+        assertEquals(1, quickSearchMatchRank("app", "app finder", "finder"))
+        assertEquals(2, quickSearchMatchRank("app", "my-app", "finder"))
+        assertEquals(3, quickSearchMatchRank("app", "happy", "finder"))
+    }
 }

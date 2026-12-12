@@ -431,19 +431,27 @@ import org.junit.runner.RunWith
    compose.onNodeWithTag("smart_icons").assertDoesNotExist()
   }finally{compose.runOnIdle{a.smartSuggestions=old}}
  }
- @Test fun searchDismissesFromInputResultsAndEmptySpace(){
-  openQuickSearch();dismissFrom("search_input")
-  openQuickSearch();compose.onNodeWithTag("search_input").performTextInput("zzzz-no-match")
-  compose.onNodeWithTag("search_results").performScrollToNode(hasTestTag("search_google"))
-  dismissFrom("search_google")
-  openQuickSearch();dismissFrom("search_results")
+ @Test fun searchPillDismissesButResultsCanScroll() {
+  openQuickSearch()
+  val input=compose.onNodeWithTag("search_input")
+  val results=compose.onNodeWithTag("search_results")
+  compose.onNodeWithTag("search_show_more").assertIsDisplayed().performClick()
+  compose.onNodeWithText("All apps").assertIsDisplayed()
+  results.performTouchInput { swipeUp() }
+  compose.onNodeWithTag("quick_search").assertExists()
+  input.performTextReplacement("zzzz-no-match")
+  results.performScrollToNode(hasTestTag("search_play_store"))
+  val last=compose.onNodeWithTag("search_play_store").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+  val pill=input.fetchSemanticsNode().boundsInRoot
+  Assert.assertTrue(last.bottom <= pill.top + 1f)
+  dismissFrom("search_input")
  }
- @Test fun quickSearchKeepsInputAboveResultsAndBothFieldsCanClear(){
+ @Test fun quickSearchKeepsInputBelowResultsAndBothFieldsCanClear(){
   val density=compose.activity.resources.displayMetrics.density
   openQuickSearch()
   val quickInput=compose.onNodeWithTag("search_input")
   val quickResults=compose.onNodeWithTag("search_results")
-  Assert.assertTrue(quickInput.fetchSemanticsNode().boundsInRoot.bottom <= quickResults.fetchSemanticsNode().boundsInRoot.top + 1f)
+  Assert.assertTrue(quickResults.fetchSemanticsNode().boundsInRoot.bottom <= quickInput.fetchSemanticsNode().boundsInRoot.top + 1f)
   Assert.assertTrue(quickInput.fetchSemanticsNode().boundsInRoot.height >= 58f*density-1f)
   quickInput.performTextReplacement("zzzz-no-matching-app")
   quickInput.assertTextEquals("zzzz-no-matching-app")
@@ -597,8 +605,7 @@ import org.junit.runner.RunWith
   compose.waitForIdle()
   compose.onNodeWithTag("search_results").performScrollToNode(hasTestTag("search_google"))
   compose.onNodeWithTag("search_google").assertExists()
-  // The current compact search surface has no separate drag handle. Dismissal
-  // intentionally works from the input itself and the parent observes the drag.
+  // Dismissal belongs to the pill, leaving upward list swipes for scrolling.
   compose.onNodeWithTag("search_input").performTouchInput{
    down(center);moveBy(androidx.compose.ui.geometry.Offset(0f,-height*.35f));advanceEventTime(50)
    moveBy(androidx.compose.ui.geometry.Offset(0f,-height*.35f));advanceEventTime(50);up()

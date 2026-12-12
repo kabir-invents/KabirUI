@@ -30,17 +30,17 @@ internal fun Modifier.launcherSearchPill(
     )
     val shape = RoundedCornerShape(50)
     val surface = when {
-        quickSearch && focused -> Color(0xFF242426)
-        quickSearch -> Color(0xF02A2A2C)
+        quickSearch && !highContrast -> Color.White.copy(alpha = if (focused) .18f else .13f)
+        quickSearch -> Color(0xFF242426)
         focused -> Color(0xFF242424)
         else -> Color(0xF0383838)
     }
-    val glass = if (highContrast) null else launcherControlGlass(shape, selected = focused)
+    val glass = if (highContrast) null else launcherControlGlass(shape, selected = focused, tintAlpha = if (quickSearch) .27f else .37f)
     return fillMaxWidth(width)
-        .then(glass?.draw ?: Modifier.background(surface, shape))
+        .then(glass?.takeIf { LocalLauncherOptics.current?.image != null }?.draw ?: Modifier.background(surface, shape))
         .border(
             if (highContrast) 2.dp else 1.dp,
-            Color.White.copy(alpha = if (highContrast) .85f else if (focused) .25f else .16f),
+            Color.White.copy(alpha = if (highContrast) .85f else if (focused) .43f else .28f),
             shape,
         )
 }

@@ -97,7 +97,12 @@ internal fun PhotoLauncherIntro(a: MainActivity, onStartSetup: () -> Unit) {
             },
             label = "intro gallery photo"
         ) { current ->
-            ScreenshotPanel(current, Modifier.fillMaxSize().testTag("intro_photo_" + current.name.lowercase()))
+            val panel = Modifier.fillMaxSize().testTag("intro_photo_" + current.name.lowercase())
+            if (current == IntroPhoto.DRAWER) {
+                Box(panel, contentAlignment = Alignment.Center) {
+                    AppDrawerIntroPreview(a, Modifier.widthIn(max = 305.dp).fillMaxWidth().heightIn(max = 420.dp).fillMaxHeight())
+                }
+            } else ScreenshotPanel(current, panel)
         }
     }
 }

@@ -172,7 +172,8 @@ internal object HomeModePresets {
         validKeys: Set<String>? = null,
         includeChangelog: Boolean = true,
         placeAllAppsOnHome: Boolean = false,
-        defaultGoogleSearchHeight: Int? = null
+        defaultGoogleSearchHeight: Int? = null,
+        freshEveryday: Boolean = false
     ): AppWorkspaceLayout {
         val cols = columns.coerceIn(3, 6)
         val rws = rows.coerceIn(4, 8)
@@ -214,7 +215,7 @@ internal object HomeModePresets {
         if (searchBar) addWidget("search_bar", cols, 1)
         if (quickApps) addWidget("quick_apps", cols, 1)
 
-        val appKeys = if (placeAllAppsOnHome) cleaned.filterNotNull() else cleaned.drop(dockCount)
+        val appKeys = if (placeAllAppsOnHome && !freshEveryday) cleaned.filterNotNull() else cleaned.drop(dockCount)
         val searchHeight = defaultGoogleSearchHeight?.takeIf { it in 1..rws - 2 }
         val splitAt = if (placeAllAppsOnHome && !searchBar && appKeys.size >= cols * 2 && searchHeight != null) {
             val h = searchHeight
@@ -234,10 +235,14 @@ internal object HomeModePresets {
                 items.add(HomeItem(UUID.randomUUID().toString(), "app", key = requireNotNull(key), x = index % cols, y = row))
             }
         }
-        appKeys.drop(if (reserved != null) cols * 2 else 0).forEach { key ->
+        appKeys.drop(if (reserved != null) cols * 2 else 0).forEachIndexed { index, key ->
             if (key != null) {
                 val appItem = HomeItem(UUID.randomUUID().toString(), "app", key = key)
-                val placed = WorkspaceGrid.vacant(appItem, items, cols, rws, 0)
+                val placed = if (freshEveryday) {
+                    val preferred = appItem.copy(x = index % cols, y = rws - 2)
+                    preferred.takeIf { index < cols && WorkspaceGrid.fits(it, items, cols, rws) }
+                        ?: WorkspaceGrid.vacant(appItem.copy(page = 1), items, cols, rws, 1)
+                } else WorkspaceGrid.vacant(appItem, items, cols, rws, 0)
                     ?: WorkspaceGrid.vacant(appItem.copy(page = 1), items, cols, rws, 1)
                 placed?.let(items::add)
             }
@@ -246,7 +251,7 @@ internal object HomeModePresets {
             WorkspaceGrid.vacant(HomeItem(UUID.randomUUID().toString(), "changelog", page = 1, w = cols, h = 1), items, cols, rws, 1)?.let(items::add)
         }
         if (reserved != null) items.remove(reserved)
-        val dock = if (placeAllAppsOnHome) emptyList() else cleaned.take(dockCount).map { it.orEmpty() }
+        val dock = if (placeAllAppsOnHome && !freshEveryday) emptyList() else cleaned.take(dockCount).map { it.orEmpty() }
         return AppWorkspaceLayout(items, dock)
     }
 

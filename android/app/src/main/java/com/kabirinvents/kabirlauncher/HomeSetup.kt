@@ -19,6 +19,8 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
@@ -266,7 +268,7 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
     clockWidth=everyday.clockWidth,clockHeight=everyday.clockHeight,
     batteryWidth=everyday.batteryWidth,batteryHeight=everyday.batteryHeight,
     showWeather=everyday.weather,weatherWidth=everyday.weatherWidth,weatherHeight=everyday.weatherHeight,
-    gridColumns=everyday.columns,gridRows=everyday.rows,gridDockSlots=everyday.dockSlots,promptForDefaultHome=false)
+    gridColumns=everyday.columns,gridRows=5,gridDockSlots=everyday.dockSlots,promptForDefaultHome=false,freshEveryday=true)
    onComplete()
   } catch(e:Exception) {
    a.setupCelebration=false
@@ -428,7 +430,7 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
     onChoose={suggested->chosen.clear();chosen.addAll(suggested)},
     onManual={go(SetupPage.APPS)}
    )
-   SetupPage.APPS->Column(Modifier.fillMaxSize()){
+   SetupPage.APPS->Column(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }){
        applyError?.let { Text(it,color=MaterialTheme.colorScheme.error) }
        val selectionScroll=rememberLazyListState()
        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){

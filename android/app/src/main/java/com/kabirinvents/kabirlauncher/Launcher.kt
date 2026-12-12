@@ -575,7 +575,15 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
         }
 
         Surface(color = Color.Transparent, contentColor = Color.White) {
-            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = .15f), Color.Black.copy(alpha = .40f))))) {
+            Box(Modifier.fillMaxSize()) {
+                // Draw the exact texture sampled by the lenses, with the same window crop.
+                optics?.image?.let { wallpaper ->
+                    val texture = remember(wallpaper) { wallpaper.asImageBitmap() }
+                    Image(texture, contentDescription = null, modifier = Modifier.matchParentSize(),
+                        contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+                }
+                Box(Modifier.matchParentSize().background(Brush.verticalGradient(
+                    listOf(Color.Black.copy(alpha = .15f), Color.Black.copy(alpha = .40f)))))
                 PowerBackdrop(
                     a,
                     animate=a.onboarded && !a.defaultLauncherGatePending && !a.setupCelebration && screen==LauncherDestination.HOME && !todayPageActive && !searchVisible && !drawerVisible && !editing,
@@ -1532,10 +1540,6 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                     run {
                                       if(searchVisible){
                                         Box(Modifier.fillMaxSize()
-                                            .then(if (searchVisible) Modifier.searchDismissGesture(
-                                                onStart = { searchSettle?.cancel() },
-                                                onDrag = { amount -> searchProgress = (searchProgress + amount / (screenHeightPx * .28f)).coerceIn(0f, 1f) },
-                                                onEnd = { velocity -> settleSearch(if(kotlin.math.abs(velocity) > 600f) velocity > 0f else searchProgress > .9f) }) else Modifier)
                                             .graphicsLayer {
                                                 translationY = searchMotion.offset(searchProgress, 20.dp.toPx())
                                                 scaleX = searchMotion.scale(searchProgress); scaleY = scaleX
@@ -1548,8 +1552,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                 Color.Black.copy(alpha = if (a.highContrast) .90f else if (a.searchFrosted) .52f else .29f)
                                             ))
                                             if(searchVisible)Box(Modifier.fillMaxSize().clickable(interactionSource=remember{androidx.compose.foundation.interaction.MutableInteractionSource()},indication=null){settleSearch(false)})
-                                            Column(Modifier.fillMaxSize().imePadding()) {
-                                                UniversalSearch(a, onBack = { settleSearch(false) }, onLaunch = { app ->
+                                            UniversalSearch(a, onBack = { settleSearch(false) }, onLaunch = { app ->
                                                     val kabirId = KabirUiFeatureModules.idForAppKey(app.key)?.takeIf { KabirUiFeatureModules.isVirtualAppKey(app.key) }
                                                     if (kabirId != null) {
                                                         settleSearch(false)
@@ -1584,9 +1587,11 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                     },
                                                     initialQuery = searchHandoff,
                                                     requestFocus = searchInputReady && screen == LauncherDestination.SEARCH,
-                                                    modifier = Modifier.weight(1f))
-
-                                            }
+                                                    inputGesture = Modifier.searchDismissGesture(
+                                                        onStart = { searchSettle?.cancel() },
+                                                        onDrag = { amount -> searchProgress = (searchProgress + amount / (screenHeightPx * .28f)).coerceIn(0f, 1f) },
+                                                        onEnd = { velocity -> settleSearch(if(kotlin.math.abs(velocity) > 600f) velocity > 0f else searchProgress > .9f) }
+                                                    ))
                                         }
                                     }
                                     }

@@ -227,7 +227,7 @@ def main() -> int:
             for app_name in ("Calendar", "Camera", "Chrome", "Clock"):
                 tap_if_present(xml, app_name)
                 xml = dump_ui()
-            tap_if_present(xml, "Arrange apps")
+            tap_if_present(xml, "Continue", "Arrange apps")
             continue
         if "Wallpaper Market" in xml and not picked_aurora:
             if tap_if_present(xml, "Nature"):

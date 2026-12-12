@@ -22,7 +22,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
@@ -83,7 +82,8 @@ internal fun rememberLauncherOpticalMaterial(a: MainActivity): LauncherOpticalMa
             a.unregisterReceiver(wallpaper)
         }
     }
-    if (!useNativeControlGlass(Build.VERSION.SDK_INT, a.highContrast, savingPower, a.visualQuality.allowBlur)) return null
+    if (Build.VERSION.SDK_INT < 33) return null
+    val enabled = a.liquidGlassControls && useNativeControlGlass(Build.VERSION.SDK_INT, a.highContrast, savingPower, a.visualQuality.allowBlur)
     val style = a.wallpaperStyle
     val size = LocalWindowInfo.current.containerSize
     val homeMode = a.activeHomeModeId
@@ -100,7 +100,7 @@ internal fun rememberLauncherOpticalMaterial(a: MainActivity): LauncherOpticalMa
         }
     }
     val bitmap = cache.value
-    return remember(bitmap) { LauncherOpticalMaterial(bitmap) }
+    return remember(bitmap, enabled) { LauncherOpticalMaterial(bitmap, enabled) }
 }
 
 /** Bends the wallpaper layer behind the surface, never the labels or scrolling content above it. */
@@ -115,7 +115,7 @@ internal fun Modifier.wallpaperLensSurface(
     val window = LocalWindowInfo.current.containerSize
     if (window.width == 0 || window.height == 0) return this
     var origin by remember { mutableStateOf<Offset?>(null) }
-    return clip(shape).onGloballyPositioned { origin = it.positionInWindow() }
+    return clip(shape).onGloballyPositioned { origin = it.localToWindow(Offset.Zero) }
         .wallpaperLensPaint(image, origin, window, tint, radius)
 }
 
@@ -167,7 +167,7 @@ half4 main(float2 p) {
     float2 normal = roundLength > 0.1
         ? (rounded / roundLength * sign(centered))
         : (q.x > q.y ? float2(sign(centered.x), 0.0) : float2(0.0, sign(centered.y)));
-    float2 displaced = p - normal * edge * min(radius, 46.0) * 0.33;
+    float2 displaced = p - normal * edge * min(radius, 64.0) * 0.53;
     half3 source = wallpaper.eval((displaced + origin) / max(scaleFactor, 0.001)).rgb;
     half3 finalColor = mix(source * 0.86, tint.rgb, tint.a);
     half glint = half(edge * edge * (0.018 + 0.042 * clamp(-normal.y, 0.0, 1.0)));

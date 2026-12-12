@@ -50,7 +50,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-internal class LauncherOpticalMaterial(val image: Bitmap?)
+internal class LauncherOpticalMaterial(val image: Bitmap?, val enabled: Boolean = true)
 
 /** Shared wallpaper pixels for one app composition, not a screen or system-window capture. */
 internal val LocalLauncherOptics = staticCompositionLocalOf<LauncherOpticalMaterial?> { null }
@@ -64,10 +64,11 @@ internal fun launcherControlGlass(
     enabled: Boolean = true,
     selected: Boolean = false,
     radius: Dp? = null,
+    tintAlpha: Float = if (selected) .64f else .60f,
 ): SetupLensSurface? {
     if (!enabled) return null
-    val material = LocalLauncherOptics.current ?: return null
-    val tint = Color.Black.copy(alpha = if (selected) .64f else .60f)
+    val material = LocalLauncherOptics.current?.takeIf { it.enabled } ?: return null
+    val tint = Color.Black.copy(alpha = tintAlpha)
     val sheen = Brush.verticalGradient(listOf(Color.White.copy(alpha = if (selected) .12f else .075f), Color.Transparent))
     val glass = material.image?.let { Modifier.wallpaperLensSurface(it, shape, tint, radius) }
         ?: Modifier.background(tint, shape)
@@ -298,8 +299,11 @@ internal fun RadioButton(
 
 /** For custom bars and glyph wells that don't use a Material Surface. */
 @Composable
-internal fun Modifier.opticalChrome(shape: Shape, fallback: Color, selected: Boolean = false): Modifier {
-    val glass = launcherControlGlass(shape, selected = selected)
+internal fun Modifier.opticalChrome(
+    shape: Shape, fallback: Color, selected: Boolean = false,
+    tintAlpha: Float = if (selected) .64f else .60f, radius: Dp? = null,
+): Modifier {
+    val glass = launcherControlGlass(shape, selected = selected, tintAlpha = tintAlpha, radius = radius)
     return if (glass == null) background(fallback, shape)
     else then(glass.draw).border(1.dp, glass.edge, shape)
 }
