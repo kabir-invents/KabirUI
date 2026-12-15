@@ -80,6 +80,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -479,6 +480,20 @@ internal suspend fun MainActivity.drawerForegroundTimes(appSnapshot: List<Device
     }.getOrDefault(emptyMap())
 }
 
+internal fun drawerAlphabetLetter(label: String): Char =
+    label.trimStart().firstOrNull()?.uppercaseChar()?.takeIf(Char::isLetter) ?: '#'
+
+internal fun drawerAlphabetTargets(entries: Sequence<Pair<String, Int>>): Map<Char, Int> =
+    buildMap<Char, Int> {
+        entries.forEach { (label, target) -> putIfAbsent(drawerAlphabetLetter(label), target) }
+    }.toSortedMap(compareBy { if (it == '#') Int.MAX_VALUE else it.code })
+
+private data class DrawerAlphabetIndex(
+    val letters: List<Char>,
+    val currentLetter: Char?,
+    val onSelect: (Char) -> Unit
+)
+
 private data class DrawerUnifiedPage(
     val category: DrawerCategory,
     val categoryIndex: Int,
@@ -633,7 +648,23 @@ internal fun Drawer(
         }
     }
     val pager = rememberPagerState(initialPage = 0, pageCount = { unifiedPages.size.coerceAtLeast(1) })
-    val activeCategoryIndex = unifiedPages.getOrNull(pager.currentPage)?.categoryIndex ?: 0
+    val activeDrawerPage = unifiedPages.getOrNull(pager.currentPage)
+    val activeCategoryId = activeDrawerPage?.category?.id
+    val activeCategoryIndex = activeDrawerPage?.categoryIndex ?: 0
+    val listAlphabetIndex = remember(activeCategoryId, config.viewMode, isOpen) {
+        mutableStateOf<DrawerAlphabetIndex?>(null)
+    }
+    val gridAlphabetTargets = remember(unifiedPages, activeCategoryId) {
+        drawerAlphabetTargets(unifiedPages.asSequence().withIndex()
+            .filter { it.value.category.id == activeCategoryId }
+            .flatMap { (page, group) ->
+                group.items.asSequence().filterNot { it.second }.map { (app, _) -> a.appLabel(app) to page }
+            })
+    }
+    var gridLetterJump by remember(unifiedPages, activeCategoryId) { mutableStateOf<Pair<Int, Char>?>(null) }
+    LaunchedEffect(pager.settledPage) {
+        if (gridLetterJump?.first != pager.settledPage) gridLetterJump = null
+    }
 
     LaunchedEffect(pager.currentPage) {
         val pageKey = unifiedPages.getOrNull(pager.currentPage)?.category?.id ?: return@LaunchedEffect
@@ -848,6 +879,23 @@ internal fun Drawer(
                         modifier = Modifier.weight(1f)
                     )
                 } else Spacer(Modifier.weight(1f))
+                val alphabetIndex = if (activeDrawerPage?.isListMode == true) listAlphabetIndex.value else {
+                    val visibleLetter = activeDrawerPage?.items?.firstOrNull { !it.second }
+                        ?.let { drawerAlphabetLetter(a.appLabel(it.first)) }
+                    DrawerAlphabetIndex(
+                        letters = gridAlphabetTargets.keys.toList(),
+                        currentLetter = gridLetterJump?.takeIf { it.first == pager.currentPage }?.second ?: visibleLetter,
+                        onSelect = { letter ->
+                            gridAlphabetTargets[letter]?.let { target ->
+                                gridLetterJump = target to letter
+                                goToCategoryPage(target)
+                            }
+                        }
+                    )
+                }
+                if (!searchFocused && alphabetIndex != null && alphabetIndex.letters.size > 1) {
+                    key(activeCategoryId, config.viewMode) { DrawerAlphabetNavigator(alphabetIndex) }
+                }
                 actions()
             }
         }
@@ -981,6 +1029,7 @@ internal fun Drawer(
                         isSearching = false,
                         isActivePage = page == pager.currentPage,
                         isOpen = isOpen,
+                        onAlphabetIndex = { listAlphabetIndex.value = it },
                         reducedMotion = a.reducedMotion,
                         onDrawerDrag = onDrawerDrag,
                         onDrawerDragEnd = onDrawerDragEnd
@@ -1188,11 +1237,10 @@ private fun DrawerAppList(
     reducedMotion: Boolean = false,
     onDrawerDrag: (Float) -> Unit = {},
     onDrawerDragEnd: () -> Unit = {},
+    onAlphabetIndex: ((DrawerAlphabetIndex) -> Unit)? = null,
     onPagedStateChanged: (currentPage: Int, pageCount: Int, onSelectPage: (Int) -> Unit) -> Unit = { _, _, _ -> }
 ) {
-    val largeIndex=androidx.compose.ui.platform.LocalDensity.current.fontScale>=1.5f
     val largeTouchTargets = (androidx.activity.compose.LocalActivity.current as? MainActivity)?.largeTouchTargets == true
-    val indexWidth=if(largeIndex)48.dp else 28.dp
     val gridState = rememberLazyGridState()
     val listState = rememberLazyListState()
     val iconSize = when (config.density) { DrawerDensity.COMPACT -> 42.dp; DrawerDensity.COMFORTABLE -> 50.dp; DrawerDensity.LARGE -> 56.dp }
@@ -1200,29 +1248,44 @@ private fun DrawerAppList(
     val sorted = remember(apps, config.sortMode, config.customOrder, labels, installTimes, usageTimes) {
         AppDrawerStore.sortApps(apps, config.sortMode, labels, installTimes, usageTimes, config.customOrder)
     }
-    val letters = remember(sorted, labels) {
-        sorted.map { labels(it).trim().firstOrNull()?.uppercaseChar()?.takeIf(Char::isLetter) ?: '#' }
-            .distinct().sortedWith(compareBy { if (it == '#') Int.MAX_VALUE else it.code })
-    }
+
     val kabirHeadingVisible = showKabirHeading && kabirApps.isNotEmpty()
     val kabirItemsBeforeRegular = if (showKabirAfterRegular) 0 else kabirApps.size + (if (kabirHeadingVisible) 1 else 0)
     val firstAppIndex = (if (showShelves && usageEnabled) 1 else 0) + kabirItemsBeforeRegular +
         (if (title.isNotBlank()) 1 else 0)
     val scope = rememberCoroutineScope()
-    var activeLetter by remember { mutableStateOf<Char?>(null) }
-    var draggingScroller by remember { mutableStateOf(false) }
-    fun jumpTo(letter: Char) {
-        val match = sorted.indexOfFirst { (labels(it).trim().firstOrNull()?.uppercaseChar()?.takeIf(Char::isLetter) ?: '#') == letter }
-        if (match < 0) return
-        activeLetter = letter
-        scope.launch {
-            listState.animateScrollToItem(firstAppIndex + match)
-        }
-    }
 
     if (isList) {
-        Box(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
-            LazyColumn(state = listState, modifier = Modifier.fillMaxSize().padding(end = if (letters.isNotEmpty()) indexWidth else 0.dp).testTag("drawer_list"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (onAlphabetIndex != null && !isSearching && isActivePage && isOpen) {
+            val targets = remember(sorted, labels, firstAppIndex) {
+                drawerAlphabetTargets(sorted.asSequence().mapIndexed { index, app -> labels(app) to (firstAppIndex + index) })
+            }
+            var lastJump by remember(targets) { mutableStateOf<Char?>(null) }
+            val visibleLetter by remember(sorted, labels, targets, firstAppIndex) {
+                derivedStateOf {
+                    val previousJump = lastJump
+                    val previousTarget = previousJump?.let(targets::get)
+                    if (previousJump != null && listState.layoutInfo.visibleItemsInfo.any { it.index == previousTarget }) {
+                        previousJump
+                    } else {
+                        val index = (listState.firstVisibleItemIndex - firstAppIndex).coerceAtLeast(0)
+                        sorted.getOrNull(index)?.let { drawerAlphabetLetter(labels(it)) }
+                    }
+                }
+            }
+            LaunchedEffect(targets, visibleLetter, reducedMotion) {
+                onAlphabetIndex(DrawerAlphabetIndex(targets.keys.toList(), visibleLetter) { letter ->
+                    val target = targets[letter] ?: return@DrawerAlphabetIndex
+                    lastJump = letter
+                    scope.launch {
+                        if (reducedMotion) listState.scrollToItem(target)
+                        else listState.animateScrollToItem(target)
+                    }
+                })
+            }
+        }
+        Box(Modifier.fillMaxSize().padding(horizontal = drawerGridGutter)) {
+            LazyColumn(state = listState, modifier = Modifier.fillMaxSize().testTag("drawer_list"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (showShelves && usageEnabled) item(key = "shelf_used") {
                     if (!usageAccess) DrawerUsagePrompt(onEnableUsage)
                     else if (!usageReady) DrawerShelfLoading("Most used apps")
@@ -1242,18 +1305,7 @@ private fun DrawerAppList(
                 }
                 if (showKabirAfterRegular) kabirSection()
             }
-            if (letters.size > 1) {
-                AlphabetScroller(
-                    letters = letters,
-                    activeLetter = activeLetter,
-                    modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().width(indexWidth),
-                    onSelect = ::jumpTo,
-                    onDragActiveChange = { draggingScroller = it }
-                )
-                if (draggingScroller && activeLetter != null) {
-                    AlphabetPreviewBubble(activeLetter!!, Modifier.align(Alignment.Center))
-                }
-            }
+
         }
     } else if (isSearching) {
         LazyVerticalGrid(
@@ -1560,26 +1612,6 @@ private fun DrawerSectionHeading(title: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun AlphabetPreviewBubble(letter: Char, modifier: Modifier = Modifier) {
-    Surface(
-        modifier = modifier.size(68.dp),
-        shape = KabirDesign.shape(KabirDesign.Radii.md),
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.32f)),
-        shadowElevation = 2.dp
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Text(
-                letter.toString(),
-                style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.primary
-            )
-        }
-    }
-}
-
-@Composable
 private fun DrawerAppTile(
     app: DeviceApp,
     label: String,
@@ -1794,65 +1826,85 @@ private fun DrawerEmptyState(text: String) {
 }
 
 @Composable
-private fun AlphabetScroller(
-    letters: List<Char>,
-    activeLetter: Char?,
-    modifier: Modifier,
-    onSelect: (Char) -> Unit,
-    onDragActiveChange: (Boolean) -> Unit = {}
-) {
-    val largeText=androidx.compose.ui.platform.LocalDensity.current.fontScale>=1.5f
-    if(largeText){
-        var expanded by remember{mutableStateOf(false)}
-        Box(modifier,contentAlignment=Alignment.TopEnd){
-            TextButton(onClick={expanded=true},modifier=Modifier.size(48.dp).semantics{contentDescription=uiString(R.string.jump_to_letter)},contentPadding=PaddingValues(0.dp)){Text(uiString(R.string.a_z),fontSize=11.sp,maxLines=1)}
-            GlassDropdownMenu(expanded=expanded,onDismissRequest={expanded=false}){letters.forEach{letter->DropdownMenuItem(
-                text={Text(letter.toString())},
-                onClick={expanded=false;onSelect(letter)},
-                modifier=Modifier.semantics {
-                    contentDescription = alphabetJumpAccessibilityLabel(uiString(R.string.jump_to_letter_apps), letter)
-                    role = Role.Button
-                    selected = letter == activeLetter
-                }
-            )}}
-        }
-        return
-    }
-    val haptic = LocalHapticFeedback.current
-    var last by remember(letters) { mutableStateOf<Char?>(null) }
-    Column(
-        modifier.opticalChrome(KabirDesign.shape(KabirDesign.Radii.sm), MaterialTheme.colorScheme.surfaceVariant.copy(alpha = .95f)).pointerInput(letters) {
-            fun choose(y: Float) {
-                if (letters.isEmpty()) return
-                val index = (y / size.height.coerceAtLeast(1) * letters.size).toInt().coerceIn(0, letters.lastIndex)
-                val letter = letters[index]
-                if (last != letter) { last = letter; haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); onSelect(letter) }
-            }
-            detectVerticalDragGestures(
-                onDragStart = { onDragActiveChange(true); choose(it.y) },
-                onVerticalDrag = { change, _ -> change.consume(); choose(change.position.y) },
-                onDragEnd = { last = null; onDragActiveChange(false) },
-                onDragCancel = { last = null; onDragActiveChange(false) }
-            )
-        }.semantics { contentDescription = uiString(R.string.alphabetical_app_index) },
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceEvenly
+private fun DrawerAlphabetNavigator(index: DrawerAlphabetIndex) {
+    var expanded by remember { mutableStateOf(false) }
+    val colors = MaterialTheme.colorScheme
+    val current = index.currentLetter
+    TextButton(
+        onClick = { expanded = true },
+        modifier = Modifier.heightIn(min = 48.dp).padding(horizontal = 4.dp)
+            .testTag("drawer_alphabet")
+            .semantics {
+                contentDescription = uiString(R.string.jump_to_letter)
+                if (current != null) stateDescription = current.toString()
+            },
+        colors = ButtonDefaults.textButtonColors(contentColor = colors.onSurface),
+        contentPadding = PaddingValues(horizontal = 8.dp)
     ) {
-        letters.forEach { letter ->
-            val isHighlighted = letter == activeLetter
-            Text(
-                letter.toString(),
-                fontSize = 11.sp, lineHeight=13.sp,
-                fontWeight = if (isHighlighted) FontWeight.Bold else FontWeight.Normal,
-                color = if (isHighlighted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = .9f),
-                modifier = Modifier.weight(1f).fillMaxWidth().clickable(role = Role.Button) { onSelect(letter) }
-                    .semantics {
-                        contentDescription = alphabetJumpAccessibilityLabel(uiString(R.string.jump_to_letter_apps), letter)
-                        role = Role.Button
-                        selected = isHighlighted
-                    }
-            )
+        Row(
+            modifier = Modifier.clip(CircleShape).background(colors.surfaceVariant)
+                .padding(horizontal = 8.dp, vertical = 4.dp)
+                .clearAndSetSemantics {},
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(uiString(R.string.a_z), style = MaterialTheme.typography.labelMedium, maxLines = 1)
+            if (current != null) {
+                Box(
+                    Modifier.sizeIn(minWidth = 22.dp, minHeight = 22.dp)
+                        .clip(CircleShape).background(colors.primaryContainer).padding(horizontal = 5.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(current.toString(), style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold, color = colors.onPrimaryContainer, maxLines = 1)
+                }
+            }
         }
+    }
+    if (expanded) {
+        val largeText = LocalDensity.current.fontScale >= 1.5f
+        AlertDialog(
+            onDismissRequest = { expanded = false },
+            title = { Text(uiString(R.string.jump_to_letter)) },
+            text = {
+                LazyVerticalGrid(
+                    columns = GridCells.Adaptive(if (largeText) 60.dp else 48.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 285.dp).testTag("drawer_alphabet_choices"),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    gridItemsIndexed(index.letters, key = { _, letter -> letter.toString() }) { _, letter ->
+                        val selectedLetter = letter == current
+                        Box(
+                            Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(if (selectedLetter) colors.primaryContainer else colors.surfaceVariant)
+                                .clickable(role = Role.Button) {
+                                    expanded = false
+                                    index.onSelect(letter)
+                                }
+                                .semantics {
+                                    contentDescription = alphabetJumpAccessibilityLabel(uiString(R.string.jump_to_letter_apps), letter)
+                                    selected = selectedLetter
+                                }
+                                .testTag("drawer_alphabet_letter_$letter"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(letter.toString(), modifier = Modifier.clearAndSetSemantics {},
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = if (selectedLetter) FontWeight.Bold else FontWeight.Medium,
+                                color = if (selectedLetter) colors.onPrimaryContainer else colors.onSurfaceVariant,
+                                maxLines = 1)
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { expanded = false }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(uiString(R.string.close))
+                }
+            }
+        )
     }
 }
 
