@@ -13,8 +13,8 @@ android {
         applicationId = "com.kabirinvents.kabirlauncher"
         minSdk = 24
         targetSdk = 37
-        versionCode = 26
-        versionName = "6.0.0"
+        versionCode = 28
+        versionName = "6.5.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
