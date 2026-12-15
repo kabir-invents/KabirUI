@@ -83,9 +83,6 @@ class MainActivity: AppCompatActivity() {
  var weatherPlace by mutableStateOf<WeatherPlace?>(null)
  var weather by mutableStateOf<WeatherReading?>(null)
  var weatherError by mutableStateOf(false)
- internal var todayNewsTopic by mutableStateOf("For you")
- internal var todayNewsInterests by mutableStateOf<Set<String>>(emptySet())
- internal var todayRevision by mutableIntStateOf(0)
  internal val widgetWeather=mutableStateMapOf<String,WeatherReading>()
  internal val widgetWeatherError=mutableStateMapOf<String,Boolean>()
  internal var availableLauncherUpdate by mutableStateOf<LauncherRelease?>(null)
@@ -344,19 +341,6 @@ class MainActivity: AppCompatActivity() {
   pendingImportedWidgetMode = state?.getString("pending_import_widget_mode")
   pendingWidgetStoreDefault = state?.getBoolean("pending_widget_store_default") ?: false
   recentAppCount=prefs.getInt("recent_app_count",3).coerceIn(1,5);recentAppsAsIcons=prefs.getBoolean("recent_apps_as_icons",false)
-  todayNewsTopic=prefs.getString("today_news_topic","For you")?.takeIf{it in googleNewsTopics}?: "For you"
-  val savedNewsInterests=prefs.getStringSet("today_news_interests",null)
-  todayNewsInterests=normalizeGoogleNewsInterests(savedNewsInterests?.toSet()?:setOf(todayNewsTopic))
-  if(savedNewsInterests==null)prefs.edit().putStringSet("today_news_interests",todayNewsInterests).apply()
-  // Drop unused Today brief leftovers from older builds.
-  prefs.edit()
-   .remove("today_modules").remove("today_tasks").remove("today_rss_url")
-   .remove("today_title").remove("today_density")
-   .apply()
-  prefs.getString("today_photo_uri","")?.takeIf{it.isNotBlank()}?.let{uri->
-   runCatching{contentResolver.releasePersistableUriPermission(android.net.Uri.parse(uri),Intent.FLAG_GRANT_READ_URI_PERMISSION)}
-   prefs.edit().remove("today_photo_uri").apply()
-  }
   smartSuggestions=prefs.getBoolean("smart_app_suggestions",true)
   searchWebEnabled=prefs.getBoolean("search_web_enabled",true);searchAppsEnabled=prefs.getBoolean("search_apps_enabled",true)
   searchContactsEnabled=prefs.getBoolean("search_contacts_enabled",true);searchSettingsEnabled=prefs.getBoolean("search_settings_enabled",true)
@@ -763,17 +747,6 @@ class MainActivity: AppCompatActivity() {
   if(id !in installedKabirUiModules || KabirUiFeatureModules.isAlwaysIncluded(id))return
   installedKabirUiModules=KabirUiFeatureModules.uninstall(installedKabirUiModules,id)
   prefs.edit().putString(KabirUiFeatureModules.PREF_KEY,KabirUiFeatureModules.encode(installedKabirUiModules)).apply()
-  when(id){
-    "today_page"->{
-    todayNewsTopic="For you";todayNewsInterests=emptySet();todayRevision++
-    prefs.edit()
-     .putString("today_news_topic","For you")
-     .putStringSet("today_news_interests",emptySet())
-     .remove("today_modules").remove("today_tasks").remove("today_rss_url")
-     .remove("today_photo_uri").remove("today_title").remove("today_density")
-     .apply()
-   }
-  }
   val appKey=KabirUiFeatureModules.appKey(id)
   items.removeAll{it.kind=="app" && it.key==appKey}
   dock.indices.forEach{if(dock[it]==appKey)dock[it]=""}
@@ -1102,16 +1075,6 @@ class MainActivity: AppCompatActivity() {
  fun updateWeatherRefresh(minutes:Int){
   weatherRefreshMinutes=normalizeWeatherRefresh(minutes)
   prefs.edit().putInt("weather_refresh_minutes",weatherRefreshMinutes).apply()
- }
- internal fun saveGoogleNewsTopic(topic:String){
-  todayNewsTopic=topic.takeIf{it in googleNewsTopics}?:"For you"
-  prefs.edit().putString("today_news_topic",todayNewsTopic).apply()
-  todayRevision++
- }
- internal fun saveGoogleNewsInterests(topics:Set<String>){
-  todayNewsInterests=normalizeGoogleNewsInterests(topics)
-  prefs.edit().putStringSet("today_news_interests",todayNewsInterests).apply()
-  todayRevision++
  }
  fun setWidgetStyle(id:String,style:Int){val index=items.indexOfFirst{it.id==id && it.kind in listOf("clock","battery")};if(index>=0){items[index]=items[index].copy(style=WidgetStyleCatalog.normalize(items[index].kind,style));save()}}
  fun saveFolder(id:String?,title:String,children:List<String>,page:Int):Boolean {

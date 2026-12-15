@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (kk) — Android resource translations -->
     <string name="app_name">КабирUI 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Тор өлшемі, еркін орналастыру, екпін және құлып</string>
     <string name="settings_edit_tray_labels">Жолақ белгілерін өңдеу</string>
     <string name="settings_edit_tray_labels_sub">Әр белгіше астындағы Түсқағаздар, Виджеттер, Қолданбалар мәтінін көрсетіңіз. Өшірулі тек белгішелерді сақтайды.</string>
-    <string name="settings_google_news">Google жаңалықтары</string>
-    <string name="settings_google_news_sub">Үй жанындағы тақырыптар беті</string>
     <string name="settings_adaptive_home">Бейімделетін үй</string>
     <string name="settings_adaptive_home_sub">Енді үй профильдері емес, ұсынылған қолданбаларды алып тастаңыз</string>
     <string name="settings_home_modes">Үй режимдері</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Қосымша қосқыш мүмкіндіктерін қосыңыз немесе өшіріңіз</string>
     <string name="settings_feature_open">%1$s ашу</string>
     <string name="settings_feature_turn_off">%1$s өшірілсін бе?</string>
-    <string name="settings_feature_reset_news">Сақталған Google News тақырыбы қалпына келтіріледі.</string>
     <string name="settings_feature_remove_modes">Негізгі экрандарыңыз сақталады. Үй режимдерін қайта қосқанда кестелеріңіз қайта басталады.</string>
     <string name="settings_feature_keep_font">Таңдалған қаріп \"Параметрлер\" бөлімінде басқасын таңдамайынша белсенді болып қалады.</string>
     <string name="settings_feature_change_error">%1$s жаңарту мүмкін болмады. Қайтадан байқап көріңіз.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Қалтаны өңдеу</string>
     <string name="enable">Қосу</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Қалаған кезде мүмкіндіктерді қосыңыз немесе төте жолдарды қосыңыз. KabirUI Market бағдарламасын кейінірек қолданбалар жәшігіндегі KabirUI қолданбаларынан ашыңыз.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Басты беттің жанындағы тақырыптар үшін KabirUI Market-те Google Жаңалықтарын қосыңыз.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Ойнатуды көрсету және басқару үшін хабарландыруға қол жеткізуді қосыңыз.</string>
     <string name="enter_a_city">Қаланы енгізіңіз</string>
     <string name="example_content">Мысал мазмұны</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Тегін орналастыру</string>
     <string name="gesture_profiles">ҚИМЫЛ ПРОФИЛЬДЕРІ</string>
     <string name="get_started">Іске кірісу</string>
-    <string name="google_news">Google жаңалықтары</string>
     <string name="got_it">Түсіндім</string>
     <string name="grid">Орналасу торы</string>
-    <string name="headlines_beside_home">Басты беттің жанындағы тақырыптар</string>
     <string name="hidden_apps_are_locked">Жасырын қолданбалар құлыпталған</string>
     <string name="hidden_apps_stayed_locked">Жасырын қолданбалар құлыптаулы күйінде қалды.</string>
     <string name="hide">Жасыру</string>
@@ -376,17 +370,6 @@
     <string name="name">Аты</string>
     <string name="new_home_mode">Жаңа үй режимі</string>
     <string name="new_mode">Жаңа режим</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Google News жаңалықтары. Оқу үшін оқиғаны түртіңіз.</string>
-    <string name="news_for_you_topics">Тақырыптарды таңдаңыз</string>
-    <string name="news_for_you_local_feed_note">Бұл Google есептік жазбасы бойынша рейтингтік арна емес, осы құрылғыдағы таңдалған RSS тақырыптарының KabirUI қоспасы.</string>
-    <string name="news_for_you_general_feed_note">Ешбір тақырып таңдалмаған. Жалпы Google News тақырыптарын көрсету.</string>
-    <string name="news_open_google_news">Google News ашыңыз</string>
-    <string name="news_topic_for_you">Сізге</string>
-    <string name="news_topic_technology">Технология</string>
-    <string name="news_topic_world">Әлем</string>
-    <string name="news_topic_business">Бизнес</string>
-    <string name="news_topic_science">Ғылым</string>
-    <string name="news_topic_entertainment">Ойын-сауық</string>
     <string name="no_kabirui_widgets_saved_here_yet">Мұнда әлі ешбір KabirUI виджеттері сақталмаған.</string>
     <string name="no_matches">Сәйкестік жоқ</string>
     <string name="no_music_apps_found">Музыка қолданбалары табылмады.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Параметрлерді ашыңыз</string>
     <string name="open_wallpaper_market">Түсқағаздар нарығын ашыңыз</string>
     <string name="opening_the_app_drawer">Қолданбалар жәшігін ашу</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Google News тармағына сырғытқанда осы тақырып ашылады.</string>
     <string name="organize_categories">Категорияларды ұйымдастыру</string>
     <string name="pause_every_routine_at_once">Әр тәртіпті бірден тоқтатыңыз</string>
     <string name="performance">Өнімділік</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Тыңдауды бастаңыз</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Таңдаулылардан бастаңыз · әрбір бетті қаласаңыз, Барлығын шолыңыз</string>
     <string name="stays_on_your_phone">Телефоныңызда қалады</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Stories браузеріңізде ашылады. Мазмұн Google News RSS сайтынан алынған.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Студиялар алдын ала орнатуларды сақтайды және тасымалдайды. Күнделікті басқару элементтері \"Үй және пайдалану\" бөлімінде жұмыс істейді.</string>
     <string name="study_session">â Оқу сессиясы</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Ұстамды қозғалыспен тыныш қарқын.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Түсқағазға сәйкес келетін 4 × 6 өлшемді таныс үй.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Телефонға, сағатқа және құлаққапқа арналған шыны тәрізді сақина</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Тақырып фишкалары бар үйден шыққан Google News арнасы. Кез келген оқиғаны браузерде ашу үшін түртіңіз.</string>
     <string name="a_list_for_your_next_shop">Сіздің келесі дүкеніңіздің тізімі</string>
     <string name="a_little_fresh_air">Кішкене таза ауа</string>
     <string name="a_little_space_for_focused_work">Бағдарланған жұмыс үшін аз орын.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Ең көп қолданылатын қолданбаларды көрсету үшін Android параметрлерінде Пайдалануға рұқсатты қосыңыз.</string>
     <string name="enabled">Қосылған</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Ауыстыруға немесе жоспарлауға болатын бөлек үй профильдерін қосады. Тартпа ортақ болып қалады.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Үйдің сол жағындағы Google News бетін қосады. Осы мүмкіндіктен кез келген уақытта әдепкі тақырыпты таңдаңыз.</string>
     <string name="energy_beads">Энергетикалық моншақтар</string>
     <string name="enter_a_name_for_this_category">Осы санатқа атау енгізіңіз.</string>
     <string name="enter_a_valid_web_address">Жарамды веб мекенжайын енгізіңіз.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Шыны чиптері</string>
     <string name="go_for_a_walk">Серуендеуге барыңыз</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Google News үй жанында</string>
-    <string name="google_news_today_headlines_topics_swipe">Google жаңалықтары бүгінгі тақырыптар тақырыптарын сырғыту</string>
     <string name="google_search_suggestion">Google іздеу ұсынысы</string>
     <string name="group_several_apps_in_one_app_open_routine">Бір қолданбаны ашу тәртібінде бірнеше қолданбаларды топтаңыз</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Мектеп, жұмыс немесе жоба үшін пайдаланатын қолданбаларды топтаңыз.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Жапырақ жасушасы</string>
     <string name="left">қалды</string>
     <string name="link_board">Сілтеме тақтасы</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Search және Google News сілтемелері жүйелік браузерде ашылады. Ескі шолғыш тартпасының түйреуіштері тазартылды.</string>
     <string name="liquid_core">Сұйық ядро</string>
     <string name="liquid_wave">Сұйық толқын</string>
     <string name="loading_weather">Ауа райы жүктелуде…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Қозғалыс жоқ; өзгерістер бірден пайда болады.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Оқиға триггерлеріне рұқсат сұраулары жоқ. KabirUI жұмыс істеп тұрған кезде қолданба, құлаққап, құлыпты ашу, экран, Wi-Fi, батарея және қуат өзгерістері тексеріледі. Уақыт режимдері фондық режимде жұмыс істей алады. Wi-Fi атаулары ешқашан оқылмайды.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Рұқсаттар қажет емес. Қаріптер KabirUI ішіне салынған.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Рұқсаттар қажет емес. Сюжеттер Google News сайтынан интернет арқылы жүктеледі.</string>
     <string name="no_widgets_match_your_search">Іздеуіңізге сәйкес келетін виджеттер жоқ.</string>
     <string name="none">жоқ</string>
     <string name="notes_that_stay_close">Жақын тұратын жазбалар</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Күн шығыс доғасы</string>
     <string name="sunset_arc">Күннің батуы доғасы</string>
     <string name="swipe_down_on_home">Үйде төмен сырғытыңыз</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Google News тақырыптары үшін үйден оңға сырғытыңыз. Тақырыпты таңдап, шолғышта оқиғаларды ашыңыз.</string>
     <string name="swipe_up_on_home">Үйде жоғары сырғытыңыз</string>
     <string name="switch_between_grid_and_list">Тор мен тізім арасында ауысу</string>
     <string name="switch_by_hand_or_on_a_schedule">Қолмен немесе кесте бойынша ауысыңыз</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">$MAX_CUSTOM_CATEGORIES дейін реттелетін санаттарды жасауға болады.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Мұнда $MAX_PROFILES_PER_APP профильге дейін сақтауға болады.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Белсенді қосқыш параметрлері мен сақталған профильдер осы телефонда қалады.</string>
-    <string name="your_default_google_news_topic_preference">Әдепкі Google News тақырыбы таңдауы.</string>
     <string name="your_recent_apps_are_already_shown_above">Соңғы қолданбаларыңыз жоғарыда көрсетілген.</string>
     <string name="your_reusable_text_shelf">Қайта пайдалануға болатын мәтін сөресі</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Әрекеттеріңіз сақталады және іске қосылуды жалғастырады.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Мұнда қалаған қолданбаларды таңдаңыз. Басты экранды кейінірек реттеуге болады.</string>
     <string name="no_installed_apps_available">Орнатылған қолданбалар қолжетімді емес.</string>
     <string name="home_modes_limit_reached">$count режимдерінің максимумына жетті</string>
-    <string name="google_news_settings_hint">Негізгі бөлімнің жанында тақырыптарды көрсету үшін \"Параметрлер\" бөлімінен Google News қолданбасын қосыңыз.</string>
     <string name="open_features">Мүмкіндіктерді ашыңыз</string>
     <string name="clock_line_spacing_value">Жол аралығы: $value</string>
     <string name="app_widget_count">$count виджеттері</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, қара беттер және ақ басқару элементтері қосқышқа тұрақты көрініс береді.</string>
     <string name="glacier">Мұздық</string>
     <string name="gold">Алтын</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">Google жаңалықтары бүгінгі тақырыптар тақырыптарын сырғыту қосымша мүмкіндігі</string>
     <string name="groups_camera_photo_music_and_video_apps">Камера, фото, музыка және бейне қолданбаларын топтарға бөледі.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>

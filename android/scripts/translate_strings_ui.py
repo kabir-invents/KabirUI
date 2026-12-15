@@ -212,7 +212,6 @@ LOCALE_EXACT_OVERRIDES: dict[str, dict[str, str]] = {
     },
     "my": {
         "storage_space_disk_memory": "သိုလှောင်မှုနေရာ ဒစ် မှတ်ဉာဏ်",
-        "google_news_today_headlines_topics_swipe_optiona_c0b7ba98": "Google News ဒီနေ့ ခေါင်းစီးများ အကြောင်းအရာများ ပွတ်ဆွဲပါ ရွေးချယ်နိုင်သောအင်္ဂါရပ်",
     },
     "si": {
         "styles_presets_profiles_studios_layout_drawer_ic_3f4abe09": "විලාසිතා පෙරසිටුවීම් පැතිකඩ චිත්‍රාගාර පිරිසැලසුම ලාච්චුව නිරූපකය සෙවීම අභිනය පෙනුම",

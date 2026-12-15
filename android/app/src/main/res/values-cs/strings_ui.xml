@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (cs) — Android resource translations -->
     <string name="app_name">KabirUI 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Velikost mřížky, volné umístění, zvýraznění a zámek</string>
     <string name="settings_edit_tray_labels">Upravit popisky pruhů</string>
     <string name="settings_edit_tray_labels_sub">Pod každou ikonou zobrazit text Tapety, Widgety a Aplikace. Vypnuto ponechá pouze ikony.</string>
-    <string name="settings_google_news">Zprávy Google</string>
-    <string name="settings_google_news_sub">Stránka s titulky vedle domovské stránky</string>
     <string name="settings_adaptive_home">Adaptivní domov</string>
     <string name="settings_adaptive_home_sub">Nyní pruh navrhovaných aplikací – nikoli domácí profily</string>
     <string name="settings_home_modes">Domácí režimy</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Zapněte nebo vypněte volitelné funkce spouštěče</string>
     <string name="settings_feature_open">Otevřít %1$s</string>
     <string name="settings_feature_turn_off">Vypnout %1$s?</string>
-    <string name="settings_feature_reset_news">Vaše uložené téma Zpráv Google bude resetováno.</string>
     <string name="settings_feature_remove_modes">Vaše domovské obrazovky zůstanou uložené. Vaše plány začnou znovu, když znovu zapnete domácí režimy.</string>
     <string name="settings_feature_keep_font">Vybrané písmo zůstane aktivní, dokud v Nastavení nezvolíte jiné.</string>
     <string name="settings_feature_change_error">Nelze aktualizovat %1$s. Zkuste to znovu.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Upravit složku</string>
     <string name="enable">Umožnit</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Povolte funkce nebo přidejte zástupce, kdykoli budete chtít. Otevřete KabirUI Market později z aplikací KabirUI v zásuvce aplikace.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Povolte Zprávy Google ve službě KabirUI Market pro titulky vedle domova.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Povolte přístup k upozorněním pro zobrazení a ovládání přehrávání.</string>
     <string name="enter_a_city">Zadejte město</string>
     <string name="example_content">Příklad obsahu</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Umístění zdarma</string>
     <string name="gesture_profiles">PROFILY GEST</string>
     <string name="get_started">Začněte â</string>
-    <string name="google_news">Zprávy Google</string>
     <string name="got_it">Rozumím</string>
     <string name="grid">Mřížka rozložení</string>
-    <string name="headlines_beside_home">Titulky vedle domova</string>
     <string name="hidden_apps_are_locked">Skryté aplikace jsou uzamčeny</string>
     <string name="hidden_apps_stayed_locked">Skryté aplikace zůstaly uzamčeny.</string>
     <string name="hide">Skrýt</string>
@@ -376,17 +370,6 @@
     <string name="name">Jméno</string>
     <string name="new_home_mode">Nový domácí režim</string>
     <string name="new_mode">Nový režim</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Novinky ze Zpráv Google. Klepněte na příběh, který si chcete přečíst.</string>
-    <string name="news_for_you_topics">Vyberte témata</string>
-    <string name="news_for_you_local_feed_note">Toto je mix KabirUI vámi vybraných témat RSS na tomto zařízení, nikoli zdroj hodnocený účtem Google.</string>
-    <string name="news_for_you_general_feed_note">Nebyla vybrána žádná témata. Zobrazují se obecné titulky Zpráv Google.</string>
-    <string name="news_open_google_news">Otevřete Zprávy Google</string>
-    <string name="news_topic_for_you">Pro tebe</string>
-    <string name="news_topic_technology">Technologie</string>
-    <string name="news_topic_world">Svět</string>
-    <string name="news_topic_business">podnikání</string>
-    <string name="news_topic_science">Věda</string>
-    <string name="news_topic_entertainment">Zábava</string>
     <string name="no_kabirui_widgets_saved_here_yet">Zatím zde nejsou uloženy žádné widgety KabirUI.</string>
     <string name="no_matches">Žádné zápasy</string>
     <string name="no_music_apps_found">Nebyly nalezeny žádné hudební aplikace.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Otevřete nastavení</string>
     <string name="open_wallpaper_market">Otevřený trh s tapetami</string>
     <string name="opening_the_app_drawer">Otevření zásuvky aplikace</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Otevře se na toto téma, když přejedete na Zprávy Google.</string>
     <string name="organize_categories">Uspořádejte kategorie</string>
     <string name="pause_every_routine_at_once">Pozastavte každou rutinu najednou</string>
     <string name="performance">Výkon</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Začněte poslouchat</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Začněte s doporučenými · procházejte Vše, chcete-li každý obličej</string>
     <string name="stays_on_your_phone">Zůstane na vašem telefonu</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Příběhy se otevírají ve vašem prohlížeči. Obsah pochází z RSS zpráv Google.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Studia uchovávají předvolby a přenášejí je. Každodenní ovládací prvky jsou k dispozici v části Home and Use.</string>
     <string name="study_session">â Studijní sezení</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Klidné tempo se zdrženlivým pohybem.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Známý dům 4 × 6 s tapetami v barvě.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Skleněný prsten pro váš telefon, hodinky a sluchátka</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Zdroj Zpráv Google vlevo z domova s ​​tematickými čipy. Klepnutím na libovolný příběh jej otevřete v prohlížeči.</string>
     <string name="a_list_for_your_next_shop">Seznam pro váš další obchod</string>
     <string name="a_little_fresh_air">Trochu čerstvého vzduchu</string>
     <string name="a_little_space_for_focused_work">Trochu prostoru pro soustředěnou práci.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Chcete-li zobrazit nejpoužívanější aplikace, povolte v nastavení systému Android přístup k využití.</string>
     <string name="enabled">Povoleno</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Umožňuje samostatné domácí profily, které můžete přepínat nebo plánovat. Zásuvka zůstává sdílená.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Aktivuje stránku Zpráv Google nalevo od domovské stránky. Z této funkce si kdykoli vyberte výchozí téma.</string>
     <string name="energy_beads">Energetické korálky</string>
     <string name="enter_a_name_for_this_category">Zadejte název této kategorie.</string>
     <string name="enter_a_valid_web_address">Zadejte platnou webovou adresu.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Skleněné třísky</string>
     <string name="go_for_a_walk">Jít na procházku</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Zprávy Google vedle domova</string>
-    <string name="google_news_today_headlines_topics_swipe">google novinky dnes titulky témata přejeďte prstem</string>
     <string name="google_search_suggestion">Návrh vyhledávání Google</string>
     <string name="group_several_apps_in_one_app_open_routine">Seskupte několik aplikací do jedné rutiny otevření aplikace</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Seskupte aplikace, které používáte ve škole, v práci nebo na projektu.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Listová buňka</string>
     <string name="left">vlevo</string>
     <string name="link_board">Propojit nástěnku</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Odkazy z Vyhledávání a Zpráv Google se otevírají ve vašem systémovém prohlížeči. Staré špendlíky zásuvky prohlížeče jsou vymazány.</string>
     <string name="liquid_core">Tekuté jádro</string>
     <string name="liquid_wave">Tekutá vlna</string>
     <string name="loading_weather">Načítání počasí…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Žádný pohyb; změny se projeví okamžitě.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Žádné výzvy k povolení pro spouštěče událostí. Změny aplikací, sluchátek, odemknutí, obrazovky, Wi-Fi, baterie a napájení se kontrolují, když je KabirUI spuštěno. Časové rutiny mohou běžet na pozadí. Názvy Wi-Fi se nikdy nečtou.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Nejsou potřeba žádná oprávnění. Písma jsou zabudována do KabirUI.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Nejsou potřeba žádná oprávnění. Příběhy se načítají ze Zpráv Google přes internet.</string>
     <string name="no_widgets_match_your_search">Vašemu vyhledávání neodpovídají žádné widgety.</string>
     <string name="none">žádný</string>
     <string name="notes_that_stay_close">Poznámky, které zůstávají blízko</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Východ slunce Arc</string>
     <string name="sunset_arc">Oblouk při západu slunce</string>
     <string name="swipe_down_on_home">Přejeďte dolů na domovské stránce</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Přejetím prstem doprava z domova zobrazíte titulky Zpráv Google. Vyberte téma a otevřete příběhy v prohlížeči.</string>
     <string name="swipe_up_on_home">Přejeďte nahoru na domovské stránce</string>
     <string name="switch_between_grid_and_list">Přepínání mezi mřížkou a seznamem</string>
     <string name="switch_by_hand_or_on_a_schedule">Přepínejte ručně nebo podle plánu</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Můžete vytvořit až $MAX_CUSTOM_CATEGORIES vlastních kategorií.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Zde můžete uložit až $MAX_PROFILES_PER_APP profilů.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Vaše aktivní nastavení spouštěče a uložené profily zůstanou v tomto telefonu.</string>
-    <string name="your_default_google_news_topic_preference">Vaše výchozí předvolba tématu Zpráv Google.</string>
     <string name="your_recent_apps_are_already_shown_above">Vaše nedávné aplikace jsou již zobrazeny výše.</string>
     <string name="your_reusable_text_shelf">Vaše opakovaně použitelná textová polička</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Vaše rutiny zůstanou uloženy a budou nadále spuštěny.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Zde si vyberte aplikace, které chcete. Domovskou obrazovku můžete uspořádat později.</string>
     <string name="no_installed_apps_available">Nejsou k dispozici žádné nainstalované aplikace.</string>
     <string name="home_modes_limit_reached">Bylo dosaženo maximálního počtu režimů $count</string>
-    <string name="google_news_settings_hint">Povolte Zprávy Google v Nastavení, aby se vedle plochy zobrazovaly titulky.</string>
     <string name="open_features">Otevřete funkce</string>
     <string name="clock_line_spacing_value">Řádkování: $value</string>
     <string name="app_widget_count">Widgety $count</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, černé povrchy a bílé ovládací prvky dodávají launcheru konzistentní vzhled.</string>
     <string name="glacier">Ledovec</string>
     <string name="gold">Zlato</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google news dnes titulky témata přejetí volitelná funkce</string>
     <string name="groups_camera_photo_music_and_video_apps">Skupiny aplikací pro fotoaparát, fotografie, hudbu a video.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>

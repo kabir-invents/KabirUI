@@ -122,8 +122,8 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
         var importWidgetId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
         var featureReturnScreen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(LauncherDestination.HOME) }
         var clockSettingsReturnScreen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(LauncherDestination.HOME) }
-        var activeFeatureId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("today_page") }
-        var featureSettingsPage by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(SettingsPage.TODAY) }
+        var activeFeatureId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("universal_font") }
+        var featureSettingsPage by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(SettingsPage.UNIVERSAL_FONT) }
         var featureFineTune by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
         var searchHandoff by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
         var setupReturnScreen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(LauncherDestination.HOME) }
@@ -189,11 +189,12 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
             screen = LauncherDestination.WIDGET_SETTINGS
         }
 
-        // Pager page 0 is the installable Google News page; workspace storage keeps its existing 0-based model.
-        val pager = rememberPagerState(initialPage = 1, pageCount = { a.homePageCount + 1 + if (editing && !a.locked && a.homePageCount < 8) 1 else 0 })
+        // Pager and saved workspace both use zero-based page indices.
+        val pager = key("workspace-pager-v2") {
+            rememberPagerState(pageCount = { a.homePageCount + if (editing && !a.locked && a.homePageCount < 8) 1 else 0 })
+        }
         val pagerFlingBehavior = PagerDefaults.flingBehavior(pager, snapPositionalThreshold = .32f)
         val dockDragState = remember(pager) { DraggableState { delta -> pager.dispatchRawDelta(delta * 1.9f) } }
-        var dockDragActive by remember { mutableStateOf(false) }
         var dockDragOver by remember { mutableStateOf(false) }
         var trashDragOver by remember { mutableStateOf(false) }
         var dockDragging by remember { mutableStateOf(false) }
@@ -214,10 +215,6 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
             activeDragId = null
             lastHoveredCell = null
         }
-        val workspacePageProgress by remember(pager) {
-            derivedStateOf { (pager.currentPage + pager.currentPageOffsetFraction).coerceIn(0f, 1f) }
-        }
-        val todayPageActive = screen == LauncherDestination.HOME && pager.currentPage == 0
         var dragSourcePage by remember { mutableStateOf<Int?>(null) }
         var dragEdge by remember { mutableIntStateOf(0) }
         var pageSlideJob by remember { mutableStateOf<Job?>(null) }
@@ -228,7 +225,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
         val wallpaperWorkspaceSize = LocalResources.current.displayMetrics.let { it.widthPixels to it.heightPixels }
         val wallpaperProgress by remember {
             derivedStateOf {
-                val totalPages = a.homePageCount + 1
+                val totalPages = a.homePageCount
                 val step = 1f / maxOf(1, totalPages - 1)
                 ((pager.currentPage + pager.currentPageOffsetFraction) * step).coerceIn(0f, 1f)
             }
@@ -236,7 +233,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
         
         LaunchedEffect(windowToken, pager, a.homePageCount, a.activeHomeModeId, wallpaperWorkspaceSize) {
             val wallpaperManager = android.app.WallpaperManager.getInstance(context)
-            val pageCount = a.homePageCount + 1
+            val pageCount = a.homePageCount
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 runCatching { wallpaperManager.setWallpaperOffsetSteps(1f / maxOf(1, pageCount - 1), 0f) }
                 if (a.isDefaultHome()) {
@@ -363,8 +360,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                 a.save()
                             }
                             fun moveDockOutToHome() {
-                                val targetUiPage = pager.currentPage.coerceIn(1, a.homePageCount)
-                                val savedPage = targetUiPage - 1
+                                val savedPage = pager.currentPage.coerceIn(0, a.homePageCount - 1)
                                 val freeSpot = (0 until a.rows).firstNotNullOfOrNull { r ->
                                     (0 until a.columns).firstNotNullOfOrNull { c ->
                                         val candidate = HomeItem(
@@ -560,7 +556,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
             a.homeInteractionActive = screen != LauncherDestination.HOME || !a.onboarded || editing || drawerVisible || searchVisible || openFolder != null || folderEditor || menu != null || widgetMenuId != null || widgetSettingsId != null
             if (!a.homeInteractionActive) a.applyPendingScheduledMode()
         }
-        BackHandler(screen != LauncherDestination.HOME || editing || drawerVisible || searchVisible || todayPageActive) {
+        BackHandler(screen != LauncherDestination.HOME || editing || drawerVisible || searchVisible) {
             when {
                 searchVisible -> settleSearch(false)
                 drawerVisible -> settleDrawer(false) // Keep edit mode if the tray opened Apps.
@@ -568,7 +564,6 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                     compactBlankDock(); if (a.dock.isEmpty()) a.save()
                     editing = false; selected = null
                 }
-                todayPageActive -> scope.launch { if (a.reducedMotion) pager.scrollToPage(1) else pager.animateScrollToPage(1) }
                 else -> { screen = LauncherDestination.HOME; selected = null }
             }
         }
@@ -580,18 +575,13 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                     listOf(Color.Black.copy(alpha = .15f), Color.Black.copy(alpha = .40f)))))
                 PowerBackdrop(
                     a,
-                    animate=a.onboarded && !a.defaultLauncherGatePending && !a.setupCelebration && screen==LauncherDestination.HOME && !todayPageActive && !searchVisible && !drawerVisible && !editing,
+                    animate=a.onboarded && !a.defaultLauncherGatePending && !a.setupCelebration && screen==LauncherDestination.HOME && !searchVisible && !drawerVisible && !editing,
                     modifier = Modifier.graphicsLayer {
                         translationX = if (!a.reducedMotion && screen == LauncherDestination.HOME) {
-                            -((pager.currentPage + pager.currentPageOffsetFraction - 1f) * 14.dp.toPx())
+                            -((pager.currentPage + pager.currentPageOffsetFraction) * 14.dp.toPx())
                         } else 0f
                     }
                 )
-                if (screen == LauncherDestination.HOME && a.isKabirUiModuleInstalled("today_page")) {
-                    Box(Modifier.fillMaxSize().graphicsLayer {
-                        alpha = (1f - pager.currentPage - pager.currentPageOffsetFraction).coerceIn(0f, 1f)
-                    }.background(googleNewsBackground))
-                }
 
                 Column(Modifier.fillMaxSize()) {
 
@@ -624,8 +614,8 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                     // Keep wallpaper visible, not a second copy of Home app icons or widgets.
                                     alpha = if (searchVisible) 1f - searchProgress.coerceIn(0f, 1f) else 1f
                                 }) {
-                                    val gestureModifier = Modifier.pointerInput(editing, screen, todayPageActive, a.swipeDownAction, a.swipeUpAction) {
-                                        if (!editing && screen == LauncherDestination.HOME && !todayPageActive) {
+                                    val gestureModifier = Modifier.pointerInput(editing, screen, a.swipeDownAction, a.swipeUpAction) {
+                                        if (!editing && screen == LauncherDestination.HOME) {
                                             awaitEachGesture {
                                                 val down = awaitFirstDown(
                                                     requireUnconsumed = false,
@@ -694,7 +684,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                             // Edit miniaturizes the home as one piece (scale) â€” layout size stays full so the grid
                                             // keeps its real proportions. Tray/actions overlay the free space below.
                                             val editMini by animateFloatAsState(
-                                                targetValue = if (editing && !todayPageActive) .82f else 1f,
+                                                targetValue = if (editing) .82f else 1f,
                                                 animationSpec = if (a.reducedMotion) snap() else tween(a.motionDuration(240), easing = FastOutSlowInEasing),
                                                 label = "edit_home_mini"
                                             )
@@ -710,12 +700,12 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                             ) {
                                             HorizontalPager(
                                                 pager,
-                                                Modifier.fillMaxSize(),
+                                                Modifier.fillMaxSize().testTag("home_workspace"),
                                                 userScrollEnabled = dragSourcePage == null,
                                                 flingBehavior = pagerFlingBehavior,
                                                 beyondViewportPageCount = if (dragSourcePage != null) (kotlin.math.abs(pager.currentPage - dragSourcePage!!) + 1).coerceAtMost(8) else 0
                                             ) { page ->
-                                                if (page > a.homePageCount) {
+                                                if (page >= a.homePageCount) {
                                                     Column(
                                                         Modifier.fillMaxSize().padding(horizontal = 26.dp, vertical = 32.dp),
                                                         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
@@ -734,12 +724,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                     }
                                                     return@HorizontalPager
                                                 }
-                                                if (page == 0) {
-                                                    if(a.isKabirUiModuleInstalled("today_page")) GoogleFeedPage(a, onOpenNewsSettings = { openSettings(SettingsPage.TODAY) })
-                                                    else TodayModuleUnavailable(onFeatures={openFeatures(LauncherDestination.HOME)})
-                                                    return@HorizontalPager
-                                                }
-                                                Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+                                                Column(Modifier.fillMaxSize().padding(horizontal = 16.dp).testTag("home_page_$page")) {
                                                 Spacer(Modifier.height(when {
                                                     else -> 8.dp
                                                 }))
@@ -800,7 +785,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                         for (x in 0..a.columns) drawLine(grid, Offset(x * cellX, 0f), Offset(x * cellX, size.height), strokeWidth = 1.dp.toPx())
                                                     }
 
-                                                    val pageItems = a.items.filter { it.page == page - 1 }
+                                                    val pageItems = a.items.filter { it.page == page }
 
                                                     pageItems.forEach { savedItem ->
                                                         val stackMembers = widgetStackMembers(a.items, savedItem)
@@ -845,7 +830,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                                 }
                                                                 editing=true;selected=item.id;selectedItemBounds=itemBounds;dragging=true;dragSourcePage=page;touchX=positionX
                                                                 activeDragId=item.id
-                                                                lastHoveredCell=Triple((page-1).coerceAtLeast(0),item.x,item.y)
+                                                                lastHoveredCell=Triple(page,item.x,item.y)
                                                                 liveGridPreview=null
                                                                 dockDragOver=false
                                                                 trashDragOver=false
@@ -857,7 +842,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                                 val fingerX=(if(a.freePlacementEnabled)freeX*cellX*a.columns else item.x*cellX)+touchX+drag.x
                                                                 val fingerY=(if(a.freePlacementEnabled)freeY*cellY*a.rows else item.y*cellY)+cellY*0.5f+drag.y
                                                                 val margin=with(density){32.dp.toPx()}
-                                                                edge=when{fingerX<margin && pager.currentPage>1 -> -1;fingerX>cellX*a.columns-margin && pager.currentPage<8 -> 1;else -> 0}
+                                                                edge=when{fingerX<margin && pager.currentPage>0 -> -1;fingerX>cellX*a.columns-margin && pager.currentPage<7 -> 1;else -> 0}
                                                                 dragEdge=edge
                                                                 val overTrash=fingerY<-with(density){12.dp.toPx()} && fingerX in (cellX*a.columns*0.18f)..(cellX*a.columns*0.82f)
                                                                 if(overTrash!=trashDragOver){
@@ -872,7 +857,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                                 if(overTrash || overDock){
                                                                     liveGridPreview=null
                                                                 }else if(!a.freePlacementEnabled && cellX>0f && cellY>0f){
-                                                                    val destSavedPage=((pageSlideTarget ?: pager.currentPage)-1).coerceAtLeast(0)
+                                                                    val destSavedPage=pageSlideTarget ?: pager.currentPage
                                                                     val hx=(item.x+(drag.x/cellX).roundToInt()).coerceIn(0,(a.columns-item.w).coerceAtLeast(0))
                                                                     val hy=(item.y+(drag.y/cellY).roundToInt()).coerceIn(0,(a.rows-item.h).coerceAtLeast(0))
                                                                     val cell=Triple(destSavedPage,hx,hy)
@@ -920,8 +905,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                                     widgetMenuAnchor=itemBounds;widgetMenuId=item.id
                                                                     return
                                                                 }
-                                                                val destinationUiPage=pageSlideTarget ?: pager.currentPage
-                                                                val destinationPage=(destinationUiPage-1).coerceAtLeast(0)
+                                                                val destinationPage=pageSlideTarget ?: pager.currentPage
                                                                 val workspaceWidth=(cellX*a.columns).coerceAtLeast(1f)
                                                                 val workspaceHeight=(cellY*a.rows).coerceAtLeast(1f)
                                                                 val safeCellX=cellX.coerceAtLeast(1f)
@@ -934,8 +918,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                                 val gridTarget=if(!cancel&&!a.freePlacementEnabled)moveGridItemWithWidgetStacks(a.items,item.id,destinationPage,targetX,targetY,a.columns,a.rows)else null
                                                                 val canDrop=if(a.freePlacementEnabled)freeTarget!=null else gridTarget!=null
                                                                 val proposedItem=if(a.freePlacementEnabled)freeTarget?.find{it.id==item.id}else gridTarget?.find{it.id==item.id}
-                                                                val finalPage=if(canDrop)(proposedItem?.page?.plus(1)?:destinationUiPage)else page
-                                                                val finalSavedPage=if(canDrop)(proposedItem?.page?:destinationPage)else (page-1).coerceAtLeast(0)
+                                                                val finalPage=if(canDrop)(proposedItem?.page?:destinationPage)else page
                                                                 val finalX=if(canDrop)(proposedItem?.x?:targetX)else item.x
                                                                 val finalY=if(canDrop)(proposedItem?.y?:targetY)else item.y
                                                                 val finalFreeX=if(a.freePlacementEnabled&&canDrop)proposedItem?.let{FreeWorkspace.x(it,a.columns)}?:requestedFreeX else freeX
@@ -953,7 +936,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                                         val position=Animatable(start,Offset.VectorConverter)
                                                                         position.animateTo(end,if(a.reducedMotion)snap() else spring(dampingRatio=0.82f,stiffness=540f)){drag=value}
                                                                          if(canDrop){
-                                                                             a.moveHomeItemWithStacks(item.id,finalSavedPage,finalX,finalY,finalFreeX,finalFreeY,a.freePlacementEnabled)
+                                                                             a.moveHomeItemWithStacks(item.id,finalPage,finalX,finalY,finalFreeX,finalFreeY,a.freePlacementEnabled)
                                                                              performLauncherHaptic(haptic,a,HapticFeedbackType.TextHandleMove)
                                                                          }
                                                                          else if(!cancel && !item.positionLocked)a.message(uiString(R.string.that_spot_is_already_in_use))
@@ -1280,45 +1263,37 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                 Spacer(Modifier.height(dockAreaHeight + 22.dp))
                                                 } // Home page
                                             } // HorizontalPager
-                                            if ((pager.currentPage <= a.homePageCount || (editing && pager.currentPage < pager.pageCount)) && workspacePageProgress > .001f) {
+                                            if (pager.pageCount > 1) {
                                                 KabirPageIndicators(
                                                     count = pager.pageCount,
                                                     selected = pager.currentPage,
                                                     accent = accent,
-                                                    todayIndex = 0,
                                                     reducedMotion = a.reducedMotion,
                                                     onSelect = { i -> scope.launch { if (a.reducedMotion) pager.scrollToPage(i) else pager.animateScrollToPage(i) } },
                                                     modifier = Modifier
                                                         .align(Alignment.BottomCenter)
                                                         .fillMaxWidth()
                                                         .padding(bottom = dockAreaHeight)
-                                                        .graphicsLayer { alpha = workspacePageProgress }
                                                         .zIndex(16f)
                                                 )
                                             }
-                                            if (a.showHomeDock && pager.currentPage <= a.homePageCount && (workspacePageProgress > .001f || dockDragActive || pager.isScrollInProgress)) {
+                                            if (a.showHomeDock && pager.currentPage < a.homePageCount) {
                                                 Box(
                                                     Modifier
                                                         .align(Alignment.BottomCenter)
                                                         .fillMaxWidth()
                                                         .padding(horizontal = 12.dp)
                                                         .height(dockAreaHeight)
-                                                        .graphicsLayer { alpha = workspacePageProgress }
                                                         .zIndex(16f)
                                                         .draggable(
                                                             state = dockDragState,
                                                             orientation = Orientation.Horizontal,
                                                             enabled = dragSourcePage == null,
                                                             reverseDirection = LocalLayoutDirection.current == LayoutDirection.Ltr,
-                                                            onDragStarted = { dockDragActive = true },
                                                             onDragStopped = { velocity ->
-                                                                try {
-                                                                    pager.scroll { with(pagerFlingBehavior) { performFling(velocity * 2.2f) } }
-                                                                    if (kotlin.math.abs(pager.currentPageOffsetFraction) > 0.01f) {
-                                                                        pager.animateScrollToPage(pager.currentPage.coerceIn(0, pager.pageCount - 1))
-                                                                    }
-                                                                } finally {
-                                                                    dockDragActive = false
+                                                                pager.scroll { with(pagerFlingBehavior) { performFling(velocity * 2.2f) } }
+                                                                if (kotlin.math.abs(pager.currentPageOffsetFraction) > 0.01f) {
+                                                                    pager.animateScrollToPage(pager.currentPage.coerceIn(0, pager.pageCount - 1))
                                                                 }
                                                             }
                                                         ),
@@ -1350,7 +1325,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                     )
                                                 }
                                             }
-                                            if (editing && !todayPageActive) {
+                                            if (editing) {
                                                 Row(
                                                     Modifier
                                                         .align(Alignment.BottomCenter)
@@ -1359,7 +1334,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                                                     verticalAlignment = Alignment.CenterVertically
                                                 ) {
-                                                    if (pager.currentPage <= a.homePageCount) {
+                                                    if (pager.currentPage < a.homePageCount) {
                                                         Box(
                                                             Modifier
                                                                 .clip(RoundedCornerShape(999.dp))
@@ -1457,7 +1432,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                         }
 
                                         // Home notices float over the grid and never reserve layout space.
-                                        if (screen == LauncherDestination.HOME && !editing && !todayPageActive &&
+                                        if (screen == LauncherDestination.HOME && !editing &&
                                             !drawerVisible && !searchVisible && (showUpdateBanner || showKofiCard || showWhatsNewBanner)) {
                                             Column(Modifier.align(Alignment.TopCenter).fillMaxWidth().systemBarsPadding()
                                                 .padding(horizontal = 16.dp, vertical = 4.dp)) {
@@ -1566,7 +1541,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                             a.message(uiText("This shortcut is already on your home screen."))
                                                         } else {
                                                             val oldSize = a.items.size
-                                                            val targetPage = (pager.currentPage - 1).coerceIn(0, 7)
+                                                            val targetPage = pager.currentPage.coerceIn(0, 7)
                                                             a.place(HomeItem(UUID.randomUUID().toString(), "app_shortcut", key = shortcut.packageName, page = targetPage, title = shortcut.label, settingsJson = shortcut.id), targetPage)
                                                             if (a.items.size > oldSize) {
                                                                 a.message(uiText("Added ${shortcut.label} to your home screen."))
@@ -1652,7 +1627,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                     }
                                     androidx.compose.animation.AnimatedVisibility(visible = screen == LauncherDestination.WIDGETS, enter = overlayEnter, exit = overlayExit) {
                                         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.65f))) {
-                                            WidgetsScreen(a, (pager.currentPage-1).coerceAtLeast(0), importWidgetId = importWidgetId) {
+                                            WidgetsScreen(a, pager.currentPage, importWidgetId = importWidgetId) {
                                                 importWidgetId = null
                                                 screen = widgetPickerReturnScreen
                                             }
@@ -1694,7 +1669,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                         FolderEditor(
                             a,
                             folder,
-                            (pager.currentPage - 1).coerceAtLeast(0),
+                            pager.currentPage,
                             seedKeys = folderSeedKeys
                         ) {
                             folderEditor = false
@@ -1712,7 +1687,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                         onHome={
                             if(menuHomeId!=null){a.remove(menuHomeId!!);selected=null}
                             else {
-                                a.addApp(app,(pager.currentPage-1).coerceAtLeast(0))
+                                a.addApp(app,pager.currentPage)
                                 if(drawerVisible) settleDrawer(false)
                                 if(searchVisible) settleSearch(false)
                             }
@@ -1753,10 +1728,10 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                 if (showHomeLayoutEditor && editing && screen == LauncherDestination.HOME) {
                     HomeLayoutEditor(
                         a = a,
-                        minimumPageCount = maxOf(1, pager.currentPage),
+                        minimumPageCount = (pager.currentPage + 1).coerceAtMost(a.homePageCount),
                         onDismiss = { showHomeLayoutEditor = false },
-                        onDeletePage = if (pager.currentPage in 1..a.homePageCount && a.homePageCount > 1) {
-                            { if (a.deleteHomePage(pager.currentPage - 1)) showHomeLayoutEditor = false }
+                        onDeletePage = if (pager.currentPage < a.homePageCount && a.homePageCount > 1) {
+                            { if (a.deleteHomePage(pager.currentPage)) showHomeLayoutEditor = false }
                         } else null,
                         onApply = { columns, rows, iconScale, labels, dockSlots, homePages ->
                             a.applyHomeLayout(columns, rows, iconScale, labels, dockSlots, homePages)

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (th) — Android resource translations -->
     <string name="app_name">KabirUI 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">ขนาดตาราง ตำแหน่งว่าง การเน้น และการล็อค</string>
     <string name="settings_edit_tray_labels">แก้ไขป้ายกำกับแถบ</string>
     <string name="settings_edit_tray_labels_sub">แสดงวอลเปเปอร์ วิดเจ็ต ข้อความแอปใต้แต่ละไอคอน ปิดเก็บเฉพาะไอคอนเท่านั้น</string>
-    <string name="settings_google_news">Google ข่าวสาร</string>
-    <string name="settings_google_news_sub">พาดหัวข่าวเพจข้างบ้าน</string>
     <string name="settings_adaptive_home">บ้านที่ปรับเปลี่ยนได้</string>
     <string name="settings_adaptive_home_sub">ตอนนี้ตัดแอพที่แนะนำออกแล้ว ไม่ใช่โปรไฟล์บ้าน</string>
     <string name="settings_home_modes">โหมดบ้าน</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">เปิดหรือปิดคุณสมบัติตัวเลือกตัวเรียกใช้งาน</string>
     <string name="settings_feature_open">เปิด %1$s</string>
     <string name="settings_feature_turn_off">ปิด %1$s หรือไม่</string>
-    <string name="settings_feature_reset_news">หัวข้อ Google News ที่บันทึกไว้ของคุณจะถูกรีเซ็ต</string>
     <string name="settings_feature_remove_modes">หน้าจอหลักของคุณจะถูกบันทึกไว้ กำหนดการของคุณเริ่มต้นอีกครั้งเมื่อคุณเปิดโหมดบ้านอีกครั้ง</string>
     <string name="settings_feature_keep_font">แบบอักษรที่คุณเลือกจะยังคงใช้งานได้จนกว่าคุณจะเลือกแบบอักษรอื่นในการตั้งค่า</string>
     <string name="settings_feature_change_error">ไม่สามารถอัปเดต %1$s ลองอีกครั้ง</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">แก้ไขโฟลเดอร์</string>
     <string name="enable">เปิดใช้งาน</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">เปิดใช้งานคุณสมบัติหรือเพิ่มทางลัดทุกครั้งที่คุณต้องการ เปิด KabirUI Market ภายหลังจากแอป KabirUI ในลิ้นชักแอปของคุณ</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">เปิดใช้งาน Google News ในตลาด KabirUI สำหรับหัวข้อข่าวข้างบ้าน</string>
     <string name="enable_notification_access_to_show_and_control_playback">เปิดใช้งานการเข้าถึงการแจ้งเตือนเพื่อแสดงและควบคุมการเล่น</string>
     <string name="enter_a_city">ป้อนเมือง</string>
     <string name="example_content">เนื้อหาตัวอย่าง</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">ตำแหน่งฟรี</string>
     <string name="gesture_profiles">โปรไฟล์ท่าทาง</string>
     <string name="get_started">เริ่มต้นเลย</string>
-    <string name="google_news">Google ข่าวสาร</string>
     <string name="got_it">เข้าใจแล้ว</string>
     <string name="grid">ตารางเค้าโครง</string>
-    <string name="headlines_beside_home">พาดหัวข่าวข้างบ้าน</string>
     <string name="hidden_apps_are_locked">แอพที่ซ่อนไว้ถูกล็อค</string>
     <string name="hidden_apps_stayed_locked">แอปที่ซ่อนไว้ยังคงล็อคอยู่</string>
     <string name="hide">ซ่อน</string>
@@ -376,17 +370,6 @@
     <string name="name">ชื่อ</string>
     <string name="new_home_mode">โหมดบ้านใหม่</string>
     <string name="new_mode">โหมดใหม่</string>
-    <string name="news_from_google_news_tap_a_story_to_read">ข่าวจาก Google ข่าวสาร แตะเรื่องที่จะอ่าน</string>
-    <string name="news_for_you_topics">เลือกหัวข้อ</string>
-    <string name="news_for_you_local_feed_note">นี่เป็นการผสมผสาน KabirUI ของหัวข้อ RSS ที่คุณเลือกบนอุปกรณ์นี้ ไม่ใช่ฟีดที่จัดอันดับโดยบัญชี Google</string>
-    <string name="news_for_you_general_feed_note">ไม่ได้เลือกหัวข้อ กำลังแสดงหัวข้อข่าวทั่วไปของ Google News</string>
-    <string name="news_open_google_news">เปิด Google ข่าวสาร</string>
-    <string name="news_topic_for_you">สำหรับคุณ</string>
-    <string name="news_topic_technology">เทคโนโลยี</string>
-    <string name="news_topic_world">โลก</string>
-    <string name="news_topic_business">ธุรกิจ</string>
-    <string name="news_topic_science">ศาสตร์</string>
-    <string name="news_topic_entertainment">ความบันเทิง</string>
     <string name="no_kabirui_widgets_saved_here_yet">ยังไม่มีวิดเจ็ต KabirUI บันทึกที่นี่</string>
     <string name="no_matches">ไม่มีการแข่งขัน</string>
     <string name="no_music_apps_found">ไม่พบแอปเพลง</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">เปิดการตั้งค่า</string>
     <string name="open_wallpaper_market">เปิดตลาดวอลเปเปอร์</string>
     <string name="opening_the_app_drawer">กำลังเปิดลิ้นชักแอป</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">เปิดในหัวข้อนี้เมื่อคุณปัดไปที่ Google News</string>
     <string name="organize_categories">จัดระเบียบหมวดหมู่</string>
     <string name="pause_every_routine_at_once">หยุดทุกกิจวัตรทันที</string>
     <string name="performance">ผลงาน</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">เริ่มฟัง</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">เริ่มต้นด้วยวิดีโอเด่น · เรียกดูทั้งหมดหากคุณต้องการทุกใบหน้า</string>
     <string name="stays_on_your_phone">อยู่ในโทรศัพท์ของคุณ</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">เรื่องราวเปิดในเบราว์เซอร์ของคุณ เนื้อหามาจาก Google News RSS</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">สตูดิโอจะเก็บค่าที่ตั้งล่วงหน้าและถ่ายโอนไว้ การควบคุมในแต่ละวันจะอยู่ภายใต้บ้านและการใช้งาน</string>
     <string name="study_session">â ช่วงการศึกษา</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">ก้าวที่สงบพร้อมกับการเคลื่อนไหวที่ควบคุม</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">บ้านขนาด 4 × 6 ที่คุ้นเคยพร้อมสีที่เข้ากันกับวอลเปเปอร์</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">วงแหวนแก้วสำหรับโทรศัพท์ นาฬิกา และเอียร์บัดของคุณ</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">ฟีด Google News ทางซ้ายมือพร้อมชิปหัวข้อ แตะเรื่องราวใดก็ได้เพื่อเปิดในเบราว์เซอร์ของคุณ</string>
     <string name="a_list_for_your_next_shop">รายการสำหรับร้านค้าถัดไปของคุณ</string>
     <string name="a_little_fresh_air">อากาศบริสุทธิ์สักหน่อย</string>
     <string name="a_little_space_for_focused_work">พื้นที่เล็กๆ น้อยๆ สำหรับงานที่มีสมาธิ</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">เปิดใช้งานการเข้าถึงการใช้งานในการตั้งค่า Android เพื่อแสดงแอปที่ใช้มากที่สุด</string>
     <string name="enabled">เปิดใช้งานแล้ว</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">เปิดใช้งานโปรไฟล์บ้านแยกต่างหากที่คุณสามารถสลับหรือกำหนดเวลาได้ ลิ้นชักยังคงใช้ร่วมกัน</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">เปิดใช้งานหน้า Google News ทางด้านซ้ายของบ้าน เลือกหัวข้อเริ่มต้นได้ตลอดเวลาจากคุณลักษณะนี้</string>
     <string name="energy_beads">ลูกปัดพลังงาน</string>
     <string name="enter_a_name_for_this_category">ป้อนชื่อสำหรับหมวดหมู่นี้</string>
     <string name="enter_a_valid_web_address">ป้อนที่อยู่เว็บที่ถูกต้อง</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">เศษแก้ว</string>
     <string name="go_for_a_walk">ไปเดินเล่น</string>
     <string name="google">Google</string>
-    <string name="google_news_beside_home">Google News ข้างบ้าน</string>
-    <string name="google_news_today_headlines_topics_swipe">Google News วันนี้พาดหัวหัวข้อหัวข้อปัด</string>
     <string name="google_search_suggestion">คำแนะนำการค้นหาของ Google</string>
     <string name="group_several_apps_in_one_app_open_routine">จัดกลุ่มแอปหลายรายการไว้ในรูทีนการเปิดแอปเดียว</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">จัดกลุ่มแอปที่คุณใช้สำหรับโรงเรียน ที่ทำงาน หรือโครงการ</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">เซลล์ใบ</string>
     <string name="left">ซ้าย</string>
     <string name="link_board">ลิงค์บอร์ด</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">ลิงก์จากการค้นหาและ Google News จะเปิดในเบราว์เซอร์ระบบของคุณ หมุดลิ้นชักเบราว์เซอร์เก่าถูกล้างออก</string>
     <string name="liquid_core">แกนของเหลว</string>
     <string name="liquid_wave">คลื่นของเหลว</string>
     <string name="loading_weather">กำลังโหลดสภาพอากาศ…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">ไม่มีการเคลื่อนไหว การเปลี่ยนแปลงปรากฏขึ้นทันที</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">ไม่มีการแจ้งสิทธิ์สำหรับทริกเกอร์เหตุการณ์ มีการตรวจสอบการเปลี่ยนแปลงแอป หูฟัง ปลดล็อค หน้าจอ Wi-Fi แบตเตอรี่ และพลังงานในขณะที่ KabirUI กำลังทำงาน กิจวัตรเวลาสามารถทำงานในพื้นหลังได้ ชื่อ Wi-Fi จะไม่ถูกอ่าน</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">ไม่จำเป็นต้องมีสิทธิ์ แบบอักษรถูกสร้างขึ้นใน KabirUI</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">ไม่จำเป็นต้องมีสิทธิ์ โหลดเรื่องราวจาก Google News ผ่านทางอินเทอร์เน็ต</string>
     <string name="no_widgets_match_your_search">ไม่มีวิดเจ็ตที่ตรงกับการค้นหาของคุณ</string>
     <string name="none">ไม่มี</string>
     <string name="notes_that_stay_close">บันทึกที่คอยอยู่ใกล้ๆ</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">พระอาทิตย์ขึ้นโค้ง</string>
     <string name="sunset_arc">ซันเซ็ทอาร์ค</string>
     <string name="swipe_down_on_home">ปัดลงที่บ้าน</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">ปัดไปทางขวาจากบ้านเพื่อดูหัวข้อข่าวของ Google News เลือกหัวข้อและเปิดเรื่องราวในเบราว์เซอร์ของคุณ</string>
     <string name="swipe_up_on_home">ปัดขึ้นที่บ้าน</string>
     <string name="switch_between_grid_and_list">สลับระหว่างตารางและรายการ</string>
     <string name="switch_by_hand_or_on_a_schedule">สลับด้วยมือหรือตามกำหนดเวลา</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">คุณสามารถสร้างหมวดหมู่ที่กำหนดเองได้สูงสุด $MAX_CUSTOM_CATEGORIES</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">คุณสามารถบันทึกโปรไฟล์ได้สูงสุด $MAX_PROFILES_PER_APP ที่นี่</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">การตั้งค่าตัวเรียกใช้งานที่ใช้งานอยู่และโปรไฟล์ที่บันทึกไว้จะยังคงอยู่ในโทรศัพท์เครื่องนี้</string>
-    <string name="your_default_google_news_topic_preference">ค่ากำหนดหัวข้อเริ่มต้นของ Google News</string>
     <string name="your_recent_apps_are_already_shown_above">แอปล่าสุดของคุณแสดงอยู่ด้านบนแล้ว</string>
     <string name="your_reusable_text_shelf">ชั้นวางข้อความที่ใช้ซ้ำได้ของคุณ</string>
     <string name="your_routines_stay_saved_and_continue_to_run">กิจวัตรของคุณจะถูกบันทึกไว้และทำงานต่อไป</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">เลือกแอปที่คุณต้องการที่นี่ คุณสามารถจัดเรียงหน้าจอหลักได้ในภายหลัง</string>
     <string name="no_installed_apps_available">ไม่มีแอปที่ติดตั้งไว้</string>
     <string name="home_modes_limit_reached">ถึงโหมด $count สูงสุดแล้ว</string>
-    <string name="google_news_settings_hint">เปิดใช้งาน Google News ในการตั้งค่าเพื่อแสดงหัวข้อข่าวข้างหน้าแรก</string>
     <string name="open_features">เปิดคุณสมบัติ</string>
     <string name="clock_line_spacing_value">ระยะห่างระหว่างบรรทัด: $value</string>
     <string name="app_widget_count">วิดเจ็ต $count</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans พื้นผิวสีดำ และส่วนควบคุมสีขาวทำให้ Launcher มีรูปลักษณ์ที่สอดคล้องกัน</string>
     <string name="glacier">กลาเซียร์</string>
     <string name="gold">ทอง</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">หัวข้อข่าวของ Google วันนี้หัวข้อหัวข้อการปัดคุณสมบัติเสริม</string>
     <string name="groups_camera_photo_music_and_video_apps">จัดกลุ่มแอปกล้อง รูปภาพ เพลง และวิดีโอ</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>

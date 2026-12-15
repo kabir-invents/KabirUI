@@ -44,6 +44,7 @@ internal object LauncherBackup {
     private val SAFE_WALLPAPER_SOURCE_PATH = Regex("^assets/wallpapers/m([0-7])_source\\.webp$")
     private val SAFE_ICON_PATH = Regex("^assets/icons/m([0-7])_i(0|[1-9][0-9]{0,2})\\.bin$")
 
+    private val discardedSharedSettings = setOf("today_news_topic")
     private val sharedTypes = linkedMapOf(
         AppDrawerStore.PREF_KEY to "string",
         "hidden_v2" to "string",
@@ -68,7 +69,6 @@ internal object LauncherBackup {
         "adaptive_usage_enabled" to "boolean",
         "adaptive_setup_picks" to "string",
         "adaptive_now_opens" to "string",
-        "today_news_topic" to "string",
         KabirUiFeatureModules.PREF_KEY to "string",
         "power" to "int",
         "onboard_v2" to "boolean",
@@ -481,9 +481,10 @@ internal object LauncherBackup {
     }
 
     private fun parseSharedSettings(raw: JSONObject): Map<String, Any> {
-        if (raw.keys().asSequence().any { it !in sharedTypes }) fail("This backup contains an unsupported setting.")
+        if (raw.keys().asSequence().any { it !in sharedTypes && it !in discardedSharedSettings }) fail("This backup contains an unsupported setting.")
         val parsed = linkedMapOf<String, Any>()
         raw.keys().forEach { key ->
+            if (key in discardedSharedSettings) return@forEach
             val row = raw.optJSONObject(key) ?: fail("A saved setting is invalid.")
             if (row.keys().asSequence().toSet() != setOf("type", "value") || row.optString("type") != sharedTypes[key]) fail("A saved setting has the wrong type.")
             val value = row.opt("value")
@@ -500,7 +501,11 @@ internal object LauncherBackup {
                 "string" -> value as? String ?: fail("A saved setting has the wrong type.")
                 else -> fail("A saved setting type is unsupported.")
             }
-            val compatibleValue = if (key == "double_tap_action" && parsedValue == "lock") configuredDoubleTapAction("lock") else parsedValue
+            val compatibleValue = when {
+                key == "double_tap_action" && parsedValue == "lock" -> configuredDoubleTapAction("lock")
+                key == KabirUiFeatureModules.PREF_KEY -> KabirUiFeatureModules.encode(KabirUiFeatureModules.decode(parsedValue as String))
+                else -> parsedValue
+            }
             validateSharedValue(key, compatibleValue)
             parsed[key] = compatibleValue
         }
@@ -530,9 +535,6 @@ internal object LauncherBackup {
             KabirUiFeatureModules.PREF_KEY -> {
                 val decoded = KabirUiFeatureModules.decode(value as String)
                 if (decoded.any { it !in KabirUiFeatureModules.ids }) fail("The KabirUI feature list in this backup is invalid.")
-            }
-            "today_news_topic" -> if ((value as String) !in googleNewsTopics) {
-                fail("The Google News topic in this backup is invalid.")
             }
         }
     }

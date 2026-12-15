@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (am) — Android resource translations -->
     <string name="app_name">ካቢሩአይ</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">ፍርግርግ፣ አቀማመጥ፣ ቀለሞች እና መቆለፊያ</string>
     <string name="settings_edit_tray_labels">የአሞሌ መለያዎችን ያርትዑ</string>
     <string name="settings_edit_tray_labels_sub">በእያንዳንዱ አዶ ስር የግድግዳ ወረቀት፣ መግብሮች፣ የመተግበሪያዎች ጽሑፍ አሳይ። ጠፍቷል የሚይዘው አዶዎችን ብቻ ነው።</string>
-    <string name="settings_google_news">ጎግል ዜና</string>
-    <string name="settings_google_news_sub">የርዕስ ዜናዎች ገጽ ከቤት አጠገብ</string>
     <string name="settings_adaptive_home">የሚለምደዉ ቤት</string>
     <string name="settings_adaptive_home_sub">አሁን የተጠቆሙ መተግበሪያዎችን ያንሱ - የቤት መገለጫዎች አይደሉም</string>
     <string name="settings_home_modes">የቤት ሁነታዎች</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">የአማራጭ አስጀማሪ ባህሪያትን ያብሩ ወይም ያጥፉ</string>
     <string name="settings_feature_open">ክፈት %1$s</string>
     <string name="settings_feature_turn_off">ይጥፋ %1$s?</string>
-    <string name="settings_feature_reset_news">የተቀመጠ ጎግል ዜና ርዕስህ ዳግም ይጀመራል።</string>
     <string name="settings_feature_remove_modes">የእርስዎ ሁነታዎች እና መርሃ ግብሮች ተጠብቀዋል። የቤት ሁነታዎች ጠፍቶ ሳለ ራስ-ሰር መቀያየር ባለበት ይቆማል፤ መልሰው ሲያበሩት የነቁ መርሐግብሮች ከቆመበት ይቀጥላሉ</string>
     <string name="settings_feature_keep_font">በቅንብሮች ውስጥ ሌላ እስኪመርጡ ድረስ የመረጡት ቅርጸ-ቁምፊ ንቁ ሆኖ ይቆያል።</string>
     <string name="settings_feature_change_error">%1$s ማዘመን አልተቻለም። እንደገና ይሞክሩ።</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">አቃፊ አርትዕ</string>
     <string name="enable">አንቃ</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">በፈለጉት ጊዜ ባህሪያትን ያንቁ ወይም አቋራጮችን ያክሉ። በእርስዎ መተግበሪያ መሳቢያ ውስጥ ከKabirUI መተግበሪያዎች በኋላ የKabirUI ገበያን ይክፈቱ።</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">በKabirUI ገበያ ውስጥ ጎግል ዜናን ከቤት ጎን ለጎን አርዕስተ ዜናዎች አንቃ።</string>
     <string name="enable_notification_access_to_show_and_control_playback">መልሶ ማጫወትን ለማሳየት እና ለመቆጣጠር የማሳወቂያ መዳረሻን አንቃ።</string>
     <string name="enter_a_city">ከተማ ግባ</string>
     <string name="example_content">የምሳሌ ይዘት</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">ነጻ አቀማመጥ</string>
     <string name="gesture_profiles">የምልክት መገለጫዎች</string>
     <string name="get_started">ጀምር â</string>
-    <string name="google_news">ጎግል ዜና</string>
     <string name="got_it">ገባኝ</string>
     <string name="grid">የአቀማመጥ ፍርግርግ</string>
-    <string name="headlines_beside_home">ዜናዎች ከቤት አጠገብ</string>
     <string name="hidden_apps_are_locked">የተደበቁ መተግበሪያዎች ተቆልፈዋል</string>
     <string name="hidden_apps_stayed_locked">የተደበቁ መተግበሪያዎች ተቆልፈው ቆይተዋል።</string>
     <string name="hide">ደብቅ</string>
@@ -376,17 +370,6 @@
     <string name="name">ስም</string>
     <string name="new_home_mode">አዲስ የቤት ሁነታ</string>
     <string name="new_mode">አዲስ ሞድ</string>
-    <string name="news_from_google_news_tap_a_story_to_read">ከጎግል ዜና የተገኘ ዜና። ለማንበብ ታሪክን ይንኩ።</string>
-    <string name="news_for_you_topics">ለእርስዎ ርዕሶች</string>
-    <string name="news_for_you_local_feed_note">ይህ በዚህ መሳሪያ ላይ የመረጡት የአርኤስኤስ አርእስቶች የKabirUI ድብልቅ ነው እንጂ የጎግል መለያ ደረጃ ያለው ምግብ አይደለም።</string>
-    <string name="news_for_you_general_feed_note">ምንም ርዕሶች አልተመረጡም። አጠቃላይ የGoogle ዜና አርዕስተ ዜናዎችን በማሳየት ላይ።</string>
-    <string name="news_open_google_news">ጎግል ዜናን ክፈት</string>
-    <string name="news_topic_for_you">ለእርስዎ</string>
-    <string name="news_topic_technology">ቴክኖሎጂ</string>
-    <string name="news_topic_world">ዓለም</string>
-    <string name="news_topic_business">ንግድ</string>
-    <string name="news_topic_science">ሳይንስ</string>
-    <string name="news_topic_entertainment">መዝናኛ</string>
     <string name="no_kabirui_widgets_saved_here_yet">እስካሁን እዚህ ምንም የ KabirUI መግብሮች አልተቀመጡም።</string>
     <string name="no_matches">ምንም ግጥሚያዎች የሉም</string>
     <string name="no_music_apps_found">ምንም የሙዚቃ መተግበሪያዎች አልተገኙም።</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">ቅንብሮችን ይክፈቱ</string>
     <string name="open_wallpaper_market">የግድግዳ ወረቀት ገበያን ይክፈቱ</string>
     <string name="opening_the_app_drawer">የመተግበሪያ መሳቢያውን በመክፈት ላይ</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">ወደ Google ዜና ሲያንሸራትቱ በዚህ ርዕስ ላይ ይከፈታል።</string>
     <string name="organize_categories">ምድቦችን አደራጅ</string>
     <string name="pause_every_routine_at_once">እያንዳንዱን የዕለት ተዕለት እንቅስቃሴ በአንድ ጊዜ ለአፍታ ያቁሙ</string>
     <string name="performance">አፈጻጸም</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">ማዳመጥ ጀምር</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">በFeatured ጀምር · ሁሉንም ፊት ከፈለጉ ሁሉንም ያስሱ</string>
     <string name="stays_on_your_phone">በስልክዎ ላይ ይቆያል</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">በአሳሽዎ ውስጥ ታሪኮች ተከፍተዋል። ይዘት የሚመጣው ከGoogle ዜና RSS ነው።</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">ስቱዲዮዎች ቅድመ-ቅምጦችን ያስቀምጣሉ እና ያስተላልፋሉ። ዕለታዊ መቆጣጠሪያዎች በቤት እና አጠቃቀም ስር ይኖራሉ።</string>
     <string name="study_session">â የጥናት ክፍለ ጊዜ</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">ከተገደበ እንቅስቃሴ ጋር የተረጋጋ ፍጥነት።</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">የሚታወቅ ባለ 4 × 6 ቤት ከግድግዳ ወረቀት ጋር የተዛመደ ቀለም።</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">ለስልክዎ፣ የእጅ ሰዓትዎ እና ለጆሮ ማዳመጫዎችዎ የብርጭቆ ቀለበት</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">ከቤት የግራ ጎግል ዜና ምግብ ከርዕስ ቺፕስ ጋር። በአሳሽዎ ውስጥ ለመክፈት ማንኛውንም ታሪክ ይንኩ።</string>
     <string name="a_list_for_your_next_shop">ለቀጣዩ ሱቅዎ ዝርዝር</string>
     <string name="a_little_fresh_air">ትንሽ ንጹህ አየር</string>
     <string name="a_little_space_for_focused_work">ለትኩረት ስራ ትንሽ ቦታ.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">በብዛት ጥቅም ላይ የዋሉ መተግበሪያዎችን ለማሳየት በአንድሮይድ ቅንብሮች ውስጥ የአጠቃቀም መዳረሻን ያንቁ።</string>
     <string name="enabled">ነቅቷል</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">መቀየር ወይም መርሐግብር ማስያዝ የምትችላቸው የተለያዩ የቤት መገለጫዎችን ያነቃል። መሳቢያ እንደተጋራ ይቆያል።</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">ከቤት በስተግራ ያለውን የGoogle ዜና ገጽን ያነቃል። ከዚህ ባህሪ በማንኛውም ጊዜ ነባሪ ርዕስ ይምረጡ።</string>
     <string name="energy_beads">የኢነርጂ ዶቃዎች</string>
     <string name="enter_a_name_for_this_category">ለዚህ ምድብ ስም አስገባ።</string>
     <string name="enter_a_valid_web_address">የሚሰራ የድር አድራሻ ያስገቡ።</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">የመስታወት ቺፕስ</string>
     <string name="go_for_a_walk">ለእግር ጉዞ ይሂዱ</string>
     <string name="google">በጉግል መፈለግ</string>
-    <string name="google_news_beside_home">ጎግል ዜና ከቤት አጠገብ</string>
-    <string name="google_news_today_headlines_topics_swipe">ጎግል ዜና ዛሬ አርእስቶችን ማንሸራተት</string>
     <string name="google_search_suggestion">የጎግል ፍለጋ ጥቆማ</string>
     <string name="group_several_apps_in_one_app_open_routine">በአንድ መተግበሪያ-ክፍት የዕለት ተዕለት ተግባር ውስጥ ብዙ መተግበሪያዎችን ይሰብስቡ</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">ለትምህርት ቤት፣ ለስራ ወይም ለፕሮጀክት የሚጠቀሙባቸውን መተግበሪያዎች ይመድቡ።</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">ቅጠል ሕዋስ</string>
     <string name="left">ግራ</string>
     <string name="link_board">አገናኝ ሰሌዳ</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">የፍለጋ እና የጉግል ዜና አገናኞች በስርዓት አሳሽህ ውስጥ ተከፍተዋል። የድሮ አሳሽ መሳቢያ ፒኖች ጸድተዋል።</string>
     <string name="liquid_core">ፈሳሽ ኮር</string>
     <string name="liquid_wave">ፈሳሽ ሞገድ</string>
     <string name="loading_weather">የአየር ሁኔታን በመጫን ላይ…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">ምንም እንቅስቃሴ የለም; ለውጦች ወዲያውኑ ይታያሉ.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">ለክስተቱ ቀስቅሴዎች ምንም ፍቃድ አይጠይቅም። KabirUI በሚያሄድበት ጊዜ አፕ፣ የጆሮ ማዳመጫ፣ መክፈቻ፣ ስክሪን፣ ዋይ ፋይ፣ ባትሪ እና የሃይል ለውጦች ተረጋግጠዋል። የጊዜ ሂደቶች ከበስተጀርባ ሊሄዱ ይችላሉ። የWi-Fi ስሞች በጭራሽ አይነበቡም።</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">ምንም ፈቃዶች አያስፈልጉም። ቅርጸ-ቁምፊዎች በ KabirUI ውስጥ ተገንብተዋል።</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">ምንም ፈቃዶች አያስፈልጉም። ታሪኮች በበይነመረቡ ላይ ከGoogle ዜና ይጫናሉ።</string>
     <string name="no_widgets_match_your_search">ምንም መግብሮች ከፍለጋዎ ጋር አይዛመዱም።</string>
     <string name="none">ምንም</string>
     <string name="notes_that_stay_close">በቅርብ የሚቆዩ ማስታወሻዎች</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">የፀሐይ መውጫ አርክ</string>
     <string name="sunset_arc">የፀሐይ መጥለቅ ቅስት</string>
     <string name="swipe_down_on_home">ወደ ቤት ወደ ታች ያንሸራትቱ</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">ለGoogle ዜና አርዕስተ ዜናዎች ከቤት ወደ ቀኝ ያንሸራትቱ። ርዕስ ይምረጡ እና በአሳሽዎ ውስጥ ታሪኮችን ይክፈቱ።</string>
     <string name="swipe_up_on_home">ቤት ላይ ወደ ላይ ያንሸራትቱ</string>
     <string name="switch_between_grid_and_list">በፍርግርግ እና በዝርዝር መካከል ይቀያይሩ</string>
     <string name="switch_by_hand_or_on_a_schedule">በእጅ ወይም በጊዜ መርሐግብር ይቀይሩ</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">እስከ $MAX_CUSTOM_CATEGORIES ብጁ ምድቦችን መፍጠር ትችላለህ።</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">እዚህ እስከ $MAX_PROFILES_PER_APP መገለጫዎችን ማስቀመጥ ትችላለህ።</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">የእርስዎ ንቁ አስጀማሪ ቅንብሮች እና የተቀመጡ መገለጫዎች በዚህ ስልክ ላይ ይቆያሉ።</string>
-    <string name="your_default_google_news_topic_preference">የእርስዎ ነባሪ የGoogle ዜና ርዕስ ምርጫ።</string>
     <string name="your_recent_apps_are_already_shown_above">የቅርብ ጊዜ መተግበሪያዎችዎ አስቀድመው ከላይ ይታያሉ።</string>
     <string name="your_reusable_text_shelf">እንደገና ጥቅም ላይ ሊውል የሚችል የጽሑፍ መደርደሪያ</string>
     <string name="your_routines_stay_saved_and_continue_to_run">የዕለት ተዕለት ተግባራትዎ እንደተቀመጡ ይቆያሉ እና መሮጥዎን ይቀጥሉ።</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">የሚፈልጓቸውን መተግበሪያዎች እዚህ ይምረጡ። የመነሻ ማያ ገጹን በኋላ ማዘጋጀት ይችላሉ.</string>
     <string name="no_installed_apps_available">ምንም የተጫኑ መተግበሪያዎች አይገኙም።</string>
     <string name="home_modes_limit_reached">ከፍተኛው የ$count ሁነታዎች ላይ ደርሰዋል</string>
-    <string name="google_news_settings_hint">አርዕስተ ዜናዎችን ከቤት አጠገብ ለማሳየት በቅንብሮች ውስጥ Google ዜናን ያንቁ።</string>
     <string name="open_features">ባህሪያትን ይክፈቱ</string>
     <string name="clock_line_spacing_value">የመስመር ክፍተት፡ $value</string>
     <string name="app_widget_count">የ$count መግብሮች</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans፣ ጥቁር ንጣፎች እና ነጭ መቆጣጠሪያዎች ለአስጀማሪው ወጥ የሆነ መልክ ይሰጡታል።</string>
     <string name="glacier">የበረዶ ግግር</string>
     <string name="gold">ወርቅ</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">ጎግል ዜና ዛሬ አርዕስተ ዜናዎች የአማራጭ ባህሪን ያንሸራትቱ</string>
     <string name="groups_camera_photo_music_and_video_apps">የቡድን ካሜራ፣ ፎቶ፣ ሙዚቃ እና ቪዲዮ መተግበሪያዎች።</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>

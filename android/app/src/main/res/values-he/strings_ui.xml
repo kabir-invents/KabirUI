@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (he) — Android resource translations -->
     <string name="app_name">KabirUI 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">גודל רשת, מיקום חופשי, מבטא ומנעול</string>
     <string name="settings_edit_tray_labels">ערוך תוויות סרגל</string>
     <string name="settings_edit_tray_labels_sub">הצג טפטים, ווידג\'טים, טקסט אפליקציות מתחת לכל סמל. כבוי שומר על סמלים בלבד.</string>
-    <string name="settings_google_news">חדשות גוגל</string>
-    <string name="settings_google_news_sub">עמוד כותרות ליד הבית</string>
     <string name="settings_adaptive_home">בית אדפטיבי</string>
     <string name="settings_adaptive_home_sub">עכשיו סרקו אפליקציות מוצעות - לא פרופילי בית</string>
     <string name="settings_home_modes">מצבי בית</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">הפעל או כבה תכונות משגר אופציונליות</string>
     <string name="settings_feature_open">פתח את %1$s</string>
     <string name="settings_feature_turn_off">לכבות את %1$s?</string>
-    <string name="settings_feature_reset_news">הנושא השמור שלך בחדשות Google יאופס.</string>
     <string name="settings_feature_remove_modes">מסכי הבית שלך נשארים שמורים. לוחות הזמנים שלך מתחילים שוב כאשר אתה מפעיל מחדש את מצבי הבית.</string>
     <string name="settings_feature_keep_font">הגופן שבחרת נשאר פעיל עד שתבחר אחד אחר בהגדרות.</string>
     <string name="settings_feature_change_error">לא ניתן היה לעדכן את %1$s. נסה שוב.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">ערוך תיקייה</string>
     <string name="enable">לְאַפשֵׁר</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">אפשר תכונות או הוסף קיצורי דרך מתי שתרצה. פתח את KabirUI Market מאוחר יותר מאפליקציות KabirUI במגירת האפליקציות שלך.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">הפעל את חדשות Google ב-KabirUI Market לכותרות ליד הבית.</string>
     <string name="enable_notification_access_to_show_and_control_playback">אפשר גישה להתראות כדי להציג ולשלוט בהפעלה.</string>
     <string name="enter_a_city">היכנס לעיר</string>
     <string name="example_content">תוכן לדוגמה</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">מיקום חינם</string>
     <string name="gesture_profiles">פרופילי מחוות</string>
     <string name="get_started">התחל â</string>
-    <string name="google_news">חדשות גוגל</string>
     <string name="got_it">הבנתי</string>
     <string name="grid">רשת פריסה</string>
-    <string name="headlines_beside_home">כותרות ליד הבית</string>
     <string name="hidden_apps_are_locked">אפליקציות נסתרות ננעלות</string>
     <string name="hidden_apps_stayed_locked">אפליקציות נסתרות נשארו נעולות.</string>
     <string name="hide">לְהַסתִיר</string>
@@ -376,17 +370,6 @@
     <string name="name">שֵׁם</string>
     <string name="new_home_mode">מצב בית חדש</string>
     <string name="new_mode">מצב חדש</string>
-    <string name="news_from_google_news_tap_a_story_to_read">חדשות מ-Google News. הקש על סיפור לקריאה.</string>
-    <string name="news_for_you_topics">בחר נושאים</string>
-    <string name="news_for_you_local_feed_note">זהו תמהיל KabirUI של נושאי ה-RSS שבחרת במכשיר זה, לא עדכון מדורג בחשבון Google.</string>
-    <string name="news_for_you_general_feed_note">לא נבחרו נושאים. מציג כותרות כלליות של חדשות Google.</string>
-    <string name="news_open_google_news">פתח את חדשות Google</string>
-    <string name="news_topic_for_you">בשבילך</string>
-    <string name="news_topic_technology">טֶכנוֹלוֹגִיָה</string>
-    <string name="news_topic_world">עוֹלָם</string>
-    <string name="news_topic_business">עֵסֶק</string>
-    <string name="news_topic_science">מַדָע</string>
-    <string name="news_topic_entertainment">בידור</string>
     <string name="no_kabirui_widgets_saved_here_yet">לא נשמרו כאן עדיין ווידג\'טים של KabirUI.</string>
     <string name="no_matches">אין התאמות</string>
     <string name="no_music_apps_found">לא נמצאו אפליקציות מוזיקה.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">פתח את ההגדרות</string>
     <string name="open_wallpaper_market">פתח את שוק הטפטים</string>
     <string name="opening_the_app_drawer">פתיחת מגירת האפליקציות</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">נפתח בנושא זה כאשר אתה מחליק אל חדשות Google.</string>
     <string name="organize_categories">ארגן קטגוריות</string>
     <string name="pause_every_routine_at_once">השהה כל שגרה בבת אחת</string>
     <string name="performance">ביצועים</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">תתחיל להקשיב</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">התחל עם מומלצים · עיין בהכל אם אתה רוצה כל פנים</string>
     <string name="stays_on_your_phone">נשאר בטלפון שלך</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">סיפורים נפתחים בדפדפן שלך. התוכן מגיע מ-RSS של חדשות Google.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">אולפנים שומרים על הגדרות קבועות מראש ומעבירים. פקדים יומיומיים חיים תחת \'בית ושימוש\'.</string>
     <string name="study_session">â מפגש לימוד</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">קצב רגוע עם תנועה מאופקת.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">בית מוכר בגודל 4×6 עם צבע תואם טפט.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">צלצול מזכוכית לטלפון, לשעון ולאוזניות שלך</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">עדכון של חדשות Google שמאלה מהבית עם שבבי נושא. הקש על כל סיפור כדי לפתוח אותו בדפדפן שלך.</string>
     <string name="a_list_for_your_next_shop">רשימה לחנות הבאה שלך</string>
     <string name="a_little_fresh_air">קצת אוויר צח</string>
     <string name="a_little_space_for_focused_work">מעט מקום לעבודה ממוקדת.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">אפשר גישת שימוש בהגדרות אנדרואיד כדי להציג את היישומים הנפוצים ביותר.</string>
     <string name="enabled">מופעל</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">מאפשר פרופילי בית נפרדים שניתן להחליף או לתזמן. המגירה נשארת משותפת.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">מפעיל את דף חדשות Google משמאל לבית. בחר נושא ברירת מחדל בכל עת מהתכונה הזו.</string>
     <string name="energy_beads">חרוזי אנרגיה</string>
     <string name="enter_a_name_for_this_category">הזן שם עבור קטגוריה זו.</string>
     <string name="enter_a_valid_web_address">הזן כתובת אינטרנט חוקית.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">צ\'יפס זכוכית</string>
     <string name="go_for_a_walk">לך לטייל</string>
     <string name="google">גוגל</string>
-    <string name="google_news_beside_home">חדשות Google ליד הבית</string>
-    <string name="google_news_today_headlines_topics_swipe">google news today כותרות נושאים החלק</string>
     <string name="google_search_suggestion">הצעת חיפוש בגוגל</string>
     <string name="group_several_apps_in_one_app_open_routine">קבץ מספר אפליקציות בשגרה אחת של פתיחת אפליקציה</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">קבץ את האפליקציות שבהן אתה משתמש ללימודים, לעבודה או לפרויקט.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">תא עלה</string>
     <string name="left">שְׁמֹאל</string>
     <string name="link_board">לוח קישור</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">קישורים מחיפוש ומחדשות Google נפתחים בדפדפן המערכת שלך. סיכות מגירה ישנות בדפדפן מסולקות.</string>
     <string name="liquid_core">ליבה נוזלית</string>
     <string name="liquid_wave">גל נוזלי</string>
     <string name="loading_weather">טוען מזג אוויר…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">אין תנועה; שינויים מופיעים באופן מיידי.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">אין בקשת הרשאה למפעילי אירועים. שינויים באפליקציה, אוזניות, ביטול נעילה, מסך, Wi-Fi, סוללה ומתח נבדקים בזמן ש-KabirUI פועל. שגרות זמן יכולות לרוץ ברקע. שמות Wi-Fi לעולם אינם נקראים.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">אין צורך בהרשאות. גופנים מובנים בתוך KabirUI.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">אין צורך בהרשאות. כתבות נטענות מ-Google News דרך האינטרנט.</string>
     <string name="no_widgets_match_your_search">אין ווידג\'טים שתואמים לחיפוש שלך.</string>
     <string name="none">אַף לֹא אֶחָד</string>
     <string name="notes_that_stay_close">פתקים שנשארים קרובים</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">קשת הזריחה</string>
     <string name="sunset_arc">קשת שקיעה</string>
     <string name="swipe_down_on_home">החלק למטה בבית</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">החלק ימינה מהבית לכותרות חדשות Google. בחר נושא ופתח סיפורים בדפדפן שלך.</string>
     <string name="swipe_up_on_home">החלק למעלה בבית</string>
     <string name="switch_between_grid_and_list">מעבר בין רשת לרשימה</string>
     <string name="switch_by_hand_or_on_a_schedule">החלף ביד או לפי לוח זמנים</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">אתה יכול ליצור עד $MAX_CUSTOM_CATEGORIES קטגוריות מותאמות אישית.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">אתה יכול לשמור עד $MAX_PROFILES_PER_APP פרופילים כאן.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">הגדרות המפעיל הפעיל והפרופילים השמורים שלך נשארים בטלפון הזה.</string>
-    <string name="your_default_google_news_topic_preference">העדפת נושא ברירת המחדל שלך בחדשות Google.</string>
     <string name="your_recent_apps_are_already_shown_above">האפליקציות האחרונות שלך כבר מוצגות למעלה.</string>
     <string name="your_reusable_text_shelf">מדף הטקסט לשימוש חוזר שלך</string>
     <string name="your_routines_stay_saved_and_continue_to_run">השגרות שלך נשארות נשמרות וממשיכות לפעול.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">בחר את האפליקציות שאתה רוצה כאן. תוכל לסדר את מסך הבית מאוחר יותר.</string>
     <string name="no_installed_apps_available">אין אפליקציות מותקנות זמינות.</string>
     <string name="home_modes_limit_reached">הגעת למקסימום של מצבי $count</string>
-    <string name="google_news_settings_hint">הפעל את חדשות Google בהגדרות כדי להציג כותרות לצד דף הבית.</string>
     <string name="open_features">פתח תכונות</string>
     <string name="clock_line_spacing_value">מרווח בין שורות: $value</string>
     <string name="app_widget_count">ווידג\'טים של $count</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, משטחים שחורים ופקדים לבנים מעניקים למשגר מראה עקבי.</string>
     <string name="glacier">קַרחוֹן</string>
     <string name="gold">זָהָב</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google news today כותרות נושאים החלקה תכונה אופציונלית</string>
     <string name="groups_camera_photo_music_and_video_apps">מקבץ אפליקציות מצלמה, תמונות, מוזיקה ווידאו.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>

@@ -86,7 +86,6 @@ internal fun LauncherFeaturesSettings(
     val entry = KabirUiFeatureCatalog.definitionFor(id) ?: return
     val title = uiText(entry.title)
     val impact = when (id) {
-        "today_page" -> R.string.settings_feature_reset_news
         "home_modes" -> R.string.settings_feature_remove_modes
         "universal_font" -> R.string.settings_feature_keep_font
         else -> null
@@ -200,7 +199,6 @@ internal fun OptionalFeatureSettingRow(
 }
 
 internal fun optionalFeatureSettingsIcon(id: String): SettingsNavIcon = when (id) {
-    "today_page" -> SettingsNavIcon.NEWS
     "home_modes" -> SettingsNavIcon.MODES
     "universal_font" -> SettingsNavIcon.FONT
     else -> SettingsNavIcon.PRESETS

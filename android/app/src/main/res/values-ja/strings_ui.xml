@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (ja) — Android resource translations -->
     <string name="app_name">カビルイ</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">格列サイズ,自由配置,アクセント,ロック</string>
     <string name="settings_edit_tray_labels">バーラベルを編集する</string>
     <string name="settings_edit_tray_labels_sub">壁紙,ウィジェット,アプリのテキストを各アイコンの下に表示します.オフはアイコンのみ保持します.</string>
-    <string name="settings_google_news">グーグルニュース</string>
-    <string name="settings_google_news_sub">ニュース記事のページ</string>
     <string name="settings_adaptive_home">適応する家</string>
     <string name="settings_adaptive_home_sub">提案されたアプリのストライプ 家庭プロファイルではなく</string>
     <string name="settings_home_modes">家庭用モード</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">オプションのランチャー機能をオンまたはオフにする</string>
     <string name="settings_feature_open">%1$s を開く</string>
     <string name="settings_feature_turn_off">%1$s をオフにしますか?</string>
-    <string name="settings_feature_reset_news">保存した Google ニュース トピックがリセットされます。</string>
     <string name="settings_feature_remove_modes">モードとスケジュールは保持されます。ホームモードがオフの間、自動切り替えは一時停止します。有効なスケジュールは、再度オンにすると再開されます。</string>
     <string name="settings_feature_keep_font">選択したフォントは、[設定] で別のフォントを選択するまでアクティブなままになります。</string>
     <string name="settings_feature_change_error">%1$sを更新できませんでした。もう一度やり直してください。</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">フォルダ編集</string>
     <string name="enable">有効にする</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">機能を有効にするか,いつでもショートカットを追加する.アプリのラックで,後でKabirUI Market を開く.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">家庭のニュースで見出しをするために,KabirUI MarketでGoogleニュースを有効にします.</string>
     <string name="enable_notification_access_to_show_and_control_playback">再生を表示し制御する通知アクセスを有効にします.</string>
     <string name="enter_a_city">都市に入りなさい.</string>
     <string name="example_content">例の内容</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">免費入学</string>
     <string name="gesture_profiles">管理のプロフィール</string>
     <string name="get_started">始めよう</string>
-    <string name="google_news">グーグルニュース</string>
     <string name="got_it">わかった</string>
     <string name="grid">レイアウトグリッド</string>
-    <string name="headlines_beside_home">ニュース記事</string>
     <string name="hidden_apps_are_locked">隠されたアプリはロックされています</string>
     <string name="hidden_apps_stayed_locked">隠れたアプリはロックされてた</string>
     <string name="hide">隠れ</string>
@@ -376,17 +370,6 @@
     <string name="name">名前</string>
     <string name="new_home_mode">新しいホームモード</string>
     <string name="new_mode">新しいモード</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Googleニュースからニュース 記事をクリックして読みます</string>
-    <string name="news_for_you_topics">あなたのためのトピック</string>
-    <string name="news_for_you_local_feed_note">これは、このデバイスで選択した RSS トピックを組み合わせた KabirUI であり、Google アカウントでランク付けされたフィードではありません。</string>
-    <string name="news_for_you_general_feed_note">トピックが選択されていません。一般的な Google ニュースの見出しを表示します。</string>
-    <string name="news_open_google_news">Google ニュースを開く</string>
-    <string name="news_topic_for_you">あなたへのおすすめ</string>
-    <string name="news_topic_technology">テクノロジー</string>
-    <string name="news_topic_world">世界</string>
-    <string name="news_topic_business">ビジネス</string>
-    <string name="news_topic_science">科学</string>
-    <string name="news_topic_entertainment">エンタメ</string>
     <string name="no_kabirui_widgets_saved_here_yet">カビルイウィジェットが保存されていない</string>
     <string name="no_matches">匹配がない</string>
     <string name="no_music_apps_found">音楽アプリが見つかりませんでした</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">オープン設定</string>
     <string name="open_wallpaper_market">オープン 壁紙市場</string>
     <string name="opening_the_app_drawer">アプリのラブラを開く</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Googleニュースにスイップするとこの話題が表示されます.</string>
     <string name="organize_categories">カテゴリーを整理する</string>
     <string name="pause_every_routine_at_once">ルーティンを一度に 停止する</string>
     <string name="performance">パフォーマンス</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">聞いてみてください</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">特徴 · 閲覧 顔のすべて</string>
     <string name="stays_on_your_phone">電話で話して</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">記事はブラウザで開きます.コンテンツはGoogleニュースRSSから来ている.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">スタジオはプレセットと転送を 維持する 日常のコントロールはホーム・アンド・ユースで</string>
     <string name="study_session">勉強会</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">静かなペースで 動きが制限されています</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">壁紙に色合っている 4 × 6 の家です</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">電話,時計,耳機のためのガラスリング</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">話題チップを付いた左側のGoogleニュースフィードです. ブラウザで開くためにどんなストーリーにもタップしてください.</string>
     <string name="a_list_for_your_next_shop">次の店のリスト</string>
     <string name="a_little_fresh_air">鮮やかな空気を</string>
     <string name="a_little_space_for_focused_work">集中的な仕事のために 空間がある</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Android の設定で使用アクセスを有効にして,ほとんどのアプリケーションを表示します.</string>
     <string name="enabled">許可</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">切り替えやスケジュールできる別々のホームプロフィールを有効にします. 引き出しは共有されます.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">家庭の左側のGoogleニュースページを有効にする.この機能からいつでもデフォルトトピックを選択します.</string>
     <string name="energy_beads">エネルギーパール</string>
     <string name="enter_a_name_for_this_category">このカテゴリーの名前入力します.</string>
     <string name="enter_a_valid_web_address">有効なウェブアドレスを入力します.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">グラスチップ</string>
     <string name="go_for_a_walk">散歩する</string>
     <string name="google">グーグル</string>
-    <string name="google_news_beside_home">家の隣のGoogleニュース</string>
-    <string name="google_news_today_headlines_topics_swipe">グーグルニュース 今日頭文字話題 スワイプ</string>
     <string name="google_search_suggestion">Google検索の提案</string>
     <string name="group_several_apps_in_one_app_open_routine">1つのアプリを開くルーチンで複数のアプリをグループ化する</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">学校や仕事やプロジェクトのために使うアプリをグループにまとめてください</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">葉細胞</string>
     <string name="left">左</string>
     <string name="link_board">リンクボード</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">システムブラウザで検索とGoogleニュースからのリンクが開きます.古いブラウザのドラフトピンがクリアされます.</string>
     <string name="liquid_core">液体コア</string>
     <string name="liquid_wave">液体波</string>
     <string name="loading_weather">運搬の天気…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">動かない 変化が瞬時に現れる</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">イベントトリガーには許可の提示はありません.KabirUIが実行されている間にアプリ,ヘッドフォン,ロック開設,画面,Wi-Fi,バッテリー,電力変更がチェックされます.時間ルーチンが背景で実行できます.Wi-Fiの名前は決して読みません.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">許可は必要ありません カビルイにフォントが組み込まれています</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">許可は必要ありません Googleニュースからインターネットで記事を読み込みます</string>
     <string name="no_widgets_match_your_search">検索に一致するウィジェットはありません</string>
     <string name="none">どれか</string>
     <string name="notes_that_stay_close">近くにあるメモ</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">日の出弧</string>
     <string name="sunset_arc">夕日弧</string>
     <string name="swipe_down_on_home">家にスイップダウン</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Googleニュースの見出しを自宅からクリックして 話題を選択し ブラウザでストーリーを開きます</string>
     <string name="swipe_up_on_home">家に上がって</string>
     <string name="switch_between_grid_and_list">格子とリストの間で切り替え</string>
     <string name="switch_by_hand_or_on_a_schedule">手動またはスケジュールで切り替える</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">最大 $MAX_CUSTOM_CATEGORIES のカスタム カテゴリを作成できます。</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">ここには最大 $MAX_PROFILES_PER_APP のプロフィールを保存できます。</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">起動したランチャー設定と保存されたプロフィールはこの電話に留まる</string>
-    <string name="your_default_google_news_topic_preference">Googleニュース主題のデフォルトの選択</string>
     <string name="your_recent_apps_are_already_shown_above">最近のアプリは上記に表示されています</string>
     <string name="your_reusable_text_shelf">テキスト・レフを 再利用できる</string>
     <string name="your_routines_stay_saved_and_continue_to_run">ルーティンは保存され続けます</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">ここで必要なアプリを選択します。ホーム画面は後からアレンジすることもできます。</string>
     <string name="no_installed_apps_available">インストールされているアプリはありません。</string>
     <string name="home_modes_limit_reached">$count モードの最大値に達しました</string>
-    <string name="google_news_settings_hint">[設定]で[Googleニュース]を有効にすると、[ホーム]の横にヘッドラインが表示されます。</string>
     <string name="open_features">オープン機能</string>
     <string name="clock_line_spacing_value">行間: $value</string>
     <string name="app_widget_count">$count ウィジェット</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans、黒い表面、白いコントロールがランチャーに一貫した外観を与えます。</string>
     <string name="glacier">氷河</string>
     <string name="gold">金</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">Google ニュースの今日のヘッドライン トピック スワイプ オプション機能</string>
     <string name="groups_camera_photo_music_and_video_apps">カメラ、写真、音楽、ビデオ アプリをグループ化します。</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>

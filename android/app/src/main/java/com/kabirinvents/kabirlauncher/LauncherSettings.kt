@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-internal enum class SettingsPage(val title:String) { ROOT("Settings"), LANGUAGE("Language"), STYLES("Saved looks"), MOTION("Motion"), HOME("Home screen"), TODAY("Google News"), BACKUP("Backup & transfer"), IMPORT("Backup & transfer"), APP_DRAWER("App drawer"), UNIVERSAL_FONT("Font"), ICONS("Icons"), SEARCH("Quick search"), SEARCH_TYPES("Result types"), RECENTS("Recent apps"), FILES("Files"), GESTURES("Gestures"), ACCESSIBILITY("Accessibility"), POWER_LEVEL("Performance"), LAUNCHER("Default home app"), ABOUT("About & support"), FEATURES("Features") }
+internal enum class SettingsPage(val title:String) { ROOT("Settings"), LANGUAGE("Language"), STYLES("Saved looks"), MOTION("Motion"), HOME("Home screen"), BACKUP("Backup & transfer"), IMPORT("Backup & transfer"), APP_DRAWER("App drawer"), UNIVERSAL_FONT("Font"), ICONS("Icons"), SEARCH("Quick search"), SEARCH_TYPES("Result types"), RECENTS("Recent apps"), FILES("Files"), GESTURES("Gestures"), ACCESSIBILITY("Accessibility"), POWER_LEVEL("Performance"), LAUNCHER("Default home app"), ABOUT("About & support"), FEATURES("Features") }
 
 @Composable
 internal fun settingsPageTitle(page: SettingsPage): String = when (page) {
@@ -137,8 +137,6 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
  var nativeStyle by rememberSaveable {mutableStateOf<String?>(null)}
  var openedFromFeatures by rememberSaveable { mutableStateOf(false) }
 
- var confirmGoogleNewsDisable by rememberSaveable{mutableStateOf(false)}
- var googleNewsDisabling by remember{mutableStateOf(false)}
  var pendingRootFeatureDisable by rememberSaveable{mutableStateOf<String?>(null)}
  var rootFeatureDisabling by remember{mutableStateOf(false)}
  var settingsQuery by rememberSaveable{mutableStateOf("")}
@@ -173,7 +171,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
     SettingsNavigationState.scrollPositions[page] = scrollState.value
    }
    // Language uses its own LazyColumn — nesting it in verticalScroll blocks taps.
-   val bodyModifier = if(page==SettingsPage.TODAY || page==SettingsPage.LANGUAGE) Modifier.fillMaxSize()
+   val bodyModifier = if(page==SettingsPage.LANGUAGE) Modifier.fillMaxSize()
     else Modifier.fillMaxSize().verticalScroll(scrollState).testTag("settings_page_scroll")
    Column(bodyModifier.padding(bottom=24.dp)){
    when(page){
@@ -209,7 +207,6 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
       RootSettingsEntry(stringResource(R.string.settings_clock_weather), stringResource(R.string.settings_clock_weather_sub), "clock weather temperature city format", SettingsNavIcon.CLOCK, SettingsRootSection.HOME_SCREEN) { onClockSettings() },
       RootSettingsEntry(stringResource(R.string.settings_app_drawer), stringResource(R.string.settings_app_drawer_sub), "drawer grid list hidden apps biometric most used", SettingsNavIcon.DRAWER, SettingsRootSection.APPS_SEARCH) { page = SettingsPage.APP_DRAWER },
       RootSettingsEntry(stringResource(R.string.settings_quick_search), stringResource(R.string.settings_quick_search_sub), "search contacts web google play store backdrop recent files", SettingsNavIcon.SEARCH, SettingsRootSection.APPS_SEARCH) { page = SettingsPage.SEARCH },
-      RootSettingsEntry(stringResource(R.string.settings_google_news), stringResource(R.string.settings_google_news_sub), "google news today headlines topics swipe optional feature", SettingsNavIcon.NEWS, SettingsRootSection.APPS_SEARCH, optionalFeatureId = "today_page", advanced = true) { page = SettingsPage.TODAY },
       RootSettingsEntry(stringResource(R.string.settings_wallpapers), stringResource(R.string.settings_wallpapers_sub), "wallpaper gallery scene photo personal favorites market downloads", SettingsNavIcon.WALLPAPER, SettingsRootSection.WALLPAPER_STYLE) { onWallpapers() },
       RootSettingsEntry(stringResource(R.string.settings_icons), stringResource(R.string.settings_icons_sub), "icons shape scale labels badges pack round squircle continuous", SettingsNavIcon.ICONS, SettingsRootSection.WALLPAPER_STYLE) { page = SettingsPage.ICONS },
       RootSettingsEntry(stringResource(R.string.settings_font), stringResource(R.string.settings_universal_font_sub), "font typeface text labels widgets universal optional feature", SettingsNavIcon.FONT, SettingsRootSection.WALLPAPER_STYLE, optionalFeatureId = "universal_font", advanced = true) { page = SettingsPage.UNIVERSAL_FONT },
@@ -298,7 +295,6 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
       if (pendingId != null && pendingEntry != null) {
        val title = uiText(pendingEntry.title)
        val impact = when (pendingId) {
-        "today_page" -> stringResource(R.string.settings_feature_reset_news)
         "universal_font" -> stringResource(R.string.settings_feature_keep_font)
         else -> KabirUiFeatureModules.dataSummary(pendingId)
        }
@@ -445,50 +441,6 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
        dismissButton={PineGlassSecondaryButton(onClick=a::dismissBackupReview){Text(uiString(R.string.cancel))}}
       )
      }
-    }
-    SettingsPage.TODAY->{
-     Column(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(12.dp)) {
-      FocusToggle(
-       title=uiString(R.string.settings_google_news),
-       value=a.isKabirUiModuleInstalled("today_page"),
-       description=uiString(R.string.settings_google_news_sub),
-       modifier=Modifier.testTag("settings_feature_toggle_today_page"),
-       enabled=!googleNewsDisabling
-      ) { enabled ->
-       if (enabled) {
-        runCatching { a.installKabirUiModule("today_page") }.onFailure {
-         a.message(a.getString(R.string.settings_feature_change_error, uiString(R.string.settings_google_news)))
-        }
-       } else {
-        confirmGoogleNewsDisable = true
-       }
-      }
-      Box(Modifier.weight(1f)) {
-       GoogleNewsSetupContent(
-        topic=a.todayNewsTopic,
-        interestTopics=a.todayNewsInterests,
-        onTopic={a.saveGoogleNewsTopic(it)},
-        onInterestTopicsChange={a.saveGoogleNewsInterests(it)},
-        enabled=a.isKabirUiModuleInstalled("today_page")
-       )
-      }
-     }
-     if(confirmGoogleNewsDisable)AlertDialog(
-      onDismissRequest={if(!googleNewsDisabling)confirmGoogleNewsDisable=false},
-      title={Text(stringResource(R.string.settings_feature_turn_off,uiString(R.string.settings_google_news)))},
-      text={Text(stringResource(R.string.settings_feature_reset_news))},
-      confirmButton={PineGlassButton(enabled=!googleNewsDisabling,onClick={
-       confirmGoogleNewsDisable=false
-       googleNewsDisabling=true
-       scope.launch {
-        try { a.uninstallKabirUiModule("today_page") }
-        catch (cancelled:CancellationException) { throw cancelled }
-        catch (_:Exception) { a.message(a.getString(R.string.settings_feature_change_error,uiString(R.string.settings_google_news))) }
-        finally { googleNewsDisabling=false }
-       }
-      }){Text(stringResource(R.string.turn_off))}},
-      dismissButton={PineGlassSecondaryButton(enabled=!googleNewsDisabling,onClick={confirmGoogleNewsDisable=false}){Text(stringResource(R.string.keep_enabled))}}
-     )
     }
     SettingsPage.APP_DRAWER->{
      SettingsLayoutPreview(a, drawer = true)

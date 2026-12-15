@@ -886,7 +886,7 @@ class FocusedUiTest {
  @Test fun settingsEnableOpenAndConfirmTurningOffAFeature(){
   val a = compose.activity
   val original = a.installedKabirUiModules
-  val id = "today_page"
+  val id = "universal_font"
   try {
    compose.runOnUiThread {
     val testModules = original - id
@@ -902,7 +902,7 @@ class FocusedUiTest {
    toggle.performClick().assertIsOn()
    Assert.assertTrue(a.isKabirUiModuleInstalled(id))
    open.performScrollTo().performClick()
-   compose.onNodeWithTag("page_title").assertTextEquals("Google News")
+   compose.onNodeWithTag("page_title").assertTextEquals("Font")
    compose.onNodeWithContentDescription("Back").performClick()
    compose.onNodeWithTag("page_title").assertTextEquals("Features")
    toggle.performScrollTo().performClick()
@@ -956,7 +956,7 @@ class FocusedUiTest {
  @Test fun everydayKabirUiAppsAppearBeforeGeneralStudioTools(){
   val apps=KabirUiFeatureModules.drawerApps(KabirUiFeatureModules.ids.toSet())
   val ids=apps.mapNotNull{KabirUiFeatureModules.idForAppKey(it.key)}
-  Assert.assertEquals(listOf("today_page","universal_font"),ids.take(2))
+  Assert.assertEquals(listOf("universal_font"),ids.take(1))
   Assert.assertTrue(ids.none { it in KabirUiFeatureModules.retiredAppIds })
   Assert.assertFalse(ids.any { it in KabirUiFeatureModules.retiredWidgetKinds })
   Assert.assertTrue(apps.takeLast(2).map{it.key}.containsAll(listOf(KabirUiFeatureModules.SETTINGS_KEY,KabirUiFeatureModules.WALLPAPER_MARKET_KEY)))
@@ -964,10 +964,10 @@ class FocusedUiTest {
  @Test fun upgradeRemovesSavedAppPairsAndOldDrawerOptIn(){
   val prefs=compose.activity.getSharedPreferences("launcher",0)
   prefs.edit().putString("kabir_app_pairs_v1", "[{\"name\":\"Work\"}]")
-   .putString(KabirUiFeatureModules.PREF_KEY, "[\"app_pairs\",\"today_page\"]").commit()
+   .putString(KabirUiFeatureModules.PREF_KEY, "[\"app_pairs\",\"universal_font\"]").commit()
   NativeSettingsMigration.apply(compose.activity)
   Assert.assertFalse("Legacy app-pair records must be erased on upgrade",prefs.contains("kabir_app_pairs_v1"))
-  Assert.assertEquals(setOf("today_page"),KabirUiFeatureModules.decode(prefs.getString(KabirUiFeatureModules.PREF_KEY,null)))
+  Assert.assertEquals(setOf("universal_font"),KabirUiFeatureModules.decode(prefs.getString(KabirUiFeatureModules.PREF_KEY,null)))
  }
  @Test fun deviceBatteryTrioKeepsUnsupportedAccessoryLevelsHonest(){
   show{BatteryTrioWidget(compose.activity,Modifier.fillMaxSize(),preview=true)}
@@ -993,16 +993,16 @@ class FocusedUiTest {
  @Test fun kabirUiManageMenuRoutesToFeatureSettings(){
   val a=compose.activity
   val managed=java.util.concurrent.CopyOnWriteArrayList<String>()
-  val app=KabirUiFeatureModules.drawerApps(setOf("today_page")).first{it.key==KabirUiFeatureModules.appKey("today_page")}
+  val app=KabirUiFeatureModules.drawerApps(setOf("universal_font")).first{it.key==KabirUiFeatureModules.appKey("universal_font")}
   show{
    MaterialTheme{
     AppManagePopup(a,app,androidx.compose.ui.geometry.Rect(90f,90f,160f,150f),null,{}, {}, {},onKabirManage={id->managed.add(id)})
    }
   }
-  compose.onNodeWithTag("app_manage_popup_content").performScrollToNode(hasTestTag("kabirui_manage_features_today_page"))
-  compose.onNodeWithTag("kabirui_manage_features_today_page").assertIsDisplayed().performClick()
-  compose.waitUntil(10000){managed.toList()==listOf("today_page")}
-  Assert.assertEquals(listOf("today_page"),managed.toList())
+  compose.onNodeWithTag("app_manage_popup_content").performScrollToNode(hasTestTag("kabirui_manage_features_universal_font"))
+  compose.onNodeWithTag("kabirui_manage_features_universal_font").assertIsDisplayed().performClick()
+  compose.waitUntil(10000){managed.toList()==listOf("universal_font")}
+  Assert.assertEquals(listOf("universal_font"),managed.toList())
  }
  @Test fun wallpaperMarketIsDefaultInstalledAndOpensFromKabirUiApps(){
   val coreApps=KabirUiFeatureModules.drawerApps(emptySet())
@@ -1020,7 +1020,7 @@ class FocusedUiTest {
   val a = compose.activity
   show { SettingsScreen(a, {}, {}, {}, {}, initialPage = SettingsPage.FEATURES) }
   compose.onNodeWithTag("page_title").assertTextEquals("Features")
-  val destinations = mapOf("today_page" to "Google News", "universal_font" to "Font")
+  val destinations = mapOf("universal_font" to "Font")
   Assert.assertEquals(KabirUiFeatureModules.ids.toSet(), destinations.keys)
   destinations.forEach { (id, title) ->
    compose.onNodeWithTag("settings_feature_toggle_$id").performScrollTo().assertIsOn()
@@ -1065,7 +1065,7 @@ class FocusedUiTest {
  @Test fun customizationControlsAreNativeSettings(){
   show{SettingsScreen(compose.activity,{},{},{},{})}
   compose.onNodeWithText("More settings").performScrollTo().performClick()
-  listOf("Motion","Home screen","App drawer","Icons","Quick search","Gestures","Accessibility","Visual effects","Font","Google News","Wallpapers","About & support").forEach{
+  listOf("Motion","Home screen","App drawer","Icons","Quick search","Gestures","Accessibility","Visual effects","Font","Wallpapers","About & support").forEach{
    compose.onAllNodesWithText(it, substring = false).onFirst().performScrollTo().assertExists()
   }
   compose.onNodeWithText("Adaptive Home").assertDoesNotExist()
@@ -1073,22 +1073,18 @@ class FocusedUiTest {
   compose.onNodeWithText("Saved looks").performScrollTo().assertExists()
   compose.onNodeWithText("Wallpaper Market").assertDoesNotExist()
  }
- @Test fun marketAppsAreListedOnSettingsRoot(){
+ @Test fun settingsRootShowsFontButNotTheRetiredNewsFeature(){
   show{SettingsScreen(compose.activity,{},{},{},{})}
   compose.onNodeWithText("More settings").performScrollTo().performClick()
-  listOf("Google News","Font").forEach{
-   compose.onNodeWithText(it, substring = false).performScrollTo().assertExists()
-  }
+  compose.onNodeWithText("Font", substring = false).performScrollTo().assertExists()
+  compose.onNodeWithText("Google News").assertDoesNotExist()
   compose.onNodeWithText("Adaptive Home").assertDoesNotExist()
  }
  @Test fun guidedFlowKeepsChoicesInADraftAndHasOneQuestionPerPage(){
   val original=compose.activity.iconConfig
-  val originalNewsTopic=compose.activity.todayNewsTopic
   show{HomeSetup(compose.activity)}
   compose.onNodeWithText("Enable usage access").assertDoesNotExist()
   compose.onNodeWithText("Start guided setup").performClick()
-  compose.onNodeWithText("Choose what to show on your Today page").assertDoesNotExist()
-  Assert.assertEquals("Home setup leaves Google News settings untouched",originalNewsTopic,compose.activity.todayNewsTopic)
   if(compose.onAllNodesWithText("Choose myself").fetchSemanticsNodes().isNotEmpty()){
    compose.onNodeWithText("Choose myself").performClick()
   }else if(compose.onAllNodesWithText("Next").fetchSemanticsNodes().isNotEmpty()){

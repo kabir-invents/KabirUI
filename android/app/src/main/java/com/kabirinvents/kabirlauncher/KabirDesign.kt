@@ -150,7 +150,6 @@ internal fun KabirPageIndicators(
     onSelect: (Int) -> Unit,
     reducedMotion: Boolean,
     modifier: Modifier = Modifier,
-    todayIndex: Int = -1,
     roundDots: Boolean = false,
 ) {
     if (count <= 0) return
@@ -161,23 +160,20 @@ internal fun KabirPageIndicators(
     val dotWidth = 7.dp
     val dotHeight = if (roundDots) dotWidth else 6.dp
     val selectedWidth = if (roundDots) dotWidth else 22.dp
-    val todayWidth = 10.dp
     val spacing = 7.dp // 3.5.dp horizontal padding on each side of dot = 7.dp total gap between dots approx
 
     val dotWidthPx = with(density) { dotWidth.toPx() }
     val selectedWidthPx = with(density) { selectedWidth.toPx() }
-    val todayWidthPx = with(density) { todayWidth.toPx() }
     val spacingPx = with(density) { spacing.toPx() }
 
     // Calculate resting offsets for each dot index (each dot in the Row has horizontal padding = spacingPx / 2)
-    val offsets = remember(count, selected, dotWidthPx, selectedWidthPx, todayWidthPx, spacingPx, todayIndex) {
+    val offsets = remember(count, selected, dotWidthPx, selectedWidthPx, spacingPx) {
         val list = FloatArray(count)
         var currentOffset = spacingPx / 2f
         for (i in 0 until count) {
             list[i] = currentOffset
             val w = when {
                 i == selected -> selectedWidthPx
-                i == todayIndex -> todayWidthPx
                 else -> dotWidthPx
             }
             currentOffset += w + spacingPx
@@ -186,10 +182,7 @@ internal fun KabirPageIndicators(
     }
 
     val targetOffset = if (selected in offsets.indices) offsets[selected] else 0f
-    val targetWidth = when {
-        selected == todayIndex -> todayWidth
-        else -> selectedWidth
-    }
+    val targetWidth = selectedWidth
 
     val animatedOffset by animateFloatAsState(
         targetValue = targetOffset,
@@ -228,10 +221,8 @@ internal fun KabirPageIndicators(
             ) {
                 repeat(count) { i ->
                     val isSelected = i == selected
-                    val isToday = i == todayIndex
                     val w = when {
                         isSelected -> selectedWidth
-                        isToday -> todayWidth
                         else -> dotWidth
                     }
                     Box(
@@ -242,9 +233,7 @@ internal fun KabirPageIndicators(
                             .clip(KabirDesign.shape(KabirDesign.Radii.pill))
                             .background(
                                 when {
-                                    isSelected && isToday -> accent
                                     isSelected -> Color.Transparent // Sliding pill covers selected spot
-                                    isToday -> accent.copy(alpha = .50f)
                                     else -> Color.White.copy(alpha = if (roundDots) .52f else .28f)
                                 }
                             )
@@ -263,9 +252,7 @@ internal fun KabirPageIndicators(
                         .width(animatedWidth)
                         .height(dotHeight)
                         .clip(KabirDesign.shape(KabirDesign.Radii.pill))
-                        .background(
-                            if (selected == todayIndex) accent else Color.White.copy(alpha = .92f)
-                        )
+                        .background(Color.White.copy(alpha = .92f))
                 )
             }
         }

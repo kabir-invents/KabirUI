@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- KabirUI UI catalog (Rumantsch Grischun) -->
     <string name="app_name">KabirUI 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">grondezza da raster, plazzament liber, accent e bloccada</string>
     <string name="settings_edit_tray_labels">Modifitgar las inscripziuns en travs</string>
     <string name="settings_edit_tray_labels_sub">Mussar il text da funs, widgets ed apps sut mintga simbol. Cun serrar restan mo simbols.</string>
-    <string name="settings_google_news">Google News</string>
-    <string name="settings_google_news_sub">pagina da chavazzins sper la pagina iniziala</string>
     <string name="settings_adaptive_home">dachasa adaptiv</string>
     <string name="settings_adaptive_home_sub">Ussa vegnan allontanadas las apps proponidas – nagins profils da home</string>
     <string name="settings_home_modes">Modas da la pagina principala</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Envida u deactivescha funcziuns da lantschader opziunalas</string>
     <string name="settings_feature_open">Avrir %1$s</string>
     <string name="settings_feature_turn_off">Deactivar %1$s?</string>
-    <string name="settings_feature_reset_news">Voss tema da Google News memorisà vegn mess enavos.</string>
     <string name="settings_feature_remove_modes">Voss visurs da partenza restan memorisads. Voss uraris cumenzan danovamain, cura che Vus activais puspè ils modus da home.</string>
     <string name="settings_feature_keep_font">Tia scrittira tschernida resta activa fin che ti selecziuneschas in\'autra en las configuraziuns.</string>
     <string name="settings_feature_change_error">Impussibel d\'actualisar %1$s. Emprova anc ina giada.</string>
@@ -280,7 +277,6 @@
     <string name="edit_folder">Modifitgar la gruppa da l\'app</string>
     <string name="enable">Activar</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Activescha funcziuns u agiunta colliaziuns curtas cura che ti vuls. Avrir pli tard KabirUI Market sur las apps da KabirUI en Voss truclet da l\'app.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Activar Google News en il KabirUI Market per lingias grassas sper la pagina iniziala.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Activar l\'access d\'avis per vesair e controllar la reproducziun.</string>
     <string name="enter_a_city">Inseri ina citad</string>
     <string name="example_content">cuntegn da l\'exempel</string>
@@ -306,10 +302,8 @@
     <string name="free_placement">Plazzament gratuit</string>
     <string name="gesture_profiles">Profils per gests</string>
     <string name="get_started">Cumenzar â</string>
-    <string name="google_news">Google News</string>
     <string name="got_it">Hai</string>
     <string name="grid">Layout grid</string>
-    <string name="headlines_beside_home">Novitads sper la pagina iniziala</string>
     <string name="hidden_apps_are_locked">Apps zuppadas èn bloccadas</string>
     <string name="hidden_apps_stayed_locked">Apps zuppadas èn restadas bloccadas.</string>
     <string name="hide">Zuppentar</string>
@@ -385,17 +379,6 @@
     <string name="name">Num</string>
     <string name="new_home_mode">Nov modus da home</string>
     <string name="new_mode">Nov modus</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Novitads da Google News. Tap on a story to read it.</string>
-    <string name="news_for_you_topics">Tscherni temas</string>
-    <string name="news_for_you_local_feed_note">Quai è ina maschaida da KabirUI da Voss temas RSS tschernids sin quest apparat, betg in feed classifitgà tenor il conto da Google.</string>
-    <string name="news_for_you_general_feed_note">Nagins temas selecziunads. Generelles Google News Schlagzeilen werden angezeigt.</string>
-    <string name="news_open_google_news">Avrir Google News</string>
-    <string name="news_topic_for_you">Per tai</string>
-    <string name="news_topic_technology">Tecnologia</string>
-    <string name="news_topic_world">mund</string>
-    <string name="news_topic_business">fatschenta</string>
-    <string name="news_topic_science">scienza</string>
-    <string name="news_topic_entertainment">divertiment</string>
     <string name="no_kabirui_widgets_saved_here_yet">Fin ussa n\'èn anc nagins widgets da KabirUI vegnids arcunads qua.</string>
     <string name="no_matches">Naginas concordanzas</string>
     <string name="no_music_apps_found">Chattà naginas apps da musica.</string>
@@ -424,7 +407,6 @@
     <string name="open_settings">Avrir preferenzas</string>
     <string name="open_wallpaper_market">Avrir il martgà da tapetas</string>
     <string name="opening_the_app_drawer">Avrir il truclet da l\'app</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Vegn avert tar quest tema sche Vus sfruschais tar Google News.</string>
     <string name="organize_categories">Categorias Organisar</string>
     <string name="pause_every_routine_at_once">Interrumper mintga rutina en ina</string>
     <string name="performance">prestaziun</string>
@@ -564,7 +546,6 @@
     <string name="start_listening">Cumenzai a tadlar</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Cumenzar cun „Preschentà“. Percurri „Tut“, sche Vus vulais mintga fatscha</string>
     <string name="stays_on_your_phone">Restai sin Voss telefon</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Istorgias vegnan avertas en tes navigatur. Il cuntegn deriva da Google News RSS.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Ils studios mantegnan lur presets ed als transmettan. Elements da controlla quotidians èn disponibels sut „Chasa ed utilisaziun“.</string>
     <string name="study_session">â sesida d\'emprender</string>
@@ -736,7 +717,6 @@
     <string name="a_calm_pace_with_restrained_movement">In tempo ruassaivel cun moviment reservà.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Ina chasa famigliara 4×6 cun colur accordada sin la tapeta.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">In rintg da vaider per Voss telefon, Vossa ura e Voss uregliers</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">In feed da novitads da Google sanester cun tips davart temas. Tap on any story to open it in your browser.</string>
     <string name="a_list_for_your_next_shop">Ina glista per Vossa proxima butia</string>
     <string name="a_little_fresh_air">In zic aria frestga</string>
     <string name="a_little_space_for_focused_work">In pau spazi per lavurar concentrà.</string>
@@ -998,7 +978,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Activescha l\'access d\'utilisaziun en las configuraziuns dad Android per vesair las apps che vegnan duvradas il pli savens.</string>
     <string name="enabled">Pussibilità</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Permetta profils da chasa separads che Vus pudais midar u planisar. Il truclet resta duvrà communablamain.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Activescha la pagina da novitads da Google a sanestra da la pagina iniziala. Tscherni cun questa funcziun da tut temp in tema da standard.</string>
     <string name="energy_beads">Perlas d\'energia</string>
     <string name="enter_a_name_for_this_category">Inseri in num per questa categoria.</string>
     <string name="enter_a_valid_web_address">Endatai in\'adressa-web valaivla.</string>
@@ -1055,8 +1034,6 @@
     <string name="glass_chips">chips da filter en furma da vaider</string>
     <string name="go_for_a_walk">ir a spass</string>
     <string name="google">Google</string>
-    <string name="google_news_beside_home">Google News sper la pagina iniziala</string>
-    <string name="google_news_today_headlines_topics_swipe">Google News Today lingias grassas Temas Swipe</string>
     <string name="google_search_suggestion">Proposta per la tschertga da Google</string>
     <string name="group_several_apps_in_one_app_open_routine">Gruppar pliras apps en ina rutina d\'avrir l\'app</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Gruppai las apps che vus duvrais per la scola, la lavur u in project.</string>
@@ -1150,7 +1127,6 @@
     <string name="leaf_cell">cella dal fegl</string>
     <string name="left">a sanestra</string>
     <string name="link_board">Tavla per colliaziuns</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Colliaziuns da la tschertga e da Google News vegnan avertas en Voss navigatur da sistem. Vegls pins dal chaschuot dal navigatur vegnan stizzads.</string>
     <string name="liquid_core">coc liquid</string>
     <string name="liquid_wave">unda da liquid</string>
     <string name="loading_weather">Aura vegn chargiada…</string>
@@ -1223,7 +1199,6 @@
     <string name="no_movement_changes_appear_instantly">Nagin moviment; Midadas vegnan mussadas immediatamain.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Naginas dumondas d\'autorisaziun per chaschunaders d\'eveniments. Midadas da l\'app, dals uregliers, dal sbloccader, dal visur, dal WLAN, da l\'accu e da l\'electricitad vegnan controlladas durant che KabirUI vegn exequì. Rutinas da temp pon succeder davostiers. Nums da WLAN na vegnan mai legids.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Naginas permissiuns necessarias. Schriften sind in KabirUI integriert.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Naginas permissiuns necessarias. Istorgias vegnan chargiadas da Google News sur l\'internet.</string>
     <string name="no_widgets_match_your_search">Nagin widget correspunda a tia tschertga.</string>
     <string name="none">nagin</string>
     <string name="notes_that_stay_close">Notizias che restan datiers</string>
@@ -1493,7 +1468,6 @@
     <string name="sunrise_arc">artg da levada dal sulegl</string>
     <string name="sunset_arc">artg da rendida dal sulegl</string>
     <string name="swipe_down_on_home">Scuar engiu sin la pagina iniziala</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Scufla da chasa anora a dretga per mussar las lingias grassas da Google News. Tscherni in tema ed avri Istorgias en voss navigatur.</string>
     <string name="swipe_up_on_home">Scuar vers ensi sin la pagina iniziala</string>
     <string name="switch_between_grid_and_list">Midar tranter raster e glista</string>
     <string name="switch_by_hand_or_on_a_schedule">Midar manual u tenor in urari</string>
@@ -1619,7 +1593,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">You can create custom categories up to $MAX_CUSTOM_CATEGORIES.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Ti pos arcunar fin a $MAX_PROFILES_PER_APP profiels qua.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Vossas configuraziuns da lantschader activas e profils memorisads restan sin quest telefon.</string>
-    <string name="your_default_google_news_topic_preference">Vossa configuraziun dal tema da Google News per standard.</string>
     <string name="your_recent_apps_are_already_shown_above">Vossas ultimas apps vegnan gia mussadas survart.</string>
     <string name="your_reusable_text_shelf">Vossa curuna da texts reutilisabla</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Lur rutinas restan memorisadas e cuntinueschan.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Tscherni qua las apps giavischadas. Vus pudais ordinar pli tard il monitur da partenza.</string>
     <string name="no_installed_apps_available">There are no installed apps available.</string>
     <string name="home_modes_limit_reached">cuntanschì il dumber maximal da modus da $count</string>
-    <string name="google_news_settings_hint">Activescha Google News en las configuraziuns per mussar lingias grassas sper la pagina iniziala.</string>
     <string name="open_features">Avrir funcziuns</string>
     <string name="clock_line_spacing_value">Distanza da las lingias: $value</string>
     <string name="app_widget_count">Dumber da widgets: $count</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">spiert Sans, surfatschas nairas ed elements da controlla alvs dattan al lantschader in aspect unifitgà.</string>
     <string name="glacier">Glatscher</string>
     <string name="gold">Aur</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">Google News Today lingias grassas Temas Swipe funcziun facultativa</string>
     <string name="groups_camera_photo_music_and_video_apps">Gruppai apps da camera, da fotografias, da musica e da video.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>

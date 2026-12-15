@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (ka) — Android resource translations -->
     <string name="app_name">KabirUI 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">ბადის ზომა, თავისუფალი განლაგება, აქცენტი და ჩაკეტვა</string>
     <string name="settings_edit_tray_labels">ზოლის ეტიკეტების რედაქტირება</string>
     <string name="settings_edit_tray_labels_sub">აჩვენეთ ფონი, ვიჯეტები, აპების ტექსტი თითოეული ხატის ქვეშ. გამორთული ინახავს მხოლოდ ხატებს.</string>
-    <string name="settings_google_news">Google News</string>
-    <string name="settings_google_news_sub">სათაურების გვერდი სახლის გვერდით</string>
     <string name="settings_adaptive_home">ადაპტაციური სახლი</string>
     <string name="settings_adaptive_home_sub">ახლა შემოთავაზებული აპების ზოლი - არა სახლის პროფილები</string>
     <string name="settings_home_modes">სახლის რეჟიმები</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">ჩართეთ ან გამორთეთ გამშვების არჩევითი ფუნქციები</string>
     <string name="settings_feature_open">გახსენით %1$s</string>
     <string name="settings_feature_turn_off">გამორთო %1$s?</string>
-    <string name="settings_feature_reset_news">თქვენი შენახული Google News თემა აღდგება.</string>
     <string name="settings_feature_remove_modes">თქვენი საწყისი ეკრანები შენახული რჩება. თქვენი განრიგი ხელახლა იწყება, როდესაც ხელახლა ჩართავთ სახლის რეჟიმებს.</string>
     <string name="settings_feature_keep_font">თქვენი არჩეული შრიფტი აქტიური რჩება მანამ, სანამ პარამეტრებში სხვას არ აირჩევთ.</string>
     <string name="settings_feature_change_error">%1$s ვერ განახლდა. სცადეთ ხელახლა.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">საქაღალდის რედაქტირება</string>
     <string name="enable">ჩართვა</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">ჩართეთ ფუნქციები ან დაამატეთ მალსახმობები, როცა გინდათ. გახსენით KabirUI Market მოგვიანებით KabirUI აპებიდან თქვენს აპლიკაციების უჯრაში.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">ჩართეთ Google News KabirUI Market-ში სათაურებისთვის სახლის გვერდით.</string>
     <string name="enable_notification_access_to_show_and_control_playback">ჩართეთ შეტყობინებებზე წვდომა დაკვრის ჩვენებისა და კონტროლისთვის.</string>
     <string name="enter_a_city">შეიყვანეთ ქალაქი</string>
     <string name="example_content">მაგალითი შინაარსი</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">უფასო განთავსება</string>
     <string name="gesture_profiles">ჟესტების პროფილები</string>
     <string name="get_started">დაიწყეთ â</string>
-    <string name="google_news">Google News</string>
     <string name="got_it">გავიგე</string>
     <string name="grid">განლაგების ბადე</string>
-    <string name="headlines_beside_home">სათაურები სახლის გვერდით</string>
     <string name="hidden_apps_are_locked">ფარული აპლიკაციები დაბლოკილია</string>
     <string name="hidden_apps_stayed_locked">ფარული აპლიკაციები ჩაკეტილი დარჩა.</string>
     <string name="hide">დამალვა</string>
@@ -376,17 +370,6 @@
     <string name="name">სახელი</string>
     <string name="new_home_mode">სახლის ახალი რეჟიმი</string>
     <string name="new_mode">ახალი რეჟიმი</string>
-    <string name="news_from_google_news_tap_a_story_to_read">ახალი ამბები Google News-დან. შეეხეთ ამბავს წასაკითხად.</string>
-    <string name="news_for_you_topics">აირჩიეთ თემები</string>
-    <string name="news_for_you_local_feed_note">ეს არის KabirUI-ის ნაზავი თქვენს მიერ არჩეული RSS თემების ამ მოწყობილობაზე და არა Google-ის ანგარიშის რანჟირებული არხი.</string>
-    <string name="news_for_you_general_feed_note">არ არის შერჩეული თემები. ნაჩვენებია ზოგადი Google News სათაურები.</string>
-    <string name="news_open_google_news">გახსენით Google News</string>
-    <string name="news_topic_for_you">შენთვის</string>
-    <string name="news_topic_technology">ტექნიკა</string>
-    <string name="news_topic_world">მსოფლიო</string>
-    <string name="news_topic_business">ბიზნესი</string>
-    <string name="news_topic_science">მეცნიერება</string>
-    <string name="news_topic_entertainment">გასართობი</string>
     <string name="no_kabirui_widgets_saved_here_yet">KabirUI ვიჯეტები აქ ჯერ არ არის შენახული.</string>
     <string name="no_matches">არანაირი მატჩი</string>
     <string name="no_music_apps_found">მუსიკალური აპები ვერ მოიძებნა.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">გახსენით პარამეტრები</string>
     <string name="open_wallpaper_market">გახსენით ფონების ბაზარი</string>
     <string name="opening_the_app_drawer">აპის უჯრის გახსნა</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">იხსნება ამ თემაზე, როდესაც გადაფურცლავთ Google News-ზე.</string>
     <string name="organize_categories">კატეგორიების ორგანიზება</string>
     <string name="pause_every_routine_at_once">შეაჩერე ყველა რუტინა ერთდროულად</string>
     <string name="performance">შესრულება</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">დაიწყე მოსმენა</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">დაიწყეთ გამორჩეულით · დაათვალიერეთ ყველა, თუ გსურთ ყველა სახე</string>
     <string name="stays_on_your_phone">რჩება თქვენს ტელეფონზე</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">ისტორიები იხსნება თქვენს ბრაუზერში. კონტენტი მოდის Google News RSS-დან.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">სტუდიები ინახავს წინასწარ პარამეტრებს და გადასცემს. ყოველდღიური მართვის საშუალებები მოქმედებს სახლისა და გამოყენების ქვეშ.</string>
     <string name="study_session">სასწავლო სესია</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">მშვიდი ტემპი თავშეკავებული მოძრაობით.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">ნაცნობი 4 × 6 სახლი ფონით შესაბამისი ფერით.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">შუშის რგოლი თქვენი ტელეფონის, საათისა და ყურსასმენებისთვის</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">სახლის მარცხნივ Google News არხი თემის ჩიპებით. შეეხეთ ნებისმიერ ისტორიას, რომ გახსნათ იგი თქვენს ბრაუზერში.</string>
     <string name="a_list_for_your_next_shop">სია თქვენი შემდეგი მაღაზიისთვის</string>
     <string name="a_little_fresh_air">ცოტა სუფთა ჰაერი</string>
     <string name="a_little_space_for_focused_work">ცოტა სივრცე ორიენტირებული მუშაობისთვის.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">ჩართეთ Usage Access Android-ის პარამეტრებში ყველაზე ხშირად გამოყენებული აპების საჩვენებლად.</string>
     <string name="enabled">ჩართულია</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">ჩართავს სახლის ცალკეულ პროფილებს, რომელთა შეცვლა ან დაგეგმვა შეგიძლიათ. უჯრა რჩება საერთო.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">რთავს Google News გვერდს სახლის მარცხნივ. ამ ფუნქციიდან ნებისმიერ დროს აირჩიეთ ნაგულისხმევი თემა.</string>
     <string name="energy_beads">ენერგეტიკული მძივები</string>
     <string name="enter_a_name_for_this_category">შეიყვანეთ სახელი ამ კატეგორიისთვის.</string>
     <string name="enter_a_valid_web_address">შეიყვანეთ სწორი ვებ მისამართი.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">შუშის ჩიფსები</string>
     <string name="go_for_a_walk">წადი სასეირნოდ</string>
     <string name="google">გუგლი</string>
-    <string name="google_news_beside_home">Google News სახლის გვერდით</string>
-    <string name="google_news_today_headlines_topics_swipe">google news დღეს სათაურები თემების გადაფურცვლა</string>
     <string name="google_search_suggestion">გუგლის ძიების შემოთავაზება</string>
     <string name="group_several_apps_in_one_app_open_routine">დააჯგუფეთ რამდენიმე აპლიკაცია ერთი აპის გახსნის რუტინაში</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">დააჯგუფეთ აპლიკაციები, რომლებსაც იყენებთ სკოლისთვის, სამუშაოსთვის ან პროექტისთვის.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">ფოთლის უჯრედი</string>
     <string name="left">დატოვა</string>
     <string name="link_board">ბმული დაფა</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">ბმულები Search-დან და Google News-დან იხსნება თქვენი სისტემის ბრაუზერში. ძველი ბრაუზერის უჯრის ქინძისთავები გასუფთავებულია.</string>
     <string name="liquid_core">თხევადი ბირთვი</string>
     <string name="liquid_wave">თხევადი ტალღა</string>
     <string name="loading_weather">ამინდი იტვირთება…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">არანაირი მოძრაობა; ცვლილებები მყისიერად გამოჩნდება.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">მოვლენის ტრიგერების ნებართვის მოთხოვნა არ არის. აპის, ყურსასმენის, განბლოკვის, ეკრანის, Wi-Fi-ს, ბატარეის და კვების ბლოკის ცვლილებები მოწმდება KabirUI-ის მუშაობის დროს. დროის რუტინები შეიძლება იმუშაოს ფონზე. Wi-Fi სახელები არასოდეს იკითხება.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">არ არის საჭირო ნებართვები. ფონტები ჩაშენებულია KabirUI-ში.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">არ არის საჭირო ნებართვები. ისტორიები იტვირთება Google News-დან ინტერნეტით.</string>
     <string name="no_widgets_match_your_search">არცერთი ვიჯეტი არ შეესაბამება თქვენს ძიებას.</string>
     <string name="none">არცერთი</string>
     <string name="notes_that_stay_close">შენიშვნები, რომლებიც ახლოს რჩებიან</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">მზის ამოსვლის რკალი</string>
     <string name="sunset_arc">მზის ჩასვლის რკალი</string>
     <string name="swipe_down_on_home">გადაფურცლეთ ქვემოთ სახლში</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Google News სათაურებისთვის გადაფურცლეთ სახლიდან მარჯვნივ. აირჩიეთ თემა და გახსენით ისტორიები თქვენს ბრაუზერში.</string>
     <string name="swipe_up_on_home">გადაფურცლეთ ზემოთ სახლში</string>
     <string name="switch_between_grid_and_list">ქსელსა და სიას შორის გადართვა</string>
     <string name="switch_by_hand_or_on_a_schedule">გადართეთ ხელით ან გრაფიკით</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">შეგიძლიათ შექმნათ $MAX_CUSTOM_CATEGORIES-მდე მორგებული კატეგორიები.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">აქ შეგიძლიათ შეინახოთ მაქსიმუმ $MAX_PROFILES_PER_APP პროფილები.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">თქვენი აქტიური გამშვების პარამეტრები და შენახული პროფილები რჩება ამ ტელეფონზე.</string>
-    <string name="your_default_google_news_topic_preference">თქვენი ნაგულისხმევი Google News თემის უპირატესობა.</string>
     <string name="your_recent_apps_are_already_shown_above">თქვენი ბოლო აპები უკვე ნაჩვენებია ზემოთ.</string>
     <string name="your_reusable_text_shelf">თქვენი ხელახლა გამოყენებადი ტექსტის თარო</string>
     <string name="your_routines_stay_saved_and_continue_to_run">თქვენი რუტინები შენახული რჩება და აგრძელებს მუშაობას.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">აირჩიეთ თქვენთვის სასურველი აპლიკაციები აქ. შეგიძლიათ მოგვიანებით მოაწყოთ საწყისი ეკრანი.</string>
     <string name="no_installed_apps_available">დაინსტალირებული აპები არ არის ხელმისაწვდომი.</string>
     <string name="home_modes_limit_reached">მიღწეულია $count რეჟიმის მაქსიმუმი</string>
-    <string name="google_news_settings_hint">ჩართეთ Google News პარამეტრებში სათაურების საჩვენებლად მთავარი გვერდით.</string>
     <string name="open_features">გახსენით ფუნქციები</string>
     <string name="clock_line_spacing_value">ხაზების დაშორება: $value</string>
     <string name="app_widget_count">$count ვიჯეტები</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, შავი ზედაპირები და თეთრი კონტროლი ანიჭებს გამშვებს თანმიმდევრულ იერს.</string>
     <string name="glacier">მყინვარი</string>
     <string name="gold">ოქრო</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google news today სათაურები თემები გადაფურცლეთ არასავალდებულო ფუნქცია</string>
     <string name="groups_camera_photo_music_and_video_apps">აჯგუფებს კამერას, ფოტოებს, მუსიკას და ვიდეო აპებს.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>

@@ -755,6 +755,31 @@ import org.junit.runner.RunWith
   }
  }
  @Test fun placementAndAppearancePersist(){var id="";compose.runOnIdle{val a=compose.activity;a.addApp(a.apps.first(),1);val item=a.items.last();id=item.id;a.move(id,2,2,2);a.round=false;a.save()};repeat(2){compose.activityRule.scenario.recreate();compose.waitForIdle();Assert.assertEquals(2,compose.activity.items.first{it.id==id}.page);Assert.assertEquals(2,compose.activity.items.first{it.id==id}.x);Assert.assertFalse(compose.activity.round)}}
+ @Test fun retiredNewsIsNotAWorkspacePageAndOtherPagesStayReachable(){
+  val retiredShortcut = KabirUiFeatureModules.appKey("today_page")
+  compose.runOnIdle {
+   val a = compose.activity
+   a.homePageCount = 2
+   a.items.add(HomeItem("second-page-app", "app", key = a.apps.first().key, page = 1, x = 0, y = 0))
+   a.save()
+   val prefs = a.getSharedPreferences("launcher", 0)
+   prefs.edit().putString(KabirUiFeatureModules.PREF_KEY, "[\"today_page\",\"universal_font\"]")
+    .putString("today_news_topic", "Science")
+    .putStringSet("today_news_interests", setOf("Science"))
+    .putString("recent_apps", org.json.JSONArray(listOf(retiredShortcut)).toString()).commit()
+   NativeSettingsMigration.apply(a)
+   Assert.assertEquals(setOf("universal_font"), KabirUiFeatureModules.decode(prefs.getString(KabirUiFeatureModules.PREF_KEY, null)))
+   Assert.assertFalse(prefs.contains("today_news_topic"))
+   Assert.assertFalse(prefs.contains("today_news_interests"))
+   Assert.assertEquals("[]", prefs.getString("recent_apps", null))
+   Assert.assertFalse(a.isKabirUiModuleInstalled("today_page"))
+  }
+  compose.onNodeWithTag("home_workspace").performTouchInput { swipeRight() }
+  compose.onNodeWithTag("home_page_0").assertIsDisplayed()
+  compose.onNodeWithTag("today_page").assertDoesNotExist()
+  compose.onNodeWithTag("home_workspace").performTouchInput { swipeLeft() }
+  compose.onNodeWithTag("home_page_1").assertIsDisplayed()
+ }
  @Test fun retiredHomeModesKeepTheCurrentLayoutOnUpgrade(){
   val clock=ClockWidgetSettings(config=ClockConfig(time24=true,showDate=false,showBattery=true,scale=1.15f))
   val (current,workspace,dock)=compose.runOnIdle{
@@ -763,9 +788,9 @@ import org.junit.runner.RunWith
    val position=a.items.toList()
    Assert.assertEquals(clock,a.clockWidgetSettings(position.single{it.id=="test-clock"}))
    val p=a.getSharedPreferences("launcher",0)
-   p.edit().putString(KabirUiFeatureModules.PREF_KEY,"[\"home_modes\",\"today_page\"]").commit()
+   p.edit().putString(KabirUiFeatureModules.PREF_KEY,"[\"home_modes\",\"universal_font\"]").commit()
    NativeSettingsMigration.apply(a)
-   Assert.assertEquals(setOf("today_page"),KabirUiFeatureModules.decode(p.getString(KabirUiFeatureModules.PREF_KEY,null)))
+   Assert.assertEquals(setOf("universal_font"),KabirUiFeatureModules.decode(p.getString(KabirUiFeatureModules.PREF_KEY,null)))
    Triple(a.activeHomeModeId,position,a.dock.toList())
   }
   compose.activityRule.scenario.recreate()

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (da) — Android resource translations -->
     <string name="app_name">KabirUI 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Gitterstørrelse, fri placering, accent og lås</string>
     <string name="settings_edit_tray_labels">Rediger bjælkeetiketter</string>
     <string name="settings_edit_tray_labels_sub">Vis tapet, widgets, apps tekst under hvert ikon. Off beholder kun ikoner.</string>
-    <string name="settings_google_news">Google Nyheder</string>
-    <string name="settings_google_news_sub">Overskriftsside ved siden af ​​hjemmet</string>
     <string name="settings_adaptive_home">Adaptivt hjem</string>
     <string name="settings_adaptive_home_sub">Strip nu af foreslåede apps - ikke hjemmeprofiler</string>
     <string name="settings_home_modes">Hjemmetilstande</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Slå valgfri launcher-funktioner til eller fra</string>
     <string name="settings_feature_open">Åbn %1$s</string>
     <string name="settings_feature_turn_off">Slå %1$s fra?</string>
-    <string name="settings_feature_reset_news">Dit gemte Google Nyheder-emne nulstilles.</string>
     <string name="settings_feature_remove_modes">Dine startskærme forbliver gemt. Dine tidsplaner starter igen, når du slår hjemmetilstande til igen.</string>
     <string name="settings_feature_keep_font">Den skrifttype, du har valgt, forbliver aktiv, indtil du vælger en anden i Indstillinger.</string>
     <string name="settings_feature_change_error">%1$s kunne ikke opdateres. Prøv igen.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Rediger mappe</string>
     <string name="enable">Aktiver</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Aktiver funktioner eller tilføj genveje, når du vil. Åbn KabirUI Market senere fra KabirUI-apps i din appskuffe.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Aktiver Google Nyheder i KabirUI Market for overskrifter ved siden af ​​hjemmet.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Aktiver meddelelsesadgang for at vise og styre afspilning.</string>
     <string name="enter_a_city">Indtast en by</string>
     <string name="example_content">Eksempel på indhold</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Gratis placering</string>
     <string name="gesture_profiles">GESTURPROFILER</string>
     <string name="get_started">Kom godt i gang â</string>
-    <string name="google_news">Google Nyheder</string>
     <string name="got_it">Forstår det</string>
     <string name="grid">Layout gitter</string>
-    <string name="headlines_beside_home">Overskrifter ved siden af ​​hjemmet</string>
     <string name="hidden_apps_are_locked">Skjulte apps er låst</string>
     <string name="hidden_apps_stayed_locked">Skjulte apps forblev låst.</string>
     <string name="hide">Skjule</string>
@@ -376,17 +370,6 @@
     <string name="name">Navn</string>
     <string name="new_home_mode">Ny hjemmetilstand</string>
     <string name="new_mode">Ny tilstand</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Nyheder fra Google Nyheder. Tryk på en historie for at læse.</string>
-    <string name="news_for_you_topics">Vælg emner</string>
-    <string name="news_for_you_local_feed_note">Dette er en KabirUI-blanding af dine valgte RSS-emner på denne enhed, ikke et Google-kontorangeret feed.</string>
-    <string name="news_for_you_general_feed_note">Der er ikke valgt nogen emner. Viser generelle Google Nyheder-overskrifter.</string>
-    <string name="news_open_google_news">Åbn Google Nyheder</string>
-    <string name="news_topic_for_you">For dig</string>
-    <string name="news_topic_technology">Teknologi</string>
-    <string name="news_topic_world">Verden</string>
-    <string name="news_topic_business">Forretning</string>
-    <string name="news_topic_science">Videnskab</string>
-    <string name="news_topic_entertainment">Underholdning</string>
     <string name="no_kabirui_widgets_saved_here_yet">Ingen KabirUI-widgets gemt her endnu.</string>
     <string name="no_matches">Ingen kampe</string>
     <string name="no_music_apps_found">Ingen musikapps fundet.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Åbn indstillinger</string>
     <string name="open_wallpaper_market">Åbn Tapetmarked</string>
     <string name="opening_the_app_drawer">Åbning af app-skuffen</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Åbner om dette emne, når du stryger til Google Nyheder.</string>
     <string name="organize_categories">Organiser kategorier</string>
     <string name="pause_every_routine_at_once">Sæt hver rutine på pause på én gang</string>
     <string name="performance">Præstation</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Begynd at lytte</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Start med Udvalgte · gennemse Alle, hvis du vil have alle ansigter</string>
     <string name="stays_on_your_phone">Forbliver på din telefon</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Historier åbner i din browser. Indhold kommer fra Google Nyheder RSS.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Studier beholder forudindstillinger og overfører. Daglig kontrol live under Hjem og Brug.</string>
     <string name="study_session">â Studiesession</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Et roligt tempo med behersket bevægelse.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Et velkendt 4 × 6 hjem med tapet-matchede farve.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">En glasagtig ring til din telefon, ur og øretelefoner</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Et Google News-feed til venstre fra hjemmet med emnechips. Tryk på en historie for at åbne den i din browser.</string>
     <string name="a_list_for_your_next_shop">En liste til din næste butik</string>
     <string name="a_little_fresh_air">Lidt frisk luft</string>
     <string name="a_little_space_for_focused_work">Lidt plads til fokuseret arbejde.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Aktiver Brugsadgang i Android-indstillinger for at vise de mest brugte apps.</string>
     <string name="enabled">Aktiveret</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Aktiverer separate hjemmeprofiler, du kan skifte eller planlægge. Skuffe forbliver delt.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Aktiverer siden Google Nyheder til venstre for hjemmet. Vælg et standardemne når som helst fra denne funktion.</string>
     <string name="energy_beads">Energiperler</string>
     <string name="enter_a_name_for_this_category">Indtast et navn for denne kategori.</string>
     <string name="enter_a_valid_web_address">Indtast en gyldig webadresse.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Glas Chips</string>
     <string name="go_for_a_walk">Gå en tur</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Google Nyheder ved siden af ​​hjemmet</string>
-    <string name="google_news_today_headlines_topics_swipe">google nyheder i dag overskrifter emner swipe</string>
     <string name="google_search_suggestion">Google søgeforslag</string>
     <string name="group_several_apps_in_one_app_open_routine">Gruppér flere apps i én app-åben rutine</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Gruppér de apps, du bruger til skole, arbejde eller et projekt.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Bladcelle</string>
     <string name="left">venstre</string>
     <string name="link_board">Linktavle</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Links fra Søgning og Google Nyheder åbnes i din systembrowser. Gamle browserskuffestifter er ryddet.</string>
     <string name="liquid_core">Flydende kerne</string>
     <string name="liquid_wave">Flydende bølge</string>
     <string name="loading_weather">Indlæser vejr…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Ingen bevægelse; ændringer vises med det samme.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Ingen tilladelsesprompter for hændelsesudløsere. App, hovedtelefon, oplåsning, skærm, Wi-Fi, batteri og strømændringer kontrolleres, mens KabirUI kører. Tidsrutiner kan køre i baggrunden. Wi-Fi-navne læses aldrig.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Ingen nødvendige tilladelser. Skrifttyper er indbygget i KabirUI.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Ingen nødvendige tilladelser. Historier indlæses fra Google Nyheder over internettet.</string>
     <string name="no_widgets_match_your_search">Ingen widgets matcher din søgning.</string>
     <string name="none">ingen</string>
     <string name="notes_that_stay_close">Sedler, der forbliver tæt på</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Solopgangsbue</string>
     <string name="sunset_arc">Solnedgangsbue</string>
     <string name="swipe_down_on_home">Swipe ned på hjemmet</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Stryg til højre hjemmefra for Google Nyheders overskrifter. Vælg et emne, og åbn historier i din browser.</string>
     <string name="swipe_up_on_home">Swipe op på hjemmet</string>
     <string name="switch_between_grid_and_list">Skift mellem gitter og liste</string>
     <string name="switch_by_hand_or_on_a_schedule">Skift i hånden eller efter en tidsplan</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Du kan oprette op til $MAX_CUSTOM_CATEGORIES brugerdefinerede kategorier.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Du kan gemme op til $MAX_PROFILES_PER_APP profiler her.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Dine aktive startindstillinger og gemte profiler forbliver på denne telefon.</string>
-    <string name="your_default_google_news_topic_preference">Din standard emnepræference for Google Nyheder.</string>
     <string name="your_recent_apps_are_already_shown_above">Dine seneste apps er allerede vist ovenfor.</string>
     <string name="your_reusable_text_shelf">Din genanvendelige teksthylde</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Dine rutiner forbliver gemt og fortsætter med at køre.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Vælg de apps, du ønsker her. Du kan arrangere startskærmen senere.</string>
     <string name="no_installed_apps_available">Ingen installerede apps er tilgængelige.</string>
     <string name="home_modes_limit_reached">Det maksimale antal $count-tilstande er nået</string>
-    <string name="google_news_settings_hint">Aktiver Google Nyheder i Indstillinger for at vise overskrifter ved siden af ​​Hjem.</string>
     <string name="open_features">Åbn funktioner</string>
     <string name="clock_line_spacing_value">Linjeafstand: $value</string>
     <string name="app_widget_count">$count-widgets</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, sorte overflader og hvide kontroller giver løfteraketten et ensartet udseende.</string>
     <string name="glacier">Gletscher</string>
     <string name="gold">Guld</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google news today overskrifter emner swipe valgfri funktion</string>
     <string name="groups_camera_photo_music_and_video_apps">Grupper kamera-, foto-, musik- og videoapps.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>

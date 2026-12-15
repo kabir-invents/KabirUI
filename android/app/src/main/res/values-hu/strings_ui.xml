@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (hu) — Android resource translations -->
     <string name="app_name">KabirUI 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Rács mérete, szabad elhelyezés, kiemelés és zár</string>
     <string name="settings_edit_tray_labels">Szerkessze a sávcímkéket</string>
     <string name="settings_edit_tray_labels_sub">Háttérkép, widgetek, alkalmazások szövegének megjelenítése az egyes ikonok alatt. Kikapcsolva csak az ikonokat tartja meg.</string>
-    <string name="settings_google_news">Google Hírek</string>
-    <string name="settings_google_news_sub">Címlap oldal a kezdőlap mellett</string>
     <string name="settings_adaptive_home">Adaptív otthon</string>
     <string name="settings_adaptive_home_sub">Most a javasolt alkalmazások sávja – nem az otthoni profilok</string>
     <string name="settings_home_modes">Otthoni módok</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Kapcsolja be vagy ki az opcionális indítófunkciókat</string>
     <string name="settings_feature_open">%1$s megnyitása</string>
     <string name="settings_feature_turn_off">Kikapcsolja a %1$s-t?</string>
-    <string name="settings_feature_reset_news">A mentett Google Hírek-téma alaphelyzetbe áll.</string>
     <string name="settings_feature_remove_modes">A kezdőképernyők mentve maradnak. Az ütemezések újraindulnak, amikor újra bekapcsolja az Otthoni módokat.</string>
     <string name="settings_feature_keep_font">A kiválasztott betűtípus aktív marad mindaddig, amíg nem választ másikat a Beállításokban.</string>
     <string name="settings_feature_change_error">Nem sikerült frissíteni a %1$s-t. Próbáld újra.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Mappa szerkesztése</string>
     <string name="enable">Engedélyezés</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Amikor csak akarja, engedélyezze a funkciókat, vagy adjon hozzá parancsikonokat. Nyissa meg a KabirUI Marketet később az alkalmazásfiókban lévő KabirUI-alkalmazásokból.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Engedélyezze a Google Híreket a KabirUI Marketen a kezdőlap melletti címekért.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Engedélyezze az értesítésekhez való hozzáférést a lejátszás megjelenítéséhez és vezérléséhez.</string>
     <string name="enter_a_city">Adjon meg egy várost</string>
     <string name="example_content">Példatartalom</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Ingyenes elhelyezés</string>
     <string name="gesture_profiles">GESZTUSPROFILOK</string>
     <string name="get_started">Kezdje el â</string>
-    <string name="google_news">Google Hírek</string>
     <string name="got_it">Értem</string>
     <string name="grid">Elrendezési rács</string>
-    <string name="headlines_beside_home">Címlapok az otthon mellett</string>
     <string name="hidden_apps_are_locked">A rejtett alkalmazások zárolva vannak</string>
     <string name="hidden_apps_stayed_locked">A rejtett alkalmazások zárolva maradtak.</string>
     <string name="hide">Elrejt</string>
@@ -376,17 +370,6 @@
     <string name="name">Név</string>
     <string name="new_home_mode">Új otthoni mód</string>
     <string name="new_mode">Új mód</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Hírek a Google Hírekből. Érintsen meg egy történetet az olvasáshoz.</string>
-    <string name="news_for_you_topics">Válasszon témákat</string>
-    <string name="news_for_you_local_feed_note">Ez az ezen az eszközön kiválasztott RSS-témák KabirUI-keveréke, nem pedig egy Google-fiók által rangsorolt hírcsatorna.</string>
-    <string name="news_for_you_general_feed_note">Nincs kiválasztva téma. A Google Hírek általános főcímeinek megjelenítése.</string>
-    <string name="news_open_google_news">Nyissa meg a Google Híreket</string>
-    <string name="news_topic_for_you">Neked</string>
-    <string name="news_topic_technology">Technológia</string>
-    <string name="news_topic_world">Világ</string>
-    <string name="news_topic_business">Üzleti</string>
-    <string name="news_topic_science">Tudomány</string>
-    <string name="news_topic_entertainment">Szórakozás</string>
     <string name="no_kabirui_widgets_saved_here_yet">Itt még nem mentett KabirUI modul.</string>
     <string name="no_matches">Nincs egyezés</string>
     <string name="no_music_apps_found">Nem található zenei alkalmazás.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Nyissa meg a beállításokat</string>
     <string name="open_wallpaper_market">Nyissa meg a Háttérképpiacot</string>
     <string name="opening_the_app_drawer">Az alkalmazásfiók megnyitása</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Megnyílik ebben a témában, amikor ujját a Google Hírek oldalra húzza.</string>
     <string name="organize_categories">Kategóriák rendezése</string>
     <string name="pause_every_routine_at_once">Egyszerre szüneteltessen minden rutint</string>
     <string name="performance">Teljesítmény</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Kezdje el hallgatni</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Kezdje a Kiemeltekkel · Ha minden arcot szeretne, tallózzon az Összesben</string>
     <string name="stays_on_your_phone">A telefonodon marad</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">A történetek a böngészőben nyílnak meg. A tartalom a Google Hírek RSS-ből származik.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">A stúdiók megtartják az előre beállított értékeket és továbbítják. A mindennapi vezérlők az Otthon és használat alatt találhatók.</string>
     <string name="study_session">â Tanulmányi ülés</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Nyugodt tempó visszafogott mozgással.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Ismerős 4 × 6-os otthon tapétához illő színekkel.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Üveges gyűrű telefonjához, órájához és fülhallgatójához</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Egy bal oldali Google Hírek hírfolyam témarészletekkel. Koppintson bármelyik történetre a böngészőben való megnyitásához.</string>
     <string name="a_list_for_your_next_shop">Lista a következő üzletéhez</string>
     <string name="a_little_fresh_air">Egy kis friss levegő</string>
     <string name="a_little_space_for_focused_work">Egy kis hely a koncentrált munkához.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Engedélyezze a Használati hozzáférést az Android beállításaiban a leggyakrabban használt alkalmazások megjelenítéséhez.</string>
     <string name="enabled">Engedélyezve</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Különálló otthoni profilokat tesz lehetővé, amelyeket válthat vagy ütemezhet. A fiók közös marad.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Engedélyezi a kezdőlaptól balra található Google Hírek oldalt. Bármikor válasszon alapértelmezett témát ebből a funkcióból.</string>
     <string name="energy_beads">Energiagyöngyök</string>
     <string name="enter_a_name_for_this_category">Adjon nevet ennek a kategóriának.</string>
     <string name="enter_a_valid_web_address">Adjon meg egy érvényes webcímet.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Üvegforgács</string>
     <string name="go_for_a_walk">Menj el sétálni</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Google Hírek az otthon mellett</string>
-    <string name="google_news_today_headlines_topics_swipe">google hírek ma főcímek témák ellop</string>
     <string name="google_search_suggestion">Google keresési javaslat</string>
     <string name="group_several_apps_in_one_app_open_routine">Csoportosítson több alkalmazást egy alkalmazásmegnyitási rutinba</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Csoportosítsa az iskolához, munkahelyhez vagy projekthez használt alkalmazásokat.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Leaf Cell</string>
     <string name="left">balra</string>
     <string name="link_board">Link tábla</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">A Keresés és a Google Hírek linkjei megnyílnak a rendszerböngészőben. A régi böngészőfiók tüskéi törlődnek.</string>
     <string name="liquid_core">Folyékony mag</string>
     <string name="liquid_wave">Liquid Wave</string>
     <string name="loading_weather">Időjárás betöltése…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Nincs mozgás; a változások azonnal megjelennek.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Nincsenek engedélykérések az eseményindítókhoz. A KabirUI működése közben az alkalmazás, a fejhallgató, a feloldás, a képernyő, a Wi-Fi, az akkumulátor és a tápellátás változásai ellenőrzik. Az időrutinok futhatnak a háttérben. A Wi-Fi-neveket soha nem olvassa el.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Nincs szükség engedélyekre. A betűtípusok a KabirUI-ba vannak beépítve.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Nincs szükség engedélyekre. A történetek az interneten keresztül töltődnek be a Google Hírekből.</string>
     <string name="no_widgets_match_your_search">Egyetlen widget sem felel meg a keresésnek.</string>
     <string name="none">egyik sem</string>
     <string name="notes_that_stay_close">Jegyzetek, amelyek közel maradnak</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Sunrise Arc</string>
     <string name="sunset_arc">Sunset Arc</string>
     <string name="swipe_down_on_home">Csúsztasson lefelé az otthoni oldalon</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Csúsztasson jobbra otthonról a Google Hírek főcímeiért. Válasszon ki egy témát, és nyissa meg a történeteket a böngészőben.</string>
     <string name="swipe_up_on_home">Csúsztasson felfelé az otthoni oldalon</string>
     <string name="switch_between_grid_and_list">Váltás a rács és a lista között</string>
     <string name="switch_by_hand_or_on_a_schedule">Váltás kézzel vagy ütemezetten</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Legfeljebb $MAX_CUSTOM_CATEGORIES egyéni kategóriát hozhat létre.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Itt legfeljebb $MAX_PROFILES_PER_APP profilt menthet el.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Az aktív indítóbeállítások és a mentett profilok ezen a telefonon maradnak.</string>
-    <string name="your_default_google_news_topic_preference">Az alapértelmezett Google Hírek témapreferencia.</string>
     <string name="your_recent_apps_are_already_shown_above">A legutóbbi alkalmazásai már fent láthatók.</string>
     <string name="your_reusable_text_shelf">Az Ön újrafelhasználható szöveges polca</string>
     <string name="your_routines_stay_saved_and_continue_to_run">A rutinok mentve maradnak, és továbbra is futnak.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Itt válassza ki a kívánt alkalmazásokat. A kezdőképernyőt később is elrendezheti.</string>
     <string name="no_installed_apps_available">Nincsenek telepített alkalmazások.</string>
     <string name="home_modes_limit_reached">Elérte a $count módok maximális számát</string>
-    <string name="google_news_settings_hint">Engedélyezze a Google Híreket a Beállításokban, hogy a főoldal mellett megjelenjenek a címek.</string>
     <string name="open_features">Nyissa meg a Szolgáltatásokat</string>
     <string name="clock_line_spacing_value">Sortávolság: $value</string>
     <string name="app_widget_count">$count widgetek</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">A Geist Sans, a fekete felületek és a fehér vezérlők egységes megjelenést kölcsönöznek az indítónak.</string>
     <string name="glacier">Gleccser</string>
     <string name="gold">Arany</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google hírek ma címek témakörök ellop opcionális funkció</string>
     <string name="groups_camera_photo_music_and_video_apps">Kamera-, fénykép-, zene- és videóalkalmazásokat csoportosít.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>

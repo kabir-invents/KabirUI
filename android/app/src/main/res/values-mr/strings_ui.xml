@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (mr) — Android resource translations -->
     <string name="app_name">कबीरयूआय ६</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">ग्रिड आकार, विनामूल्य प्लेसमेंट, उच्चारण आणि लॉक</string>
     <string name="settings_edit_tray_labels">बार लेबल संपादित करा</string>
     <string name="settings_edit_tray_labels_sub">प्रत्येक चिन्हाखाली वॉलपेपर, विजेट्स, ॲप्स मजकूर दर्शवा. बंद फक्त चिन्ह ठेवते.</string>
-    <string name="settings_google_news">Google बातम्या</string>
-    <string name="settings_google_news_sub">घराशेजारी हेडलाईन्स पेज</string>
     <string name="settings_adaptive_home">अनुकूली होम</string>
     <string name="settings_adaptive_home_sub">आता सुचविलेल्या ॲप्सची पट्टी - होम प्रोफाइल नाही</string>
     <string name="settings_home_modes">होम मोड</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">पर्यायी लाँचर वैशिष्ट्ये चालू किंवा बंद करा</string>
     <string name="settings_feature_open">%1$s उघडा</string>
     <string name="settings_feature_turn_off">%1$s बंद करायचे?</string>
-    <string name="settings_feature_reset_news">तुमचा सेव्ह केलेला Google News विषय रीसेट होईल.</string>
     <string name="settings_feature_remove_modes">तुमचे होम स्क्रीन सेव्ह राहतील. तुम्ही होम मोड परत चालू केल्यावर तुमचे शेड्युल पुन्हा सुरू होतात.</string>
     <string name="settings_feature_keep_font">तुमचा निवडलेला फॉन्ट जोपर्यंत तुम्ही सेटिंग्जमध्ये दुसरा फॉन्ट निवडत नाही तोपर्यंत सक्रिय राहतो.</string>
     <string name="settings_feature_change_error">%1$s अद्यतनित करू शकलो नाही. पुन्हा प्रयत्न करा.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">फोल्डर संपादित करा</string>
     <string name="enable">सक्षम करा</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">तुम्हाला हवे तेव्हा वैशिष्ट्ये सक्षम करा किंवा शॉर्टकट जोडा. तुमच्या ॲप ड्रॉवरमधील KabirUI ॲप्समधून नंतर KabirUI Market उघडा.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">घराशेजारील ठळक बातम्यांसाठी KabirUI मार्केटमध्ये Google News सक्षम करा.</string>
     <string name="enable_notification_access_to_show_and_control_playback">प्लेबॅक दर्शविण्यासाठी आणि नियंत्रित करण्यासाठी सूचना प्रवेश सक्षम करा.</string>
     <string name="enter_a_city">शहर प्रविष्ट करा</string>
     <string name="example_content">उदाहरण सामग्री</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">मोफत प्लेसमेंट</string>
     <string name="gesture_profiles">जेश्चर प्रोफाइल</string>
     <string name="get_started">प्रारंभ करा â</string>
-    <string name="google_news">Google बातम्या</string>
     <string name="got_it">समजले</string>
     <string name="grid">लेआउट ग्रिड</string>
-    <string name="headlines_beside_home">घराशेजारी हेडलाईन्स</string>
     <string name="hidden_apps_are_locked">लपलेले ॲप्स लॉक केलेले आहेत</string>
     <string name="hidden_apps_stayed_locked">लपलेले ॲप्स लॉक राहिले.</string>
     <string name="hide">लपवा</string>
@@ -376,17 +370,6 @@
     <string name="name">नाव</string>
     <string name="new_home_mode">नवीन होम मोड</string>
     <string name="new_mode">नवीन मोड</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Google News वरील बातम्या. वाचण्यासाठी कथा टॅप करा.</string>
-    <string name="news_for_you_topics">विषय निवडा</string>
-    <string name="news_for_you_local_feed_note">या डिव्हाइसवर तुम्ही निवडलेल्या RSS विषयांचे हे कबीरयूआय मिश्रण आहे, Google खाते-रँक केलेले फीड नाही.</string>
-    <string name="news_for_you_general_feed_note">कोणतेही विषय निवडले नाहीत. सामान्य Google News मथळे दाखवत आहे.</string>
-    <string name="news_open_google_news">Google News उघडा</string>
-    <string name="news_topic_for_you">तुमच्यासाठी</string>
-    <string name="news_topic_technology">तंत्रज्ञान</string>
-    <string name="news_topic_world">जग</string>
-    <string name="news_topic_business">व्यवसाय</string>
-    <string name="news_topic_science">विज्ञान</string>
-    <string name="news_topic_entertainment">मनोरंजन</string>
     <string name="no_kabirui_widgets_saved_here_yet">येथे अद्याप कोणतेही कबीरयूआय विजेट जतन केलेले नाहीत.</string>
     <string name="no_matches">कोणतेही सामने नाहीत</string>
     <string name="no_music_apps_found">कोणतेही संगीत ॲप्स आढळले नाहीत.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">सेटिंग्ज उघडा</string>
     <string name="open_wallpaper_market">वॉलपेपर बाजार उघडा</string>
     <string name="opening_the_app_drawer">ॲप ड्रॉवर उघडत आहे</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">तुम्ही Google News वर स्वाइप करता तेव्हा या विषयावर उघडते.</string>
     <string name="organize_categories">वर्गवारी आयोजित करा</string>
     <string name="pause_every_routine_at_once">प्रत्येक दिनचर्या एकाच वेळी थांबवा</string>
     <string name="performance">कामगिरी</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">ऐकायला सुरुवात करा</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">वैशिष्ट्यीकृत सह प्रारंभ करा · तुम्हाला प्रत्येक चेहरा हवा असल्यास सर्व ब्राउझ करा</string>
     <string name="stays_on_your_phone">तुमच्या फोनवर राहते</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">तुमच्या ब्राउझरमध्ये कथा उघडतात. सामग्री Google News RSS कडून येते.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">स्टुडिओ प्रीसेट ठेवतात आणि हस्तांतरण करतात. दैनंदिन नियंत्रणे घर आणि वापरा अंतर्गत राहतात.</string>
     <string name="study_session">â अभ्यास सत्र</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">संयमित हालचालीसह शांत गती.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">वॉलपेपर-जुळलेल्या रंगासह परिचित 4 × 6 घर.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">तुमच्या फोन, घड्याळ आणि इअरबड्ससाठी काचेची रिंग</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">विषय चिप्ससह घराच्या डावीकडे Google News फीड. तुमच्या ब्राउझरमध्ये कोणतीही कथा उघडण्यासाठी त्यावर टॅप करा.</string>
     <string name="a_list_for_your_next_shop">तुमच्या पुढील दुकानाची यादी</string>
     <string name="a_little_fresh_air">थोडीशी ताजी हवा</string>
     <string name="a_little_space_for_focused_work">केंद्रित कामासाठी थोडी जागा.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">सर्वाधिक वापरलेले ॲप्स दाखवण्यासाठी Android सेटिंग्जमध्ये वापर प्रवेश सक्षम करा.</string>
     <string name="enabled">सक्षम केले</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">तुम्ही स्विच करू शकता किंवा शेड्यूल करू शकता अशी स्वतंत्र होम प्रोफाइल सक्षम करते. ड्रॉवर सामायिक राहतो.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">घराच्या डावीकडे Google News पृष्ठ सक्षम करते. या वैशिष्ट्यातून कधीही डीफॉल्ट विषय निवडा.</string>
     <string name="energy_beads">ऊर्जा मणी</string>
     <string name="enter_a_name_for_this_category">या श्रेणीसाठी नाव प्रविष्ट करा.</string>
     <string name="enter_a_valid_web_address">एक वैध वेब पत्ता प्रविष्ट करा.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">ग्लास चिप्स</string>
     <string name="go_for_a_walk">फिरायला जा</string>
     <string name="google">गुगल</string>
-    <string name="google_news_beside_home">घराशेजारी Google News</string>
-    <string name="google_news_today_headlines_topics_swipe">आज गुगल न्यूज हेडलाईन्स विषय स्वाइप</string>
     <string name="google_search_suggestion">Google शोध सूचना</string>
     <string name="group_several_apps_in_one_app_open_routine">एका ॲप-ओपन रूटीनमध्ये अनेक ॲप्स ग्रुप करा</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">तुम्ही शाळा, काम किंवा प्रकल्पासाठी वापरत असलेले ॲप्स गटबद्ध करा.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">लीफ सेल</string>
     <string name="left">बाकी</string>
     <string name="link_board">लिंक बोर्ड</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">शोध आणि Google News मधील लिंक तुमच्या सिस्टम ब्राउझरमध्ये उघडतात. जुन्या ब्राउझर ड्रॉवर पिन साफ ​​केल्या आहेत.</string>
     <string name="liquid_core">द्रव कोर</string>
     <string name="liquid_wave">द्रव तरंग</string>
     <string name="loading_weather">हवामान लोड करत आहे…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">हालचाल नाही; बदल त्वरित दिसून येतात.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">इव्हेंट ट्रिगरसाठी कोणतीही परवानगी प्रॉम्प्ट नाही. KabirUI चालू असताना ॲप, हेडफोन, अनलॉक, स्क्रीन, वाय-फाय, बॅटरी आणि पॉवर बदल तपासले जातात. वेळ दिनचर्या पार्श्वभूमीत चालू शकते. वाय-फायची नावे कधीही वाचली जात नाहीत.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">कोणत्याही परवानग्या आवश्यक नाहीत. कबीरयूआयमध्ये फॉन्ट तयार केले आहेत.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">कोणत्याही परवानग्या आवश्यक नाहीत. इंटरनेटवर Google News वरून कथा लोड होतात.</string>
     <string name="no_widgets_match_your_search">तुमच्या शोधाशी कोणतेही विजेट जुळत नाहीत.</string>
     <string name="none">काहीही नाही</string>
     <string name="notes_that_stay_close">जवळ राहणाऱ्या नोट्स</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">सूर्योदय चाप</string>
     <string name="sunset_arc">सूर्यास्त चाप</string>
     <string name="swipe_down_on_home">घरावर खाली स्वाइप करा</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Google News मथळ्यांसाठी घरापासून उजवीकडे स्वाइप करा. एक विषय निवडा आणि तुमच्या ब्राउझरमध्ये कथा उघडा.</string>
     <string name="swipe_up_on_home">होम वर स्वाइप करा</string>
     <string name="switch_between_grid_and_list">ग्रिड आणि सूची दरम्यान स्विच करा</string>
     <string name="switch_by_hand_or_on_a_schedule">हाताने किंवा वेळापत्रकानुसार स्विच करा</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">तुम्ही $MAX_CUSTOM_CATEGORIES सानुकूल श्रेणी तयार करू शकता.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">तुम्ही येथे $MAX_PROFILES_PER_APP प्रोफाइल जतन करू शकता.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">तुमची सक्रिय लाँचर सेटिंग्ज आणि सेव्ह केलेली प्रोफाइल या फोनवरच राहतात.</string>
-    <string name="your_default_google_news_topic_preference">तुमचे डीफॉल्ट Google News विषय प्राधान्य.</string>
     <string name="your_recent_apps_are_already_shown_above">तुमचे अलीकडील ॲप्स आधीच वर दाखवले आहेत.</string>
     <string name="your_reusable_text_shelf">तुमचा पुन्हा वापरता येण्याजोगा मजकूर शेल्फ</string>
     <string name="your_routines_stay_saved_and_continue_to_run">तुमची दिनचर्या जतन केली जाते आणि चालू राहते.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">तुम्हाला हवे असलेले ॲप्स येथे निवडा. तुम्ही नंतर होम स्क्रीन व्यवस्थित करू शकता.</string>
     <string name="no_installed_apps_available">कोणतेही इंस्टॉल केलेले ॲप्स उपलब्ध नाहीत.</string>
     <string name="home_modes_limit_reached">$count मोडची कमाल मर्यादा गाठली</string>
-    <string name="google_news_settings_hint">घराशेजारी मथळे दाखवण्यासाठी सेटिंग्जमध्ये Google News सक्षम करा.</string>
     <string name="open_features">वैशिष्ट्ये उघडा</string>
     <string name="clock_line_spacing_value">रेषेतील अंतर: $value</string>
     <string name="app_widget_count">$count विजेट्स</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, काळा पृष्ठभाग आणि पांढरे नियंत्रणे लाँचरला एक सुसंगत स्वरूप देतात.</string>
     <string name="glacier">ग्लेशियर</string>
     <string name="gold">सोने</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google news today headlines विषय स्वाइप पर्यायी वैशिष्ट्य</string>
     <string name="groups_camera_photo_music_and_video_apps">कॅमेरा, फोटो, संगीत आणि व्हिडिओ ॲप्स गट.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>

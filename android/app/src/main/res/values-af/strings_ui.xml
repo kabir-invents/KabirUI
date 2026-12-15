@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (af) — Android resource translations -->
     <string name="app_name">KabirUI</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Rooster, plasing, kleure en slot</string>
     <string name="settings_edit_tray_labels">Wysig staafetikette</string>
     <string name="settings_edit_tray_labels_sub">Wys muurpapier, widgets, toepassingteks onder elke ikoon. Af hou slegs ikone.</string>
-    <string name="settings_google_news">Google Nuus</string>
-    <string name="settings_google_news_sub">Opskrifte bladsy langs die huis</string>
     <string name="settings_adaptive_home">Aanpasbare huis</string>
     <string name="settings_adaptive_home_sub">Strook nou voorgestelde toepassings – nie tuisprofiele nie</string>
     <string name="settings_home_modes">Tuismodusse</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Skakel opsionele lanseerderkenmerke aan of af</string>
     <string name="settings_feature_open">Maak %1$s oop</string>
     <string name="settings_feature_turn_off">Skakel %1$s af?</string>
-    <string name="settings_feature_reset_news">Jou gestoorde Google Nuus-onderwerp sal teruggestel word.</string>
     <string name="settings_feature_remove_modes">Jou modusse en skedules word gehou. Outomatiese skakeling onderbreek terwyl Tuismodusse af is; geaktiveerde skedules hervat wanneer jy dit weer aanskakel.</string>
     <string name="settings_feature_keep_font">Jou geselekteerde lettertipe bly aktief totdat jy \'n ander een in Instellings kies.</string>
     <string name="settings_feature_change_error">Kon nie %1$s opdateer nie. Probeer weer.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Wysig gids</string>
     <string name="enable">Aktiveer</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Aktiveer kenmerke of voeg kortpaaie by wanneer jy wil. Maak KabirUI Market later oop vanaf KabirUI-toepassings in jou toepassingslaai.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Aktiveer Google Nuus in KabirUI Market vir opskrifte langs die huis.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Aktiveer kennisgewingtoegang om terugspeel te wys en te beheer.</string>
     <string name="enter_a_city">Voer \'n stad in</string>
     <string name="example_content">Voorbeeld inhoud</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Gratis plasing</string>
     <string name="gesture_profiles">GEBARE PROFIEL</string>
     <string name="get_started">Begin â</string>
-    <string name="google_news">Google Nuus</string>
     <string name="got_it">Het dit</string>
     <string name="grid">Uitleg rooster</string>
-    <string name="headlines_beside_home">Opskrifte langs die huis</string>
     <string name="hidden_apps_are_locked">Versteekte toepassings is gesluit</string>
     <string name="hidden_apps_stayed_locked">Versteekte toepassings het gesluit gebly.</string>
     <string name="hide">Versteek</string>
@@ -376,17 +370,6 @@
     <string name="name">Naam</string>
     <string name="new_home_mode">Nuwe tuismodus</string>
     <string name="new_mode">NUWE MODUS</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Nuus vanaf Google Nuus. Tik \'n storie om te lees.</string>
-    <string name="news_for_you_topics">Vir jou onderwerpe</string>
-    <string name="news_for_you_local_feed_note">Hierdie KabirUI-stroom kombineer die RSS-onderwerpe wat jy op hierdie toestel gekies het. Jou Google-rekening rangskik nie die stroom nie.</string>
-    <string name="news_for_you_general_feed_note">Geen onderwerpe gekies nie. Wys tans algemene Google Nuus-opskrifte.</string>
-    <string name="news_open_google_news">Maak Google Nuus oop</string>
-    <string name="news_topic_for_you">Vir jou</string>
-    <string name="news_topic_technology">Tegnologie</string>
-    <string name="news_topic_world">Wêreld</string>
-    <string name="news_topic_business">Besigheid</string>
-    <string name="news_topic_science">Wetenskap</string>
-    <string name="news_topic_entertainment">Vermaak</string>
     <string name="no_kabirui_widgets_saved_here_yet">Geen KabirUI-legstukke is nog hier gestoor nie.</string>
     <string name="no_matches">Geen wedstryde nie</string>
     <string name="no_music_apps_found">Geen musiekprogramme gevind nie.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Maak instellings oop</string>
     <string name="open_wallpaper_market">Maak muurpapiermark oop</string>
     <string name="opening_the_app_drawer">Maak die app-laai oop</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Maak oor hierdie onderwerp oop wanneer jy na Google Nuus toe swiep.</string>
     <string name="organize_categories">Organiseer kategorieë</string>
     <string name="pause_every_routine_at_once">Onderbreek elke roetine gelyktydig</string>
     <string name="performance">Werkverrigting</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Begin luister</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Begin met Uitgestalte · blaai deur Alles as jy elke gesig wil hê</string>
     <string name="stays_on_your_phone">Bly op jou foon</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Stories maak oop in jou blaaier. Inhoud kom van Google Nuus RSS.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Ateljees hou voorafinstellings en dra oor. Alledaagse kontroles leef onder Huis en Gebruik.</string>
     <string name="study_session">â Studiesessie</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">\'n Rustige pas met ingehoue ​​beweging.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">\'n Bekende 4 × 6-huis met muurpapier-bypassende kleur.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">\'n Glasagtige ring vir jou foon, horlosie en oordopjes</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">\'n Google Nuus-stroom links van die huis met onderwerpskyfies. Tik enige storie om dit in jou blaaier oop te maak.</string>
     <string name="a_list_for_your_next_shop">\'n Lys vir jou volgende winkel</string>
     <string name="a_little_fresh_air">Bietjie vars lug</string>
     <string name="a_little_space_for_focused_work">\'n Bietjie spasie vir gefokusde werk.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Aktiveer Gebruikstoegang in Android-instellings om programme wat die meeste gebruik word, te wys.</string>
     <string name="enabled">Geaktiveer</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Aktiveer aparte huisprofiele wat jy kan verander of skeduleer. Laaie bly gedeel.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Aktiveer die Google Nuus-bladsy aan die linkerkant van die huis. Kies enige tyd \'n verstekonderwerp uit hierdie kenmerk.</string>
     <string name="energy_beads">Energiekrale</string>
     <string name="enter_a_name_for_this_category">Voer \'n naam vir hierdie kategorie in.</string>
     <string name="enter_a_valid_web_address">Voer \'n geldige webadres in.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Glasskyfies</string>
     <string name="go_for_a_walk">Gaan stap</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Google Nuus langs die huis</string>
-    <string name="google_news_today_headlines_topics_swipe">google nuus vandag opskrifte onderwerpe swipe</string>
     <string name="google_search_suggestion">Google soek voorstel</string>
     <string name="group_several_apps_in_one_app_open_routine">Groepeer verskeie toepassings in een toepassing-oop roetine</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Groepeer die programme wat jy vir skool, werk of \'n projek gebruik.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Blaarsel</string>
     <string name="left">links</string>
     <string name="link_board">Skakelbord</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Skakels van Search en Google Nuus maak oop in jou stelselblaaier. Ou blaaierlaaipennetjies word skoongemaak.</string>
     <string name="liquid_core">Vloeibare kern</string>
     <string name="liquid_wave">Vloeibare golf</string>
     <string name="loading_weather">Laai tans weer…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Geen beweging nie; veranderinge verskyn onmiddellik.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Geen toestemmingsvrae vir gebeurtenissnellers nie. Program-, koptelefoon-, ontsluit-, skerm-, Wi-Fi-, battery- en kragveranderings word nagegaan terwyl KabirUI loop. Tydroetines kan in die agtergrond loop. Wi-Fi-name word nooit gelees nie.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Geen toestemmings nodig nie. Lettertipes is in KabirUI ingebou.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Geen toestemmings nodig nie. Stories laai vanaf Google Nuus oor die internet.</string>
     <string name="no_widgets_match_your_search">Geen legstukke pas by jou soektog nie.</string>
     <string name="none">geen</string>
     <string name="notes_that_stay_close">Notas wat naby bly</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Sonsopkoms Arc</string>
     <string name="sunset_arc">Sonsondergang Arc</string>
     <string name="swipe_down_on_home">Swiep af op die huis</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Swiep regs van die huis af vir Google Nuus-opskrifte. Kies \'n onderwerp en maak stories in jou blaaier oop.</string>
     <string name="swipe_up_on_home">Swiep op by die huis</string>
     <string name="switch_between_grid_and_list">Wissel tussen rooster en lys</string>
     <string name="switch_by_hand_or_on_a_schedule">Skakel met die hand of volgens \'n skedule</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Jy kan tot $MAX_CUSTOM_CATEGORIES gepasmaakte kategorieë skep.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Jy kan tot $MAX_PROFILES_PER_APP profiele hier stoor.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Jou aktiewe lanseerderinstellings en gestoorde profiele bly op hierdie foon.</string>
-    <string name="your_default_google_news_topic_preference">Jou verstek Google Nuus-onderwerpvoorkeur.</string>
     <string name="your_recent_apps_are_already_shown_above">Jou onlangse programme word reeds hierbo gewys.</string>
     <string name="your_reusable_text_shelf">Jou herbruikbare teksrak</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Jou roetines bly gestoor en gaan voort.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Kies die toepassings wat jy hier wil hê. Jy kan die tuisskerm later reël.</string>
     <string name="no_installed_apps_available">Geen geïnstalleerde programme is beskikbaar nie.</string>
     <string name="home_modes_limit_reached">Maksimum van $count-modusse bereik</string>
-    <string name="google_news_settings_hint">Aktiveer Google Nuus in Instellings om opskrifte langs Tuis te wys.</string>
     <string name="open_features">Maak kenmerke oop</string>
     <string name="clock_line_spacing_value">Reëlspasiëring: $value</string>
     <string name="app_widget_count">$count legstukke</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, swart oppervlaktes en wit kontroles gee die lanseerder \'n konsekwente voorkoms.</string>
     <string name="glacier">Gletser</string>
     <string name="gold">Goud</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google nuus vandag opskrifte onderwerpe swiep opsionele kenmerk</string>
     <string name="groups_camera_photo_music_and_video_apps">Groepeer kamera-, foto-, musiek- en videotoepassings.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>

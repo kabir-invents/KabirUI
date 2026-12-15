@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (vi) — Android resource translations -->
     <string name="app_name">KabirUI</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Kích thước lưới, vị trí miễn phí, giọng và khóa</string>
     <string name="settings_edit_tray_labels">chỉnh sửa nhãn thanh</string>
     <string name="settings_edit_tray_labels_sub">Khám tường, Widget, ứng dụng văn bản dưới mỗi biểu tượng.</string>
-    <string name="settings_google_news">Google Tin tức</string>
-    <string name="settings_google_news_sub">Trang tiêu đề bên cạnh nhà</string>
     <string name="settings_adaptive_home">Ngôi nhà thích nghi</string>
     <string name="settings_adaptive_home_sub">Bây giờ, các ứng dụng được đề xuất không phải là hồ sơ nhà</string>
     <string name="settings_home_modes">Phương thức nhà</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Bật hoặc tắt các tính năng của trình khởi chạy tùy chọn</string>
     <string name="settings_feature_open">Mở %1$s</string>
     <string name="settings_feature_turn_off">Tắt %1$s?</string>
-    <string name="settings_feature_reset_news">Chủ đề Google Tin tức đã lưu của bạn sẽ được đặt lại.</string>
     <string name="settings_feature_remove_modes">Chế độ và lịch trình của bạn được lưu giữ. Tự động tạm dừng chuyển đổi khi Chế độ ở nhà tắt; lịch trình đã bật sẽ tiếp tục khi bạn bật lại.</string>
     <string name="settings_feature_keep_font">Phông chữ đã chọn của bạn vẫn hoạt động cho đến khi bạn chọn một phông chữ khác trong Cài đặt.</string>
     <string name="settings_feature_change_error">Không thể cập nhật %1$s. Hãy thử lại.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Dài chỉnh thư mục</string>
     <string name="enable">Khả năng</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Khả năng các tính năng hoặc thêm các đường tắt bất cứ khi nào bạn muốn.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Khả năng Google News trong KabirUI Market cho các tiêu đề bên cạnh nhà.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Khả năng truy cập thông báo để hiển thị và kiểm soát phát lại.</string>
     <string name="enter_a_city">Hãy vào thành phố.</string>
     <string name="example_content">Nội dung ví dụ</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Việc đặt miễn phí</string>
     <string name="gesture_profiles">HỒ SƠ CỬ CHỈ</string>
     <string name="get_started">Bắt đầu</string>
-    <string name="google_news">Google Tin tức</string>
     <string name="got_it">Được rồi.</string>
     <string name="grid">Lưới bố cục</string>
-    <string name="headlines_beside_home">Các tiêu đề bên cạnh nhà</string>
     <string name="hidden_apps_are_locked">Các ứng dụng ẩn bị khóa</string>
     <string name="hidden_apps_stayed_locked">Các ứng dụng ẩn vẫn bị khóa.</string>
     <string name="hide">Cẩn trốn</string>
@@ -376,17 +370,6 @@
     <string name="name">Tên</string>
     <string name="new_home_mode">Khóa mới tại nhà</string>
     <string name="new_mode">Phương thức mới</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Tin tức từ Google News. Nhấp vào một câu chuyện để đọc.</string>
-    <string name="news_for_you_topics">Chủ đề dành cho bạn</string>
-    <string name="news_for_you_local_feed_note">Đây là sự kết hợp KabirUI của các chủ đề RSS đã chọn của bạn trên thiết bị này, không phải nguồn cấp dữ liệu được xếp hạng bởi tài khoản Google.</string>
-    <string name="news_for_you_general_feed_note">Không có chủ đề nào được chọn. Hiển thị các tiêu đề chung của Google Tin tức.</string>
-    <string name="news_open_google_news">Mở Google Tin tức</string>
-    <string name="news_topic_for_you">Dành cho bạn</string>
-    <string name="news_topic_technology">Công nghệ</string>
-    <string name="news_topic_world">Thế giới</string>
-    <string name="news_topic_business">Kinh doanh</string>
-    <string name="news_topic_science">Khoa học</string>
-    <string name="news_topic_entertainment">Giải trí</string>
     <string name="no_kabirui_widgets_saved_here_yet">Không có các widget KabirUI được lưu lại ở đây.</string>
     <string name="no_matches">Không có trận đấu</string>
     <string name="no_music_apps_found">Không tìm thấy ứng dụng âm nhạc.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Mở cài đặt</string>
     <string name="open_wallpaper_market">Thị trường giấy tường mở</string>
     <string name="opening_the_app_drawer">Mở ngăn kéo ứng dụng</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Mở về chủ đề này khi bạn quét vào Google News.</string>
     <string name="organize_categories">Tổ chức các loại</string>
     <string name="pause_every_routine_at_once">Hãy dừng lại mọi việc một lúc.</string>
     <string name="performance">Hiệu suất</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Bắt đầu nghe</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Bắt đầu với Featured · duyệt tất cả nếu bạn muốn mỗi khuôn mặt</string>
     <string name="stays_on_your_phone">- Cứ ở lại điện thoại.</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Các câu chuyện mở trong trình duyệt của bạn. Nội dung đến từ Google News RSS.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Studio giữ cài đặt và chuyển giao.</string>
     <string name="study_session">\" \" Trình họp nghiên cứu</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Một tốc độ bình tĩnh với chuyển động bị hạn chế.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Một ngôi nhà quen thuộc 4 × 6 với màu sắc phù hợp với giấy tường.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Một chiếc nhẫn kính cho điện thoại, đồng hồ và tai nghe</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Một nguồn cấp dữ liệu Google News bên trái của nhà với chip chủ đề. Nhấp vào bất kỳ câu chuyện nào để mở nó trong trình duyệt của bạn.</string>
     <string name="a_list_for_your_next_shop">Một danh sách cho cửa hàng tiếp theo của bạn</string>
     <string name="a_little_fresh_air">Một chút không khí tươi</string>
     <string name="a_little_space_for_focused_work">Một chút không gian để tập trung công việc.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Khả năng truy cập sử dụng trong cài đặt Android để hiển thị hầu hết các ứng dụng được sử dụng.</string>
     <string name="enabled">Được cho phép</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Khả năng chuyển đổi hoặc lập lịch hồ sơ nhà riêng biệt.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Khả năng trang Tin tức Google ở bên trái của nhà. Chọn chủ đề mặc định bất cứ lúc nào từ tính năng này.</string>
     <string name="energy_beads">Ngọc năng lượng</string>
     <string name="enter_a_name_for_this_category">Nhập tên cho danh mục này.</string>
     <string name="enter_a_valid_web_address">Nhập địa chỉ web hợp lệ.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Chips thủy tinh</string>
     <string name="go_for_a_walk">Đi đi dạo đi.</string>
     <string name="google">Google</string>
-    <string name="google_news_beside_home">Google News bên cạnh nhà</string>
-    <string name="google_news_today_headlines_topics_swipe">Google tin tức ngày hôm nay tiêu đề chủ đề swipe</string>
     <string name="google_search_suggestion">Lời đề xuất tìm kiếm trên Google</string>
     <string name="group_several_apps_in_one_app_open_routine">Nhóm nhiều ứng dụng trong một chương trình mở ứng dụng</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Nhóm các ứng dụng bạn sử dụng cho trường học, công việc hoặc một dự án.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Hạch lá</string>
     <string name="left">trái</string>
     <string name="link_board">Đơn vị liên kết</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Các liên kết từ Tìm kiếm và Google Tin tức mở trong trình duyệt hệ thống của bạn. Pin ngăn kéo trình duyệt cũ được xóa.</string>
     <string name="liquid_core">Hạt chất lỏng</string>
     <string name="liquid_wave">Đợt sóng lỏng</string>
     <string name="loading_weather">Thời tiết tải…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Không có chuyển động; thay đổi xuất hiện ngay lập tức.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Không có yêu cầu cho phép cho các kích hoạt sự kiện. Ứng dụng, tai nghe, mở khóa, màn hình, Wi-Fi, pin và thay đổi điện được kiểm tra trong khi KabirUI đang chạy. Các thói quen thời gian có thể chạy trong nền. Tên Wi-Fi không bao giờ được đọc.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Không cần phép nào, font được xây dựng trong KabirUI.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Không cần phép truy cập.</string>
     <string name="no_widgets_match_your_search">Không có thiết bị nào phù hợp với tìm kiếm của bạn.</string>
     <string name="none">Không có</string>
     <string name="notes_that_stay_close">Những ghi chú ở gần</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Vũ trụ mặt trời mọc</string>
     <string name="sunset_arc">Vòng cung hoàng hôn</string>
     <string name="swipe_down_on_home">Nhấp xuống nhà</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Nhìn ngay từ nhà để tìm các tiêu đề của Google News, chọn một chủ đề và mở các câu chuyện trong trình duyệt của bạn.</string>
     <string name="swipe_up_on_home">Nhấc lên nhà</string>
     <string name="switch_between_grid_and_list">Chuyển đổi giữa lưới và danh sách</string>
     <string name="switch_by_hand_or_on_a_schedule">Thay đổi bằng tay hoặc theo lịch trình</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Bạn có thể tạo tối đa $MAX_CUSTOM_CATEGORIES danh mục tùy chỉnh.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Bạn có thể lưu tối đa $MAX_PROFILES_PER_APP hồ sơ tại đây.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Các cài đặt khởi động hoạt động và hồ sơ lưu của bạn vẫn ở trên điện thoại này.</string>
-    <string name="your_default_google_news_topic_preference">Tịch sử chủ đề mặc định của bạn Google News.</string>
     <string name="your_recent_apps_are_already_shown_above">Các ứng dụng gần đây của bạn đã được hiển thị ở trên.</string>
     <string name="your_reusable_text_shelf">Thang sổ thư tái sử dụng của bạn</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Các thói quen của bạn vẫn được lưu lại và tiếp tục chạy.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Chọn ứng dụng bạn muốn ở đây. Bạn có thể sắp xếp màn hình chính sau.</string>
     <string name="no_installed_apps_available">Không có ứng dụng đã cài đặt nào có sẵn.</string>
     <string name="home_modes_limit_reached">Đã đạt đến mức tối đa chế độ $count</string>
-    <string name="google_news_settings_hint">Bật Google Tin tức trong Cài đặt để hiển thị các tiêu đề bên cạnh Trang chủ.</string>
     <string name="open_features">Tính năng mở</string>
     <string name="clock_line_spacing_value">Khoảng cách dòng: $value</string>
     <string name="app_widget_count">Tiện ích $count</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, bề mặt màu đen và các nút điều khiển màu trắng mang lại cho trình khởi chạy một diện mạo nhất quán.</string>
     <string name="glacier">Sông băng</string>
     <string name="gold">Vàng</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">chủ đề tiêu đề tin tức hôm nay của google vuốt tính năng tùy chọn</string>
     <string name="groups_camera_photo_music_and_video_apps">Nhóm các ứng dụng máy ảnh, ảnh, nhạc và video.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>

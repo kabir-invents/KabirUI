@@ -221,7 +221,7 @@ internal fun performLauncherHaptic(
 internal enum class SettingsNavIcon {
  HOME, CLOCK, ICONS, MOTION, PRESETS, DRAWER, SEARCH, GESTURES, ACCESSIBILITY,
  LANGUAGE, BACKUP, PERFORMANCE, WHATS_NEW, LAUNCHER, ABOUT, LAYOUT, FOLDER,
- NEWS, FONT, MODES, WALLPAPER, MARKET
+ FONT, MODES, WALLPAPER, MARKET
 }
 
 @Composable internal fun SettingsNavGlyph(kind: SettingsNavIcon, color: Color, modifier: Modifier = Modifier) {
@@ -358,13 +358,6 @@ internal enum class SettingsNavIcon {
      close()
     }
     drawPath(path, color, style = Stroke(stroke, join = StrokeJoin.Round))
-   }
-   SettingsNavIcon.NEWS -> {
-    drawRoundRect(color, Offset(size.width * .16f, size.height * .2f), Size(size.width * .68f, size.height * .6f), CornerRadius(3.dp.toPx()), style = Stroke(stroke))
-    drawRoundRect(color, Offset(size.width * .24f, size.height * .29f), Size(size.width * .52f, size.height * .09f), CornerRadius(1.dp.toPx()))
-    drawRoundRect(color.copy(alpha = .8f), Offset(size.width * .24f, size.height * .45f), Size(size.width * .2f, size.height * .22f), CornerRadius(1.5.dp.toPx()))
-    drawLine(color, Offset(size.width * .5f, size.height * .49f), Offset(size.width * .74f, size.height * .49f), stroke, StrokeCap.Round)
-    drawLine(color, Offset(size.width * .5f, size.height * .63f), Offset(size.width * .7f, size.height * .63f), stroke, StrokeCap.Round)
    }
    SettingsNavIcon.FONT -> {
     drawLine(color, Offset(size.width * .28f, size.height * .72f), Offset(size.width * .5f, size.height * .22f), stroke, StrokeCap.Round)

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (ta) — Android resource translations -->
     <string name="app_name">கபிருஐ 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">கட்ட அளவு, இலவச இடம், உச்சரிப்பு மற்றும் பூட்டு</string>
     <string name="settings_edit_tray_labels">பார் லேபிள்களைத் திருத்தவும்</string>
     <string name="settings_edit_tray_labels_sub">ஒவ்வொரு ஐகானின் கீழும் வால்பேப்பர், விட்ஜெட்டுகள், ஆப்ஸ் உரையைக் காட்டு. ஐகான்களை மட்டும் ஆஃப் வைத்திருக்கிறது.</string>
-    <string name="settings_google_news">Google செய்திகள்</string>
-    <string name="settings_google_news_sub">வீட்டின் பக்கத்தில் தலைப்புச் செய்திகள் பக்கம்</string>
     <string name="settings_adaptive_home">அடாப்டிவ் ஹோம்</string>
     <string name="settings_adaptive_home_sub">இப்போது பரிந்துரைக்கப்பட்ட பயன்பாடுகளின் துண்டு - வீட்டு சுயவிவரங்கள் அல்ல</string>
     <string name="settings_home_modes">வீட்டு முறைகள்</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">விருப்பத் துவக்கி அம்சங்களை ஆன் அல்லது ஆஃப் செய்யவும்</string>
     <string name="settings_feature_open">திற %1$s</string>
     <string name="settings_feature_turn_off">%1$sஐ முடக்கவா?</string>
-    <string name="settings_feature_reset_news">நீங்கள் சேமித்த Google செய்திகள் தலைப்பு மீட்டமைக்கப்படும்.</string>
     <string name="settings_feature_remove_modes">உங்கள் முகப்புத் திரைகள் சேமிக்கப்படும். முகப்பு முறைகளை மீண்டும் இயக்கும்போது உங்கள் அட்டவணைகள் மீண்டும் தொடங்கும்.</string>
     <string name="settings_feature_keep_font">அமைப்புகளில் வேறொன்றைத் தேர்ந்தெடுக்கும் வரை நீங்கள் தேர்ந்தெடுத்த எழுத்துரு செயலில் இருக்கும்.</string>
     <string name="settings_feature_change_error">%1$sஐப் புதுப்பிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">கோப்புறையைத் திருத்து</string>
     <string name="enable">இயக்கு</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">எப்போது வேண்டுமானாலும் அம்சங்களை இயக்கவும் அல்லது குறுக்குவழிகளைச் சேர்க்கவும். உங்கள் ஆப் டிராயரில் KabirUI ஆப்ஸிலிருந்து KabirUI சந்தையைத் திறக்கவும்.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">வீட்டிற்கு அருகிலுள்ள தலைப்புச் செய்திகளுக்கு KabirUI சந்தையில் Google செய்திகளை இயக்கவும்.</string>
     <string name="enable_notification_access_to_show_and_control_playback">பிளேபேக்கைக் காட்டவும் கட்டுப்படுத்தவும் அறிவிப்பு அணுகலை இயக்கவும்.</string>
     <string name="enter_a_city">ஒரு நகரத்தை உள்ளிடவும்</string>
     <string name="example_content">எடுத்துக்காட்டு உள்ளடக்கம்</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">இலவச வேலை வாய்ப்பு</string>
     <string name="gesture_profiles">சைகை சுயவிவரங்கள்</string>
     <string name="get_started">தொடங்கு â</string>
-    <string name="google_news">Google செய்திகள்</string>
     <string name="got_it">கிடைத்தது</string>
     <string name="grid">தளவமைப்பு கட்டம்</string>
-    <string name="headlines_beside_home">வீட்டுக்குப் பக்கத்தில் தலைப்புச் செய்திகள்</string>
     <string name="hidden_apps_are_locked">மறைக்கப்பட்ட பயன்பாடுகள் பூட்டப்பட்டுள்ளன</string>
     <string name="hidden_apps_stayed_locked">மறைக்கப்பட்ட பயன்பாடுகள் பூட்டப்பட்ட நிலையில் உள்ளன.</string>
     <string name="hide">மறை</string>
@@ -376,17 +370,6 @@
     <string name="name">பெயர்</string>
     <string name="new_home_mode">புதிய வீட்டு முறை</string>
     <string name="new_mode">புதிய பயன்முறை</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Google செய்திகளில் இருந்து செய்திகள். படிக்க ஒரு கதையைத் தட்டவும்.</string>
-    <string name="news_for_you_topics">தலைப்புகளைத் தேர்ந்தெடுக்கவும்</string>
-    <string name="news_for_you_local_feed_note">இது இந்தச் சாதனத்தில் நீங்கள் தேர்ந்தெடுத்த RSS தலைப்புகளின் KabirUI கலவையாகும், Google கணக்கின் தரவரிசை ஊட்டமல்ல.</string>
-    <string name="news_for_you_general_feed_note">தலைப்புகள் எதுவும் தேர்ந்தெடுக்கப்படவில்லை. பொதுவான Google செய்திகளின் தலைப்புச் செய்திகளைக் காட்டுகிறது.</string>
-    <string name="news_open_google_news">Google செய்திகளைத் திறக்கவும்</string>
-    <string name="news_topic_for_you">உங்களுக்காக</string>
-    <string name="news_topic_technology">தொழில்நுட்பம்</string>
-    <string name="news_topic_world">உலகம்</string>
-    <string name="news_topic_business">வணிகம்</string>
-    <string name="news_topic_science">அறிவியல்</string>
-    <string name="news_topic_entertainment">பொழுதுபோக்கு</string>
     <string name="no_kabirui_widgets_saved_here_yet">KabirUI விட்ஜெட்டுகள் எதுவும் இதுவரை இங்கு சேமிக்கப்படவில்லை.</string>
     <string name="no_matches">பொருத்தங்கள் இல்லை</string>
     <string name="no_music_apps_found">இசை பயன்பாடுகள் எதுவும் இல்லை.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">அமைப்புகளைத் திறக்கவும்</string>
     <string name="open_wallpaper_market">வால்பேப்பர் சந்தையைத் திறக்கவும்</string>
     <string name="opening_the_app_drawer">பயன்பாட்டு அலமாரியைத் திறக்கிறது</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">நீங்கள் Google செய்திகளுக்கு ஸ்வைப் செய்யும் போது இந்தத் தலைப்பில் திறக்கப்படும்.</string>
     <string name="organize_categories">வகைகளை ஒழுங்கமைக்கவும்</string>
     <string name="pause_every_routine_at_once">ஒவ்வொரு வழக்கத்தையும் ஒரே நேரத்தில் இடைநிறுத்துங்கள்</string>
     <string name="performance">செயல்திறன்</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">கேட்கத் தொடங்குங்கள்</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">சிறப்புடன் தொடங்கவும் · ஒவ்வொரு முகத்தையும் நீங்கள் விரும்பினால் அனைத்தையும் உலாவவும்</string>
     <string name="stays_on_your_phone">உங்கள் ஃபோனில் இருக்கும்</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">உங்கள் உலாவியில் கதைகள் திறக்கப்படும். உள்ளடக்கம் Google செய்திகள் RSS இலிருந்து வருகிறது.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">ஸ்டுடியோக்கள் முன்னமைவுகளை வைத்து பரிமாற்றம் செய்கின்றன. அன்றாடக் கட்டுப்பாடுகள் வீடு மற்றும் பயன்பாட்டின் கீழ் இயங்குகின்றன.</string>
     <string name="study_session">â ஆய்வு அமர்வு</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">கட்டுப்படுத்தப்பட்ட இயக்கத்துடன் அமைதியான வேகம்.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">வால்பேப்பருடன் பொருந்திய வண்ணத்துடன் நன்கு தெரிந்த 4 × 6 வீடு.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">உங்கள் ஃபோன், வாட்ச் மற்றும் இயர்பட்களுக்கான கண்ணாடி வளையம்</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">தலைப்புச் சில்லுகளுடன் ஒரு இடப்புறம் உள்ள Google செய்தி ஊட்டம். உங்கள் உலாவியில் எந்தக் கதையையும் திறக்க அதைத் தட்டவும்.</string>
     <string name="a_list_for_your_next_shop">உங்கள் அடுத்த கடைக்கான பட்டியல்</string>
     <string name="a_little_fresh_air">கொஞ்சம் புதிய காற்று</string>
     <string name="a_little_space_for_focused_work">கவனம் செலுத்தும் வேலைக்கான சிறிய இடம்.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">அதிகம் பயன்படுத்தப்பட்ட பயன்பாடுகளைக் காட்ட, ஆண்ட்ராய்டு அமைப்புகளில் பயன்பாட்டு அணுகலை இயக்கவும்.</string>
     <string name="enabled">இயக்கப்பட்டது</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">நீங்கள் மாறக்கூடிய அல்லது திட்டமிடக்கூடிய தனி வீட்டு சுயவிவரங்களை இயக்குகிறது. டிராயர் பகிரப்பட்டிருக்கும்.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">வீட்டின் இடதுபுறத்தில் Google செய்திகள் பக்கத்தை இயக்குகிறது. இந்த அம்சத்திலிருந்து எப்போது வேண்டுமானாலும் இயல்புநிலை தலைப்பைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="energy_beads">ஆற்றல் மணிகள்</string>
     <string name="enter_a_name_for_this_category">இந்த வகைக்கு ஒரு பெயரை உள்ளிடவும்.</string>
     <string name="enter_a_valid_web_address">சரியான இணைய முகவரியை உள்ளிடவும்.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">கண்ணாடி சில்லுகள்</string>
     <string name="go_for_a_walk">ஒரு நடைக்கு செல்லுங்கள்</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">வீட்டிற்கு அருகில் Google செய்திகள்</string>
-    <string name="google_news_today_headlines_topics_swipe">google news today தலைப்புச் செய்திகள் ஸ்வைப்</string>
     <string name="google_search_suggestion">கூகுள் தேடல் பரிந்துரை</string>
     <string name="group_several_apps_in_one_app_open_routine">ஒரு ஆப்-திறந்த வழக்கத்தில் பல பயன்பாடுகளைக் குழுவாக்கவும்</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">பள்ளி, வேலை அல்லது திட்டத்திற்காக நீங்கள் பயன்படுத்தும் ஆப்ஸைக் குழுவாக்கவும்.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">இலை செல்</string>
     <string name="left">விட்டு</string>
     <string name="link_board">இணைப்பு பலகை</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">தேடல் மற்றும் Google செய்திகளின் இணைப்புகள் உங்கள் கணினி உலாவியில் திறக்கப்படும். பழைய உலாவி டிராயர் பின்கள் அழிக்கப்பட்டன.</string>
     <string name="liquid_core">திரவ கோர்</string>
     <string name="liquid_wave">திரவ அலை</string>
     <string name="loading_weather">வானிலை ஏற்றுகிறது…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">இயக்கம் இல்லை; மாற்றங்கள் உடனடியாக தோன்றும்.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">நிகழ்வு தூண்டுதல்களுக்கு அனுமதி கேட்கவில்லை. KabirUI இயங்கும் போது ஆப்ஸ், ஹெட்ஃபோன், திறத்தல், திரை, வைஃபை, பேட்டரி மற்றும் ஆற்றல் மாற்றங்கள் சரிபார்க்கப்படும். நேர நடைமுறைகள் பின்னணியில் இயங்கலாம். வைஃபை பெயர்கள் படிக்கப்படவே இல்லை.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">அனுமதிகள் தேவையில்லை. எழுத்துருக்கள் KabirUI இல் கட்டமைக்கப்பட்டுள்ளன.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">அனுமதிகள் தேவையில்லை. இணையத்தில் Google செய்திகளிலிருந்து கதைகள் ஏற்றப்படுகின்றன.</string>
     <string name="no_widgets_match_your_search">உங்கள் தேடலுக்கு எந்த விட்ஜெட்களும் பொருந்தவில்லை.</string>
     <string name="none">எதுவும் இல்லை</string>
     <string name="notes_that_stay_close">நெருக்கமாக இருக்கும் குறிப்புகள்</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">சூரிய உதயம்</string>
     <string name="sunset_arc">சூரிய அஸ்தமன வளைவு</string>
     <string name="swipe_down_on_home">வீட்டிற்கு கீழே ஸ்வைப் செய்யவும்</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Google செய்திகளின் தலைப்புச் செய்திகளுக்கு வீட்டிலிருந்து வலதுபுறமாக ஸ்வைப் செய்யவும். உங்கள் உலாவியில் ஒரு தலைப்பைத் தேர்ந்தெடுத்து கதைகளைத் திறக்கவும்.</string>
     <string name="swipe_up_on_home">வீட்டிற்கு மேல் ஸ்வைப் செய்யவும்</string>
     <string name="switch_between_grid_and_list">கட்டம் மற்றும் பட்டியல் இடையே மாறவும்</string>
     <string name="switch_by_hand_or_on_a_schedule">கையால் அல்லது அட்டவணையில் மாறவும்</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">நீங்கள் $MAX_CUSTOM_CATEGORIES தனிப்பயன் வகைகளை உருவாக்கலாம்.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">நீங்கள் $MAX_PROFILES_PER_APP சுயவிவரங்கள் வரை இங்கு சேமிக்கலாம்.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">உங்கள் செயலில் உள்ள துவக்கி அமைப்புகளும் சேமித்த சுயவிவரங்களும் இந்த மொபைலில் இருக்கும்.</string>
-    <string name="your_default_google_news_topic_preference">உங்கள் இயல்புநிலை Google செய்திகள் தலைப்பு விருப்பம்.</string>
     <string name="your_recent_apps_are_already_shown_above">உங்கள் சமீபத்திய பயன்பாடுகள் ஏற்கனவே மேலே காட்டப்பட்டுள்ளன.</string>
     <string name="your_reusable_text_shelf">நீங்கள் மீண்டும் பயன்படுத்தக்கூடிய உரை அலமாரி</string>
     <string name="your_routines_stay_saved_and_continue_to_run">உங்கள் நடைமுறைகள் சேமிக்கப்பட்டு தொடர்ந்து இயங்கும்.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">நீங்கள் விரும்பும் பயன்பாடுகளை இங்கே தேர்ந்தெடுக்கவும். நீங்கள் பின்னர் முகப்புத் திரையை ஏற்பாடு செய்யலாம்.</string>
     <string name="no_installed_apps_available">நிறுவப்பட்ட பயன்பாடுகள் எதுவும் இல்லை.</string>
     <string name="home_modes_limit_reached">அதிகபட்சமாக $count பயன்முறைகள் எட்டப்பட்டுள்ளன</string>
-    <string name="google_news_settings_hint">முகப்புக்குப் பக்கத்தில் தலைப்புச் செய்திகளைக் காட்ட, அமைப்புகளில் Google செய்திகளை இயக்கவும்.</string>
     <string name="open_features">அம்சங்களைத் திறக்கவும்</string>
     <string name="clock_line_spacing_value">வரி இடைவெளி: $value</string>
     <string name="app_widget_count">$count விட்ஜெட்டுகள்</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">கீஸ்ட் சான்ஸ், கருப்பு மேற்பரப்புகள் மற்றும் வெள்ளை கட்டுப்பாடுகள் லாஞ்சருக்கு ஒரு நிலையான தோற்றத்தை அளிக்கின்றன.</string>
     <string name="glacier">பனிப்பாறை</string>
     <string name="gold">தங்கம்</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google news today தலைப்புச் செய்திகள் ஸ்வைப் விருப்ப அம்சம்</string>
     <string name="groups_camera_photo_music_and_video_apps">குழுக்கள் கேமரா, புகைப்படம், இசை மற்றும் வீடியோ பயன்பாடுகள்.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>

@@ -117,11 +117,6 @@ private fun englishStringIdPart0(english: String): Int? = when (english) {
     ",Date(now))}" -> R.string.date_now
     ",Locale.getDefault()).format(now)}" -> R.string.locale_getdefault_format_now
     "-beta" -> R.string.beta_2
-    "/headlines/section/topic/BUSINESS" -> R.string.headlines_section_topic_business
-    "/headlines/section/topic/ENTERTAINMENT" -> R.string.headlines_section_topic_entertainment
-    "/headlines/section/topic/SCIENCE" -> R.string.headlines_section_topic_science
-    "/headlines/section/topic/TECHNOLOGY" -> R.string.headlines_section_topic_technology
-    "/headlines/section/topic/WORLD" -> R.string.headlines_section_topic_world
     "1 carton" -> R.string.n_1_carton
     "1 loaf" -> R.string.n_1_loaf
     "1 of 2 done today" -> R.string.n_1_of_2_done_today
@@ -154,7 +149,6 @@ private fun englishStringIdPart1(english: String): Int? = when (english) {
     "A familiar look everywhere" -> R.string.a_familiar_look_everywhere
     "A glassy ring for your phone, watch, and earbuds" -> R.string.a_glassy_ring_for_your_phone_watch_and_earbuds
     "A home screen shaped around your apps" -> R.string.welcome_copy
-    "A left-of-home Google News feed with topic chips. Tap any story to open it in your browser." -> R.string.a_left_of_home_google_news_feed_with_topic_chips_6d76af9e
     "A list for your next shop" -> R.string.a_list_for_your_next_shop
     "A little fresh air" -> R.string.a_little_fresh_air
     "A little space for focused work." -> R.string.a_little_space_for_focused_work
@@ -378,7 +372,6 @@ private fun englishStringIdPart3(english: String): Int? = when (english) {
     "Built-in categories cannot be deleted." -> R.string.built_in_categories_cannot_be_deleted
     "Built-in category names cannot be changed." -> R.string.built_in_category_names_cannot_be_changed
     "Built-in widgets" -> R.string.built_in_widgets
-    "Business" -> R.string.news_topic_business
     "Cached" -> R.string.cached
     "Calendar Split" -> R.string.calendar_split
     "Call this number" -> R.string.call_this_number
@@ -468,7 +461,6 @@ private fun englishStringIdPart4(english: String): Int? = when (english) {
     "Choose text scale and spacing" -> R.string.choose_text_scale_and_spacing
     "Choose the language for KabirUI. You can change this anytime in Settings." -> R.string.language_page_copy
     "Choose the sources Search can use" -> R.string.choose_the_sources_search_can_use
-    "Choose topics" -> R.string.news_for_you_topics
     "Choose up to 14 apps." -> R.string.choose_mode_apps_limit
     "Choose up to 14 apps. You can change this anytime." -> R.string.choose_up_to_14_apps_you_can_change_this_anytime
     "Choose what Quick Search finds" -> R.string.choose_what_quick_search_finds
@@ -707,8 +699,6 @@ private fun englishStringIdPart6(english: String): Int? = when (english) {
     "Edit widget" -> R.string.edit_widget
     "Editorial" -> R.string.editorial
     "Enable" -> R.string.enable
-    "Enable Google News in KabirUI Market for headlines beside home." -> R.string.enable_google_news_in_kabirui_market_for_headlines_beside_ho
-    "Enable Google News in Settings to show headlines beside Home." -> R.string.google_news_settings_hint
     "Enable Usage Access" -> R.string.enable_usage_access
     "Enable Usage Access in Android settings to show most used apps." -> R.string.enable_usage_access_in_android_settings_to_show_40436ffe
     "Enable features or add shortcuts whenever you want. Open KabirUI Market later from KabirUI apps in your app drawer." -> R.string.enable_features_or_add_shortcuts_whenever_you_want_open_kabi
@@ -717,13 +707,11 @@ private fun englishStringIdPart6(english: String): Int? = when (english) {
     "Enable usage access" -> R.string.enable_usage_access_2
     "Enabled" -> R.string.enabled
     "Enables separate home profiles you can switch or schedule. Drawer stays shared." -> R.string.enables_separate_home_profiles_you_can_switch_or_73328a5f
-    "Enables the Google News page to the left of home. Choose a default topic anytime from this feature." -> R.string.enables_the_google_news_page_to_the_left_of_home_6c284537
     "Encode failed" -> R.string.encode_failed
     "Energy Beads" -> R.string.energy_beads
     "Enter a city" -> R.string.enter_a_city
     "Enter a name for this category." -> R.string.enter_a_name_for_this_category
     "Enter a valid web address." -> R.string.enter_a_valid_web_address
-    "Entertainment" -> R.string.news_topic_entertainment
     "Evening" -> R.string.evening
     "Evening mode" -> R.string.evening_mode
     "Everyday" -> R.string.everyday
@@ -792,7 +780,6 @@ private fun englishStringIdPart7(english: String): Int? = when (english) {
     "Follow KabirUI" -> R.string.follow_kabirui
     "Follow active player" -> R.string.follow_active_player
     "Font" -> R.string.settings_font
-    "For you" -> R.string.news_topic_for_you
     "For you  ·  Tech  ·  World" -> R.string.for_you_tech_world
     "For you  Â·  Tech  Â·  World" -> R.string.for_you_tech_world
     "Four Point Ring" -> R.string.four_point_ring
@@ -817,8 +804,6 @@ private fun englishStringIdPart7(english: String): Int? = when (english) {
     "Glass Chips" -> R.string.glass_chips
     "Go for a walk" -> R.string.go_for_a_walk
     "Gold" -> R.string.gold
-    "Google News" -> R.string.google_news
-    "Google News beside home" -> R.string.google_news_beside_home
     "Google search suggestion" -> R.string.google_search_suggestion
     "Got it" -> R.string.got_it
     "Grid" -> R.string.grid
@@ -837,8 +822,6 @@ private fun englishStringIdPart7(english: String): Int? = when (english) {
     "Halo Focus" -> R.string.halo_focus
     "Halo Pulse" -> R.string.halo_pulse
     "Hands-off" -> R.string.hands_off
-    "Headlines beside home" -> R.string.headlines_beside_home
-    "Headlines page beside home" -> R.string.settings_google_news_sub
     "Hidden" -> R.string.hidden
     "Hidden apps" -> R.string.hidden_apps
     "Hidden apps are locked" -> R.string.hidden_apps_are_locked
@@ -1008,7 +991,6 @@ private fun englishStringIdPart9(english: String): Int? = when (english) {
     "Line spacing: \$value" -> R.string.clock_line_spacing_value
     "Link Board" -> R.string.link_board
     "Links" -> R.string.links
-    "Links from Search and Google News open in your system browser. Old browser drawer pins are cleared." -> R.string.links_from_search_and_google_news_open_in_your_s_2b88bced
     "Liquid Core" -> R.string.liquid_core
     "Liquid Wave" -> R.string.liquid_wave
     "List" -> R.string.list
@@ -1132,7 +1114,6 @@ private fun englishStringIdPart10(english: String): Int? = when (english) {
     "New mode" -> R.string.new_mode
     "New note" -> R.string.new_note
     "New snippet" -> R.string.new_snippet
-    "News from Google News. Tap a story to read." -> R.string.news_from_google_news_tap_a_story_to_read
     "Next" -> R.string.action_next
     "Next page" -> R.string.next_page
     "Next track" -> R.string.next_track
@@ -1159,13 +1140,11 @@ private fun englishStringIdPart10(english: String): Int? = when (english) {
     "No name, email, or device ID is requested. Reports are kept for up to 12 months. Our hosting provider may process connection details needed to handle requests." -> R.string.feedback_privacy_note
     "No permission prompts for event triggers. App, headphone, unlock, screen, Wi-Fi, battery, and power changes are checked while KabirUI is running. Time routines can run in the background. Wi-Fi names are never read." -> R.string.no_permission_prompts_for_event_triggers_app_hea_f13465d0
     "No permissions needed. Fonts are built into KabirUI." -> R.string.no_permissions_needed_fonts_are_built_into_kabirui
-    "No permissions needed. Stories load from Google News over the internet." -> R.string.no_permissions_needed_stories_load_from_google_n_b1467f4a
     "No release notes yet." -> R.string.no_release_notes_yet
     "No schedules yet." -> R.string.no_schedules_yet
     "No settings found" -> R.string.settings_no_results
     "No shortcuts added" -> R.string.no_shortcuts_added
     "No suggestions" -> R.string.no_suggestions
-    "No topics selected. Showing general Google News headlines." -> R.string.news_for_you_general_feed_note
     "No wallpapers in this category." -> R.string.wallpaper_category_empty
     "No wallpapers match “\$query”." -> R.string.wallpaper_search_empty
     "No widgets found for that app." -> R.string.no_widgets_found_for_that_app
@@ -1209,7 +1188,6 @@ private fun englishStringIdPart11(english: String): Int? = when (english) {
     "Open %1\$s" -> R.string.settings_feature_open
     "Open Adaptive Home suggestions" -> R.string.open_adaptive_home_suggestions
     "Open Features" -> R.string.open_features
-    "Open Google News" -> R.string.news_open_google_news
     "Open KabirUI Market" -> R.string.open_kabirui_market
     "Open Nothing X" -> R.string.open_nothing_x
     "Open Wallpaper Market" -> R.string.open_wallpaper_market
@@ -1231,7 +1209,6 @@ private fun englishStringIdPart11(english: String): Int? = when (english) {
     "Opening the app drawer" -> R.string.opening_the_app_drawer
     "Opens Automation controls. Your routines run on this phone and can be paused whenever you want." -> R.string.opens_automation_controls_your_routines_run_on_t_33ba2d9b
     "Opens Universal Font for this feature. Your selected font stays unchanged until you pick another." -> R.string.opens_universal_font_for_this_feature_your_selec_43d1ee9e
-    "Opens on this topic when you swipe to Google News." -> R.string.opens_on_this_topic_when_you_swipe_to_google_news
     "Optimized for your phone" -> R.string.tier_for_your_phone
     "Optional features, tools, and shortcuts" -> R.string.settings_kabirui_market_sub
     "Orbit" -> R.string.orbit
@@ -1507,7 +1484,6 @@ private fun englishStringIdPart13(english: String): Int? = when (english) {
     "Saved to this Home Mode" -> R.string.saved_to_this_home_mode
     "Say your quick note" -> R.string.productivity_widget_speech_prompt
     "Schedules" -> R.string.schedules
-    "Science" -> R.string.news_topic_science
     "Science briefs you can skim" -> R.string.science_briefs_you_can_skim
     else -> null
 }
@@ -1691,7 +1667,6 @@ private fun englishStringIdPart15(english: String): Int? = when (english) {
     "Step Ladder" -> R.string.step_ladder
     "Steps to reproduce (optional)" -> R.string.feedback_bug_steps_label
     "Storage" -> R.string.storage
-    "Stories open in your browser. Content comes from Google News RSS." -> R.string.stories_open_in_your_browser_content_comes_from_google_news
     "Stronger borders and more distinct controls." -> R.string.stronger_borders_and_more_distinct_controls
     "Stronger borders and text contrast" -> R.string.stronger_borders_and_text_contrast
     "Studios keep presets and transfer. Everyday controls live under Home and Use." -> R.string.studios_keep_presets_and_transfer_everyday_controls_live_und
@@ -1715,7 +1690,6 @@ private fun englishStringIdPart15(english: String): Int? = when (english) {
     "Swipe down from home and type an app name." -> R.string.intro_search_copy
     "Swipe down on home" -> R.string.swipe_down_on_home
     "Swipe down on the home screen to search" -> R.string.swipe_down_on_the_home_screen_to_search
-    "Swipe right from home for Google News headlines. Pick a topic and open stories in your browser." -> R.string.swipe_right_from_home_for_google_news_headlines_fbe13ffb
     "Swipe up from home to see your apps." -> R.string.intro_drawer_copy
     "Swipe up on home" -> R.string.swipe_up_on_home
     "Switch" -> R.string.s_switch
@@ -1748,7 +1722,6 @@ private fun englishStringIdPart16(english: String): Int? = when (english) {
     "Tap to open \$appName" -> R.string.tap_to_open_appname
     "Target date" -> R.string.target_date
     "Teardrop" -> R.string.teardrop
-    "Technology" -> R.string.news_topic_technology
     "Temperature" -> R.string.temperature
     "Ten Segments" -> R.string.ten_segments
     "Ten ways to make the launcher feel like yours." -> R.string.ten_ways_to_make_the_launcher_feel_like_yours
@@ -1797,7 +1770,6 @@ private fun englishStringIdPart16(english: String): Int? = when (english) {
     "This deletes the mode, its layout, and its wallpaper." -> R.string.this_deletes_the_mode_its_layout_and_its_wallpaper
     "This feature is enabled and available from KabirUI apps in the drawer." -> R.string.this_feature_is_enabled_and_available_from_kabir_2cebf06c
     "This folder is empty. Edit it to add apps." -> R.string.this_folder_is_empty_edit_it_to_add_apps
-    "This is a KabirUI mix of your selected RSS topics on this device, not a Google account-ranked feed." -> R.string.news_for_you_local_feed_note
     "This mode has its own pages, dock, and wallpaper. The app drawer stays shared." -> R.string.this_mode_has_its_own_pages_dock_and_wallpaper_t_45242dda
     "This removes the drawer shortcut only. Its settings stay on this phone." -> R.string.drawer_shortcut_removal_details
     "This removes the drawer shortcut only. Your settings stay on this phone." -> R.string.this_removes_the_drawer_shortcut_only_your_setti_a619ba62
@@ -1985,7 +1957,6 @@ private fun englishStringIdPart18(english: String): Int? = when (english) {
     "Work" -> R.string.work
     "Work · 2 hours" -> R.string.work_2_hours
     "Working…" -> R.string.working
-    "World" -> R.string.news_topic_world
     "Write a noteâ¦" -> R.string.write_a_note
     "Write a note…" -> R.string.write_a_note
     "Write it down now; search and pin it later." -> R.string.write_it_down_now_search_and_pin_it_later
@@ -1999,7 +1970,6 @@ private fun englishStringIdPart18(english: String): Int? = when (english) {
     "You can save up to \$MAX_PROFILES_PER_APP profiles here." -> R.string.you_can_save_up_to_max_profiles_per_app_profiles_here
     "Your active launcher settings and saved profiles stay on this phone." -> R.string.your_active_launcher_settings_and_saved_profiles_fbe7473d
     "Your apps" -> R.string.intro_drawer_label
-    "Your default Google News topic preference." -> R.string.your_default_google_news_topic_preference
     "Your device" -> R.string.your_device
     "Your dock and recent apps" -> R.string.your_dock_and_recent_apps
     "Your feed is unavailable" -> R.string.your_feed_is_unavailable
@@ -2012,7 +1982,6 @@ private fun englishStringIdPart18(english: String): Int? = when (english) {
     "Your recent apps are already shown above." -> R.string.your_recent_apps_are_already_shown_above
     "Your reusable text shelf" -> R.string.your_reusable_text_shelf
     "Your routines stay saved and continue to run." -> R.string.your_routines_stay_saved_and_continue_to_run
-    "Your saved Google News topic will reset." -> R.string.settings_feature_reset_news
     "Your selected font stays active for KabirUI." -> R.string.your_selected_font_stays_active_for_kabirui
     "Your selected font stays active until you choose another one in Settings." -> R.string.settings_feature_keep_font
     "Your selected motion preset and tuning stay active in Settings." -> R.string.your_selected_motion_preset_and_tuning_stay_acti_5c5b34fd
@@ -2162,8 +2131,6 @@ private fun englishStringIdPart20(english: String): Int? = when (english) {
     "gentle" -> R.string.gentle_2
     "gestures double tap swipe down up" -> R.string.gestures_double_tap_swipe_down_up
     "google" -> R.string.google
-    "google news today headlines topics swipe" -> R.string.google_news_today_headlines_topics_swipe
-    "google news today headlines topics swipe optional feature" -> R.string.google_news_today_headlines_topics_swipe_optiona_c0b7ba98
     "guid" -> R.string.guid
     "h:mm" -> R.string.h_mm
     "h:mm a" -> R.string.h_mm_a

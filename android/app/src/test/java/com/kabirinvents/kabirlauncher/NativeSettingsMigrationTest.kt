@@ -12,7 +12,19 @@ class NativeSettingsMigrationTest {
             .put(JSONObject().put("kind","folder").put("children",JSONArray(listOf("kabirui://universal_font","kabirui://today_page","com.camera/.Main"))))
         val result=JSONArray(NativeSettingsMigration.cleanWorkspace(raw.toString()))
         assertEquals(2,result.length());assertEquals(7,result.getJSONObject(0).getInt("style"))
-        assertEquals(listOf("kabirui://universal_font","kabirui://today_page","com.camera/.Main"),(0 until result.getJSONObject(1).getJSONArray("children").length()).map{result.getJSONObject(1).getJSONArray("children").getString(it)})
+        assertEquals(listOf("kabirui://universal_font","com.camera/.Main"),(0 until result.getJSONObject(1).getJSONArray("children").length()).map{result.getJSONObject(1).getJSONArray("children").getString(it)})
+    }
+    @Test fun removalKeepsDockSlotsAndHomePageIndices(){
+        val app = JSONObject().put("kind", "app").put("key", "com.camera/.Main").put("page", 2)
+        val news = JSONObject().put("kind", "app").put("key", "kabirui://today_page").put("page", 1)
+        val snapshot = JSONObject().put("workspace_v2", JSONArray().put(app).put(news).toString())
+            .put("dock_v2", """["com.camera/.Main","kabirui://today_page","com.maps/.Main"]""")
+            .put("home_page_count", 3)
+        val cleaned = NativeSettingsMigration.cleanSnapshot(snapshot)
+        assertEquals(3, cleaned.getInt("home_page_count"))
+        assertEquals(2, JSONArray(cleaned.getString("workspace_v2")).getJSONObject(0).getInt("page"))
+        assertEquals(1, JSONArray(cleaned.getString("workspace_v2")).length())
+        assertEquals("""["com.camera/.Main","","com.maps/.Main"]""", cleaned.getString("dock_v2"))
     }
     @Test fun modeCleanupRetiresMarketAndWatchShortcutsButRetainsOtherApps(){
         val snapshot=JSONObject().put("universal_font",3).put("wallpaper_style",42)
@@ -23,6 +35,6 @@ class NativeSettingsMigrationTest {
         assertEquals(3,cleaned.getInt("universal_font"));assertEquals(42,cleaned.getInt("wallpaper_style"))
         assertEquals("[\"kabirui://universal_font\",\"kabirui://wallpaper_market\"]",cleaned.getString("dock_v2"))
         assertEquals(cleaned.toString(),NativeSettingsMigration.cleanSnapshot(cleaned).toString())
-        assertEquals(setOf("today_page"),KabirUiFeatureModules.decode("[\"home_modes\",\"today_page\",\"kabirwatch\",\"icon_studio\"]"))
+        assertEquals(setOf("universal_font"),KabirUiFeatureModules.decode("[\"home_modes\",\"today_page\",\"universal_font\",\"kabirwatch\",\"icon_studio\"]"))
     }
 }
