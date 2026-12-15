@@ -47,6 +47,13 @@ android {
         }
     }
     buildTypes {
+        // Opt-in QA build can coexist with the installed Play launcher.
+        if (providers.gradleProperty("kabirPreview").orNull == "true") {
+            getByName("debug") {
+                applicationIdSuffix = ".preview"
+                versionNameSuffix = "-preview"
+            }
+        }
         release {
             // Supply private release credentials through user Gradle properties or environment.
             signingConfig = signingConfigs.findByName("privateRelease")
@@ -71,6 +78,9 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+    if (providers.gradleProperty("kabirPreview").orNull == "true") {
+        sourceSets.getByName("debug").res.srcDir("src/preview/res")
     }
     sourceSets.getByName("main").assets.directories.apply {
         clear()
