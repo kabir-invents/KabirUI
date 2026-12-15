@@ -209,6 +209,21 @@ import org.junit.runner.RunWith
    compose.runOnIdle{a.highContrast=previousContrast}
   }
  }
+ @Test fun optionalDockOutlineDoesNotHideOrRepositionApps(){
+  val a=compose.activity
+  val old=compose.runOnIdle{a.dockOutlineEnabled}
+  fun bounds()=(0..3).map{index->compose.onNodeWithTag("home_dock_slot_$index",useUnmergedTree=true).fetchSemanticsNode().boundsInRoot}
+  try {
+   compose.runOnIdle{a.setDockOutlineEnabled(false)}
+   val floating=bounds()
+   compose.runOnIdle{a.setDockOutlineEnabled(true)}
+   Assert.assertEquals(floating,bounds())
+   compose.runOnIdle{a.setDockOutlineEnabled(false)}
+   Assert.assertEquals(floating,bounds())
+  } finally {
+   compose.runOnIdle{a.setDockOutlineEnabled(old)}
+  }
+ }
  @Test fun drawerOpensOnAllAppsAndResetsAfterBrowsingACategory(){
   val a=compose.activity
   val previous=compose.runOnIdle { a.drawerConfig }
