@@ -40,7 +40,8 @@ import kotlin.math.round
  place:WeatherPlace?=a.weatherPlace,
  onSelection:(String,WeatherPlace?)->Unit={mode,city->a.updateWeatherSelection(mode,city)},
  refreshMinutes:Int=a.weatherRefreshMinutes,
- onRefresh:(Int)->Unit={a.updateWeatherRefresh(it)}
+ onRefresh:(Int)->Unit={a.updateWeatherRefresh(it)},
+ cityOnly:Boolean=false
 ) {
  val scope=rememberCoroutineScope()
  val keyboard=LocalSoftwareKeyboardController.current
@@ -106,10 +107,11 @@ import kotlin.math.round
    else requestLocation.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION))
  }
  Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-  FilterChip(auto,onClick={if(!auto)useLocation()},enabled=!busy&&!locating,label={Text(uiString(R.string.weather_location_auto))})
+  FilterChip(auto,onClick={if(!auto){if(cityOnly)selectPlace("auto",place) else useLocation()}},enabled=!busy&&!locating,label={Text(uiString(R.string.weather_location_auto))})
   FilterChip(!auto,onClick={if(auto){selectPlace("manual",place);locationError=null}},enabled=!locating,label={Text(uiString(R.string.weather_location_manual))})
  }
  Text(uiString(R.string.weather_device_location_details),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(top=4.dp,bottom=8.dp))
+ if(!cityOnly){
  if(auto||locating)PremiumButton(
   uiString(if(locating)R.string.weather_finding_device_location else R.string.weather_retry_location),
   {useLocation()},enabled=!locating,secondary=true
@@ -122,6 +124,7 @@ import kotlin.math.round
     Text(if(minutes==60)uiString(R.string.weather_refresh_hour) else uiString(R.string.weather_refresh_minutes,minutes))
    })
   }
+ }
  }
  if(!auto){
  OutlinedTextField(

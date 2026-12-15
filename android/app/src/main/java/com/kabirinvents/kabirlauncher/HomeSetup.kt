@@ -3,6 +3,8 @@ package com.kabirinvents.kabirlauncher
 import android.content.Intent
 import androidx.core.graphics.drawable.toBitmap
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
@@ -40,6 +42,7 @@ internal enum class SetupPage(val title:String,val description:String="") {
  SUGGEST("Set up your home screen.","Pick your apps, choose a layout, done."),
  APPS("Pick your apps","Choose up to 14 apps. You can change this anytime."),
  PLACE("Choose a layout","Pick a layout or build your own with apps, widgets, and wallpaper."), PLACE_CITY("Weather city","Set the city for your weather forecast."),
+ DRAWER("App drawer"),
  CLOCK("Clock widget","Pick a clock style, or turn it off."),
  BATTERY("Battery widget","Pick a battery style, or turn it off."),
  WEATHER("Weather widget","Pick a weather size, or turn it off."),
@@ -74,19 +77,35 @@ internal fun initialHomeSetupPage(onboarded: Boolean, showIntro: Boolean, creati
 internal fun firstRunAppSelectionPage(legalAccepted: Boolean) =
  if (legalAccepted) SetupPage.APPS else SetupPage.LEGAL
 
+// Replaying the tour uses the same short picker. Run home setup still opens the full editor.
+internal fun useEverydaySetup(onboarded:Boolean, showIntro:Boolean, creatingMode:Boolean) =
+ !creatingMode && (!onboarded || showIntro)
+
+internal fun restoreFirstRunStep(page:SetupPage, legalAccepted:Boolean, hasSelection:Boolean):SetupPage = when {
+ page == SetupPage.WELCOME || page == SetupPage.LANGUAGE -> SetupPage.WELCOME
+ !legalAccepted || page == SetupPage.LEGAL -> SetupPage.LEGAL
+ (page == SetupPage.PLACE_CITY || page == SetupPage.DRAWER) && hasSelection -> page
+ else -> SetupPage.APPS
+}
+
 internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<String>): List<String> =
  chosen.asSequence().filter { it in installedVisibleKeys }.distinct().take(14).toList()
 
 @Composable internal fun HomeSetup(a:MainActivity,onComplete:()->Unit={},onCancel:(()->Unit)?=null,showIntro:Boolean=false,creatingMode:Boolean=false){
  val quickFirstRun = !a.onboarded && !showIntro && !creatingMode
+ val everydaySetup = useEverydaySetup(a.onboarded,showIntro,creatingMode)
  var page by rememberSaveable(stateSaver=setupPageStateSaver){mutableStateOf(initialHomeSetupPage(a.onboarded,showIntro,creatingMode))}
  var skipAfterLegal by rememberSaveable { mutableStateOf(false) }
  var modeName by rememberSaveable { mutableStateOf("") }
  val validModeName = !creatingMode || (modeName.isNotBlank() && a.homeModes.none { it.name.equals(modeName.trim(), true) } && a.homeModes.size < HomeModeRepository.MAX_MODES)
+ var drawerMode by rememberSaveable{mutableStateOf(if(a.onboarded) a.drawerConfig.viewMode else DrawerViewMode.GRID)}
  var setupLanguage by remember{mutableStateOf(KabirLanguages.currentOption(a))}
  val editorStates=rememberSaveableStateHolder()
  val history=rememberSaveable(saver=listSaver<SnapshotStateList<String>,String>(save={it.toList()},restore={it.toMutableStateList()})){mutableStateListOf<String>()}
- fun go(next:SetupPage){if(history.lastOrNull()?.let{restoreSetupPage(it)}!=page)history.add(page.name);page=next}
+ fun go(next:SetupPage){
+  if(!quickFirstRun && history.lastOrNull()?.let{restoreSetupPage(it)}!=page)history.add(page.name)
+  page=next
+ }
  val apps=remember(a.apps,a.hiddenApps.toList()){a.apps.filter{it.key !in a.hiddenApps}}
  val chosen=rememberSaveable(saver=listSaver<SnapshotStateList<String>,String>(save={it.toList()},restore={it.toMutableStateList()})){mutableStateListOf<String>()}
  val slots=rememberSaveable(saver=listSaver<SnapshotStateList<String?>,String>(save={it.map{key->key.orEmpty()}},restore={it.map{key->key.takeIf{it.isNotBlank()}}.toMutableStateList()})){mutableStateListOf<String?>()}
@@ -119,7 +138,8 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
  var clockJson by rememberSaveable{mutableStateOf(a.clockConfig.toJson().toString())}
  var pack by rememberSaveable{mutableStateOf(a.iconPack)}
  var labels by rememberSaveable{mutableStateOf(a.labels)}
- var weatherSource by rememberSaveable{mutableStateOf(a.weatherSource)}
+ var weatherSource by rememberSaveable{mutableStateOf(if(everydaySetup && (!a.onboarded || a.weatherPlace==null)) "auto" else a.weatherSource)}
+ var locationDenied by rememberSaveable{mutableStateOf(false)}
  var weatherPlaceJson by rememberSaveable{mutableStateOf(a.weatherPlace?.toJson()?.toString())}
  var weatherRefreshMinutes by rememberSaveable{mutableIntStateOf(a.weatherRefreshMinutes)}
  val icons=IconConfig.fromJson(org.json.JSONObject(iconJson));val badges=BadgeConfig.fromJson(org.json.JSONObject(badgeJson));val clockConfig=ClockConfig.fromJson(org.json.JSONObject(clockJson))
@@ -138,7 +158,9 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
   if(applying || placing)return
   if(quickFirstRun){
    when(page){
-    SetupPage.APPS,SetupPage.LEGAL->go(SetupPage.WELCOME)
+    SetupPage.DRAWER->page=SetupPage.PLACE_CITY
+    SetupPage.PLACE_CITY->page=SetupPage.APPS
+    SetupPage.APPS,SetupPage.LEGAL->page=SetupPage.WELCOME
     else->Unit
    }
    return
@@ -149,11 +171,7 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
  BackHandler(enabled = !quickFirstRun || page != SetupPage.WELCOME){back()}
  LaunchedEffect(quickFirstRun,page,a.legalConsentAccepted){
   if (quickFirstRun) {
-   val restored = when (page) {
-    SetupPage.WELCOME, SetupPage.LEGAL -> page
-    SetupPage.LANGUAGE -> SetupPage.WELCOME
-    else -> firstRunAppSelectionPage(a.legalConsentAccepted)
-   }
+   val restored = restoreFirstRunStep(page,a.legalConsentAccepted,chosen.isNotEmpty())
    if (restored != page) page = restored
   }
  }
@@ -199,6 +217,7 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
    a.setupCelebrationWidgets=selectedWidgets.toList()
    a.setupCelebration=true
    phase="build home layout";a.applyGuidedHome(slots.toList(),if(clock)clockStyle else null,if(battery)batteryStyle else null,searchBar,quickApps,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,preservePreviousModeWidgets=creatingMode,showWeather=weather,weatherWidth=weatherWidth,weatherHeight=weatherHeight,gridColumns=gridColumns,gridRows=gridRows,gridDockSlots=gridDockSlots,chosenPresetName=if(creatingMode) null else chosenPresetName)
+   if(everydaySetup && drawerMode!=a.drawerConfig.viewMode)a.drawerConfigChanged{it.copy(viewMode=drawerMode)}
    a.save()
    onComplete()
   }catch(e:CancellationException){throw e}catch(e:Exception){android.util.Log.e("HomeSetup","Failed during $phase (wallpaperApplied=$wallpaperApplied)",e);applyError=when{wallpaperApplied->uiText("Your wallpaper was applied, but home setup did not finish. Your choices are saved; tap Finish to retry.");wallpaper==-1->uiText("Home setup did not finish. Your choices are saved; tap Finish to retry.");else->uiString(R.string.setup_wallpaper_apply_error)};applying=false}finally{
@@ -249,18 +268,24 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
   if(page==SetupPage.HOME_FEATURE){
    FocusedTheme(a){
     androidx.activity.compose.BackHandler{back()}
-    PhotoLauncherIntro(a,onStartSetup={go(SetupPage.SUGGEST)})
+    PhotoLauncherIntro(a,onStartSetup={go(if(everydaySetup) firstRunAppSelectionPage(a.legalConsentAccepted) else SetupPage.SUGGEST)})
    }
    return
   }
  fun finishFirstRun(){
   if(applying)return
   if(!a.legalConsentAccepted){go(SetupPage.LEGAL);return}
-  val keys = firstRunAppKeys(chosen,apps.mapTo(HashSet()){it.key})
-  if(keys.isEmpty())return
+  val keys = everydayHomeKeys(chosen,apps)
+  if(keys.isEmpty()){chosen.clear();page=SetupPage.APPS;return}
   applying=true
   try {
    val everyday = HomeModePresets.all.first { it.id == HomeModeRepository.EVERYDAY_ID }
+   a.iconConfig=a.iconConfig.copy(scale=1.15f)
+   a.labels=false
+   a.clockConfig=a.clockConfig.copy(time24=android.text.format.DateFormat.is24HourFormat(a))
+   a.weatherSource=weatherSource
+   a.weatherPlace=weatherPlace
+   a.manualWeatherPlace=weatherPlace
    a.setupCelebrationWidgets=emptyList()
    a.setupCelebration=true
    a.applyGuidedHome(keys,everyday.clockStyle.takeIf{everyday.clock},everyday.batteryStyle.takeIf{everyday.battery},
@@ -269,6 +294,7 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
     batteryWidth=everyday.batteryWidth,batteryHeight=everyday.batteryHeight,
     showWeather=everyday.weather,weatherWidth=everyday.weatherWidth,weatherHeight=everyday.weatherHeight,
     gridColumns=everyday.columns,gridRows=5,gridDockSlots=everyday.dockSlots,promptForDefaultHome=false,freshEveryday=true)
+   a.drawerConfigChanged{it.copy(viewMode=drawerMode)}
    onComplete()
   } catch(e:Exception) {
    a.setupCelebration=false
@@ -278,11 +304,30 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
    applying=false
   }
  }
+ fun completeEveryday(){
+  if(!a.legalConsentAccepted){go(SetupPage.LEGAL);return}
+  if(!a.onboarded){finishFirstRun();return}
+  // Replay never changes an existing Home without the review and Apply action.
+  slots.clear()
+  slots.addAll(everydayHomeKeys(chosen,apps))
+  if(slots.isEmpty()){chosen.clear();page=SetupPage.APPS;return}
+  go(SetupPage.REVIEW)
+ }
+ val requestWeatherPermission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){granted->
+  if(page==SetupPage.PLACE_CITY && everydaySetup && weatherSource=="auto"){
+   if(granted || hasWeatherLocationPermission(a))go(SetupPage.DRAWER) else locationDenied=true
+  }
+ }
  fun next(){
+  if(everydaySetup && page==SetupPage.DRAWER){completeEveryday();return}
+  if(everydaySetup && page==SetupPage.APPS){
+   if(!a.legalConsentAccepted){go(SetupPage.LEGAL);return}
+   if(chosen.isNotEmpty())go(SetupPage.PLACE_CITY)
+   return
+  }
   if(quickFirstRun){
    when(page){
     SetupPage.WELCOME,SetupPage.LEGAL->go(firstRunAppSelectionPage(a.legalConsentAccepted))
-    SetupPage.APPS->finishFirstRun()
     else->go(SetupPage.WELCOME)
    }
    return
@@ -303,7 +348,8 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
  val compactAppSelection=page==SetupPage.APPS && LocalConfiguration.current.screenWidthDp>=600 && LocalConfiguration.current.screenHeightDp<600
   val setupTitle=when{
    page==SetupPage.LANGUAGE->stringResource(R.string.setup_language_title)
-   page==SetupPage.SUGGEST->uiString(R.string.pick_your_most_used_apps)
+   page==SetupPage.SUGGEST || (everydaySetup && page==SetupPage.APPS)->uiString(R.string.pick_your_most_used_apps)
+   page==SetupPage.DRAWER->uiString(R.string.settings_app_drawer)
    page==SetupPage.WEATHER->uiString(R.string.weather_widget)
    page==SetupPage.PLACE && showPlacementOptions->uiString(R.string.choose_a_layout)
    page==SetupPage.PLACE && !showPlacementOptions->uiString(R.string.arrange_apps)
@@ -313,6 +359,8 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
   }
   val setupDescription=when{
    compactAppSelection || page==SetupPage.LANGUAGE || page==SetupPage.OPTIMIZE -> ""
+   page==SetupPage.DRAWER -> uiString(R.string.drawer_layout_and_categories_description)
+   page==SetupPage.APPS && everydaySetup -> uiString(R.string.everyday_setup_apps)
    page==SetupPage.WEATHER -> uiString(R.string.setup_weather_description)
    page==SetupPage.PLACE && showPlacementOptions -> uiString(R.string.pick_from_five_preset_layouts)
    page==SetupPage.PLACE && !showPlacementOptions -> uiString(R.string.setup_pick_apps_or_layout)
@@ -326,8 +374,17 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
   val applyingSetupLabel=uiString(R.string.applying_setup)
   val setupFooter:(@Composable ()->Unit)?=when {
    page in listOf(SetupPage.CHOICE,SetupPage.PLACE,SetupPage.OPTIMIZE,SetupPage.LEGAL) || compactAppSelection -> null
-   page==SetupPage.WHATS_NEW -> {{PremiumButton(continueLabel,{next()})}}
-   else -> {{PremiumButton(when(page){SetupPage.LANGUAGE->continueLabel;SetupPage.SEARCH_INTRO->uiString(R.string.setup_start_guided);SetupPage.SHOWCASE,SetupPage.HOME_MODES_INTRO,SetupPage.SEARCH_APPEARANCE->startSetupLabel;SetupPage.APPS->if(quickFirstRun)uiString(R.string.s_continue)else arrangeAppsLabel;else->nextLabel},{next()},enabled=!applying && !placing && (page!=SetupPage.APPS || chosen.isNotEmpty()))}}
+   everydaySetup && page==SetupPage.PLACE_CITY -> {{
+    val auto=weatherSource=="auto"
+    PremiumButton(uiString(if(auto) R.string.weather_use_device_location else R.string.s_continue),{
+     if(auto && !hasWeatherLocationPermission(a)){
+      locationDenied=false
+      requestWeatherPermission.launch(android.Manifest.permission.ACCESS_COARSE_LOCATION)
+     }else go(SetupPage.DRAWER)
+    },enabled=!applying && (auto || weatherPlace!=null))
+   }}
+   page==SetupPage.WHATS_NEW || page==SetupPage.DRAWER -> {{PremiumButton(continueLabel,{next()},enabled=!applying)}}
+   else -> {{PremiumButton(when(page){SetupPage.LANGUAGE->continueLabel;SetupPage.SEARCH_INTRO->uiString(R.string.setup_start_guided);SetupPage.SHOWCASE,SetupPage.HOME_MODES_INTRO,SetupPage.SEARCH_APPEARANCE->startSetupLabel;SetupPage.APPS->if(everydaySetup)uiString(R.string.s_continue)else arrangeAppsLabel;else->nextLabel},{next()},enabled=!applying && !placing && (page!=SetupPage.APPS || chosen.isNotEmpty()))}}
   }
   FocusedTheme(a){Box(Modifier.fillMaxSize()){CompositionLocalProvider(LocalPreviewClock provides clockConfig){FocusedPage(setupTitle,setupDescription,onBack={back()},footer=setupFooter){
   @OptIn(ExperimentalSharedTransitionApi::class)
@@ -422,8 +479,24 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
      Text(stringResource(R.string.setup_start_blank),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)
     }
    }
+   SetupPage.DRAWER->Column(Modifier.fillMaxSize()){
+    applyError?.let { Text(it,color=MaterialTheme.colorScheme.error) }
+    SetupDrawerOptions(drawerMode){drawerMode=it}
+   }
    SetupPage.PLACE_CITY->Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())){
-    WeatherLocationEditor(a,weatherSource,weatherPlace,onSelection={mode,city->weatherSource=mode;weatherPlaceJson=city?.toJson()?.toString()},refreshMinutes=weatherRefreshMinutes,onRefresh={weatherRefreshMinutes=it})
+    WeatherLocationEditor(a,weatherSource,weatherPlace,onSelection={mode,city->
+     weatherSource=mode
+     weatherPlaceJson=city?.toJson()?.toString()
+     locationDenied=false
+    },refreshMinutes=weatherRefreshMinutes,onRefresh={weatherRefreshMinutes=it},cityOnly=everydaySetup)
+    if(everydaySetup){
+     if(locationDenied)Text(uiString(R.string.weather_device_location_denied),color=MaterialTheme.colorScheme.error)
+     TextButton(onClick={
+      weatherSource=if(a.onboarded)a.weatherSource else "manual"
+      weatherPlaceJson=if(a.onboarded)a.weatherPlace?.toJson()?.toString() else null
+      go(SetupPage.DRAWER)
+     },modifier=Modifier.align(Alignment.CenterHorizontally).heightIn(min=48.dp)){Text(uiString(R.string.do_later))}
+    }
    }
    SetupPage.SUGGEST->UsageSuggestions(
     a,apps,chosen.toList(),
@@ -437,11 +510,11 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
         Text(uiFormat(R.string.setup_selected_apps_limit,"count" to chosen.size,"max" to 14),modifier=Modifier.weight(1f),fontWeight=FontWeight.Medium)
         if(compactAppSelection){
          if(chosen.isNotEmpty())TextButton(onClick={scope.launch{selectionScroll.animateScrollToItem(0)}}){Text(uiString(R.string.view_selected))}
-         PineGlassButton(onClick={next()},enabled=chosen.isNotEmpty()&&!applying,modifier=Modifier.heightIn(min=48.dp),shape=RoundedCornerShape(15.dp),contentPadding=PaddingValues(horizontal=16.dp,vertical=8.dp)){Text(uiString(if(quickFirstRun)R.string.s_continue else R.string.arrange_apps),fontSize=13.sp,fontWeight=FontWeight.SemiBold)}
+         PineGlassButton(onClick={next()},enabled=chosen.isNotEmpty()&&!applying,modifier=Modifier.heightIn(min=48.dp),shape=RoundedCornerShape(15.dp),contentPadding=PaddingValues(horizontal=16.dp,vertical=8.dp)){Text(uiString(if(everydaySetup)R.string.s_continue else R.string.arrange_apps),fontSize=13.sp,fontWeight=FontWeight.SemiBold)}
         }else if(chosen.isNotEmpty())TextButton(onClick={scope.launch{selectionScroll.animateScrollToItem(0)}}){Text(uiString(R.string.view_selected))}
        }
        LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("setup_app_selection_list"),state=selectionScroll,verticalArrangement=Arrangement.spacedBy(10.dp)){
-        if(quickFirstRun) item("setup_auto_pick"){
+        if(everydaySetup) item("setup_auto_pick"){
          FirstRunAutoPick(a,apps,chosen.toList()) { keys -> chosen.clear();chosen.addAll(keys) }
         }
         item("selected_apps"){

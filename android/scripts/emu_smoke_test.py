@@ -109,7 +109,7 @@ def has_text(xml: str, label: str) -> bool:
 
 
 def app_picker(xml: str) -> bool:
-    return has_text(xml, "Pick your apps") and "Auto (Digital Wellbeing)" in xml
+    return has_text(xml, "Pick your most-used apps") and "Auto (Digital Wellbeing)" in xml
 
 
 def persist_state() -> tuple[bool, list, list]:
@@ -223,6 +223,16 @@ def main() -> int:
     picker = dump_ui()
     tap_exact(picker, "Continue")
 
+    city = wait_for_screen(dump_ui(), lambda x: has_text(x, "Weather city"))
+    record("weather_city_before_home", has_text(city, "Use device location")
+           and has_text(city, "Auto") and has_text(city, "Manual")
+           and not has_text(city, "Refresh interval"), str(visible_texts(city)))
+    # Keep this smoke run offline and never grant a location permission.
+    tap_exact(city, "Do later")
+    drawer = wait_for_screen(dump_ui(), lambda x: has_text(x, "App drawer"))
+    record("drawer_layout_choices", all(has_text(drawer, name) for name in ("Grid", "List", "App Library")),
+           str(visible_texts(drawer)))
+    tap_exact(drawer, "Continue")
     all_set = wait_for_screen(dump_ui(), lambda x: has_text(x, "All set"), attempts=6)
     record("all_set_without_arranging_apps", has_text(all_set, "All set"), str(visible_texts(all_set)))
     tap_exact(all_set, "Continue")
@@ -232,6 +242,15 @@ def main() -> int:
     record("fresh_home_weather_visible", has_text(home, "Choose a city") and len(weather) == 1, str(visible_texts(home)))
     record("fresh_home_and_dock_saved", onboarded and bool(dock) and bool(dock[0]), f"dock count={len(dock)}")
 
+    prefs = ET.fromstring(adb("shell", "run-as", PKG, "cat", "shared_prefs/launcher.xml"))
+    icons = json.loads(prefs.findtext("./string[@name='icon_config']", "{}"))
+    drawer_config = json.loads(prefs.findtext("./string[@name='app_drawer_config_v1']", "{}"))
+    record("grid_is_default", drawer_config.get("view") == "GRID")
+    labels = prefs.find("./boolean[@name='labels']")
+    record("fresh_icon_size_and_hidden_home_labels", abs(icons.get("scale", 0) - 1.15) < .001
+           and labels is not None and labels.get("value") == "false")
+    record("everyday_widgets", {"clock", "weather", "battery"}.issubset(
+        {item.get("kind") for item in items if item.get("page") == 0}))
     launch(clear=False)
     home = wait_for_screen(dump_ui(), lambda x: has_text(x, "Choose a city"), attempts=6)
     reopened, items_after, dock_after = persist_state()

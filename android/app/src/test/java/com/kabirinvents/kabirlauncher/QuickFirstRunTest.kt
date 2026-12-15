@@ -15,6 +15,40 @@ class QuickFirstRunTest {
         assertEquals(SetupPage.APPS, firstRunAppSelectionPage(true))
     }
 
+    @Test fun everydaySetupDoesNotReplaceTheFullEditorOrNewModeFlow() {
+        assertEquals(true, useEverydaySetup(onboarded = false, showIntro = false, creatingMode = false))
+        assertEquals(true, useEverydaySetup(onboarded = true, showIntro = true, creatingMode = false))
+        assertEquals(false, useEverydaySetup(onboarded = true, showIntro = false, creatingMode = false))
+        assertEquals(false, useEverydaySetup(onboarded = true, showIntro = true, creatingMode = true))
+    }
+
+    @Test fun cityIsRestoredOnlyWithConsentAndSelectedApps() {
+        assertEquals(SetupPage.DRAWER, restoreFirstRunStep(SetupPage.DRAWER, true, true))
+        assertEquals(SetupPage.PLACE_CITY, restoreFirstRunStep(SetupPage.PLACE_CITY, true, true))
+        assertEquals(SetupPage.APPS, restoreFirstRunStep(SetupPage.PLACE_CITY, true, false))
+        assertEquals(SetupPage.LEGAL, restoreFirstRunStep(SetupPage.PLACE_CITY, false, true))
+        listOf(SetupPage.PLACE, SetupPage.CLOCK, SetupPage.CLOCK_OPTIONS, SetupPage.BATTERY,
+            SetupPage.WEATHER, SetupPage.EXTRAS, SetupPage.ICONS).forEach { page ->
+            assertEquals(SetupPage.APPS, restoreFirstRunStep(page, true, true))
+        }
+    }
+
+    @Test fun everydayPinsOnlySelectedEssentialsAndOneRowInSelectionOrder() {
+        val roles = listOf(
+            DeviceApp("com.samsung.android.dialer/Main", "Teléfono"),
+            DeviceApp("com.google.android.apps.messaging/Main", "Mensajes"),
+            DeviceApp("com.android.chrome/Main", "Chrome"),
+            DeviceApp("com.sec.android.app.camera/Main", "Cámara")
+        )
+        val others = (1..10).map { DeviceApp("other-$it", "App $it") }
+        val selected = (others + roles.reversed()).map { it.key }
+        val visible = (roles + others).reversed()
+        assertEquals(roles.map { it.key } + selected.take(4), everydayHomeKeys(selected, visible))
+        assertEquals(selected.take(3), everydayHomeKeys(selected.take(3), visible))
+        assertEquals(listOf(roles[2].key, selected.first()), everydayHomeKeys(
+            listOf("hidden", selected.first(), roles[2].key, selected.first()), visible))
+    }
+
     @Test fun chosenAppsKeepTheirOrderAndIgnoreUnavailableApps() {
         assertEquals(listOf("b", "a"), firstRunAppKeys(listOf("b", "missing", "b", "a"), setOf("a","b")))
         val keys = (0..20).map { "app-$it" }

@@ -379,6 +379,26 @@ class FocusedUiTest {
   checkGalleryPage("home"); compose.onNodeWithText("Start setup").assertDoesNotExist(); shot("intro-07-photo-home"); click("Continue")
   checkGalleryPage("drawer"); compose.onNodeWithText("Start setup").assertDoesNotExist(); click("Previous"); checkGalleryPage("home"); click("Continue"); shot("intro-08-photo-drawer"); click("Continue")
   checkGalleryPage("search");shot("intro-09-photo-search");click("Start setup");shot("setup-01-choice")
+  val originalIcons = a.iconConfig
+  val originalLabels = a.labels
+  val originalDrawer = a.drawerConfig
+  compose.onNodeWithTag("setup_app_selection_list").assertIsDisplayed()
+  compose.onAllNodesWithTag("setup_first_app_row").onFirst().performClick()
+  click("Continue")
+  compose.onNodeWithText("Weather city").assertIsDisplayed()
+  compose.onNodeWithText("Refresh interval").assertDoesNotExist()
+  compose.onNodeWithText("Do later").performScrollTo().performClick()
+  compose.onNodeWithText("List").performScrollTo().performClick()
+  click("Continue")
+  Assert.assertEquals(originalDrawer,a.drawerConfig)
+  compose.onNodeWithTag("setup_apply").assertIsDisplayed()
+  compose.onNodeWithText(a.getString(R.string.this_will_replace_your_current_home_screen_layout)).assertIsDisplayed()
+  Assert.assertEquals(originalIcons,a.iconConfig)
+  Assert.assertEquals(originalLabels,a.labels)
+
+  // The optional Settings editor still offers the full set of controls.
+  show{HomeSetup(a,onComplete={finished.value=true})}
+  click("Start guided setup")
   click("Choose myself");shot("setup-02-pick-apps")
   val list=compose.onNodeWithTag("setup_app_selection_list")
   if(!compose.onNodeWithText("Arrange apps").fetchSemanticsNode().config.contains(SemanticsActions.OnClick) || compose.onAllNodes(hasText("Arrange apps") and isEnabled()).fetchSemanticsNodes().isEmpty()){
@@ -640,17 +660,46 @@ class FocusedUiTest {
   compose.onNodeWithTag("intro_photo_search").assertIsDisplayed()
   compose.onNodeWithText("Try gestures").assertDoesNotExist()
   compose.onNodeWithText("Start setup").performClick()
-  compose.onNodeWithTag("setup_app_suggestions").assertIsDisplayed()
+  compose.onNodeWithTag("setup_app_selection_list").assertIsDisplayed()
   compose.onNodeWithTag("page_title").assertTextEquals("Pick your most-used apps")
   compose.onNodeWithText("Auto (Digital Wellbeing)").assertIsDisplayed()
-  compose.onNodeWithText("Choose myself").assertIsDisplayed()
+  compose.onNodeWithText("Choose myself").assertDoesNotExist()
+  compose.onNodeWithText("G").assertDoesNotExist()
  }
- @Test fun onboardingCanSkipPhotosWithoutSkippingSetup(){
-  openIntroGallery()
-  compose.onNodeWithText("Start setup").performClick()
-  compose.onNodeWithTag("intro_photo_gallery").assertDoesNotExist()
-  compose.onNodeWithText("Choose myself").assertExists().performClick()
-  compose.onNodeWithTag("setup_app_selection_list").assertIsDisplayed()
+ @Test fun freshEverydayNeedsOnlyAppsCityAndDrawerBeforeCompletion(){
+  val a=compose.activity
+  val clock24=android.text.format.DateFormat.is24HourFormat(a)
+  compose.runOnIdle{a.onboarded=false;a.legalConsentAccepted=true}
+  val done=mutableStateOf(false)
+  show{if(!done.value)HomeSetup(a,onComplete={done.value=true})}
+  compose.onNodeWithTag("intro_welcome_next").performClick()
+  compose.onNodeWithTag("page_title").assertTextEquals("Pick your most-used apps")
+  compose.onNodeWithText("Continue").assertIsNotEnabled()
+  compose.onAllNodesWithTag("setup_first_app_row").onFirst().performClick()
+  compose.onNodeWithText("Continue").performClick()
+  compose.onNodeWithTag("page_title").assertTextEquals("Weather city")
+  compose.onNodeWithText("Auto").assertIsSelected()
+  compose.onNodeWithText("Refresh interval").assertDoesNotExist()
+  compose.onNodeWithText("Manual").performClick()
+  compose.onNodeWithText("Continue").assertIsNotEnabled()
+  compose.onNodeWithText("Auto").performClick()
+  compose.onNodeWithText("Use device location").assertIsDisplayed()
+  compose.onNodeWithContentDescription("Back").performClick()
+  compose.onNodeWithText("Continue").assertIsEnabled().performClick()
+  compose.onNodeWithText("Do later").performScrollTo().performClick()
+  compose.onNodeWithText("Grid").assertIsSelected()
+  compose.onNodeWithText("List").assertIsNotSelected()
+  compose.onNodeWithText("App Library").performScrollTo().performClick().assertIsSelected()
+  compose.onNodeWithText("Continue").performClick()
+  compose.runOnIdle{
+   Assert.assertEquals(DrawerViewMode.LIBRARY,a.drawerConfig.viewMode)
+   Assert.assertTrue(done.value && a.onboarded && a.setupCelebration)
+   Assert.assertEquals(1.15f,a.iconConfig.scale,.0001f)
+   Assert.assertFalse(a.labels)
+   Assert.assertEquals(clock24,a.clockConfig.time24)
+   Assert.assertTrue(a.dock.first().isNotBlank() && a.showHomeDock)
+   Assert.assertTrue(a.items.filter{it.page==0}.map{it.kind}.containsAll(listOf("clock","weather","battery")))
+  }
  }
  @Test fun clearFaceShowsAndHidesClockDetails(){
   val off=ClockConfig(showDate=false,showWeather=false,showCondition=false,showLocation=false,showBattery=false)
