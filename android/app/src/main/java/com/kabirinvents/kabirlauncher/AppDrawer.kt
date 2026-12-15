@@ -28,7 +28,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed as gridItemsIndexed
 import androidx.compose.foundation.lazy.items
@@ -77,6 +76,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -91,6 +91,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -494,6 +495,12 @@ private data class DrawerAlphabetIndex(
     val onSelect: (Char) -> Unit
 )
 
+private data class DrawerListLetterJump(
+    val letter: Char,
+    val firstVisibleIndex: Int,
+    val scrollOffset: Int
+)
+
 private data class DrawerUnifiedPage(
     val category: DrawerCategory,
     val categoryIndex: Int,
@@ -517,13 +524,18 @@ internal fun Drawer(
     onDrawerDragEnd: () -> Unit,
     kabirApps: List<DeviceApp> = emptyList(),
     onKabirApp: (DeviceApp) -> Unit = onLaunch,
-    onKabirHold: (DeviceApp) -> Unit = onHold
+    onKabirHold: (DeviceApp) -> Unit = onHold,
+    installedApps: List<DeviceApp> = a.apps
 ) {
     val config = a.drawerConfig
     val compactDrawerText = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 450 || androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.6f
     val kabirDrawerApps = kabirApps
     val kabirDrawerKeys = remember(kabirDrawerApps) { kabirDrawerApps.mapTo(hashSetOf()) { it.key } }
-    val allApps = a.apps.filter { it.key !in a.hiddenApps && it.key !in kabirDrawerKeys }
+    val allApps = installedApps.filter { it.key !in a.hiddenApps && it.key !in kabirDrawerKeys }
+    val customizations = a.appCustomizations.toMap()
+    val labels: (DeviceApp) -> String = remember(a, customizations) {
+        { app -> a.appLabel(app) }
+    }
     val categoryRows = remember(config.customCategories, config.pageOrder) {
         AppDrawerStore.categories(config) + DrawerCategory("hidden", "Hidden", false)
     }
@@ -544,9 +556,9 @@ internal fun Drawer(
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
 
-    LaunchedEffect(isOpen, a.accessVersion, a.apps, config.showMostUsed) {
+    LaunchedEffect(isOpen, a.accessVersion, installedApps, config.showMostUsed) {
         if (!isOpen) return@LaunchedEffect
-        val snapshot = a.apps.toList()
+        val snapshot = installedApps.toList()
         installTimes = withContext(Dispatchers.IO) { a.drawerInstalledTimes(snapshot) }
         usageReady = false
         usageTimes = if (config.showMostUsed && a.hasUsageAccess()) a.drawerForegroundTimes(snapshot) else emptyMap()
@@ -576,12 +588,12 @@ internal fun Drawer(
     }
     val suggestionKeys = usageSuggestions + a.recentApps.toList() + a.dock.toList() +
         a.items.filter { it.kind == "app" }.map { it.key }
-    val folders = remember(useLibrary, allApps, visibleKabir, suggestionKeys, config, installTimes, usageTimes, a.appCustomizations.toMap()) {
+    val folders = remember(useLibrary, allApps, visibleKabir, suggestionKeys, config, installTimes, usageTimes, customizations) {
         if (useLibrary) appLibraryFolders(allApps + visibleKabir, emptySet(), config, a::appLabel, suggestionKeys, installTimes, usageTimes)
         else emptyList()
     }
     val hiddenApps = if (useLibrary && libraryFolderId == LIBRARY_HIDDEN && hiddenUnlocked) {
-        (a.apps + kabirDrawerApps).filter { it.key in a.hiddenApps }.distinctBy { it.key }
+        (installedApps + kabirDrawerApps).filter { it.key in a.hiddenApps }.distinctBy { it.key }
     } else emptyList()
     LaunchedEffect(useLibrary, folders, libraryFolderId) {
         if (libraryFolderId != LIBRARY_HIDDEN && folders.none { it.id == libraryFolderId }) libraryFolderId = null
@@ -601,8 +613,8 @@ internal fun Drawer(
     val iconSize = when (config.density) { DrawerDensity.COMPACT -> 42.dp; DrawerDensity.COMFORTABLE -> 54.dp; DrawerDensity.LARGE -> 58.dp }
 
     val unifiedPages = remember(
-        categoryRows, allApps, a.apps, a.hiddenApps, kabirDrawerApps, kabirDrawerKeys,
-        config, installTimes, usageTimes, hiddenUnlocked, selecting, pageSize, useLibrary
+        categoryRows, allApps, installedApps, a.hiddenApps.toList(), kabirDrawerApps, kabirDrawerKeys,
+        config, installTimes, usageTimes, hiddenUnlocked, selecting, pageSize, useLibrary, labels
     ) {
         if (useLibrary) emptyList() else buildList {
             categoryRows.forEachIndexed { catIdx, category ->
@@ -614,7 +626,7 @@ internal fun Drawer(
                         add(DrawerUnifiedPage(category, catIdx, 0, isListMode = true))
                     }
                     category.id == "hidden" -> {
-                        val hiddenRegular = a.apps.filter { it.key in a.hiddenApps && it.key !in kabirDrawerKeys }
+                        val hiddenRegular = installedApps.filter { it.key in a.hiddenApps && it.key !in kabirDrawerKeys }
                         val hiddenKabir = kabirDrawerApps.filter { it.key in a.hiddenApps }
                         val sortedHidden = AppDrawerStore.sortApps(hiddenRegular, config.sortMode, a::appLabel, installTimes, usageTimes, config.customOrder)
                         val combined = hiddenKabir.map { it to true } + sortedHidden.map { it to false }
@@ -651,19 +663,25 @@ internal fun Drawer(
     val activeDrawerPage = unifiedPages.getOrNull(pager.currentPage)
     val activeCategoryId = activeDrawerPage?.category?.id
     val activeCategoryIndex = activeDrawerPage?.categoryIndex ?: 0
-    val listAlphabetIndex = remember(activeCategoryId, config.viewMode, isOpen) {
+    val query = search.trim()
+    val listAlphabetIndex = remember(activeCategoryId, config.viewMode, query.isBlank(), selecting) {
         mutableStateOf<DrawerAlphabetIndex?>(null)
     }
-    val gridAlphabetTargets = remember(unifiedPages, activeCategoryId) {
-        drawerAlphabetTargets(unifiedPages.asSequence().withIndex()
-            .filter { it.value.category.id == activeCategoryId }
-            .flatMap { (page, group) ->
-                group.items.asSequence().filterNot { it.second }.map { (app, _) -> a.appLabel(app) to page }
-            })
+    val gridAlphabetTargets = remember(unifiedPages, activeCategoryId, labels) {
+        drawerAlphabetTargets(
+            unifiedPages.asSequence().withIndex()
+                .filter { it.value.category.id == activeCategoryId }
+                .flatMap { (page, group) ->
+                    group.items.asSequence().filterNot { it.second }.map { (app, _) -> labels(app) to page }
+                }
+        )
     }
-    var gridLetterJump by remember(unifiedPages, activeCategoryId) { mutableStateOf<Pair<Int, Char>?>(null) }
-    LaunchedEffect(pager.settledPage) {
-        if (gridLetterJump?.first != pager.settledPage) gridLetterJump = null
+    var gridLetterJump by remember(activeCategoryId) { mutableStateOf<Pair<Int, Char>?>(null) }
+    LaunchedEffect(pager.settledPage, gridAlphabetTargets) {
+        val (page, letter) = gridLetterJump ?: return@LaunchedEffect
+        if (page != pager.settledPage || gridAlphabetTargets[letter] != page) {
+            gridLetterJump = null
+        }
     }
 
     LaunchedEffect(pager.currentPage) {
@@ -682,7 +700,6 @@ internal fun Drawer(
         if (pager.currentPage >= unifiedPages.size) pager.scrollToPage((unifiedPages.size - 1).coerceAtLeast(0))
     }
 
-    val query = search.trim()
     fun submitSearch() {
         if (query.isBlank()) return
         keyboard?.hide()
@@ -881,10 +898,12 @@ internal fun Drawer(
                 } else Spacer(Modifier.weight(1f))
                 val alphabetIndex = if (activeDrawerPage?.isListMode == true) listAlphabetIndex.value else {
                     val visibleLetter = activeDrawerPage?.items?.firstOrNull { !it.second }
-                        ?.let { drawerAlphabetLetter(a.appLabel(it.first)) }
+                        ?.let { drawerAlphabetLetter(labels(it.first)) }
                     DrawerAlphabetIndex(
                         letters = gridAlphabetTargets.keys.toList(),
-                        currentLetter = gridLetterJump?.takeIf { it.first == pager.currentPage }?.second ?: visibleLetter,
+                        currentLetter = gridLetterJump?.takeIf { (page, letter) ->
+                            page == pager.currentPage && page == gridAlphabetTargets[letter]
+                        }?.second ?: visibleLetter,
                         onSelect = { letter ->
                             gridAlphabetTargets[letter]?.let { target ->
                                 gridLetterJump = target to letter
@@ -1000,7 +1019,7 @@ internal fun Drawer(
                         }
                     })
                     pageData.isListMode -> DrawerAppList(
-                        apps = if (pageData.category.id == "hidden") a.apps.filter { it.key in a.hiddenApps && it.key !in kabirDrawerKeys }
+                        apps = if (pageData.category.id == "hidden") installedApps.filter { it.key in a.hiddenApps && it.key !in kabirDrawerKeys }
                         else sortedAppsForCategory(pageData.category.id, "", allApps, config, installTimes, usageTimes, a),
                         kabirApps = if (pageData.category.id == "hidden") kabirDrawerApps.filter { it.key in a.hiddenApps }
                         else if (!selecting) kabirDrawerApps.filter { it.key !in a.hiddenApps && (pageData.category.id == "all" || AppDrawerStore.categoryIdFor(config, it) == pageData.category.id) }
@@ -1008,7 +1027,7 @@ internal fun Drawer(
                         onKabirLaunch = onKabirApp,
                         onKabirHold = onKabirHold,
                         config = config,
-                        labels = a::appLabel,
+                        labels = labels,
                         installTimes = installTimes,
                         usageTimes = usageTimes,
                         title = if (pageData.category.id == "hidden") (if (compactDrawerText) "Hidden apps" else "Hidden apps stay out of your regular app list.") else "",
@@ -1029,7 +1048,7 @@ internal fun Drawer(
                         isSearching = false,
                         isActivePage = page == pager.currentPage,
                         isOpen = isOpen,
-                        onAlphabetIndex = { listAlphabetIndex.value = it },
+                        onAlphabetIndex = if (!selecting) { index -> listAlphabetIndex.value = index } else null,
                         reducedMotion = a.reducedMotion,
                         onDrawerDrag = onDrawerDrag,
                         onDrawerDragEnd = onDrawerDragEnd
@@ -1260,28 +1279,46 @@ private fun DrawerAppList(
             val targets = remember(sorted, labels, firstAppIndex) {
                 drawerAlphabetTargets(sorted.asSequence().mapIndexed { index, app -> labels(app) to (firstAppIndex + index) })
             }
-            var lastJump by remember(targets) { mutableStateOf<Char?>(null) }
+            val letters = remember(targets) { targets.keys.toList() }
+            var lastJump by remember(targets) { mutableStateOf<DrawerListLetterJump?>(null) }
             val visibleLetter by remember(sorted, labels, targets, firstAppIndex) {
                 derivedStateOf {
-                    val previousJump = lastJump
-                    val previousTarget = previousJump?.let(targets::get)
-                    if (previousJump != null && listState.layoutInfo.visibleItemsInfo.any { it.index == previousTarget }) {
-                        previousJump
-                    } else {
-                        val index = (listState.firstVisibleItemIndex - firstAppIndex).coerceAtLeast(0)
-                        sorted.getOrNull(index)?.let { drawerAlphabetLetter(labels(it)) }
+                    val firstVisibleIndex = listState.firstVisibleItemIndex
+                    lastJump?.takeIf {
+                        firstVisibleIndex == it.firstVisibleIndex && listState.firstVisibleItemScrollOffset == it.scrollOffset
+                    }?.letter ?: sorted.getOrNull((firstVisibleIndex - firstAppIndex).coerceAtLeast(0))
+                        ?.let { drawerAlphabetLetter(labels(it)) }
+                }
+            }
+            LaunchedEffect(lastJump) {
+                val jump = lastJump ?: return@LaunchedEffect
+                snapshotFlow {
+                    listState.firstVisibleItemIndex != jump.firstVisibleIndex ||
+                        listState.firstVisibleItemScrollOffset != jump.scrollOffset
+                }.first { moved -> moved }
+                if (lastJump === jump) lastJump = null
+            }
+            val onSelect: (Char) -> Unit = key(targets, reducedMotion) {
+                val jumpScope = rememberCoroutineScope()
+                remember {
+                    { letter: Char ->
+                        targets[letter]?.let { target ->
+                            lastJump = null
+                            jumpScope.launch {
+                                if (reducedMotion) listState.scrollToItem(target)
+                                else listState.animateScrollToItem(target)
+                                // The last few rows can be visible without reaching the top.
+                                lastJump = DrawerListLetterJump(
+                                    letter, listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset
+                                )
+                            }
+                        }
                     }
                 }
             }
-            LaunchedEffect(targets, visibleLetter, reducedMotion) {
-                onAlphabetIndex(DrawerAlphabetIndex(targets.keys.toList(), visibleLetter) { letter ->
-                    val target = targets[letter] ?: return@DrawerAlphabetIndex
-                    lastJump = letter
-                    scope.launch {
-                        if (reducedMotion) listState.scrollToItem(target)
-                        else listState.animateScrollToItem(target)
-                    }
-                })
+            val alphabetIndex = DrawerAlphabetIndex(letters, visibleLetter, onSelect)
+            SideEffect {
+                onAlphabetIndex(alphabetIndex)
             }
         }
         Box(Modifier.fillMaxSize().padding(horizontal = drawerGridGutter)) {
@@ -1305,7 +1342,6 @@ private fun DrawerAppList(
                 }
                 if (showKabirAfterRegular) kabirSection()
             }
-
         }
     } else if (isSearching) {
         LazyVerticalGrid(
@@ -1832,7 +1868,7 @@ private fun DrawerAlphabetNavigator(index: DrawerAlphabetIndex) {
     val current = index.currentLetter
     TextButton(
         onClick = { expanded = true },
-        modifier = Modifier.heightIn(min = 48.dp).padding(horizontal = 4.dp)
+        modifier = Modifier.sizeIn(minWidth = 48.dp, maxWidth = 136.dp, minHeight = 48.dp)
             .testTag("drawer_alphabet")
             .semantics {
                 contentDescription = uiString(R.string.jump_to_letter)
@@ -1848,7 +1884,13 @@ private fun DrawerAlphabetNavigator(index: DrawerAlphabetIndex) {
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(uiString(R.string.a_z), style = MaterialTheme.typography.labelMedium, maxLines = 1)
+            Text(
+                uiString(R.string.a_z),
+                modifier = Modifier.weight(1f, fill = false),
+                style = MaterialTheme.typography.labelMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
             if (current != null) {
                 Box(
                     Modifier.sizeIn(minWidth = 22.dp, minHeight = 22.dp)
@@ -1865,7 +1907,7 @@ private fun DrawerAlphabetNavigator(index: DrawerAlphabetIndex) {
         val largeText = LocalDensity.current.fontScale >= 1.5f
         AlertDialog(
             onDismissRequest = { expanded = false },
-            title = { Text(uiString(R.string.jump_to_letter)) },
+            title = { Text(uiString(R.string.jump_to_letter), Modifier.semantics { heading() }) },
             text = {
                 LazyVerticalGrid(
                     columns = GridCells.Adaptive(if (largeText) 60.dp else 48.dp),
@@ -1879,13 +1921,16 @@ private fun DrawerAlphabetNavigator(index: DrawerAlphabetIndex) {
                             Modifier.fillMaxWidth().heightIn(min = 48.dp)
                                 .clip(RoundedCornerShape(14.dp))
                                 .background(if (selectedLetter) colors.primaryContainer else colors.surfaceVariant)
-                                .clickable(role = Role.Button) {
-                                    expanded = false
-                                    index.onSelect(letter)
-                                }
+                                .selectable(
+                                    selected = selectedLetter,
+                                    role = Role.Button,
+                                    onClick = {
+                                        expanded = false
+                                        index.onSelect(letter)
+                                    }
+                                )
                                 .semantics {
                                     contentDescription = alphabetJumpAccessibilityLabel(uiString(R.string.jump_to_letter_apps), letter)
-                                    selected = selectedLetter
                                 }
                                 .testTag("drawer_alphabet_letter_$letter"),
                             contentAlignment = Alignment.Center
