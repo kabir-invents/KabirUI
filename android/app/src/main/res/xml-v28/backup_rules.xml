@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Keep launcher preferences, databases, and small catalog/custom-icon files in cloud backups. -->
+    <include domain="sharedpref" path="." />
+    <include domain="database" path="." />
+    <include domain="external" path="." />
+    <include domain="file" path="wallpaper-catalog.json" />
+    <include domain="file" path="launcher_backup_icons" />
+    <!-- Large wallpaper images stay in direct device-to-device transfers, not cloud backups. -->
+    <include domain="file" path="wallpapers" requireFlags="deviceToDeviceTransfer" />
+</full-backup-content>
