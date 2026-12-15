@@ -52,7 +52,7 @@ internal object KabirUIChangelog {
     const val VERSION_NAME = "6.5.0"
 
     val currentChanges = listOf(
-        ReleaseChange("Floating dock", "Your pinned apps sit directly on your wallpaper, without a bar around them."),
+        ReleaseChange("Floating dock", "Pinned apps stay visible. The dock outline is off by default; turn it on if you prefer a border."),
         ReleaseChange("More room on Home", "App icons have more space between them. Menus use solid backgrounds."),
         ReleaseChange("Simpler setup", "The introduction walks you through Home, the app drawer, and search one screen at a time."),
     )
