@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.*
@@ -69,15 +70,14 @@ internal object KabirDesign {
 
     fun shape(radius: Dp) = RoundedCornerShape(radius)
 
-    /** Neutral frosted home chrome sitting on wallpaper. */
-    val glassFill = Color(0xCC000000)
-    val glassFillSoft = Color.White.copy(alpha = .10f)
+    /** Retain the legacy tokens for existing panels. */
+    val glassFill = chromeRaised
     val glassStroke = BorderStroke(1.dp, Color.White.copy(alpha = .14f))
     val glassStrokeSoft = BorderStroke(1.dp, Color.White.copy(alpha = .10f))
 
     val glassSheen: Brush
         get() = Brush.verticalGradient(
-            listOf(Color.White.copy(alpha = .14f), Color.White.copy(alpha = .04f), Color.Transparent)
+            listOf(Color.Transparent, Color.Transparent)
         )
 
     fun colors(base: ColorScheme, highContrast: Boolean, dark: Boolean = true): ColorScheme {
@@ -138,32 +138,6 @@ internal object KabirDesign {
         labelLarge = TextStyle(fontSize = 15.sp, lineHeight = 21.sp, fontWeight = FontWeight.Medium),
         labelMedium = TextStyle(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium),
         labelSmall = TextStyle(fontSize = 11.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium)
-    )
-}
-
-/** Soft frosted panel used on home chrome (dock, trays, search). Scales with the 1–1000 performance score. */
-@Composable
-internal fun KabirGlassSurface(
-    modifier: Modifier = Modifier,
-    radius: Dp = KabirDesign.Radii.lg,
-    strong: Boolean = false,
-    tint: Color = Color.Transparent,
-    content: @Composable () -> Unit
-) {
-    val activity = androidx.activity.compose.LocalActivity.current as? MainActivity
-    val q = activity?.visualQuality
-    val fillFactor = q?.glassFillFactor ?: 1f
-    val edgeFactor = q?.glassEdgeFactor ?: 1f
-    val baseFill = if (strong) KabirDesign.glassFill else KabirDesign.glassFillSoft
-    val fill = baseFill.copy(alpha = (baseFill.alpha * fillFactor).coerceIn(0.04f, 0.92f))
-    val edgeAlpha = (0.10f * edgeFactor).coerceIn(0.04f, 0.28f)
-    val border = BorderStroke(1.dp, Color.White.copy(alpha = edgeAlpha))
-    Surface(
-        modifier = modifier,
-        shape = KabirDesign.shape(radius),
-        color = if (tint.alpha > 0f) fill.compositeOver(tint.copy(alpha = (tint.alpha * edgeFactor).coerceIn(0f, .18f))) else fill,
-        border = border,
-        content = content
     )
 }
 

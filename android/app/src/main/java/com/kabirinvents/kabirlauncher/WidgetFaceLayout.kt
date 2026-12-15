@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,13 +57,12 @@ internal fun WidgetFaceFrame(
         val corner = minOf(24.dp, minOf(maxWidth, height) * .16f)
         val alpha = opacity.coerceIn(0f, 1f)
         val shape = RoundedCornerShape(corner)
-        val glass = launcherControlGlass(shape, enabled = alpha > .9f, radius = corner)
         Surface(
-            Modifier.fillMaxWidth().height(height).then(glass?.draw ?: Modifier),
-            color = if (glass == null) widgetFaceSurface.copy(alpha = alpha) else Color.Transparent,
+            Modifier.fillMaxWidth().height(height),
+            color = widgetFaceSurface.copy(alpha = alpha),
             contentColor = widgetFaceInk,
             shape = shape,
-            border = if (alpha > .01f) BorderStroke(1.dp, glass?.edge ?: widgetFaceLine.copy(alpha = alpha * .72f)) else null
+            border = if (alpha > .01f) BorderStroke(1.dp, widgetFaceLine.copy(alpha = alpha * .72f)) else null
         ) {
             BoxWithConstraints(Modifier.fillMaxSize(), content = content)
         }

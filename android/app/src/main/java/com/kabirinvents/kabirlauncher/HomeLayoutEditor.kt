@@ -52,7 +52,7 @@ internal fun HomeLayoutEditor(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = if (LocalLauncherOptics.current == null) KabirDesign.chromeBackground else Color(0xDC222222),
+        containerColor = KabirDesign.chromeBackground,
         contentColor = Color.White,
         dragHandle = { BottomSheetDefaults.DragHandle(color = Color.White.copy(alpha = .36f)) }
     ) {
@@ -103,7 +103,7 @@ internal fun HomeLayoutEditor(
                     Text(uiString(R.string.icon_size), modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
                     Text("${(iconScale * 100).toInt()}%", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
                 }
-                LiquidGlassSlider(
+                LauncherSlider(
                     value = iconScale,
                     onValueChange = { iconScale = it },
                     valueRange = .8f..1.3f,

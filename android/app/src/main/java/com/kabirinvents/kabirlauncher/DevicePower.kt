@@ -59,7 +59,7 @@ internal fun PowerScoreSlider(
    Text(uiString(R.string.tier_performance_score),fontSize=16.sp,fontWeight=FontWeight.Medium,modifier=Modifier.weight(1f))
   }
   Text(uiString(R.string.effects_description), style = MaterialTheme.typography.bodyMedium)
-  LiquidGlassSlider(
+  LauncherSlider(
    modifier=Modifier.semantics{contentDescription=uiString(R.string.tier_performance_score)},
    value=activeScore.toFloat(),
    onValueChange={raw->activeScore=raw.roundToInt().coerceIn(PerformanceScore.MIN,PerformanceScore.MAX);onScoreChange(activeScore)},

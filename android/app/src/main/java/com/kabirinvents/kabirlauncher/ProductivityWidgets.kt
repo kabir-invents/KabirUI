@@ -243,7 +243,7 @@ internal fun TimerWidgetSettingsPage(a: MainActivity, widget: HomeItem, onBack: 
                 Spacer(Modifier.height(12.dp))
                 OutlinedTextField(localizedProductivityTitle(settings.title), { update(settings.copy(title = it.take(32))) }, label = { Text(uiString(R.string.timer_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("timer_widget_title"))
                 Text(uiFormat(R.string.duration_minutes,"count" to settings.durationSeconds / 60L), fontSize = 14.sp, modifier = Modifier.padding(top = 18.dp, bottom = 6.dp))
-                LiquidGlassSlider(modifier=Modifier.semantics{contentDescription=uiString(R.string.session_length)},value = (settings.durationSeconds / 60f).coerceIn(1f, 120f), onValueChange = { update(settings.withDuration(it.toLong() * 60L)) }, valueRange = 1f..120f, steps = 118)
+                LauncherSlider(modifier=Modifier.semantics{contentDescription=uiString(R.string.session_length)},value = (settings.durationSeconds / 60f).coerceIn(1f, 120f), onValueChange = { update(settings.withDuration(it.toLong() * 60L)) }, valueRange = 1f..120f, steps = 118)
                 Text(uiString(R.string.changing_duration_resets_the_timer), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 PremiumButton(uiString(R.string.reset_timer), { update(settings.reset()) }, modifier = Modifier.fillMaxWidth().padding(top = 16.dp), secondary = true)
             }

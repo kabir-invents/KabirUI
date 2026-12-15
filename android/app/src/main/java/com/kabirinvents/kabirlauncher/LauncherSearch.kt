@@ -522,8 +522,7 @@ internal fun quickSearchMatchRank(query: String, raw: String, display: String): 
                             val panelShape = RoundedCornerShape(27.dp)
                             Box(
                                 Modifier.fillMaxWidth().opticalChrome(panelShape,
-                                    if (a.highContrast) Color(0xFF222224) else Color.White.copy(alpha = .16f),
-                                    tintAlpha = .34f, radius = 27.dp)
+                                    if (a.highContrast) Color(0xFF222224) else KabirDesign.chromeRaised)
                             ) {
                                 Box(Modifier.padding(horizontal = 8.dp, vertical = 12.dp)) {
                                     BoxWithConstraints(Modifier.fillMaxWidth()) {

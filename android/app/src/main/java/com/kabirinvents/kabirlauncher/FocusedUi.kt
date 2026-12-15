@@ -54,12 +54,12 @@ internal fun performLauncherHaptic(
    val selected=selectedFrosted==frosted
    Surface(Modifier.weight(1f).clickable { onSelect(frosted) },shape=RoundedCornerShape(22.dp),color=MaterialTheme.colorScheme.surface,border=BorderStroke(if(selected)2.dp else 1.dp,if(selected)MaterialTheme.colorScheme.primary else Color.White.copy(alpha=.12f))) {
     Column(Modifier.padding(10.dp)) {
-     Box(Modifier.fillMaxWidth().height(126.dp).clip(RoundedCornerShape(15.dp)).background(KabirDesign.chromeSurface)) {
+     Box(Modifier.fillMaxWidth().height(126.dp).clip(RoundedCornerShape(15.dp)).background(if (frosted) Color(0xFF111111) else Color(0xFF484848))) {
       Column(Modifier.fillMaxSize().padding(8.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
-       Surface(shape=RoundedCornerShape(18.dp),color=if(frosted)Color(0xD8141414) else Color(0x95141414),border=BorderStroke(1.dp,Color.White.copy(alpha=.28f))) {
+       Surface(shape=RoundedCornerShape(18.dp),color=searchFieldColor(false, false),border=BorderStroke(1.dp,Color.White.copy(alpha=.28f))) {
         Row(Modifier.fillMaxWidth().padding(horizontal=8.dp,vertical=7.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)) { Canvas(Modifier.size(13.dp)){drawCircle(Color.White.copy(alpha=.9f),radius=size.minDimension*.32f,style=androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx()),center=Offset(size.width*.4f,size.height*.4f));drawLine(Color.White.copy(alpha=.9f),Offset(size.width*.62f,size.height*.62f),Offset(size.width*.92f,size.height*.92f),1.5.dp.toPx())};Text(uiString(R.string.search_apps_2),fontSize=10.sp,color=Color.White.copy(alpha=.9f),maxLines=1) }
        }
-       Surface(Modifier.fillMaxWidth(),shape=RoundedCornerShape(12.dp),color=if(frosted)Color(0xD8141414) else Color(0x66141414),border=if(frosted)BorderStroke(1.dp,Color.White.copy(alpha=.22f)) else null) {
+       Surface(Modifier.fillMaxWidth(),shape=RoundedCornerShape(12.dp),color=KabirDesign.chromeRaised) {
         Row(Modifier.padding(horizontal=8.dp,vertical=7.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(7.dp)) {
          Box(Modifier.size(22.dp).clip(RoundedCornerShape(7.dp)).background(KabirDesign.chromeAccent.copy(alpha=.85f)),contentAlignment=Alignment.Center){Text(uiString(R.string.m),fontSize=11.sp,color=Color.Black,fontWeight=FontWeight.Bold)}
          Column {Text(uiString(R.string.messages),fontSize=10.sp,color=Color.White);Text(uiString(R.string.app),fontSize=8.sp,color=Color.White.copy(alpha=.7f))}
@@ -96,14 +96,10 @@ internal fun performLauncherHaptic(
  val wideScreen=configuration.screenWidthDp>=600
  val frameModifier=if(wideScreen)Modifier.widthIn(max=840.dp)else Modifier
  if(!embedded)BackHandler(onBack=onBack)
- val optics = LocalLauncherOptics.current
  val pageBackground = MaterialTheme.colorScheme.background
- Surface(Modifier.fillMaxSize(),color=if (optics == null) pageBackground else Color.Transparent) {
+ Surface(Modifier.fillMaxSize(),color=pageBackground) {
   Box(Modifier.fillMaxSize()) {
-   if (!embedded && backdrop == null) GlassPageBackdrop(pageBackground)
    backdrop?.invoke(this)
-   // A screen with its own artwork should not bend a different, underlying image.
-   CompositionLocalProvider(LocalLauncherOptics provides if (backdrop == null || optics == null) optics else LauncherOpticalMaterial(null)) {
    Column(Modifier.fillMaxSize().then(if(embedded)Modifier else Modifier.systemBarsPadding()).imePadding().padding(horizontal=if(compactHeight)14.dp else 18.dp)) {
    if(!embedded)Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.TopCenter) {
     Row(Modifier.then(frameModifier).fillMaxWidth().padding(top=if(compactHeader)2.dp else 6.dp,bottom=if(compactHeader)2.dp else 8.dp),verticalAlignment=Alignment.CenterVertically) {
@@ -139,7 +135,6 @@ internal fun performLauncherHaptic(
    if(footer!=null)Box(Modifier.fillMaxWidth().padding(top=if(compactHeight)4.dp else 8.dp,bottom=if(compactHeight)4.dp else 10.dp),contentAlignment=Alignment.Center) {
     Box(Modifier.then(frameModifier).fillMaxWidth()){footer()}
    }
-  }
   }
   }
  }
@@ -427,11 +422,10 @@ internal enum class SettingsNavIcon {
  val interactionSource = remember { MutableInteractionSource() }
  val pressed by interactionSource.collectIsPressedAsState()
  val shape = KabirDesign.shape(KabirDesign.Radii.md)
- val glass = launcherControlGlass(shape, selected = pressed, radius = KabirDesign.Radii.md)
- val ink = glass?.ink ?: colors.onSurface
+ val ink = colors.onSurface
  Surface(
   Modifier.fillMaxWidth().padding(bottom = 6.dp).defaultMinSize(minHeight = if (large) 64.dp else 52.dp)
-   .clip(shape).then(glass?.draw ?: Modifier)
+   .clip(shape)
    .clickable(
     interactionSource = interactionSource,
     indication = androidx.compose.material3.ripple(color = Color.White.copy(alpha = 0.12f)),
@@ -440,8 +434,8 @@ internal enum class SettingsNavIcon {
    ),
   shape = shape,
   contentColor = ink,
-  color = if (glass != null) Color.Transparent else if (pressed && a?.reducedMotion != true) Color.White.copy(alpha = 0.08f) else colors.surfaceVariant,
-  border = BorderStroke(if (contrast) 1.5.dp else 1.dp, glass?.edge ?: colors.onSurface.copy(alpha = if (contrast) .24f else .06f))
+  color = if (pressed && a?.reducedMotion != true) lerp(colors.surfaceVariant, ink, .08f) else colors.surfaceVariant,
+  border = BorderStroke(if (contrast) 1.5.dp else 1.dp, colors.onSurface.copy(alpha = if (contrast) .24f else .06f))
  ) {
   Row(
    Modifier.padding(horizontal = if (large) 18.dp else 14.dp, vertical = if (large) 14.dp else 11.dp),
@@ -451,7 +445,7 @@ internal enum class SettingsNavIcon {
     Box(
      Modifier.size(if (large) 40.dp else 36.dp)
       .clip(KabirDesign.shape(KabirDesign.Radii.iconWell))
-      .opticalChrome(KabirDesign.shape(KabirDesign.Radii.iconWell), ink.copy(alpha = if (contrast) .12f else .06f)),
+      .background(ink.copy(alpha = if (contrast) .12f else .06f)),
      contentAlignment = Alignment.Center
     ) {
      SettingsNavGlyph(icon, ink.copy(alpha = .88f))
@@ -465,14 +459,14 @@ internal enum class SettingsNavIcon {
       uiText(description),
       fontSize = 12.sp,
       lineHeight = 16.sp,
-      color = glass?.ink?.copy(alpha = .8f) ?: colors.onSurfaceVariant,
+      color = colors.onSurfaceVariant,
       modifier = Modifier.padding(top = 2.dp),
       maxLines = 2
      )
     }
    }
    Spacer(Modifier.width(8.dp))
-   Chevron(color = glass?.ink?.copy(alpha = .8f) ?: colors.onSurfaceVariant)
+   Chevron(color = colors.onSurfaceVariant)
   }
  }
 }
@@ -483,9 +477,8 @@ internal enum class SettingsNavIcon {
  val contrast=a?.highContrast==true
  val large=a?.largeTouchTargets==true
  val shape=KabirDesign.shape(KabirDesign.Radii.md)
- val glass=launcherControlGlass(shape, enabled, selected, radius=KabirDesign.Radii.md)
-  Surface(Modifier.fillMaxWidth().padding(bottom=6.dp).defaultMinSize(minHeight=if(large)60.dp else 50.dp).clip(shape).then(glass?.draw ?: Modifier).clickable(enabled=enabled,role=Role.RadioButton,onClick=onClick).semantics{this.selected=selected;if(!enabled)disabled()},shape=shape,contentColor=glass?.ink ?: if(enabled)colors.onSurface else colors.onSurfaceVariant,color=if(glass!=null)Color.Transparent else if(selected&&enabled)colors.primary.copy(alpha=if(contrast).24f else .16f)else colors.surfaceVariant,border=BorderStroke(if(contrast||glass!=null&&selected)1.5.dp else 1.dp,glass?.edge ?: if(selected&&enabled)colors.primary.copy(alpha=if(contrast).9f else .7f)else MaterialTheme.colorScheme.onSurface.copy(alpha=if(contrast).22f else .06f))) {
-   Row(Modifier.padding(horizontal=if(large)16.dp else 14.dp,vertical=if(large)14.dp else 11.dp),verticalAlignment=Alignment.CenterVertically){Column(Modifier.weight(1f)){Text(uiText(title),fontSize=16.sp);if(description.isNotBlank())Text(uiText(description),fontSize=12.sp,lineHeight=17.sp,color=glass?.ink?.copy(alpha=.8f) ?: colors.onSurfaceVariant,modifier=Modifier.padding(top=3.dp))};Box(Modifier.size(22.dp).background(if(selected&&enabled)colors.primary else Color.Transparent,CircleShape).border(1.dp,if(selected&&enabled)colors.primary else colors.onSurfaceVariant,CircleShape),contentAlignment=Alignment.Center){if(selected&&enabled)CheckmarkIcon(colors.onPrimary,size=12.dp)}}
+  Surface(Modifier.fillMaxWidth().padding(bottom=6.dp).defaultMinSize(minHeight=if(large)60.dp else 50.dp).clip(shape).clickable(enabled=enabled,role=Role.RadioButton,onClick=onClick).semantics{this.selected=selected;if(!enabled)disabled()},shape=shape,contentColor=if(enabled)colors.onSurface else colors.onSurfaceVariant,color=if(selected&&enabled)lerp(colors.surfaceVariant, colors.primary, if(contrast).24f else .16f)else colors.surfaceVariant,border=BorderStroke(if(contrast)1.5.dp else 1.dp,if(selected&&enabled)colors.primary.copy(alpha=if(contrast).9f else .7f)else MaterialTheme.colorScheme.onSurface.copy(alpha=if(contrast).22f else .06f))) {
+   Row(Modifier.padding(horizontal=if(large)16.dp else 14.dp,vertical=if(large)14.dp else 11.dp),verticalAlignment=Alignment.CenterVertically){Column(Modifier.weight(1f)){Text(uiText(title),fontSize=16.sp);if(description.isNotBlank())Text(uiText(description),fontSize=12.sp,lineHeight=17.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=3.dp))};Box(Modifier.size(22.dp).background(if(selected&&enabled)colors.primary else Color.Transparent,CircleShape).border(1.dp,if(selected&&enabled)colors.primary else colors.onSurfaceVariant,CircleShape),contentAlignment=Alignment.Center){if(selected&&enabled)CheckmarkIcon(colors.onPrimary,size=12.dp)}}
  }
 }
 
@@ -501,28 +494,24 @@ internal enum class SettingsNavIcon {
  val contrast=a?.highContrast==true
  val large=a?.largeTouchTargets==true
  val shape=KabirDesign.shape(KabirDesign.Radii.md)
- val glass=launcherControlGlass(shape,enabled,value,radius=KabirDesign.Radii.md)
  Surface(modifier.fillMaxWidth().padding(bottom=6.dp).defaultMinSize(minHeight=if(large)68.dp else 56.dp)
-   .clip(shape).then(glass?.draw ?: Modifier).toggleable(value=value,enabled=enabled,role=Role.Switch,onValueChange=onChange),
-   shape=shape,contentColor=glass?.ink ?: MaterialTheme.colorScheme.onSurface,
-   color=if(glass!=null)Color.Transparent else MaterialTheme.colorScheme.surfaceVariant,
-   border=glass?.let{BorderStroke(1.dp,it.edge)} ?: if(contrast)BorderStroke(1.2.dp,MaterialTheme.colorScheme.onSurface.copy(alpha=.22f))else null) {
+   .clip(shape).toggleable(value=value,enabled=enabled,role=Role.Switch,onValueChange=onChange),
+   shape=shape,contentColor=MaterialTheme.colorScheme.onSurface,
+   color=MaterialTheme.colorScheme.surfaceVariant,
+   border=if(contrast)BorderStroke(1.2.dp,MaterialTheme.colorScheme.onSurface.copy(alpha=.22f))else null) {
   Row(Modifier.padding(horizontal=if(large)16.dp else 14.dp,vertical=if(large)14.dp else 11.dp),verticalAlignment=Alignment.CenterVertically) {
    Column(Modifier.weight(1f)) {
     Text(uiText(title),fontSize=16.sp)
     if(description.isNotBlank())Text(uiText(description),fontSize=12.sp,lineHeight=17.sp,
-     color=glass?.ink?.copy(alpha=.8f) ?: MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(top=3.dp))
+     color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(top=3.dp))
    }
    Spacer(Modifier.width(10.dp))
-   CompositionLocalProvider(LocalOnOpticalCard provides (glass!=null)) {
-    Switch(checked=value,onCheckedChange=null,enabled=enabled)
-   }
+   Switch(checked=value,onCheckedChange=null,enabled=enabled)
   }
  }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable internal fun LiquidGlassSlider(
+@Composable internal fun LauncherSlider(
  value:Float,
  onValueChange:(Float)->Unit,
  modifier:Modifier=Modifier,
@@ -531,8 +520,6 @@ internal enum class SettingsNavIcon {
  steps:Int=0,
  onValueChangeFinished:(()->Unit)?=null
 ) {
- val a=androidx.activity.compose.LocalActivity.current as? MainActivity
- val fraction=if(valueRange.endInclusive>valueRange.start)((value-valueRange.start)/(valueRange.endInclusive-valueRange.start)).coerceIn(0f,1f)else 0f
  Slider(
   value=value.coerceIn(valueRange),
   onValueChange=onValueChange,
@@ -541,45 +528,12 @@ internal enum class SettingsNavIcon {
   valueRange=valueRange,
   steps=steps,
   onValueChangeFinished=onValueChangeFinished,
-  thumb={
-   val glass=if(enabled) LocalSetupControlLens.current?.surface(CircleShape,pressed=false,isThumb=true)
-     ?: launcherControlGlass(CircleShape) else null
-   val thumbPaint=glass?.draw ?: Modifier.liquidGlass(a)
-     .background(Brush.verticalGradient(listOf(Color.White,Color(0xFFBDBDBD))))
-   Box(
-    Modifier
-     .size(if(glass==null)24.dp else 36.dp,24.dp)
-     .clip(CircleShape)
-     .then(thumbPaint)
-     .border(1.dp,glass?.edge ?: Color.White.copy(alpha=0.85f),CircleShape)
-   )
-  },
-  track={
-   val glass=launcherControlGlass(CircleShape,enabled)
-   val trackPaint=glass?.draw ?: Modifier.liquidGlass(a).background(Color(0xFF141414))
-   Box(
-    Modifier
-     .fillMaxWidth()
-     .height(10.dp)
-     .clip(CircleShape)
-     .then(trackPaint)
-     .border(1.dp,glass?.edge ?: Color.White.copy(alpha=0.18f),CircleShape)
-   ) {
-    Box(
-     Modifier
-      .fillMaxHeight()
-      .fillMaxWidth(fraction)
-      .clip(CircleShape)
-      .background(Brush.horizontalGradient(listOf(Color(0xFF9E9E9E),Color.White,Color(0xFFD8D8D8))))
-    )
-   }
-  }
  )
 }
 
 @Composable internal fun FocusSlider(title:String,value:Float,range:ClosedFloatingPointRange<Float>,onChange:(Float)->Unit,onFinished:()->Unit={}) {
  Text("${uiText(title)}: ${(value*100).toInt()}%",fontSize=14.sp,modifier=Modifier.padding(top=12.dp))
- LiquidGlassSlider(modifier=Modifier.semantics{contentDescription=uiText(title)},value=value.coerceIn(range),onValueChange=onChange,onValueChangeFinished=onFinished,valueRange=range)
+ LauncherSlider(modifier=Modifier.semantics{contentDescription=uiText(title)},value=value.coerceIn(range),onValueChange=onChange,onValueChangeFinished=onFinished,valueRange=range)
 }
 
 @Composable internal fun CompactPreview(content:@Composable BoxScope.()->Unit) {
@@ -682,11 +636,11 @@ private fun EditActionGlyph(icon: EditActionIcon) {
  showLabels:Boolean=true,
  modifier:Modifier=Modifier
 ){
- KabirGlassSurface(
+ Surface(
   modifier.fillMaxWidth().testTag("home_edit_tray"),
-  radius = KabirDesign.Radii.tray,
-  strong = true,
-  tint = MaterialTheme.colorScheme.primary.copy(alpha = .10f)
+  shape = KabirDesign.shape(KabirDesign.Radii.tray),
+  color = KabirDesign.chromeRaised,
+  contentColor = KabirDesign.chromeText
  ) {
   Row(
    Modifier.fillMaxWidth().padding(horizontal=0.dp,vertical=if(showLabels)12.dp else 10.dp),

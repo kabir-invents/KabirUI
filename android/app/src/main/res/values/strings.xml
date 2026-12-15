@@ -56,7 +56,7 @@
     <string name="settings_backup">Backup &amp; transfer</string>
     <string name="settings_backup_sub">Copy your setup to a file, or restore one</string>
     <string name="settings_performance">Visual effects</string>
-    <string name="settings_performance_sub">Adjust motion and blur</string>
+    <string name="settings_performance_sub">Adjust motion and effects</string>
     <string name="settings_whats_new">What’s new</string>
     <string name="settings_whats_new_sub">This version’s changes</string>
     <string name="settings_launcher">Default home app</string>
@@ -85,7 +85,7 @@
     <string name="settings_preset_icons">Icons</string>
     <string name="settings_preset_icons_sub">Shape, scale, labels, and badges</string>
     <string name="settings_preset_search">Quick search</string>
-    <string name="settings_preset_search_sub">Sources, frosted panel, web-first order</string>
+    <string name="settings_preset_search_sub">Sources, backdrop and web results</string>
     <string name="settings_preset_gestures">Gestures</string>
     <string name="settings_preset_gestures_sub">Double-tap, swipe down, swipe up</string>
     <string name="settings_preset_accessibility">Accessibility</string>
@@ -1697,7 +1697,7 @@
     <string name="mode_schedule_needs_two">Add a second home screen to use schedules</string>
     <string name="effects_less">Less</string>
     <string name="effects_more">More</string>
-    <string name="effects_description">Adjust how much motion and blur you see.</string>
+    <string name="effects_description">Adjust how much motion you see.</string>
     <string name="choose_mode_apps_limit">Choose up to 14 apps.</string>
     <string name="mode_selected_count">%1$d of 14 selected</string>
     <string name="contact_access_action">Allow access to find contacts by name</string>
@@ -1726,9 +1726,9 @@
     <string name="battery_status_low">Low battery</string>
     <string name="battery_status_ready">Ready</string>
     <string name="battery_status_unknown">Status unavailable</string>
-    <string name="frosted_label">Frosted</string>
-    <string name="blurred_background_description">Darker glass backdrop.</string>
-    <string name="transparent_background_description">Lighter glass backdrop.</string>
+    <string name="frosted_label">Dim</string>
+    <string name="blurred_background_description">Darker backdrop.</string>
+    <string name="transparent_background_description">Lighter backdrop.</string>
     <string name="new_folder_title">New folder</string>
     <string name="folder_app_count">Apps: $count</string>
     <string name="current_home_mode_accessibility">Current home mode: $name. Choose a home mode.</string>
@@ -1752,7 +1752,7 @@
     <string name="wallpaper_search_empty">No wallpapers match “$query”.</string>
     <string name="files_indexed_count">$count files indexed</string>
     <string name="update_available_version">Update available: v</string>
-    <string name="motion_score_description">Score $score/1000 caps motion, glass, and blur. Android’s reduced-motion setting and Quiet preset still take priority.</string>
+    <string name="motion_score_description">Score $score/1000 limits motion. Reduced motion and the Quiet preset still take priority.</string>
     <string name="pocket_item_empty_prompt">Tap Edit to add $content.</string>
     <string name="pocket_search_named">Search $name</string>
     <string name="pocket_up_to_item_count">Up to $count items</string>
@@ -2483,8 +2483,6 @@
     <string name="app_library_suggestions">Suggestions</string>
     <string name="quick_show_more">Show more</string>
     <string name="quick_show_less">Show less</string>
-    <string name="liquid_glass_controls">Liquid Glass controls</string>
-    <string name="liquid_glass_controls_summary">Bend the wallpaper through controls when available.</string>
     <string name="app_library_social">Social</string>
     <string name="app_library_creativity">Creativity</string>
     <string name="app_library_entertainment">Entertainment</string>

@@ -503,7 +503,7 @@ private fun WallpaperStudioEditor(
                 Text(uiString(R.string.zoom), fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
                 Text("${(settings.zoom * 100).toInt()}%", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            LiquidGlassSlider(
+            LauncherSlider(
                 value = settings.zoom,
                 onValueChange = { onSettings(settings.copy(zoom = it)) },
                 valueRange = 1f..2.5f,
@@ -516,7 +516,7 @@ private fun WallpaperStudioEditor(
                 Text(uiString(R.string.readability), fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
                 Text(if (settings.dim < .04f) uiText("Original") else uiFormat(R.string.wallpaper_dim_percent, "percent" to (settings.dim * 100).toInt()), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            LiquidGlassSlider(
+            LauncherSlider(
                 value = settings.dim,
                 onValueChange = { onSettings(settings.copy(dim = it)) },
                 valueRange = 0f..0.55f,

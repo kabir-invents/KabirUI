@@ -208,7 +208,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
       RootSettingsEntry(stringResource(R.string.settings_home_layout), stringResource(R.string.settings_home_layout_sub), "home grid columns rows free placement lock accent wallpaper material you edit bar labels dock", SettingsNavIcon.HOME, SettingsRootSection.HOME_SCREEN) { page = SettingsPage.HOME },
       RootSettingsEntry(stringResource(R.string.settings_clock_weather), stringResource(R.string.settings_clock_weather_sub), "clock weather temperature city format", SettingsNavIcon.CLOCK, SettingsRootSection.HOME_SCREEN) { onClockSettings() },
       RootSettingsEntry(stringResource(R.string.settings_app_drawer), stringResource(R.string.settings_app_drawer_sub), "drawer grid list hidden apps biometric most used", SettingsNavIcon.DRAWER, SettingsRootSection.APPS_SEARCH) { page = SettingsPage.APP_DRAWER },
-      RootSettingsEntry(stringResource(R.string.settings_quick_search), stringResource(R.string.settings_quick_search_sub), "search contacts web google play store frosted recent files", SettingsNavIcon.SEARCH, SettingsRootSection.APPS_SEARCH) { page = SettingsPage.SEARCH },
+      RootSettingsEntry(stringResource(R.string.settings_quick_search), stringResource(R.string.settings_quick_search_sub), "search contacts web google play store backdrop recent files", SettingsNavIcon.SEARCH, SettingsRootSection.APPS_SEARCH) { page = SettingsPage.SEARCH },
       RootSettingsEntry(stringResource(R.string.settings_google_news), stringResource(R.string.settings_google_news_sub), "google news today headlines topics swipe optional feature", SettingsNavIcon.NEWS, SettingsRootSection.APPS_SEARCH, optionalFeatureId = "today_page", advanced = true) { page = SettingsPage.TODAY },
       RootSettingsEntry(stringResource(R.string.settings_wallpapers), stringResource(R.string.settings_wallpapers_sub), "wallpaper gallery scene photo personal favorites market downloads", SettingsNavIcon.WALLPAPER, SettingsRootSection.WALLPAPER_STYLE) { onWallpapers() },
       RootSettingsEntry(stringResource(R.string.settings_icons), stringResource(R.string.settings_icons_sub), "icons shape scale labels badges pack round squircle continuous", SettingsNavIcon.ICONS, SettingsRootSection.WALLPAPER_STYLE) { page = SettingsPage.ICONS },
@@ -509,9 +509,6 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
      SettingsSectionHeading(uiString(R.string.search_background))
      Text(uiString(R.string.choose_how_the_background_looks_when_search_is_open),fontSize=13.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=4.dp,bottom=10.dp))
      SearchAppearancePreviews(a.searchFrosted){a.searchFrosted=it;a.save()}
-     SettingToggle(uiString(R.string.liquid_glass_controls), uiString(R.string.liquid_glass_controls_summary), a.liquidGlassControls) {
-      a.liquidGlassControls=it; a.save()
-     }
      Spacer(Modifier.height(16.dp))
 
      SettingsTaskGroup("") {
@@ -573,7 +570,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
     }
     SettingsPage.ACCESSIBILITY->{
                     Text("${stringResource(R.string.launcher_text_size)} · ${java.text.NumberFormat.getPercentInstance(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]).format(a.accessibilityTextScale.toDouble())}",style=MaterialTheme.typography.bodyLarge)
-                    LiquidGlassSlider(modifier=Modifier.semantics{contentDescription=uiString(R.string.launcher_text_size)},value=a.accessibilityTextScale,onValueChange={a.accessibilityTextScale=it},onValueChangeFinished={a.save()},valueRange=.85f..1.35f,steps=9)
+                    LauncherSlider(modifier=Modifier.semantics{contentDescription=uiString(R.string.launcher_text_size)},value=a.accessibilityTextScale,onValueChange={a.accessibilityTextScale=it},onValueChangeFinished={a.save()},valueRange=.85f..1.35f,steps=9)
                     SettingToggle(uiString(R.string.larger_touch_targets), "Increase button and row height", a.largeTouchTargets) { a.largeTouchTargets=it;a.save() }
                     SettingToggle(uiString(R.string.higher_contrast), "Stronger borders and text contrast", a.highContrast) { a.highContrast=it;a.save() }
 

@@ -55,7 +55,7 @@
     <string name="settings_backup">Bekas &amp; pemindahan</string>
     <string name="settings_backup_sub">Salin setup anda ke fail, atau memulihkan satu</string>
     <string name="settings_performance">Prestasi</string>
-    <string name="settings_performance_sub">Gambar dan pernafasan yang mesra bateri</string>
+    <string name="settings_performance_sub">Laraskan gerakan dan kesan</string>
     <string name="settings_whats_new">Apa yang baru</string>
     <string name="settings_whats_new_sub">Versi ini berubah</string>
     <string name="settings_launcher">Aplikasi rumah lalai</string>
@@ -84,7 +84,7 @@
     <string name="settings_preset_icons">Ikon</string>
     <string name="settings_preset_icons_sub">Bentuk, skala, label, dan lencana</string>
     <string name="settings_preset_search">Pencarian Cepat</string>
-    <string name="settings_preset_search_sub">Sumber, panel beku, pesanan pertama web</string>
+    <string name="settings_preset_search_sub">Sumber, latar dan hasil web</string>
     <string name="settings_preset_gestures">Gerak</string>
     <string name="settings_preset_gestures_sub">Ketuk dua kali, geser ke bawah, geser ke atas</string>
     <string name="settings_preset_accessibility">Aksesibiliti</string>
@@ -1671,7 +1671,7 @@
     <string name="mode_schedule_needs_two">Tambahkan skrin utama kedua untuk menggunakan jadual</string>
     <string name="effects_less">Kurang</string>
     <string name="effects_more">Lagi</string>
-    <string name="effects_description">Laraskan jumlah pergerakan dan kabur yang anda lihat.</string>
+    <string name="effects_description">Laraskan tahap gerakan.</string>
     <string name="choose_mode_apps_limit">Pilih sehingga 14 apl.</string>
     <string name="mode_selected_count">%1$d daripada 14 dipilih</string>
     <string name="contact_access_action">Benarkan akses untuk mencari kenalan mengikut nama</string>
@@ -1700,9 +1700,9 @@
     <string name="battery_status_low">Bateri lemah</string>
     <string name="battery_status_ready">sedia</string>
     <string name="battery_status_unknown">Status tidak tersedia</string>
-    <string name="frosted_label">beku</string>
-    <string name="blurred_background_description">Latar belakang kabur.</string>
-    <string name="transparent_background_description">Latar belakang lutsinar.</string>
+    <string name="frosted_label">Malap</string>
+    <string name="blurred_background_description">Latar lebih gelap.</string>
+    <string name="transparent_background_description">Latar lebih cerah.</string>
     <string name="new_folder_title">Folder baharu</string>
     <string name="folder_app_count">Apl: $count</string>
     <string name="current_home_mode_accessibility">Mod rumah semasa: $name. Pilih mod rumah.</string>
@@ -1726,7 +1726,7 @@
     <string name="wallpaper_search_empty">Tiada kertas dinding sepadan dengan \"$query\".</string>
     <string name="files_indexed_count">Fail $count diindeks</string>
     <string name="update_available_version">Kemas kini tersedia: v</string>
-    <string name="motion_score_description">Skor $score/1000 caps gerakan, kaca dan kabur. Tetapan gerakan berkurangan Android dan pratetap Senyap masih diutamakan.</string>
+    <string name="motion_score_description">Skor $score/1000 mengehadkan gerakan. Tetapan kurangkan gerakan dan mod senyap tetap diutamakan.</string>
     <string name="pocket_item_empty_prompt">Ketik Edit untuk menambah $content.</string>
     <string name="pocket_search_named">Cari $name</string>
     <string name="pocket_up_to_item_count">Sehingga item $count</string>

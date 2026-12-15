@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-/** Shared glass surface and one width transition; the input and its semantics stay native. */
+/** Solid search field and one width transition; the input and its semantics stay native. */
 @Composable
 internal fun Modifier.launcherSearchPill(
     expanded: Boolean,
@@ -29,18 +29,18 @@ internal fun Modifier.launcherSearchPill(
         label = "search_pill_width",
     )
     val shape = RoundedCornerShape(50)
-    val surface = when {
-        quickSearch && !highContrast -> Color.White.copy(alpha = if (focused) .18f else .13f)
-        quickSearch -> Color(0xFF242426)
-        focused -> Color(0xFF242424)
-        else -> Color(0xF0383838)
-    }
-    val glass = if (highContrast) null else launcherControlGlass(shape, selected = focused, tintAlpha = if (quickSearch) .27f else .37f)
+    val surface = searchFieldColor(focused, highContrast)
     return fillMaxWidth(width)
-        .then(glass?.takeIf { LocalLauncherOptics.current?.image != null }?.draw ?: Modifier.background(surface, shape))
+        .background(surface, shape)
         .border(
             if (highContrast) 2.dp else 1.dp,
             Color.White.copy(alpha = if (highContrast) .85f else if (focused) .43f else .28f),
             shape,
         )
+}
+
+internal fun searchFieldColor(focused: Boolean, highContrast: Boolean): Color = when {
+    highContrast -> Color.Black
+    focused -> Color(0xFF383838)
+    else -> Color(0xFF242426)
 }

@@ -117,7 +117,7 @@ internal fun AppLibraryFolder.localizedLibraryTitle(): String = when (id) {
 
 @Composable
 internal fun AppLibraryBackdrop() {
-    GlassPageBackdrop(Color(0xFF15171B), alpha = .48f)
+    Box(Modifier.fillMaxSize().background(Color(0xFF15171B)))
 }
 
 @Composable
@@ -146,8 +146,7 @@ internal fun AppLibraryFolders(
             val open = { onOpen(folder) }
             val openLabel = uiString(R.string.app_library_open_folder)
             val shape = RoundedCornerShape(26.dp)
-            val glass = launcherControlGlass(shape, enabled = !a.highContrast, radius = 26.dp)
-            val material = glass?.draw ?: Modifier.background(if (a.highContrast) Color(0xFF222222) else Color(0xFF2B2D34), shape)
+            val material = Modifier.background(if (a.highContrast) Color(0xFF222222) else Color(0xFF2B2D34), shape)
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Column(
                     Modifier.fillMaxWidth().aspectRatio(1f).clip(shape).then(material)

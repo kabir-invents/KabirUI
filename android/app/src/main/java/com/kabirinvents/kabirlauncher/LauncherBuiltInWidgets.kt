@@ -126,8 +126,7 @@ import java.util.*
             Surface(
                 modifier = bounds
                     .padding(3.dp)
-                    .clip(frameShape)
-                    .liquidGlass(activity),
+                    .clip(frameShape),
                 shape = frameShape,
                 color = Color(0xFF0A0A0A).copy(alpha = resolvedGlassAlpha),
                 border = BorderStroke(

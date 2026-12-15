@@ -44,7 +44,6 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -111,8 +110,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
     val typography=remember(kabirTypeface){KabirDesign.typography.withKabirFont(kabirTypeface)}
 
     MaterialTheme(colorScheme = launcherColors, typography = typography) {
-      val optics = rememberLauncherOpticalMaterial(a)
-      CompositionLocalProvider(LocalDensity provides accessibilityDensity,LocalKabirFont provides kabirTypeface, LocalLauncherOptics provides optics) {
+      CompositionLocalProvider(LocalDensity provides accessibilityDensity,LocalKabirFont provides kabirTypeface) {
         val pageStates=androidx.compose.runtime.saveable.rememberSaveableStateHolder()
         var screen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(LauncherDestination.HOME) }
         var settingsStartPage by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(SettingsPage.ROOT) }
@@ -577,12 +575,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
 
         Surface(color = Color.Transparent, contentColor = Color.White) {
             Box(Modifier.fillMaxSize()) {
-                // Draw the exact texture sampled by the lenses, with the same window crop.
-                optics?.image?.let { wallpaper ->
-                    val texture = remember(wallpaper) { wallpaper.asImageBitmap() }
-                    Image(texture, contentDescription = null, modifier = Modifier.matchParentSize(),
-                        contentScale = androidx.compose.ui.layout.ContentScale.Crop)
-                }
+                // The system wallpaper is already visible behind the launcher window.
                 Box(Modifier.matchParentSize().background(Brush.verticalGradient(
                     listOf(Color.Black.copy(alpha = .15f), Color.Black.copy(alpha = .40f)))))
                 PowerBackdrop(
@@ -1530,7 +1523,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                             scaleY = s
                                         }.then(if (drawerVisible) Modifier.testTag("app_drawer") else Modifier.clearAndSetSemantics { })
                                             .nestedScroll(dismissConnection)) {
-                                            GlassPageBackdrop(KabirDesign.chromeBackground.copy(alpha = .66f), alpha = .47f)
+                                            Box(Modifier.fillMaxSize().background(KabirDesign.chromeBackground))
                                             Drawer(a, isOpen = drawerVisible, onBack = { settleDrawer(false) }, onLaunch = { a.launch(it) }, onHold = { showAppMenu(it) }, onSearchEverything = { query -> searchHandoff = query; settleDrawer(false); settleSearch(true) }, onOpenSettings = { settleDrawer(false); openSettings(SettingsPage.APP_DRAWER) }, onDrawerDrag = { amount -> drawerSettle?.cancel(); drawerProgress = (drawerProgress - amount / (screenHeightPx * .18f)).coerceIn(0f, 1f) }, onDrawerDragEnd = { settleDrawer(drawerProgress > .80f) }, kabirApps = KabirUiFeatureModules.drawerApps(a.installedKabirUiModules), onKabirApp = { app ->
                                                 val id=KabirUiFeatureModules.idForAppKey(app.key)
                                                 settleDrawer(false)

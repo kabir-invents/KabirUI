@@ -249,7 +249,7 @@ internal enum class ClockPage(val title:String) { ROOT("Clock"), TIME("Time form
      FocusSlider(uiText("Time size"),c.scale,.7f..1.3f,{onConfigChange(c.copy(scale=it))})
      FocusSlider(uiText("Detail size"),c.detailScale,.8f..1.3f,{onConfigChange(c.copy(detailScale=it))})
      Text(uiFormat(R.string.clock_line_spacing_value,"value" to c.spacing.toInt()),fontSize=14.sp,modifier=Modifier.padding(top=12.dp))
-     LiquidGlassSlider(modifier=Modifier.semantics{contentDescription=uiString(R.string.line_spacing)},value=c.spacing,onValueChange={onConfigChange(c.copy(spacing=it))},valueRange=2f..12f)
+     LauncherSlider(modifier=Modifier.semantics{contentDescription=uiString(R.string.line_spacing)},value=c.spacing,onValueChange={onConfigChange(c.copy(spacing=it))},valueRange=2f..12f)
     }
     ClockPage.TYPEFACE->clockTypefaceNames.forEachIndexed{index,name->
      SelectionCard(uiText(name),c.typeface==index,{onConfigChange(c.copy(typeface=index))})

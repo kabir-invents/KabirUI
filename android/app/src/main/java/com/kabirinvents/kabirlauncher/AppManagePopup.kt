@@ -148,7 +148,7 @@ import kotlin.math.roundToInt
     listOf(-1 to "Inherit",0 to "System",1 to "Circle",2 to "Squircle",3 to "Teardrop",4 to "Rounded",5 to "Continuous").forEach{(value,label)->FilterChip(selected=shape==value,onClick={shape=value},label={Text(uiText(label),maxLines=1)})}
    }
    Text(uiFormat(R.string.icon_size_percent_label,"percent" to (scale*100).toInt()),style=MaterialTheme.typography.labelLarge)
-   LiquidGlassSlider(modifier=Modifier.semantics{contentDescription=uiString(R.string.icon_size)},value=scale,onValueChange={scale=it},valueRange=.75f..1.25f)
+   LauncherSlider(modifier=Modifier.semantics{contentDescription=uiString(R.string.icon_size)},value=scale,onValueChange={scale=it},valueRange=.75f..1.25f)
    Text(if(saved.iconUri.isBlank())uiString(R.string.default_icon_label) else uiString(R.string.custom_photo_label),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurface.copy(alpha=.7f))
    PineGlassSecondaryButton(onClick={a.pickAppIcon(app.key)},modifier=Modifier.fillMaxWidth()){Text(uiString(R.string.choose_custom_icon))}
    TextButton(onClick={

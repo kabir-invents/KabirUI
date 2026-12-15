@@ -55,7 +55,7 @@
     <string name="settings_backup">Copia de seguridad y transferencia</string>
     <string name="settings_backup_sub">Copie su configuración a un archivo o restaure uno</string>
     <string name="settings_performance">Rendimiento</string>
-    <string name="settings_performance_sub">Imágenes y actualización compatibles con la batería</string>
+    <string name="settings_performance_sub">Ajustar movimiento y efectos</string>
     <string name="settings_whats_new">Qué hay de nuevo</string>
     <string name="settings_whats_new_sub">Los cambios de esta versión.</string>
     <string name="settings_launcher">Aplicación de inicio predeterminada</string>
@@ -84,7 +84,7 @@
     <string name="settings_preset_icons">Iconos</string>
     <string name="settings_preset_icons_sub">Forma, escala, etiquetas e insignias.</string>
     <string name="settings_preset_search">búsqueda rápida</string>
-    <string name="settings_preset_search_sub">Fuentes, panel esmerilado, primer pedido web</string>
+    <string name="settings_preset_search_sub">Fuentes, fondo y resultados web</string>
     <string name="settings_preset_gestures">gestos</string>
     <string name="settings_preset_gestures_sub">Tocar dos veces, deslizar hacia abajo, deslizar hacia arriba</string>
     <string name="settings_preset_accessibility">Accesibilidad</string>
@@ -1671,7 +1671,7 @@
     <string name="mode_schedule_needs_two">Agregue una segunda pantalla de inicio para usar horarios</string>
     <string name="effects_less">Menos</string>
     <string name="effects_more">Más</string>
-    <string name="effects_description">Ajusta la cantidad de movimiento y desenfoque que ves.</string>
+    <string name="effects_description">Ajusta el nivel de movimiento.</string>
     <string name="choose_mode_apps_limit">Elija hasta 14 aplicaciones.</string>
     <string name="mode_selected_count">%1$d de 14 seleccionados</string>
     <string name="contact_access_action">Permitir acceso para buscar contactos por nombre</string>
@@ -1700,9 +1700,9 @@
     <string name="battery_status_low">Batería baja</string>
     <string name="battery_status_ready">Listo</string>
     <string name="battery_status_unknown">Estado no disponible</string>
-    <string name="frosted_label">Escarchado</string>
-    <string name="blurred_background_description">Fondo borroso.</string>
-    <string name="transparent_background_description">Fondo transparente.</string>
+    <string name="frosted_label">Atenuado</string>
+    <string name="blurred_background_description">Fondo más oscuro.</string>
+    <string name="transparent_background_description">Fondo más claro.</string>
     <string name="new_folder_title">Nueva carpeta</string>
     <string name="folder_app_count">Aplicaciones: $count</string>
     <string name="current_home_mode_accessibility">Modo de inicio actual: $name. Elija un modo de inicio.</string>
@@ -1726,7 +1726,7 @@
     <string name="wallpaper_search_empty">Ningún fondo de pantalla coincide con \"$query\".</string>
     <string name="files_indexed_count">Archivos $count indexados</string>
     <string name="update_available_version">Actualización disponible :v</string>
-    <string name="motion_score_description">Puntuación $score/1000 mayúsculas en movimiento, vidrio y desenfoque. La configuración de movimiento reducido y el ajuste preestablecido de Silencio de Android siguen teniendo prioridad.</string>
+    <string name="motion_score_description">La puntuación $score/1000 limita el movimiento. El movimiento reducido y el modo silencioso siguen teniendo prioridad.</string>
     <string name="pocket_item_empty_prompt">Toque Editar para agregar $content.</string>
     <string name="pocket_search_named">Buscar $name</string>
     <string name="pocket_up_to_item_count">Hasta elementos $count</string>

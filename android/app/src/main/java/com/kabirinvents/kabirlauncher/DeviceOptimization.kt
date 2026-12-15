@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Surface
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -243,8 +244,8 @@ internal fun DeviceProfile.planFor(tier: KabirExperienceTier, scoreOverride: Int
             searchFrosted = false,
             reasons = reasonLines(tier),
             bullets = listOf(
-                "Score band 1–320 — solid panels, little or no blur",
-                "Clear search (no frosted glass filter)",
+                "Score band 1-320",
+                "Lighter search backdrop",
                 "Quiet motion",
                 "720p wallpapers; fewer suggestion slots",
                 "Fine-tune anytime with the 1–1000 score",
@@ -262,8 +263,8 @@ internal fun DeviceProfile.planFor(tier: KabirExperienceTier, scoreOverride: Int
             searchFrosted = true,
             reasons = reasonLines(tier),
             bullets = listOf(
-                "Score band 321–700 — glass chrome + moderate blur",
-                "Frosted search on by default",
+                "Score band 321-700",
+                "Darker search backdrop",
                 "Balanced motion",
                 "1080p-class wallpapers; normal suggestions",
                 "Fine-tune anytime with the 1–1000 score",
@@ -281,8 +282,8 @@ internal fun DeviceProfile.planFor(tier: KabirExperienceTier, scoreOverride: Int
             searchFrosted = true,
             reasons = reasonLines(tier),
             bullets = listOf(
-                "Score band 701–1000 — full glass, strong drawer blur",
-                "Frosted search + airy chrome + ambient glow",
+                "Score band 701-1000",
+                "Darker search backdrop and ambient glow",
                 "Expressive motion",
                 "Highest wallpaper resolution",
                 "Fine-tune anytime with the 1–1000 score",

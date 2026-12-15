@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * Step 1 loading screen: liquid-chrome AGSL K logo (with static KabirLogo fallback below API 33),
+ * Loading screen: static KabirUI logo,
  * Canvas radial glow pulse, and a sliding white progress bar.
  * Gated by PerformanceScore (score <= 1 static, 2..599 static glow + linear bar, >= 600 full pulse/scale).
  */
@@ -99,8 +99,7 @@ internal fun KabirLoadingOverlay(
                     scaleY = s
                 }
             ) {
-                LiquidChromeLogo(
-                    a = a,
+                KabirLogo(
                     modifier = Modifier.size(84.dp),
                     contentDescription = "KabirUI"
                 )

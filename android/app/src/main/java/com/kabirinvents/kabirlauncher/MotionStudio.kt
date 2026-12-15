@@ -30,6 +30,8 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Surface
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
@@ -232,7 +234,7 @@ internal fun MotionStudioScreen(a: MainActivity, back: () -> Unit) {
                     Text(uiString(R.string.transition_length), fontWeight = FontWeight.SemiBold, color = colors.onSurface)
                     Text("${(a.motionDurationScale * 100).toInt()}%", color = colors.primary, fontWeight = FontWeight.SemiBold)
                 }
-                LiquidGlassSlider(
+                LauncherSlider(
                     value = a.motionDurationScale,
                     onValueChange = { a.setMotionTuning(duration = it, intensity = a.motionIntensityScale) },
                     valueRange = .5f..1.5f, steps = 9,
@@ -243,7 +245,7 @@ internal fun MotionStudioScreen(a: MainActivity, back: () -> Unit) {
                     Text(uiString(R.string.movement_distance), fontWeight = FontWeight.SemiBold, color = colors.onSurface)
                     Text("${(a.motionIntensityScale * 100).toInt()}%", color = colors.primary, fontWeight = FontWeight.SemiBold)
                 }
-                LiquidGlassSlider(
+                LauncherSlider(
                     value = a.motionIntensityScale,
                     onValueChange = { a.setMotionTuning(duration = a.motionDurationScale, intensity = it) },
                     valueRange = .25f..1.5f, steps = 4,
