@@ -33,6 +33,7 @@ class PreviewFirstLaunchTest {
         compose.runOnIdle { Assert.assertFalse(a.dockOutlineEnabled) }
         compose.onNodeWithContentDescription("Introducing KabirUI 6.5").assertIsDisplayed()
         compose.onNodeWithText("A minimal home screen, built for speed.").assertDoesNotExist()
+        compose.onNodeWithTag("startup_loading_screen", useUnmergedTree = true).assertDoesNotExist()
         capture("01-introducing")
         compose.onNodeWithTag("intro_welcome_next").performClick()
         compose.onNodeWithContentDescription("Agree to the Privacy Policy").performClick()
@@ -82,7 +83,10 @@ class PreviewFirstLaunchTest {
         checkDock()
         capture("10-home-outline")
         compose.runOnIdle { a.setDockOutlineEnabled(false) }
-        compose.onRoot().performTouchInput { swipeUp() }
+        compose.onRoot().performTouchInput {
+            swipe(androidx.compose.ui.geometry.Offset(width*.5f, height*.76f),
+                androidx.compose.ui.geometry.Offset(width*.5f, height*.32f), 280)
+        }
         compose.onNodeWithTag("drawer_alphabet").assertIsDisplayed()
         capture("11-grid")
         compose.onNodeWithTag("drawer_alphabet").performClick()

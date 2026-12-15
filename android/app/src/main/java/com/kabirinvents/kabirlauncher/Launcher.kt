@@ -1745,7 +1745,8 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                         onLater = a::deferImportantLauncherUpdate
                     )
                 }
-                var showStartupLoading by remember { mutableStateOf(!startupLoadingShown) }
+                // First launch has its own timed introduction. Never obscure its reveal.
+                var showStartupLoading by remember { mutableStateOf(a.onboarded && !startupLoadingShown) }
                 if (showStartupLoading) {
                     StartupLoadingOverlay(onFinished = {
                         startupLoadingShown = true

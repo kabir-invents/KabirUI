@@ -26,7 +26,8 @@ import org.junit.runner.RunWith
    compose.activity.completeOnboarding()
    compose.activity.initialize();compose.activity.dismissWhatsNewBanner()
   }
-  compose.waitUntil(20000){compose.activity.apps.isNotEmpty()}
+  compose.waitUntil(20000){compose.activity.apps.isNotEmpty() &&
+   compose.onAllNodesWithTag("startup_loading_screen",useUnmergedTree=true).fetchSemanticsNodes().isEmpty()}
   compose.runOnIdle {
    val a=compose.activity
    a.legalConsentAccepted=true
@@ -642,6 +643,7 @@ import org.junit.runner.RunWith
   compose.waitForIdle();compose.onNodeWithTag("quick_search").assertDoesNotExist()
  }
  @Test fun drawerShowsAllApps(){
+  compose.runOnIdle { compose.activity.drawerConfigChanged { AppDrawerConfig() } }
   swipeUpToDrawer()
   compose.onNodeWithTag("drawer_pages").assertIsDisplayed()
   compose.onNodeWithTag("drawer_search",useUnmergedTree=true).assertIsDisplayed()

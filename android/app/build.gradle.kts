@@ -80,7 +80,7 @@ android {
         compose = true
     }
     if (providers.gradleProperty("kabirPreview").orNull == "true") {
-        sourceSets.getByName("debug").res.srcDir("src/preview/res")
+        sourceSets.getByName("debug").res.directories.add("src/preview/res")
     }
     sourceSets.getByName("main").assets.directories.apply {
         clear()
