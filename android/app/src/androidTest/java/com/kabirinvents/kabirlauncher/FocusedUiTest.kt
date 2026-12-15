@@ -349,15 +349,17 @@ class FocusedUiTest {
    compose.onNodeWithText("Continue with ",substring=true).performClick()
   }
   compose.waitUntil(timeoutMillis=10_000){
-   compose.onAllNodesWithTag("intro_aurora_backdrop",useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()
+   compose.onAllNodesWithTag("intro_solid_backdrop",useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()
   }
   val hero = compose.onNodeWithTag("intro_fullscreen_welcome", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
-  val aurora = compose.onNodeWithTag("intro_aurora_backdrop", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+  val backdrop = compose.onNodeWithTag("intro_solid_backdrop", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
   val root = compose.onRoot(useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
   org.junit.Assert.assertEquals(root, hero)
-  org.junit.Assert.assertEquals(hero, aurora)
+  org.junit.Assert.assertEquals(hero, backdrop)
   compose.onNodeWithTag("intro_welcome_back").assertIsDisplayed()
   compose.onNodeWithTag("intro_welcome_next").assertIsDisplayed()
+  compose.onNodeWithContentDescription("Introducing KabirUI 6.5").assertIsDisplayed()
+  compose.onNodeWithText("A minimal home screen, built for speed.").assertDoesNotExist()
   shot("intro-03-welcome")
   click("Next");shot("intro-04-whats-new")
   compose.onNodeWithText("Simpler setup").performScrollTo();shot("intro-05-release-highlights")
@@ -374,8 +376,8 @@ class FocusedUiTest {
    compose.onNodeWithTag("intro_photo_$photo").assertIsDisplayed()
    compose.onNodeWithText("FIRST LOOK", substring = true, useUnmergedTree = true).assertDoesNotExist()
   }
-  checkGalleryPage("home");shot("intro-07-photo-home");click("Continue")
-  checkGalleryPage("drawer");shot("intro-08-photo-drawer");click("Continue")
+  checkGalleryPage("home"); compose.onNodeWithText("Start setup").assertDoesNotExist(); shot("intro-07-photo-home"); click("Continue")
+  checkGalleryPage("drawer"); compose.onNodeWithText("Start setup").assertDoesNotExist(); click("Previous"); checkGalleryPage("home"); click("Continue"); shot("intro-08-photo-drawer"); click("Continue")
   checkGalleryPage("search");shot("intro-09-photo-search");click("Start setup");shot("setup-01-choice")
   click("Choose myself");shot("setup-02-pick-apps")
   val list=compose.onNodeWithTag("setup_app_selection_list")

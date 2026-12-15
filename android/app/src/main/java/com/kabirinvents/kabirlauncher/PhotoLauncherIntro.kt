@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -55,27 +56,16 @@ internal fun PhotoLauncherIntro(a: MainActivity, onStartSetup: () -> Unit) {
         title = uiString(photo.title),
         caption = uiString(photo.caption),
         tag = "intro_photo_gallery",
+        progress = uiFormat(R.string.intro_gallery_count, "page" to (photoIndex + 1), "total" to IntroPhoto.entries.size),
         footer = {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    uiFormat(R.string.intro_gallery_count, "page" to (photoIndex + 1), "total" to IntroPhoto.entries.size),
-                    color = IntroSecondaryGrey,
-                    modifier = Modifier.weight(1f)
-                )
-                if (photoIndex > 0) {
-                    TextButton(onClick = { photoIndex-- }) { Text(uiString(R.string.intro_gallery_previous)) }
-                }
+            if (photoIndex > 0) {
+                TextButton(onClick = { photoIndex-- }) { Text(uiString(R.string.intro_gallery_previous)) }
             }
             PremiumButton(
                 text = uiString(if (photo == IntroPhoto.SEARCH) R.string.start_setup else R.string.intro_gallery_next),
                 onClick = { if (photo == IntroPhoto.SEARCH) onStartSetup() else photoIndex++ },
                 modifier = Modifier.fillMaxWidth()
             )
-            if (photo != IntroPhoto.SEARCH) {
-                TextButton(onClick = onStartSetup, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                    Text(uiString(R.string.start_setup))
-                }
-            }
         }
     ) {
         AnimatedContent(
@@ -112,24 +102,26 @@ private fun IntroPanel(
     title: String,
     caption: String,
     tag: String,
+    progress: String,
     footer: @Composable ColumnScope.() -> Unit,
     content: @Composable () -> Unit
 ) {
     Box(
         Modifier.fillMaxSize().background(
-            Brush.verticalGradient(listOf(Color(0xFF102020), Color.Black, Color.Black))
+            Brush.verticalGradient(listOf(Color(0xFF181A1E), Color(0xFF101114), Color(0xFF101114)))
         ).systemBarsPadding().testTag(tag),
         contentAlignment = Alignment.TopCenter
     ) {
         BoxWithConstraints(Modifier.widthIn(max = 480.dp).fillMaxSize()) {
             // Keep the frame readable on short screens without hiding the exit.
-            val compact = maxHeight < 510.dp
+            val compact = maxHeight < 510.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.2f
             Column(
                 Modifier.fillMaxSize().then(if (compact) Modifier.verticalScroll(rememberScrollState()) else Modifier)
                     .padding(horizontal = 22.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Column {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(progress, color = IntroSecondaryGrey)
                     IntroTitle(title)
                     IntroCopy(caption)
                 }
