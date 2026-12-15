@@ -19,6 +19,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.*
 import androidx.core.graphics.drawable.toBitmap
 import kotlinx.coroutines.*
@@ -155,7 +158,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
 @Composable internal fun SetupCelebration(a:MainActivity){
  val addedKeys=(a.dock.filter{it.isNotBlank()}+a.items.filter{it.kind=="app"}.map{it.key}).distinct()
  val appCount=addedKeys.size
- val reveal=remember{Animatable(0f)}
+ val reveal=remember(a.reducedMotion){Animatable(if(a.reducedMotion)1f else 0f)}
  val opacity=remember{Animatable(1f)}
  val scope=rememberCoroutineScope()
  var finishing by remember{mutableStateOf(false)}
@@ -163,44 +166,66 @@ internal fun setupPreviewWeatherReading():WeatherReading{
   if(finishing)return
   finishing=true
   scope.launch{
-   opacity.animateTo(0f,if(a.reducedMotion)snap()else tween(a.motionDuration(320),easing=LinearEasing))
+   opacity.animateTo(0f,if(a.reducedMotion)snap()else tween(a.motionDuration(220),easing=LinearEasing))
    a.setupCelebration=false
    val widgets=a.setupCelebrationWidgets
    a.setupCelebrationWidgets=emptyList()
    a.queueSetupWidgets(widgets)
   }
  }
- BackHandler{ finishCelebration() }
- LaunchedEffect(Unit){
-  reveal.animateTo(1f,if(a.reducedMotion)snap()else tween(a.motionDuration(550),easing=FastOutSlowInEasing))
- }
- Box(Modifier.fillMaxSize().graphicsLayer{alpha=opacity.value}.background(Color.Black).systemBarsPadding().padding(horizontal=26.dp),contentAlignment=Alignment.Center){
-  DataPixelArc(power=a.power,reducedMotion=a.reducedMotion,modifier=Modifier.fillMaxSize(),dimBands=listOf(0.36f..0.66f))
-  Column(Modifier.fillMaxWidth().graphicsLayer{
-   alpha=reveal.value
-   cameraDistance=18f*density
-   rotationX=if(a.reducedMotion)0f else (1f-reveal.value)*14f
-   scaleX=.82f+.18f*reveal.value
-   scaleY=scaleX
-  },horizontalAlignment=Alignment.CenterHorizontally){
-   Surface(Modifier.size(88.dp),shape=CircleShape,color=Color.White){Box(contentAlignment=Alignment.Center){Text(uiString(R.string.str),fontSize=42.sp,color=Color.Black)}}
-   Text(uiString(R.string.all_set),fontSize=30.sp,color=Color.White,modifier=Modifier.padding(top=24.dp))
-   val addedAppsText = uiFormat(R.string.appcount_apps_added_to_your_home_screen,"appCount" to appCount).let { if (appCount == 1) it.replace("1 apps ", "1 app ") else it }
-   Text(addedAppsText,fontSize=14.sp,color=Color.White.copy(alpha=.70f),modifier=Modifier.padding(top=10.dp))
-   Row(Modifier.padding(top=22.dp),horizontalArrangement=Arrangement.spacedBy(12.dp)){
-    addedKeys.take(5).forEach{key->a.apps.firstOrNull{it.key==key}?.let{app->AppIcon(app,a.round,Modifier.size(42.dp))}}
+ BackHandler{finishCelebration()}
+ LaunchedEffect(reveal){if(!a.reducedMotion)reveal.animateTo(1f,tween(a.motionDuration(380),easing=FastOutSlowInEasing))}
+ val ink=Color(0xFFF5F5F5)
+ val secondary=Color(0xFFB3B6BA)
+ BoxWithConstraints(
+  Modifier.fillMaxSize().graphicsLayer{alpha=opacity.value}.background(Color(0xFF101112))
+   .safeDrawingPadding().testTag("setup_all_set"),
+  contentAlignment=Alignment.Center
+ ){
+  val compact=maxHeight<480.dp
+  Column(
+   Modifier.widthIn(max=456.dp).fillMaxSize().padding(horizontal=24.dp,vertical=if(compact)12.dp else 20.dp),
+   horizontalAlignment=Alignment.CenterHorizontally
+  ){
+   Box(Modifier.fillMaxWidth().weight(1f),contentAlignment=Alignment.Center){
+    Column(
+     Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical=12.dp)
+      .graphicsLayer{alpha=reveal.value;translationY=(1f-reveal.value)*12.dp.toPx()},
+     horizontalAlignment=Alignment.CenterHorizontally
+    ){
+     Box(
+      Modifier.size(if(compact)52.dp else 64.dp).clip(RoundedCornerShape(20.dp)).background(Color(0xFF25282A)),
+      contentAlignment=Alignment.Center
+     ){CheckmarkIcon(ink,size=28.dp)}
+     Spacer(Modifier.height(if(compact)16.dp else 24.dp))
+     Text(uiString(R.string.all_set),fontSize=36.sp,lineHeight=43.sp,fontWeight=FontWeight.Bold,color=ink,
+      modifier=Modifier.semantics{heading()},textAlign=TextAlign.Center)
+     if(appCount>0){
+      val addedAppsText=uiFormat(R.string.appcount_apps_added_to_your_home_screen,"appCount" to appCount)
+       .let{if(appCount==1)it.replace("1 apps ","1 app ")else it}
+      Text(addedAppsText,fontSize=15.sp,lineHeight=22.sp,color=secondary,
+       modifier=Modifier.padding(top=8.dp),textAlign=TextAlign.Center)
+      val visibleApps=addedKeys.mapNotNull{key->a.apps.firstOrNull{it.key==key}}.take(4)
+      if(visibleApps.isNotEmpty()){
+       Row(Modifier.padding(top=if(compact)16.dp else 24.dp),horizontalArrangement=Arrangement.spacedBy(12.dp)){
+        visibleApps.forEach{app->AppIcon(app,a.round,Modifier.size(38.dp))}
+       }
+      }
+     }
+    }
    }
-   Spacer(Modifier.height(32.dp))
-   PineGlassButton(
+   Surface(
     onClick={finishCelebration()},
-    modifier=Modifier.fillMaxWidth().testTag("all_set_continue"),
-    shape=CircleShape,
-    minSize=50.dp,
-    contentPadding=PaddingValues(horizontal=18.dp,vertical=14.dp),
+    enabled=!finishing,
+    modifier=Modifier.fillMaxWidth().heightIn(min=52.dp).testTag("all_set_continue"),
+    shape=RoundedCornerShape(18.dp),
+    color=ink,
+    contentColor=Color(0xFF101112)
    ){
-    Text(uiString(R.string.s_continue),fontSize=15.sp,fontWeight=FontWeight.SemiBold)
+    Box(Modifier.padding(horizontal=16.dp,vertical=12.dp),contentAlignment=Alignment.Center){
+     Text(uiString(R.string.s_continue),fontSize=16.sp,lineHeight=22.sp,fontWeight=FontWeight.SemiBold,textAlign=TextAlign.Center)
+    }
    }
-
   }
  }
 }
