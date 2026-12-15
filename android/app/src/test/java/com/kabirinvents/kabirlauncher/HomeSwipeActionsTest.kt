@@ -6,6 +6,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class HomeSwipeActionsTest {
+    @Test fun retiredLockGestureFallsBackToOff() {
+        assertEquals("none", configuredDoubleTapAction("lock"))
+        assertEquals("search", configuredDoubleTapAction(null))
+        assertEquals(listOf("search", "drawer", "settings", "edit", "none"), homeGestureActions)
+        homeGestureActions.forEach { assertEquals(it, configuredDoubleTapAction(it)) }
+    }
+
     @Test fun swipeUpSupportsDrawerSearchAndOff() {
         assertEquals("drawer", configuredHomeSwipeAction(true, "drawer", "search"))
         assertEquals("search", configuredHomeSwipeAction(true, "search", "drawer"))

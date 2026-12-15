@@ -16,6 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.runtime.*
+import androidx.compose.ui.graphics.asAndroidBitmap
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
@@ -32,6 +33,7 @@ private const val REQUEST_EDIT_APP_WIDGET = 0x4B11
 
 class MainActivity: AppCompatActivity() {
  private val prefs by lazy { PrivateModePreferences(getSharedPreferences("launcher", MODE_PRIVATE)) }
+ internal lateinit var actionSounds: ActionSounds
  internal val homeModeRepository by lazy { HomeModeRepository(this) }
  internal val homeModes get() = homeModeRepository.modes()
  internal val homeModeSchedules get() = homeModeRepository.schedules()
@@ -41,6 +43,8 @@ class MainActivity: AppCompatActivity() {
  internal var pendingScheduledModeId by mutableStateOf<String?>(null)
  internal var homeInteractionActive by mutableStateOf(true)
  internal var backupBusy by mutableStateOf(false)
+ internal var backupReview by mutableStateOf<LauncherBackup.ParsedBackup?>(null)
+  private set
  internal var backupStatus by mutableStateOf<String?>(null)
  val apps get()=AppCatalog.apps
  val items=mutableStateListOf<HomeItem>()
@@ -55,6 +59,7 @@ class MainActivity: AppCompatActivity() {
  var recentAppsAsIcons by mutableStateOf(false)
  var smartSuggestions by mutableStateOf(true)
  var searchWebEnabled by mutableStateOf(true)
+ internal var webSearchEngine by mutableStateOf(LauncherSearchEngine.GOOGLE)
  /** When KabirUI Browser (beta) is installed, prefer in-launcher browsing. */
  var searchAppsEnabled by mutableStateOf(true)
  var searchContactsEnabled by mutableStateOf(true)
@@ -79,9 +84,6 @@ class MainActivity: AppCompatActivity() {
  var weatherPlace by mutableStateOf<WeatherPlace?>(null)
  var weather by mutableStateOf<WeatherReading?>(null)
  var weatherError by mutableStateOf(false)
- internal var todayNewsTopic by mutableStateOf("For you")
- internal var todayNewsInterests by mutableStateOf<Set<String>>(emptySet())
- internal var todayRevision by mutableIntStateOf(0)
  internal val widgetWeather=mutableStateMapOf<String,WeatherReading>()
  internal val widgetWeatherError=mutableStateMapOf<String,Boolean>()
  internal var availableLauncherUpdate by mutableStateOf<LauncherRelease?>(null)
@@ -95,6 +97,7 @@ class MainActivity: AppCompatActivity() {
  var showImportantUpdatePopup by mutableStateOf(false)
  internal var whatsNewBannerDismissed by mutableStateOf(false)
  internal var kofiCardDismissed by mutableStateOf(false)
+ internal var kofiReminderDue by mutableStateOf(false)
  internal val launcherVersionName: String by lazy {
   runCatching { packageManager.getPackageInfo(packageName, 0).versionName }
    .getOrNull()?.takeIf { it.isNotBlank() } ?: KabirUIChangelog.VERSION_NAME
@@ -114,10 +117,31 @@ class MainActivity: AppCompatActivity() {
  var rows by mutableIntStateOf(6)
  var homePageCount by mutableIntStateOf(3)
  var dockSlots by mutableIntStateOf(4)
+ internal var dockOutlineEnabled by mutableStateOf(false)
+  private set
+ internal fun setDockOutlineEnabled(enabled: Boolean) {
+  dockOutlineEnabled = enabled
+  prefs.edit().putBoolean("dock_outline_enabled", enabled).apply()
+ }
+ internal var homeDockVisibilityOverride by mutableStateOf<Boolean?>(null)
+  private set
+ internal val showHomeDock: Boolean
+  get() = homeDockVisibilityOverride ?: dock.any { it.isNotBlank() }
+ internal fun setHomeDockVisibility(visible: Boolean?) {
+  homeDockVisibilityOverride = visible
+  val editor = prefs.edit()
+  if (visible == null) editor.remove("show_home_dock") else editor.putBoolean("show_home_dock", visible)
+  editor.apply()
+ }
  private val homeEditHistory=mutableListOf<HomeEditSnapshot>()
  private val undoWidgetIds=mutableSetOf<Int>()
  internal var homeUndoRevision by mutableIntStateOf(0)
  internal val canUndoHomeEdit get()=homeEditHistory.isNotEmpty()
+ internal var pinConfirmation by mutableStateOf<PinConfirmation?>(null)
+ private fun confirmHomeApp(message:String) {
+  pinConfirmation = PinConfirmation(homeUndoRevision, message)
+  actionSounds.play(ActionCue.CLICK)
+ }
  var freePlacementEnabled by mutableStateOf(false)
  var locked by mutableStateOf(false)
  internal val deviceProfile by lazy { DeviceProfile.read(this) }
@@ -240,15 +264,18 @@ class MainActivity: AppCompatActivity() {
  internal val widgetHost by lazy { EditableWidgetHost(this,1024) }
  private val manager by lazy { AppWidgetManager.getInstance(this) }
  private val widgetQueue=java.util.ArrayDeque<String>()
+ private var queuedDefaultGoogleMode:String?=null
+ private var pendingDefaultGoogleMode:String?=null
  private var pending=-1
  private var pendingPage=0
  private var pendingImportedWidgetId: String? = null
  private var pendingImportedWidgetMode: String? = null
+ private var pendingWidgetStoreDefault = false
  private var pendingIconKey:String?=null
  private var pendingWallpaperPhotoModeId:String?=null
  private val requestHomeRole=registerForActivityResult(ActivityResultContracts.StartActivityForResult()){
-  if(isDefaultHome()){defaultLauncherGatePending=false;defaultLauncherMessage=null;prefs.edit().putBoolean("default_launcher_pending",false).apply()}
-  else defaultLauncherMessage="KabirUI isn’t your default Home app yet. Choose it in Android’s Home app settings to continue."
+  if(isDefaultHome())dismissDefaultLauncherPrompt()
+  else defaultLauncherMessage=uiString(R.string.default_home_unchanged)
  }
  private val chooseAppIcon=registerForActivityResult(ActivityResultContracts.OpenDocument()){uri->
   val key=pendingIconKey;pendingIconKey=null
@@ -277,7 +304,7 @@ class MainActivity: AppCompatActivity() {
  private val bind=registerForActivityResult(ActivityResultContracts.StartActivityForResult()){
   if(it.resultCode==RESULT_OK) configureWidget()
   else {
-   if(pending!=-1) message("Widget permission wasn’t granted")
+   if(pending!=-1 && pendingDefaultGoogleMode==null) message("Widget permission wasn’t granted")
    cancelWidget()
   }
  }
@@ -292,7 +319,7 @@ class MainActivity: AppCompatActivity() {
   if(uri!=null)writeLauncherBackup(uri)
  }
  private val restoreLauncherBackupDocument=registerForActivityResult(ActivityResultContracts.OpenDocument()){uri->
-  if(uri!=null)restoreLauncherBackup(uri)
+  if(uri!=null)reviewLauncherBackup(uri)
  }
  val requestContactsPermission=registerForActivityResult(ActivityResultContracts.RequestPermission()){accessVersion++;save()}
  val chooseFileFolder=registerForActivityResult(ActivityResultContracts.OpenDocumentTree()){uri->
@@ -308,38 +335,36 @@ class MainActivity: AppCompatActivity() {
   KabirLanguages.applyStored(this)
   LegacyAssistantRemoval.cleanupLauncherState(this);lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO){LegacyAssistantRemoval.purgeStoredData(applicationContext)};NativeSettingsMigration.apply(this);homeModeRepository.migrateGeistSansDefault();homeModeRepository.encryptLegacyPrivateModes();homeModeRepository.restorePublicModeAfterProcessRestart();window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);enableEdgeToEdge();androidx.core.view.WindowCompat.getInsetsController(window,window.decorView).apply{isAppearanceLightStatusBars=false;isAppearanceLightNavigationBars=false};if(android.os.Build.VERSION.SDK_INT<android.os.Build.VERSION_CODES.Q)setLegacyNavigationBarColor()else window.isNavigationBarContrastEnforced=false
   state?.getStringArrayList("widget_queue")?.forEach{widgetQueue.add(it)}
+  queuedDefaultGoogleMode=state?.getString("queued_default_google_mode")
+  pendingDefaultGoogleMode=state?.getString("pending_default_google_mode")
+  setupCelebration=state?.getBoolean("setup_celebration")?:false
+  setupCelebrationWidgets=state?.getStringArrayList("setup_celebration_widgets").orEmpty()
   pendingIconKey=state?.getString("pending_icon_key")
   pendingWallpaperPhotoModeId=state?.getString("pending_wallpaper_photo_mode")
   state?.getInt("pending_download_id",-1)?.takeIf{it >= 0}?.let{id->pendingWallpaperSaveImage=id to wallpaperResolutions[(state.getInt("pending_download_resolution",1)).coerceIn(0,wallpaperResolutions.lastIndex)]}
   pending=state?.getInt("pending_widget_id",state.getInt("pending",-1))?:-1;pendingPage=state?.getInt("pendingPage",0)?:0
   pendingImportedWidgetId = state?.getString("pending_import_widget")
   pendingImportedWidgetMode = state?.getString("pending_import_widget_mode")
+  pendingWidgetStoreDefault = state?.getBoolean("pending_widget_store_default") ?: false
   recentAppCount=prefs.getInt("recent_app_count",3).coerceIn(1,5);recentAppsAsIcons=prefs.getBoolean("recent_apps_as_icons",false)
-  todayNewsTopic=prefs.getString("today_news_topic","For you")?.takeIf{it in googleNewsTopics}?: "For you"
-  val savedNewsInterests=prefs.getStringSet("today_news_interests",null)
-  todayNewsInterests=normalizeGoogleNewsInterests(savedNewsInterests?.toSet()?:setOf(todayNewsTopic))
-  if(savedNewsInterests==null)prefs.edit().putStringSet("today_news_interests",todayNewsInterests).apply()
-  // Drop unused Today brief leftovers from older builds.
-  prefs.edit()
-   .remove("today_modules").remove("today_tasks").remove("today_rss_url")
-   .remove("today_title").remove("today_density")
-   .apply()
-  prefs.getString("today_photo_uri","")?.takeIf{it.isNotBlank()}?.let{uri->
-   runCatching{contentResolver.releasePersistableUriPermission(android.net.Uri.parse(uri),Intent.FLAG_GRANT_READ_URI_PERMISSION)}
-   prefs.edit().remove("today_photo_uri").apply()
-  }
   smartSuggestions=prefs.getBoolean("smart_app_suggestions",true)
   searchWebEnabled=prefs.getBoolean("search_web_enabled",true);searchAppsEnabled=prefs.getBoolean("search_apps_enabled",true)
   searchContactsEnabled=prefs.getBoolean("search_contacts_enabled",true);searchSettingsEnabled=prefs.getBoolean("search_settings_enabled",true)
   searchFilesEnabled=prefs.getBoolean("search_files_enabled",true);searchPlayStoreEnabled=prefs.getBoolean("search_play_store_enabled",true)
+  webSearchEngine=LauncherSearchEngine.fromId(prefs.getString("web_search_engine",null))
   webFirst=prefs.getBoolean("search_web_first",false)
   searchFrosted=prefs.getBoolean("search_frosted",true)
-  doubleTapAction=prefs.getString("double_tap_action","search")?.takeIf{it in homeGestureActions}?:"search"
+  doubleTapAction=configuredDoubleTapAction(prefs.getString("double_tap_action", null))
   runCatching{val arr=JSONArray(prefs.getString("locked_apps_v1","[]"));repeat(arr.length()){val k=arr.optString(it);if(k.isNotBlank()&&k !in lockedApps)lockedApps.add(k)}}
   swipeDownAction=prefs.getString("swipe_down_action","search")?.takeIf{it in listOf("search","drawer")}?:"search"
   swipeUpAction=prefs.getString("swipe_up_action","drawer")?.takeIf{it in homeSwipeActions}?:"drawer"
   accessibilityTextScale=prefs.getFloat("accessibility_text_scale",1f).coerceIn(.85f,1.35f)
   universalFontIndex=prefs.getInt("universal_font",KABIR_DEFAULT_FONT_INDEX).coerceIn(0,kabirFontNames.lastIndex)
+  actionSounds = ActionSounds(
+   prefs.getBoolean(ACTION_SOUNDS_KEY,false),
+   { prefs.edit().putBoolean(ACTION_SOUNDS_KEY,it).apply() },
+   { permitsActionSounds() }, AndroidCueOutput()
+  )
   largeTouchTargets=prefs.getBoolean("large_touch_targets",false);highContrast=prefs.getBoolean("high_contrast",false)
   iconConfig=runCatching{IconConfig.fromJson(JSONObject(prefs.getString("icon_config","{}")?:"{}"))}.getOrDefault(IconConfig())
   runCatching{val custom=JSONArray(prefs.getString("app_customizations","[]"));repeat(custom.length()){val item=custom.getJSONObject(it);val key=item.optString("key");if(key.isNotBlank())appCustomizations[key]=AppCustomization(item.optString("label"),item.optBoolean("showLabel",true),item.optString("iconUri"),item.optInt("shape",-1).coerceIn(-1,5),item.optDouble("scale",1.0).toFloat().coerceIn(.75f,1.25f))}}
@@ -396,6 +421,7 @@ class MainActivity: AppCompatActivity() {
    legalConsentAccepted=prefs.getString("legal_consent_revision",null)==LEGAL_CONSENT_REVISION
   whatsNewBannerDismissed=!KabirUIChangelog.shouldShowWhatsNewBanner(prefs.getInt("whats_new_banner_dismissed_code",-1),installedVersionCode())
   kofiCardDismissed=prefs.getBoolean("kofi_home_card_dismissed",false)
+  refreshKofiReminder()
   defaultLauncherGatePending=prefs.getBoolean("default_launcher_pending",false) && !isDefaultHome()
   if(isDefaultHome())prefs.edit().putBoolean("default_launcher_pending",false).apply()
   androidx.core.view.WindowCompat.getInsetsController(window,window.decorView).show(androidx.core.view.WindowInsetsCompat.Type.statusBars())
@@ -408,6 +434,8 @@ class MainActivity: AppCompatActivity() {
    }
   }
   runCatching {dock.addAll(LauncherWorkspaceStore.decodeDock(prefs.getString(LauncherWorkspaceStore.DOCK_PREF_KEY,"[]")))}
+  homeDockVisibilityOverride = if (prefs.contains("show_home_dock")) prefs.getBoolean("show_home_dock", false) else null
+  dockOutlineEnabled = prefs.getBoolean("dock_outline_enabled", false)
   val inferredHomePageCount=maxOf(3,(items.maxOfOrNull{it.page}?:0)+2).coerceAtMost(8)
   homePageCount=prefs.getInt("home_page_count",inferredHomePageCount).coerceIn(((items.maxOfOrNull{it.page}?:0)+1).coerceIn(1,8),8)
   dockSlots=prefs.getInt("dock_slots",dock.size.takeIf{it in 1..5}?:4).coerceIn(1,5)
@@ -552,9 +580,27 @@ class MainActivity: AppCompatActivity() {
   prefs.edit().putInt("whats_new_banner_dismissed_code",installedVersionCode()).apply()
   whatsNewBannerDismissed=true
  }
+ private var kofiReminderWake: kotlinx.coroutines.Job? = null
+ private fun refreshKofiReminder(){
+  kofiReminderWake?.cancel()
+  if(!onboarded || kofiCardDismissed){kofiReminderDue=false;return}
+  val now=System.currentTimeMillis()
+  val started=prefs.getLong("kofi_reminder_started_at",0L).takeIf{it>0L}?:now.also{
+   prefs.edit().putLong("kofi_reminder_started_at",it).apply()
+  }
+  kofiReminderDue=isKofiReminderDue(started,now)
+  if(!kofiReminderDue){
+   kofiReminderWake=lifecycleScope.launch{
+    kotlinx.coroutines.delay((KOFI_REMINDER_DELAY_MILLIS-(now-started).coerceAtLeast(0)).coerceAtLeast(1L))
+    refreshKofiReminder()
+   }
+  }
+ }
  fun dismissKofiCard(){
   prefs.edit().putBoolean("kofi_home_card_dismissed",true).apply()
   kofiCardDismissed=true
+  kofiReminderWake?.cancel()
+  kofiReminderDue=false
  }
  fun openKofi(){
   open(Intent(Intent.ACTION_VIEW,android.net.Uri.parse("https://ko-fi.com/Q6L6265ON7")))
@@ -577,17 +623,23 @@ class MainActivity: AppCompatActivity() {
   val defaultHome: Boolean,
  )
  private var lastResumeAccessSnapshot: ResumeAccessSnapshot? = null
+ private var resumeChecks: kotlinx.coroutines.Job? = null
+ private var preferredDisplayChecked=false
 
  override fun onResume() {
   super.onResume()
-  requestSmoothDisplay()
-  window.decorView.post {
-   lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+  actionSounds.foreground(true)
+  resumeChecks?.cancel()
+  resumeChecks=lifecycleScope.launch {
+   // Prioritize the first home frames; refresh non-visual data after the return settles.
+   kotlinx.coroutines.delay(280)
+   if(!preferredDisplayChecked){requestSmoothDisplay();preferredDisplayChecked=true}
+   refreshKofiReminder()
+   kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
     if (rootBoost) {
      val pid = android.os.Process.myPid()
      runCatching { ProcessBuilder("su", "-c", "echo -900 > /proc/$pid/oom_score_adj; renice -n -10 -p $pid").start().waitFor() }
     }
-    val nextModules = KabirUiFeatureModules.decode(prefs.getString(KabirUiFeatureModules.PREF_KEY, null))
     val nextPendingModeId: String? = null
     val nextSystemMotionDisabled = runCatching {
      android.provider.Settings.Global.getFloat(
@@ -607,12 +659,16 @@ class MainActivity: AppCompatActivity() {
     )
     checkLauncherVersion()
     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+     // A toggle can change while checkLauncherVersion suspends. Read the current
+     // preference on the UI thread so a resume cannot restore an older selection.
+     val nextModules = KabirUiFeatureModules.decode(prefs.getString(KabirUiFeatureModules.PREF_KEY, null))
      val modulesChanged = installedKabirUiModules != nextModules
      if (modulesChanged) installedKabirUiModules = nextModules
      if (pendingScheduledModeId != nextPendingModeId) pendingScheduledModeId = nextPendingModeId
      if (systemMotionDisabled != nextSystemMotionDisabled) systemMotionDisabled = nextSystemMotionDisabled
      val prevAccess = lastResumeAccessSnapshot
      lastResumeAccessSnapshot = nextAccess
+     if(nextAccess.defaultHome && defaultLauncherGatePending)dismissDefaultLauncherPrompt()
      if (prevAccess != null) {
       if (prevAccess.notificationAccess != nextAccess.notificationAccess) {
        MusicPlaybackRepository.accessChanged()
@@ -625,18 +681,19 @@ class MainActivity: AppCompatActivity() {
    }
   }
  }
+ override fun onPause(){pinConfirmation=null;actionSounds.foreground(false);resumeChecks?.cancel();super.onPause()}
   override fun onStart(){super.onStart();widgetHost.startListening();}
   override fun onStop(){widgetHost.stopListening();super.onStop()}
- override fun onDestroy(){unregisterReceiver(receiver);unregisterReceiver(clockReceiver);unregisterReceiver(homeModeReceiver);super.onDestroy()}
+ override fun onDestroy(){dismissBackupReview();unregisterReceiver(receiver);unregisterReceiver(clockReceiver);unregisterReceiver(homeModeReceiver);super.onDestroy()}
  override fun onNewIntent(intent:Intent){super.onNewIntent(intent);setIntent(intent);homeSignal++}
- override fun onSaveInstanceState(outState:Bundle){outState.putInt("pending_widget_id",pending);outState.putInt("pendingPage",pendingPage);outState.putString("pending_import_widget",pendingImportedWidgetId);outState.putString("pending_import_widget_mode",pendingImportedWidgetMode);outState.putStringArrayList("widget_queue",ArrayList(widgetQueue));outState.putString("pending_icon_key",pendingIconKey);outState.putString("pending_wallpaper_photo_mode",pendingWallpaperPhotoModeId);pendingWallpaperSaveImage?.let{outState.putInt("pending_download_id",it.first);outState.putInt("pending_download_resolution",wallpaperResolutions.indexOf(it.second).coerceAtLeast(0))};super.onSaveInstanceState(outState)}
+ override fun onSaveInstanceState(outState:Bundle){outState.putString("queued_default_google_mode",queuedDefaultGoogleMode);outState.putString("pending_default_google_mode",pendingDefaultGoogleMode);outState.putBoolean("setup_celebration",setupCelebration);outState.putStringArrayList("setup_celebration_widgets",ArrayList(setupCelebrationWidgets));outState.putInt("pending_widget_id",pending);outState.putInt("pendingPage",pendingPage);outState.putString("pending_import_widget",pendingImportedWidgetId);outState.putString("pending_import_widget_mode",pendingImportedWidgetMode);outState.putBoolean("pending_widget_store_default",pendingWidgetStoreDefault);outState.putStringArrayList("widget_queue",ArrayList(widgetQueue));outState.putString("pending_icon_key",pendingIconKey);outState.putString("pending_wallpaper_photo_mode",pendingWallpaperPhotoModeId);pendingWallpaperSaveImage?.let{outState.putInt("pending_download_id",it.first);outState.putInt("pending_download_resolution",wallpaperResolutions.indexOf(it.second).coerceAtLeast(0))};super.onSaveInstanceState(outState)}
  internal fun updateWallpaperStudioSettings(value: WallpaperStudioSettings) {
   wallpaperStudioSettings=value.normalized()
   prefs.edit().putString("wallpaper_studio",wallpaperStudioSettings.toJson().toString()).apply()
   homeModeRepository.saveActiveSnapshot()
  }
  internal fun currentWallpaperStudioSettings() = WallpaperStudioSettings.fromJson(prefs.getString("wallpaper_studio",null))
- fun save(){val workspaceJson=LauncherWorkspaceStore.encodeWorkspace(items);val dockJson=LauncherWorkspaceStore.encodeDock(dock);val custom=JSONArray();appCustomizations.forEach{(key,value)->custom.put(JSONObject().put("key",key).put("label",value.label).put("showLabel",value.showLabel).put("iconUri",value.iconUri).put("shape",value.shape).put("scale",value.scale))};prefs.edit().putString("icon_config",iconConfig.toJson().toString()).putString("badge_config",badgeConfig.toJson().toString()).putBoolean("dynamic_theme",dynamicTheme).putString("icon_pack",iconPack).putString("app_customizations",custom.toString()).putString("file_roots",JSONArray(fileRoots.toList()).toString()).putString("clock_config",clockConfig.toJson().toString()).putString("weather_place",weatherPlace?.toJson()?.toString()).putString("weather_source",weatherSource).putString("manual_weather_place",manualWeatherPlace?.toJson()?.toString()).putInt("wallpaper_style",wallpaperStyle).putInt("wallpaper_resolution",wallpaperResolution).putString(LauncherWorkspaceStore.WORKSPACE_PREF_KEY,workspaceJson).putString(LauncherWorkspaceStore.DOCK_PREF_KEY,dockJson).putInt("dock_slots",dockSlots).putInt("home_page_count",homePageCount).putString("hidden_v2",JSONArray(hiddenApps.toList()).toString()).putString("locked_apps_v1",JSONArray(lockedApps.toList()).toString()).putString("recent_apps",JSONArray(recentApps.toList()).toString()).putInt("recent_app_count",recentAppCount).putBoolean("recent_apps_as_icons",recentAppsAsIcons).putBoolean("smart_app_suggestions",smartSuggestions).putBoolean("search_web_enabled",searchWebEnabled).putBoolean("search_apps_enabled",searchAppsEnabled).putBoolean("search_contacts_enabled",searchContactsEnabled).putBoolean("search_settings_enabled",searchSettingsEnabled).putBoolean("search_files_enabled",searchFilesEnabled).putBoolean("search_play_store_enabled",searchPlayStoreEnabled).putBoolean("search_web_first",webFirst).putBoolean("search_frosted",searchFrosted).putString("double_tap_action",doubleTapAction).putString("swipe_down_action",swipeDownAction).putString("swipe_up_action",swipeUpAction).putFloat("accessibility_text_scale",accessibilityTextScale).putInt("universal_font",universalFontIndex).putBoolean("large_touch_targets",largeTouchTargets).putBoolean("high_contrast",highContrast).putInt("palette",palette).putBoolean("labels",labels).putBoolean("edit_tray_labels",editTrayLabels).putBoolean("round",round).putInt("columns",columns).putInt("rows",rows).putBoolean("free_placement_enabled",freePlacementEnabled).putBoolean("locked",locked).putInt("power",power).putBoolean("onboard_v2",onboarded).apply();homeModeRepository.saveActiveSnapshot()}
+ fun save(){val workspaceJson=LauncherWorkspaceStore.encodeWorkspace(items);val dockJson=LauncherWorkspaceStore.encodeDock(dock);val custom=JSONArray();appCustomizations.forEach{(key,value)->custom.put(JSONObject().put("key",key).put("label",value.label).put("showLabel",value.showLabel).put("iconUri",value.iconUri).put("shape",value.shape).put("scale",value.scale))};prefs.edit().putString("icon_config",iconConfig.toJson().toString()).putString("badge_config",badgeConfig.toJson().toString()).putBoolean("dynamic_theme",dynamicTheme).putString("icon_pack",iconPack).putString("app_customizations",custom.toString()).putString("file_roots",JSONArray(fileRoots.toList()).toString()).putString("clock_config",clockConfig.toJson().toString()).putString("weather_place",weatherPlace?.toJson()?.toString()).putString("weather_source",weatherSource).putString("manual_weather_place",manualWeatherPlace?.toJson()?.toString()).putInt("wallpaper_style",wallpaperStyle).putInt("wallpaper_resolution",wallpaperResolution).putString(LauncherWorkspaceStore.WORKSPACE_PREF_KEY,workspaceJson).putString(LauncherWorkspaceStore.DOCK_PREF_KEY,dockJson).putInt("dock_slots",dockSlots).putInt("home_page_count",homePageCount).putString("hidden_v2",JSONArray(hiddenApps.toList()).toString()).putString("locked_apps_v1",JSONArray(lockedApps.toList()).toString()).putString("recent_apps",JSONArray(recentApps.toList()).toString()).putInt("recent_app_count",recentAppCount).putBoolean("recent_apps_as_icons",recentAppsAsIcons).putBoolean("smart_app_suggestions",smartSuggestions).putBoolean("search_web_enabled",searchWebEnabled).putString("web_search_engine",webSearchEngine.id).putBoolean("search_apps_enabled",searchAppsEnabled).putBoolean("search_contacts_enabled",searchContactsEnabled).putBoolean("search_settings_enabled",searchSettingsEnabled).putBoolean("search_files_enabled",searchFilesEnabled).putBoolean("search_play_store_enabled",searchPlayStoreEnabled).putBoolean("search_web_first",webFirst).putBoolean("search_frosted",searchFrosted).putString("double_tap_action",doubleTapAction).putString("swipe_down_action",swipeDownAction).putString("swipe_up_action",swipeUpAction).putFloat("accessibility_text_scale",accessibilityTextScale).putInt("universal_font",universalFontIndex).putBoolean("large_touch_targets",largeTouchTargets).putBoolean("high_contrast",highContrast).putInt("palette",palette).putBoolean("labels",labels).putBoolean("edit_tray_labels",editTrayLabels).putBoolean("round",round).putInt("columns",columns).putInt("rows",rows).putBoolean("free_placement_enabled",freePlacementEnabled).putBoolean("locked",locked).putInt("power",power).putBoolean("onboard_v2",onboarded).apply();homeModeRepository.saveActiveSnapshot()}
  internal fun captureHomeEdit()=HomeEditSnapshot(
   modeId=activeHomeModeId,
   items=items.map{it.copy(children=it.children.toList())},
@@ -702,17 +759,6 @@ class MainActivity: AppCompatActivity() {
   if(id !in installedKabirUiModules || KabirUiFeatureModules.isAlwaysIncluded(id))return
   installedKabirUiModules=KabirUiFeatureModules.uninstall(installedKabirUiModules,id)
   prefs.edit().putString(KabirUiFeatureModules.PREF_KEY,KabirUiFeatureModules.encode(installedKabirUiModules)).apply()
-  when(id){
-    "today_page"->{
-    todayNewsTopic="For you";todayNewsInterests=emptySet();todayRevision++
-    prefs.edit()
-     .putString("today_news_topic","For you")
-     .putStringSet("today_news_interests",emptySet())
-     .remove("today_modules").remove("today_tasks").remove("today_rss_url")
-     .remove("today_photo_uri").remove("today_title").remove("today_density")
-     .apply()
-   }
-  }
   val appKey=KabirUiFeatureModules.appKey(id)
   items.removeAll{it.kind=="app" && it.key==appKey}
   dock.indices.forEach{if(dock[it]==appKey)dock[it]=""}
@@ -727,7 +773,6 @@ class MainActivity: AppCompatActivity() {
   backupStatus=null
   runCatching{createLauncherBackupDocument.launch("KabirUI backup.zip")}.onFailure{error->
    backupStatus=error.message?:"KabirUI couldn’t open the backup location."
-   message(backupStatus!!)
   }
  }
  internal fun chooseBackupToRestore(){if(!backupBusy){backupStatus=null;restoreLauncherBackupDocument.launch(arrayOf("application/zip","application/octet-stream","*/*"))}}
@@ -743,16 +788,39 @@ class MainActivity: AppCompatActivity() {
    result.onSuccess{summary->
     backupStatus=if(summary.appWidgetPlacementsSkipped>0)"Backup created. ${summary.appWidgetPlacementsSkipped} app widget placements will need to be added again after transfer." else "Backup created and ready to transfer."
     if (homeModes.any { it.isPrivate }) backupStatus += "\n" + uiString(R.string.private_home_backup_skipped)
-    message(backupStatus!!)
-   }.onFailure{error->backupStatus=error.message?:"KabirUI couldn’t create the backup.";message(backupStatus!!)}
+    }.onFailure{error->backupStatus=error.message?:"KabirUI couldn’t create the backup."}
   }
  }
- private fun restoreLauncherBackup(source:android.net.Uri){
+ internal fun dismissBackupReview(){
+  backupReview?.stageDirectory?.deleteRecursively()
+  backupReview=null
+ }
+ internal fun reviewLauncherBackup(source:android.net.Uri){
+  if(backupBusy || backupReview!=null)return
+  if(homeModes.any{it.isPrivate}){message(uiString(R.string.private_home_restore_blocked));return}
+  backupBusy=true
+  backupStatus=getString(R.string.backup_reading)
+  lifecycleScope.launch{
+   var staged:LauncherBackup.ParsedBackup?=null
+   try{
+    withContext(kotlinx.coroutines.Dispatchers.IO){staged=LauncherBackup.readAndValidate(this@MainActivity,source)}
+    backupReview=staged
+    staged=null
+    backupStatus=null
+   }catch(e:kotlinx.coroutines.CancellationException){throw e}
+   catch(e:Exception){backupStatus=e.localizedMessage;message(backupStatus?:getString(R.string.restore_backup))}
+   finally{staged?.stageDirectory?.deleteRecursively();backupBusy=false}
+  }
+ }
+ internal fun restoreReviewedBackup(){
+  val reviewed=backupReview?:return
   if(backupBusy)return
   if(homeModes.any { it.isPrivate }) {
+   dismissBackupReview()
    message(uiString(R.string.private_home_restore_blocked))
    return
   }
+  backupReview=null
   save()
   val oldModes=homeModes
   val oldWidgetIds=oldModes.flatMap{homeModeRepository.widgetIds(it)}.toSet()
@@ -760,7 +828,7 @@ class MainActivity: AppCompatActivity() {
   backupBusy=true;backupStatus="Restoring your backup…"
   lifecycleScope.launch{
    val result=runCatching{kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){
-    val summary=LauncherBackup.restore(this@MainActivity,prefs,source)
+    val summary=LauncherBackup.restore(this@MainActivity,prefs,reviewed)
     val active=homeModeRepository.activeMode()?:error("The active home mode could not be opened.")
     homeModeRepository.restoreWallpaper(active)
     summary
@@ -829,11 +897,6 @@ class MainActivity: AppCompatActivity() {
  fun resetAppCustomization(key:String){val old=appCustomizations[key]?.iconUri;appCustomizations.remove(key);save();if(!old.isNullOrBlank())releaseIconIfUnused(old)}
  fun pickAppIcon(key:String){pendingIconKey=key;runCatching{chooseAppIcon.launch(arrayOf("image/*"))}.onFailure{pendingIconKey=null;message(uiString(R.string.couldn_t_open_your_photos_try_again))}}
  fun toggleHideApp(key:String){if(hiddenApps.contains(key))hiddenApps.remove(key) else hiddenApps.add(key);save()}
- fun lockPhoneScreen(){
-  if(KabirLockAccessibilityService.lockScreen())return
-  message(uiString(R.string.enable_lock_accessibility_service))
-  open(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS))
- }
  fun toggleLockApp(key:String){
   if(lockedApps.contains(key)){
    authenticateLauncherAction(uiString(R.string.app_lock_prompt_title),uiString(R.string.app_lock_remove_sub)){ok->
@@ -844,21 +907,31 @@ class MainActivity: AppCompatActivity() {
    lockedApps.add(key);save()
   }
  }
- fun startManualHome(preservePreviousModeWidgets:Boolean=false){clearHomeEditHistory();if(!onboarded)requireDefaultHome();if(!preservePreviousModeWidgets)items.filter{it.kind=="widget"}.forEach{widgetHost.deleteAppWidgetId(it.widgetId)};items.clear();dock.clear();items.add(HomeItem(UUID.randomUUID().toString(),"changelog",page=0,w=columns.coerceIn(1,6),h=1));onboarded=true;locked=false;prefs.edit().putBoolean("initialized_v2",true).apply();save()}
- fun completeOnboarding(){onboarded=true;save()}
+ fun startManualHome(preservePreviousModeWidgets:Boolean=false){clearHomeEditHistory();if(!onboarded)requireDefaultHome();if(!preservePreviousModeWidgets)items.filter{it.kind=="widget"}.forEach{widgetHost.deleteAppWidgetId(it.widgetId)};items.clear();dock.clear();items.add(HomeItem(UUID.randomUUID().toString(),"changelog",page=0,w=columns.coerceIn(1,6),h=1));onboarded=true;locked=false;prefs.edit().putBoolean("initialized_v2",true).apply();refreshKofiReminder();save()}
+ fun completeOnboarding(){onboarded=true;refreshKofiReminder();save()}
   internal fun acceptLegalConsent(){prefs.edit().putString("legal_consent_revision",LEGAL_CONSENT_REVISION).putLong("legal_consent_accepted_at",System.currentTimeMillis()).apply();legalConsentAccepted=true}
  fun isDefaultHome():Boolean=runCatching{
   if(android.os.Build.VERSION.SDK_INT>=29){val roles=getSystemService(android.app.role.RoleManager::class.java);roles?.isRoleHeld(android.app.role.RoleManager.ROLE_HOME)==true}
   else packageManager.resolveActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME),android.content.pm.PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName==packageName
  }.getOrDefault(false)
  fun requireDefaultHome(){if(isDefaultHome())return;defaultLauncherGatePending=true;defaultLauncherMessage=null;prefs.edit().putBoolean("default_launcher_pending",true).apply()}
+ internal fun dismissDefaultLauncherPrompt(){
+  defaultLauncherGatePending=false
+  defaultLauncherMessage=null
+  prefs.edit().putBoolean("default_launcher_pending",false).apply()
+ }
  fun openDefaultHomeSettings(){
   val intent=if(android.os.Build.VERSION.SDK_INT>=29){val roles=getSystemService(android.app.role.RoleManager::class.java);if(roles?.isRoleAvailable(android.app.role.RoleManager.ROLE_HOME)==true)roles.createRequestRoleIntent(android.app.role.RoleManager.ROLE_HOME)else Intent(android.provider.Settings.ACTION_HOME_SETTINGS)}else Intent(android.provider.Settings.ACTION_HOME_SETTINGS)
   runCatching{requestHomeRole.launch(intent)}.onFailure{defaultLauncherMessage="Android could not open the Home app chooser. Open your phone's Default apps settings and choose KabirUI."}
  }
- fun addApp(app:DeviceApp,page:Int){place(HomeItem(UUID.randomUUID().toString(),"app",app.key,page=page),page)}
+ fun addApp(app:DeviceApp,page:Int){
+  if(locked){message(uiString(R.string.unlock_your_home_screen_to_make_changes));return}
+  val item = HomeItem(UUID.randomUUID().toString(),"app",app.key,page=page)
+  place(item,page)
+  if(items.any { it.id == item.id }) confirmHomeApp(uiFormat(R.string.shortcut_added_to_home,"name" to appLabel(app)))
+ }
  private fun vacantForLayout(item:HomeItem,page:Int):HomeItem?=if(freePlacementEnabled)FreeWorkspace.place(item,items,columns,rows,page)else WorkspaceGrid.vacant(item,items,columns,rows,page)
- fun addBuiltInWidget(kind:String,w:Int,h:Int,page:Int):Boolean{if(kind in KabirUiFeatureModules.retiredWidgetKinds)return false;val settings=when(kind){"clock"->ClockWidgetSettings(clockConfig,weatherSource,weatherPlace).toJson().toString();"weather"->WeatherWidgetSettings(weatherPlace,clockConfig.fahrenheit,source=weatherSource).toJson().toString();else->""};val slot=vacantForLayout(HomeItem(UUID.randomUUID().toString(),kind,w=w,h=h,page=page,settingsJson=settings),page);if(slot!=null){val before=captureHomeEdit();items.add(slot);save();recordHomeEdit(before);message(uiString(R.string.widget_added));return true};message(uiString(R.string.there_s_no_room_for_that_move_or_remove_something_first));return false}
+ fun addBuiltInWidget(kind:String,w:Int,h:Int,page:Int,style:Int=0):Boolean{if(kind in KabirUiFeatureModules.retiredWidgetKinds)return false;val settings=when(kind){"clock"->ClockWidgetSettings(clockConfig,weatherSource,weatherPlace).toJson().toString();"weather"->WeatherWidgetSettings(weatherPlace,clockConfig.fahrenheit,source=weatherSource).toJson().toString();else->""};val slot=vacantForLayout(HomeItem(UUID.randomUUID().toString(),kind,w=w,h=h,page=page,style=WidgetStyleCatalog.normalize(kind,style),settingsJson=settings),page);if(slot!=null){val before=captureHomeEdit();items.add(slot);save();recordHomeEdit(before);message(uiString(R.string.widget_added));return true};message(uiString(R.string.there_s_no_room_for_that_move_or_remove_something_first));return false}
  internal fun addOptimizedWidget(kind:String,w:Int,h:Int):HomeItem?{
   if(optimizedWidgetTemplates.none{it.kind==kind})return null
   val settings=when(kind){"weather"->WeatherWidgetSettings(weatherPlace,clockConfig.fahrenheit,source=weatherSource).toJson().toString();else->""}
@@ -882,12 +955,11 @@ class MainActivity: AppCompatActivity() {
   }
   save();recordHomeEdit(before)
  }
- fun applyGuidedHome(slots:List<String?>,clockStyle:Int?,batteryStyle:Int?,searchBar:Boolean,quickApps:Boolean,placementStyle:Int=0,clockWidth:Int=4,clockHeight:Int=2,batteryWidth:Int=2,batteryHeight:Int=1,preservePreviousModeWidgets:Boolean=false,showWeather:Boolean=true,weatherWidth:Int=2,weatherHeight:Int=1,gridColumns:Int=4,gridRows:Int=6,gridDockSlots:Int=4,chosenPresetName:String?=null){
+ fun applyGuidedHome(slots:List<String?>,clockStyle:Int?,batteryStyle:Int?,searchBar:Boolean,quickApps:Boolean,placementStyle:Int=0,clockWidth:Int=4,clockHeight:Int=2,batteryWidth:Int=2,batteryHeight:Int=1,preservePreviousModeWidgets:Boolean=false,showWeather:Boolean=true,weatherWidth:Int=2,weatherHeight:Int=1,gridColumns:Int=4,gridRows:Int=6,gridDockSlots:Int=4,chosenPresetName:String?=null,promptForDefaultHome:Boolean=true,freshEveryday:Boolean=false){
   clearHomeEditHistory()
   val cols=gridColumns.coerceIn(3,6)
   val rws=gridRows.coerceIn(4,8)
   val dockCount=gridDockSlots.coerceIn(3,6)
-  val hasWeatherCity = (weatherSource == "auto" && deviceWeatherPlace != null) || weatherPlace != null
   val workspace=HomeModePresets.buildWorkspace(
    slots=slots,
    columns=cols,
@@ -901,21 +973,58 @@ class MainActivity: AppCompatActivity() {
    clockHeight=clockHeight,
    batteryWidth=batteryWidth,
    batteryHeight=batteryHeight,
-   showWeather=showWeather && hasWeatherCity,
+   showWeather=showWeather,
    weatherWidth=weatherWidth,
    weatherHeight=weatherHeight,
    clockConfig=clockConfig,
    weatherSource=weatherSource,
    weatherPlace=weatherPlace,
    validKeys=apps.map{it.key}.toSet(),
-   includeChangelog=true
+   includeChangelog=true,
+   placeAllAppsOnHome=!freshEveryday && !onboarded && !preservePreviousModeWidgets && homeDockVisibilityOverride != true,
+   freshEveryday=freshEveryday
   )
   if(!preservePreviousModeWidgets)items.filter{it.kind=="widget"}.forEach{widgetHost.deleteAppWidgetId(it.widgetId)}
   items.clear();items.addAll(workspace.items);dock.clear();dock.addAll(workspace.dock)
-  columns=cols;rows=rws;homePageCount=3;dockSlots=dockCount;locked=false;requireDefaultHome();onboarded=true;prefs.edit().putBoolean("initialized_v2",true).apply();save()
+  columns=cols;rows=rws;homePageCount=3;dockSlots=dockCount;locked=false
+  if (!onboarded) {
+   if(promptForDefaultHome)requireDefaultHome() else dismissDefaultLauncherPrompt()
+  }
+  onboarded=true;prefs.edit().putBoolean("initialized_v2",true).apply();refreshKofiReminder();save()
  }
- fun queueSetupWidgets(components:List<String>){widgetQueue.addAll(components.distinct());startNextSetupWidget()}
- private fun startNextSetupWidget(){if(pending!=-1)return;while(widgetQueue.isNotEmpty()){val component=widgetQueue.removeFirst();val provider=manager.installedProviders.find{it.provider.flattenToString()==component};if(provider!=null){addWidget(provider,0);return}}}
+ private fun isGoogleSearchProvider(info:AppWidgetProviderInfo):Boolean =
+  GoogleSearchWidget.matches(info.provider.packageName,info.provider.className,info.label.orEmpty())
+ fun queueSetupWidgets(components:List<String>,addDefaultGoogleSearch:Boolean=false){
+  widgetQueue.addAll(components.distinct())
+  if(addDefaultGoogleSearch && manager.installedProviders.none{
+   it.provider.flattenToString() in components && isGoogleSearchProvider(it)
+  })queuedDefaultGoogleMode=activeHomeModeId
+  startNextSetupWidget()
+ }
+ internal fun setupGoogleWidgetHeight(selectedWidgets:List<String>,cols:Int,rows:Int):Int?{
+  val providers=manager.installedProviders.filter(::isGoogleSearchProvider)
+  if(providers.any{it.provider.flattenToString() in selectedWidgets})return null
+  return providers.firstOrNull()?.let{appWidgetGridSize(this,it,cols,rows).second}
+ }
+ private fun homeGoogleSearchSlot(provider:AppWidgetProviderInfo,widgetId:Int):HomeItem?{
+  if(items.any{it.kind=="widget" && manager.getAppWidgetInfo(it.widgetId)?.let(::isGoogleSearchProvider)==true})return null
+  val (_,height)=appWidgetGridSize(this,provider)
+  return GoogleSearchWidget.setupSlot(widgetId,height,items,columns,rows)
+ }
+ private fun startNextSetupWidget(){
+  if(pending!=-1)return
+  while(widgetQueue.isNotEmpty()){
+   val component=widgetQueue.removeFirst()
+   val provider=manager.installedProviders.find{it.provider.flattenToString()==component}
+   if(provider!=null){addWidget(provider,0);return}
+  }
+  val mode=queuedDefaultGoogleMode?:return
+  queuedDefaultGoogleMode=null
+  if(mode!=activeHomeModeId)return
+  val provider=manager.installedProviders.firstOrNull(::isGoogleSearchProvider)?:return
+  if(homeGoogleSearchSlot(provider,AppWidgetManager.INVALID_APPWIDGET_ID)!=null)
+   addWidget(provider,0,defaultGoogle=true)
+ }
  fun applyHomeSetup(keys:List<String>,clock:Boolean,battery:Boolean,clockStyle:Int,batteryStyle:Int,newPalette:Int,showLabels:Boolean,weather:Boolean=true){
   clearHomeEditHistory()
   val chosen=keys.distinct().filter{key->apps.any{it.key==key}}.take(16)
@@ -936,7 +1045,27 @@ class MainActivity: AppCompatActivity() {
  fun updateIcons(config:IconConfig){iconConfig=config;save()}
  fun updateBadges(config:BadgeConfig){badgeConfig=config;save()}
  fun removeFileFolder(root:String){runCatching{contentResolver.releasePersistableUriPermission(android.net.Uri.parse(root),Intent.FLAG_GRANT_READ_URI_PERMISSION)};fileRoots.remove(root);save()}
- fun updateClock(config:ClockConfig){clockConfig=config;save()}
+ fun updateClock(config:ClockConfig){
+  val before=clockConfig.toJson()
+  val after=config.toJson()
+  val changed=after.keys().asSequence().filter{before.opt(it)!=after.opt(it)}.toList()
+  if(changed.isEmpty())return
+  // Clocks following a default field keep following it; per-widget overrides survive.
+  for(index in items.indices){
+   val item=items[index]
+   if(item.kind!="clock"||item.settingsJson.isBlank())continue
+   val settings=clockWidgetSettings(item)
+   val values=settings.config.toJson()
+   var updated=false
+   for(field in changed)if(values.opt(field)==before.opt(field)){
+    values.put(field,after.get(field))
+    updated=true
+   }
+   if(updated)items[index]=item.copy(settingsJson=settings.copy(config=ClockConfig.fromJson(values)).toJson().toString())
+  }
+  clockConfig=config
+  save()
+ }
  internal fun setWallpaperFavorite(id:Int,isFavorite:Boolean){
   if(id !in 0..WallpaperFavorites.MAX_WALLPAPER_ID)return
   wallpaperFavorites=if(isFavorite)wallpaperFavorites+id else wallpaperFavorites-id
@@ -963,16 +1092,6 @@ class MainActivity: AppCompatActivity() {
  fun updateWeatherRefresh(minutes:Int){
   weatherRefreshMinutes=normalizeWeatherRefresh(minutes)
   prefs.edit().putInt("weather_refresh_minutes",weatherRefreshMinutes).apply()
- }
- internal fun saveGoogleNewsTopic(topic:String){
-  todayNewsTopic=topic.takeIf{it in googleNewsTopics}?:"For you"
-  prefs.edit().putString("today_news_topic",todayNewsTopic).apply()
-  todayRevision++
- }
- internal fun saveGoogleNewsInterests(topics:Set<String>){
-  todayNewsInterests=normalizeGoogleNewsInterests(topics)
-  prefs.edit().putStringSet("today_news_interests",todayNewsInterests).apply()
-  todayRevision++
  }
  fun setWidgetStyle(id:String,style:Int){val index=items.indexOfFirst{it.id==id && it.kind in listOf("clock","battery")};if(index>=0){items[index]=items[index].copy(style=WidgetStyleCatalog.normalize(items[index].kind,style));save()}}
  fun saveFolder(id:String?,title:String,children:List<String>,page:Int):Boolean {
@@ -1052,7 +1171,14 @@ class MainActivity: AppCompatActivity() {
   save();recordHomeEdit(before)
   return true
  }
- fun remove(id:String){if(items.none{it.id==id})return;val before=captureHomeEdit();items.removeAll{it.id==id};save();recordHomeEdit(before)}
+ fun remove(id:String){
+  val item = items.firstOrNull { it.id==id } ?: return
+  val before=captureHomeEdit()
+  items.removeAll{it.id==id}
+  save()
+  recordHomeEdit(before)
+  if(item.kind=="app") confirmHomeApp(uiString(R.string.home_app_removed))
+ }
  internal fun setItemPositionLocked(id:String,positionLocked:Boolean){val index=items.indexOfFirst{it.id==id};if(index<0||items[index].positionLocked==positionLocked)return;val before=captureHomeEdit();items[index]=items[index].copy(positionLocked=positionLocked);save();recordHomeEdit(before)}
  private var launchTouchTime = -1000L
  private var launchTouchX = 0
@@ -1073,29 +1199,29 @@ class MainActivity: AppCompatActivity() {
   return super.dispatchTouchEvent(event)
  }
 
+ internal var lastLaunchThumbnailBounds: android.graphics.Rect? = null
+  private set
+ private fun iconScaleOptions(bounds:android.graphics.Rect):Bundle? {
+  val source=window.decorView
+  val from=android.graphics.Rect(bounds)
+  if(!from.intersect(0,0,source.width,source.height))return null
+  return android.app.ActivityOptions.makeScaleUpAnimation(source,from.left,from.top,from.width(),from.height()).toBundle()
+ }
  internal fun appLaunchOptions(): android.os.Bundle? {
-  if (reducedMotion) return android.app.ActivityOptions.makeCustomAnimation(this, 0, 0).toBundle()
   val now = android.os.SystemClock.uptimeMillis()
-  val rect = launchIconBounds
+  val icon = launchIconBounds?.takeIf { (now - launchIconBoundsTime) in 0L..450L }
   launchIconBounds = null
-  if (rect != null && (now - launchIconBoundsTime) in 0L..450L) {
-   return android.app.ActivityOptions.makeClipRevealAnimation(
-    window.decorView,
-    rect.left.coerceAtLeast(0),
-    rect.top.coerceAtLeast(0),
-    rect.width().coerceAtLeast(1),
-    rect.height().coerceAtLeast(1)
-   ).toBundle()
-  }
-  if (now - launchTouchTime !in 0L..450L) return null
-  val size = (56 * resources.displayMetrics.density).toInt().coerceAtLeast(1)
-  return android.app.ActivityOptions.makeClipRevealAnimation(
-   window.decorView,
-   (launchTouchX - size / 2).coerceAtLeast(0),
-   (launchTouchY - size / 2).coerceAtLeast(0),
-   size,
-   size
-  ).toBundle()
+  val hasRecentTap = (now - launchTouchTime) in 0L..450L
+  launchTouchTime = -1000L
+  if (reducedMotion) return android.app.ActivityOptions.makeCustomAnimation(this, 0, 0).toBundle()
+  if (icon == null && !hasRecentTap) return null
+
+  val size = (48 * resources.displayMetrics.density).toInt().coerceAtLeast(1)
+  val from = icon ?: android.graphics.Rect(
+   launchTouchX - size / 2, launchTouchY - size / 2,
+   launchTouchX - size / 2 + size, launchTouchY - size / 2 + size,
+  )
+  return iconScaleOptions(from)
  }
 
  fun launch(a:DeviceApp){
@@ -1112,11 +1238,33 @@ class MainActivity: AppCompatActivity() {
   recentApps.add(0,a.key)
   while(recentApps.size>5)recentApps.removeAt(recentApps.lastIndex)
   prefs.edit().putString("recent_apps",JSONArray(recentApps.toList()).toString()).apply()
-  open(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(ComponentName.unflattenFromString(a.key)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED))
+  val intent=Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+   .setComponent(ComponentName.unflattenFromString(a.key))
+   .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
+  lastLaunchThumbnailBounds=null
+  val origin=launchIconBounds?.takeIf{(android.os.SystemClock.uptimeMillis()-launchIconBoundsTime) in 0L..450L}
+  if(!reducedMotion && origin!=null){
+   val custom=appCustomizations[a.key]
+   val shape=custom?.shape?.takeIf{it>=0}?:iconConfig.shape
+   val icon=custom?.iconUri?.takeIf{it.isNotBlank()}?.let(AppCatalog::getCachedCustomIcon)
+    ?: AppCatalog.getCachedIcon(a.key,iconPack,shape!=0)
+   if(icon!=null){
+    val options=runCatching{iconThumbnailOptions(window.decorView,origin,icon.asAndroidBitmap(),launcherIconShape(shape))}.getOrNull()
+    if(options!=null && runCatching{startActivity(intent,options.toBundle())}.isSuccess){
+     lastLaunchThumbnailBounds=android.graphics.Rect(origin)
+     launchIconBounds=null
+     launchTouchTime=-1000L
+     homeSignal++
+     return
+    }
+   }
+  }
+  runCatching{startActivity(intent,appLaunchOptions())}
+   .onSuccess{homeSignal++}
+   .onFailure{message(uiString(R.string.that_app_isn_t_available_right_now))}
  }
  fun searchWeb(query:String){
-  val url="https://www.google.com/search?q="+java.net.URLEncoder.encode(query,"UTF-8")
-  openHttpUrl(url, from="search")
+  openHttpUrl(webSearchEngine.urlFor(query), from="search")
  }
  /** Open http(s) in the system browser. */
  fun openHttpUrl(url:String, from:String="home"){
@@ -1197,7 +1345,7 @@ class MainActivity: AppCompatActivity() {
   if(info?.configure==null)return false
   return runCatching{widgetHost.startAppWidgetConfigureActivityForResult(this,id,0,REQUEST_EDIT_APP_WIDGET,widgetConfigureOptions());true}.getOrElse{message(uiString(R.string.couldn_t_open_the_widget_settings));true}
  }
- fun addWidget(provider: AppWidgetProviderInfo, page: Int, importWidgetId: String? = null): Boolean {
+ fun addWidget(provider: AppWidgetProviderInfo, page: Int, importWidgetId: String? = null, defaultGoogle:Boolean=false, fromWidgetStore:Boolean=false): Boolean {
   if (pending != -1) cancelWidget(startNext = false)
   if (importWidgetId != null) {
    val slot = items.firstOrNull { it.id == importWidgetId && it.kind == "import_widget" } ?: return false
@@ -1208,8 +1356,10 @@ class MainActivity: AppCompatActivity() {
    }
   }
   pendingPage = page
+  pendingDefaultGoogleMode = activeHomeModeId.takeIf { defaultGoogle }
   pendingImportedWidgetId = importWidgetId
   pendingImportedWidgetMode = importWidgetId?.let { activeHomeModeId }
+  pendingWidgetStoreDefault = fromWidgetStore && importWidgetId == null && !defaultGoogle
   return try {
    pending = widgetHost.allocateAppWidgetId()
    if (manager.bindAppWidgetIdIfAllowed(pending, provider.profile, provider.provider, null)) configureWidget()
@@ -1246,13 +1396,17 @@ class MainActivity: AppCompatActivity() {
   } else finishWidget()
  }
  private fun finishWidget(){val id=pending;pending=-1
+  val defaultGoogleMode=pendingDefaultGoogleMode
+  pendingDefaultGoogleMode=null
   val importedId = pendingImportedWidgetId
   val importedMode = pendingImportedWidgetMode
+  val storeDefault = pendingWidgetStoreDefault
+  pendingWidgetStoreDefault = false
   pendingImportedWidgetId = null
   pendingImportedWidgetMode = null
   val provider=if(id>=0)manager.getAppWidgetInfo(id)else null
   if(provider==null){if(id>=0)widgetHost.deleteAppWidgetId(id);message(uiString(R.string.this_widget_is_no_longer_available));startNextSetupWidget();return}
-  val (width,height)=appWidgetGridSize(this,provider)
+  val (width,height)=appWidgetGridSize(this,provider,preferStoreDefault=storeDefault)
   if (importedId != null) {
    val index = items.indexOfFirst { it.id == importedId && it.kind == "import_widget" }
    val placeholder = items.getOrNull(index)
@@ -1267,11 +1421,18 @@ class MainActivity: AppCompatActivity() {
    }
    return
   }
-  val slot=vacantForLayout(HomeItem("widget$id","widget",widgetId=id,w=width,h=height),pendingPage)
+  val slot=if(defaultGoogleMode!=null){
+   if(defaultGoogleMode==activeHomeModeId)homeGoogleSearchSlot(provider,id)else null
+  }else vacantForLayout(HomeItem("widget$id","widget",widgetId=id,w=width,h=height),pendingPage)
   if(slot!=null){val before=captureHomeEdit();items.add(slot);save();recordHomeEdit(before)}else{widgetHost.deleteAppWidgetId(id);message(uiString(R.string.there_s_no_room_for_that_move_or_remove_something_first))};startNextSetupWidget()
  }
- private fun cancelWidget(startNext: Boolean = true){if(pending!=-1)runCatching{widgetHost.deleteAppWidgetId(pending)};pending=-1;pendingImportedWidgetId=null;pendingImportedWidgetMode=null;if(startNext)startNextSetupWidget()}
+ private fun cancelWidget(startNext: Boolean = true){if(pending!=-1)runCatching{widgetHost.deleteAppWidgetId(pending)};pending=-1;pendingDefaultGoogleMode=null;pendingImportedWidgetId=null;pendingImportedWidgetMode=null;pendingWidgetStoreDefault=false;if(startNext)startNextSetupWidget()}
 }
 
-internal val homeGestureActions=listOf("search","drawer","settings","lock","edit","none")
+internal val homeGestureActions=listOf("search","drawer","settings","edit","none")
+internal fun configuredDoubleTapAction(value: String?): String = when (value) {
+ "lock" -> "none"
+ in homeGestureActions -> value ?: "search"
+ else -> "search"
+}
 

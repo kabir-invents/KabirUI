@@ -1,0 +1,5 @@
+<resources>
+    <string name="action_sounds">Action sounds</string>
+    <string name="action_sounds_description">Play a soft click when adding or removing Home apps and a chime at All Set. Follows system touch sounds.</string>
+    <string name="home_app_removed">App removed from Home.</string>
+</resources>

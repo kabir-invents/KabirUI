@@ -38,13 +38,13 @@ internal fun HomeLayoutEditor(
             onDismissRequest = { confirmDelete = false },
             title = { Text(uiString(R.string.delete_page)) },
             confirmButton = {
-                TextButton(onClick = {
+                PineGlassButton(onClick = {
                     confirmDelete = false
                     onDeletePage?.invoke()
                 }) { Text(uiString(R.string.delete_page)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmDelete = false }) { Text(uiString(R.string.cancel)) }
+                PineGlassSecondaryButton(onClick = { confirmDelete = false }) { Text(uiString(R.string.cancel)) }
             }
         )
     }
@@ -103,7 +103,7 @@ internal fun HomeLayoutEditor(
                     Text(uiString(R.string.icon_size), modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
                     Text("${(iconScale * 100).toInt()}%", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
                 }
-                LiquidGlassSlider(
+                LauncherSlider(
                     value = iconScale,
                     onValueChange = { iconScale = it },
                     valueRange = .8f..1.3f,
@@ -124,10 +124,10 @@ internal fun HomeLayoutEditor(
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onDismiss, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
+                PineGlassSecondaryButton(onClick = onDismiss, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                     Text(uiString(R.string.cancel))
                 }
-                Button(
+                PineGlassButton(
                     onClick = {
                         if (onApply(columns, rows, iconScale, labels, a.dockSlots, a.homePageCount)) onDismiss()
                     },
@@ -152,14 +152,14 @@ private fun StepperRow(
 ) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(uiText(label), modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-        OutlinedButton(
+        PineGlassSecondaryButton(
             onClick = onDecrease,
             enabled = decreaseEnabled,
             modifier = Modifier.size(width = 48.dp, height = 44.dp).semantics { contentDescription = "${uiString(R.string.remove)} $label" }.testTag("${testTag}_decrease"),
             contentPadding = PaddingValues(0.dp)
         ) { Text("−", fontSize = 20.sp) }
         Text(value.toString(), modifier = Modifier.widthIn(min = 44.dp).padding(horizontal = 8.dp), fontSize = 16.sp, fontWeight = FontWeight.Medium)
-        OutlinedButton(
+        PineGlassSecondaryButton(
             onClick = onIncrease,
             enabled = increaseEnabled,
             modifier = Modifier.size(width = 48.dp, height = 44.dp).semantics { contentDescription = "${uiString(R.string.add)} $label" }.testTag("${testTag}_increase"),

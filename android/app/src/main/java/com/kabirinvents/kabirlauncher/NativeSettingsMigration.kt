@@ -12,9 +12,13 @@ internal object NativeSettingsMigration {
         return id in KabirUiFeatureModules.retiredAppIds
     }
 
-    fun cleanKeys(raw:String):String = runCatching {
+    fun cleanKeys(raw:String, preserveDockSlots:Boolean = false):String = runCatching {
         val input=JSONArray(raw);val output=JSONArray()
-        repeat(input.length()){index->val key=input.getString(index);if(!isRetiredShortcut(key))output.put(key)}
+        repeat(input.length()) { index ->
+            val key = input.getString(index)
+            if (!isRetiredShortcut(key)) output.put(key)
+            else if (preserveDockSlots && KabirUiFeatureModules.idForAppKey(key) == "today_page") output.put("")
+        }
         output.toString()
     }.getOrDefault(raw)
 
@@ -46,7 +50,7 @@ internal object NativeSettingsMigration {
 
     fun cleanSnapshot(snapshot:JSONObject):JSONObject {
         if(snapshot.has("workspace_v2"))snapshot.put("workspace_v2",cleanWorkspace(snapshot.getString("workspace_v2")))
-        if(snapshot.has("dock_v2"))snapshot.put("dock_v2",cleanKeys(snapshot.getString("dock_v2")))
+        if(snapshot.has("dock_v2"))snapshot.put("dock_v2",cleanKeys(snapshot.getString("dock_v2"), preserveDockSlots = true))
         return snapshot
     }
 
@@ -55,6 +59,14 @@ internal object NativeSettingsMigration {
         context.getSharedPreferences("kabirwatch_link_v1", Context.MODE_PRIVATE).edit().clear().apply()
         val prefs=context.getSharedPreferences("launcher",Context.MODE_PRIVATE);val edit=prefs.edit();var changed=false
         if (prefs.contains("kabir_app_pairs_v1")) { edit.remove("kabir_app_pairs_v1"); changed = true }
+        val todayKeys = listOf("today_news_topic", "today_news_interests", "today_modules", "today_tasks", "today_rss_url", "today_title", "today_density", "today_photo_uri")
+        if (todayKeys.any(prefs::contains)) {
+            (prefs.all["today_photo_uri"] as? String)?.takeIf { it.isNotBlank() }?.let { uri ->
+                runCatching { context.contentResolver.releasePersistableUriPermission(android.net.Uri.parse(uri), android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+            }
+            todayKeys.forEach { edit.remove(it) }
+            changed = true
+        }
         val oldModules = prefs.getString(KabirUiFeatureModules.PREF_KEY, null)
         if (oldModules != null) {
             val cleaned = KabirUiFeatureModules.encode(KabirUiFeatureModules.decode(oldModules))
@@ -62,7 +74,7 @@ internal object NativeSettingsMigration {
         }
         for(key in listOf("workspace_v2","dock_v2","recent_apps")) {
             val old=prefs.getString(key,null)?:continue
-            val next=if(key=="workspace_v2")cleanWorkspace(old)else cleanKeys(old)
+            val next=if(key=="workspace_v2")cleanWorkspace(old)else cleanKeys(old, preserveDockSlots = key == "dock_v2")
             if(next!=old){edit.putString(key,next);changed=true}
         }
         val old=prefs.getString(HomeModeRepository.KEY_MODES,null)

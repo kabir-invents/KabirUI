@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (kn) — Android resource translations -->
     <string name="app_name">ಕಬೀರಯುಐ 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">ಗ್ರಿಡ್ ಗಾತ್ರ, ಉಚಿತ ನಿಯೋಜನೆ, ಉಚ್ಚಾರಣೆ ಮತ್ತು ಲಾಕ್</string>
     <string name="settings_edit_tray_labels">ಬಾರ್ ಲೇಬಲ್‌ಗಳನ್ನು ಸಂಪಾದಿಸಿ</string>
     <string name="settings_edit_tray_labels_sub">ಪ್ರತಿ ಐಕಾನ್ ಅಡಿಯಲ್ಲಿ ವಾಲ್‌ಪೇಪರ್, ವಿಜೆಟ್‌ಗಳು, ಅಪ್ಲಿಕೇಶನ್‌ಗಳ ಪಠ್ಯವನ್ನು ತೋರಿಸಿ. ಐಕಾನ್‌ಗಳನ್ನು ಮಾತ್ರ ಆಫ್ ಇರಿಸುತ್ತದೆ.</string>
-    <string name="settings_google_news">Google ಸುದ್ದಿ</string>
-    <string name="settings_google_news_sub">ಮನೆಯ ಪಕ್ಕದಲ್ಲಿ ಮುಖ್ಯಾಂಶಗಳ ಪುಟ</string>
     <string name="settings_adaptive_home">ಅಡಾಪ್ಟಿವ್ ಹೋಮ್</string>
     <string name="settings_adaptive_home_sub">ಈಗ ಸೂಚಿಸಲಾದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳ ಪಟ್ಟಿ - ಹೋಮ್ ಪ್ರೊಫೈಲ್‌ಗಳಲ್ಲ</string>
     <string name="settings_home_modes">ಹೋಮ್ ಮೋಡ್‌ಗಳು</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">ಐಚ್ಛಿಕ ಲಾಂಚರ್ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಿ</string>
     <string name="settings_feature_open">%1$s ತೆರೆಯಿರಿ</string>
     <string name="settings_feature_turn_off">%1$s ಆಫ್ ಮಾಡುವುದೇ?</string>
-    <string name="settings_feature_reset_news">ನಿಮ್ಮ ಉಳಿಸಿದ Google News ವಿಷಯವನ್ನು ಮರುಹೊಂದಿಸಲಾಗುತ್ತದೆ.</string>
     <string name="settings_feature_remove_modes">ನಿಮ್ಮ ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ. ನೀವು ಹೋಮ್ ಮೋಡ್‌ಗಳನ್ನು ಮತ್ತೆ ಆನ್ ಮಾಡಿದಾಗ ನಿಮ್ಮ ವೇಳಾಪಟ್ಟಿಗಳು ಮತ್ತೆ ಪ್ರಾರಂಭವಾಗುತ್ತವೆ.</string>
     <string name="settings_feature_keep_font">ನೀವು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಇನ್ನೊಂದನ್ನು ಆಯ್ಕೆ ಮಾಡುವವರೆಗೆ ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಫಾಂಟ್ ಸಕ್ರಿಯವಾಗಿರುತ್ತದೆ.</string>
     <string name="settings_feature_change_error">%1$s ಅನ್ನು ನವೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">ಫೋಲ್ಡರ್ ಸಂಪಾದಿಸಿ</string>
     <string name="enable">ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">ನಿಮಗೆ ಬೇಕಾದಾಗ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ ಅಥವಾ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ಸೇರಿಸಿ. ನಿಮ್ಮ ಅಪ್ಲಿಕೇಶನ್ ಡ್ರಾಯರ್‌ನಲ್ಲಿರುವ KabirUI ಅಪ್ಲಿಕೇಶನ್‌ಗಳಿಂದ KabirUI ಮಾರುಕಟ್ಟೆಯನ್ನು ನಂತರ ತೆರೆಯಿರಿ.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">ಮನೆಯ ಪಕ್ಕದಲ್ಲಿರುವ ಮುಖ್ಯಾಂಶಗಳಿಗಾಗಿ KabirUI ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ Google News ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.</string>
     <string name="enable_notification_access_to_show_and_control_playback">ಪ್ಲೇಬ್ಯಾಕ್ ಅನ್ನು ತೋರಿಸಲು ಮತ್ತು ನಿಯಂತ್ರಿಸಲು ಅಧಿಸೂಚನೆ ಪ್ರವೇಶವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.</string>
     <string name="enter_a_city">ನಗರವನ್ನು ನಮೂದಿಸಿ</string>
     <string name="example_content">ಉದಾಹರಣೆ ವಿಷಯ</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">ಉಚಿತ ನಿಯೋಜನೆ</string>
     <string name="gesture_profiles">ಗೆಸ್ಚರ್ ಪ್ರೊಫೈಲ್‌ಗಳು</string>
     <string name="get_started">ಪ್ರಾರಂಭಿಸಿ â</string>
-    <string name="google_news">Google ಸುದ್ದಿ</string>
     <string name="got_it">ಅರ್ಥವಾಯಿತು</string>
     <string name="grid">ಲೇಔಟ್ ಗ್ರಿಡ್</string>
-    <string name="headlines_beside_home">ಮನೆಯ ಪಕ್ಕದಲ್ಲಿ ಮುಖ್ಯಾಂಶಗಳು</string>
     <string name="hidden_apps_are_locked">ಮರೆಮಾಡಿದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಲಾಕ್ ಮಾಡಲಾಗಿದೆ</string>
     <string name="hidden_apps_stayed_locked">ಮರೆಮಾಡಿದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಲಾಕ್ ಆಗಿರುತ್ತವೆ.</string>
     <string name="hide">ಮರೆಮಾಡಿ</string>
@@ -376,17 +370,6 @@
     <string name="name">ಹೆಸರು</string>
     <string name="new_home_mode">ಹೊಸ ಹೋಮ್ ಮೋಡ್</string>
     <string name="new_mode">ಹೊಸ ಮೋಡ್</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Google News ನಿಂದ ಸುದ್ದಿ. ಓದಲು ಕಥೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
-    <string name="news_for_you_topics">ವಿಷಯಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
-    <string name="news_for_you_local_feed_note">ಇದು ಈ ಸಾಧನದಲ್ಲಿ ನೀವು ಆಯ್ಕೆಮಾಡಿದ RSS ವಿಷಯಗಳ KabirUI ಮಿಶ್ರಣವಾಗಿದೆ, Google ಖಾತೆ-ಶ್ರೇಣಿಯ ಫೀಡ್ ಅಲ್ಲ.</string>
-    <string name="news_for_you_general_feed_note">ಯಾವುದೇ ವಿಷಯಗಳನ್ನು ಆಯ್ಕೆಮಾಡಲಾಗಿಲ್ಲ. ಸಾಮಾನ್ಯ Google News ಮುಖ್ಯಾಂಶಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ.</string>
-    <string name="news_open_google_news">Google News ತೆರೆಯಿರಿ</string>
-    <string name="news_topic_for_you">ನಿಮಗಾಗಿ</string>
-    <string name="news_topic_technology">ತಂತ್ರಜ್ಞಾನ</string>
-    <string name="news_topic_world">ವಿಶ್ವ</string>
-    <string name="news_topic_business">ವ್ಯಾಪಾರ</string>
-    <string name="news_topic_science">ವಿಜ್ಞಾನ</string>
-    <string name="news_topic_entertainment">ಮನರಂಜನೆ</string>
     <string name="no_kabirui_widgets_saved_here_yet">ಇಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ KabirUI ವಿಜೆಟ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗಿಲ್ಲ.</string>
     <string name="no_matches">ಯಾವುದೇ ಹೊಂದಾಣಿಕೆಗಳಿಲ್ಲ</string>
     <string name="no_music_apps_found">ಯಾವುದೇ ಸಂಗೀತ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
     <string name="open_wallpaper_market">ವಾಲ್‌ಪೇಪರ್ ಮಾರುಕಟ್ಟೆ ತೆರೆಯಿರಿ</string>
     <string name="opening_the_app_drawer">ಅಪ್ಲಿಕೇಶನ್ ಡ್ರಾಯರ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">ನೀವು Google News ಗೆ ಸ್ವೈಪ್ ಮಾಡಿದಾಗ ಈ ವಿಷಯದ ಮೇಲೆ ತೆರೆಯುತ್ತದೆ.</string>
     <string name="organize_categories">ವರ್ಗಗಳನ್ನು ಆಯೋಜಿಸಿ</string>
     <string name="pause_every_routine_at_once">ಪ್ರತಿ ದಿನಚರಿಯನ್ನು ಒಮ್ಮೆಗೆ ವಿರಾಮಗೊಳಿಸಿ</string>
     <string name="performance">ಪ್ರದರ್ಶನ</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">ಕೇಳಲು ಪ್ರಾರಂಭಿಸಿ</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">ವೈಶಿಷ್ಟ್ಯಗೊಳಿಸಿದ ಮೂಲಕ ಪ್ರಾರಂಭಿಸಿ · ನೀವು ಪ್ರತಿ ಮುಖವನ್ನು ಬಯಸಿದರೆ ಎಲ್ಲವನ್ನೂ ಬ್ರೌಸ್ ಮಾಡಿ</string>
     <string name="stays_on_your_phone">ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಕಥೆಗಳು ತೆರೆದುಕೊಳ್ಳುತ್ತವೆ. ವಿಷಯವು Google News RSS ನಿಂದ ಬಂದಿದೆ.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">ಸ್ಟುಡಿಯೋಗಳು ಪೂರ್ವನಿಗದಿಗಳನ್ನು ಇರಿಸುತ್ತವೆ ಮತ್ತು ವರ್ಗಾಯಿಸುತ್ತವೆ. ದೈನಂದಿನ ನಿಯಂತ್ರಣಗಳು ಮನೆ ಮತ್ತು ಬಳಕೆಯ ಅಡಿಯಲ್ಲಿ ವಾಸಿಸುತ್ತವೆ.</string>
     <string name="study_session">â ಅಧ್ಯಯನ ಅಧಿವೇಶನ</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">ಸಂಯಮದ ಚಲನೆಯೊಂದಿಗೆ ಶಾಂತ ಗತಿ.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">ವಾಲ್‌ಪೇಪರ್‌ಗೆ ಹೊಂದಿಕೆಯಾಗುವ ಬಣ್ಣದೊಂದಿಗೆ ಪರಿಚಿತ 4 × 6 ಮನೆ.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">ನಿಮ್ಮ ಫೋನ್, ವಾಚ್ ಮತ್ತು ಇಯರ್‌ಬಡ್‌ಗಳಿಗೆ ಗಾಜಿನ ಉಂಗುರ</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">ಟಾಪಿಕ್ ಚಿಪ್‌ಗಳೊಂದಿಗೆ ಎಡ-ಮನೆಯ Google News ಫೀಡ್. ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಅದನ್ನು ತೆರೆಯಲು ಯಾವುದೇ ಕಥೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
     <string name="a_list_for_your_next_shop">ನಿಮ್ಮ ಮುಂದಿನ ಅಂಗಡಿಯ ಪಟ್ಟಿ</string>
     <string name="a_little_fresh_air">ಸ್ವಲ್ಪ ತಾಜಾ ಗಾಳಿ</string>
     <string name="a_little_space_for_focused_work">ಕೇಂದ್ರೀಕೃತ ಕೆಲಸಕ್ಕೆ ಸ್ವಲ್ಪ ಜಾಗ.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">ಹೆಚ್ಚು ಬಳಸಿದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ತೋರಿಸಲು Android ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಬಳಕೆಯ ಪ್ರವೇಶವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.</string>
     <string name="enabled">ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">ನೀವು ಬದಲಾಯಿಸಬಹುದಾದ ಅಥವಾ ನಿಗದಿಪಡಿಸಬಹುದಾದ ಪ್ರತ್ಯೇಕ ಹೋಮ್ ಪ್ರೊಫೈಲ್‌ಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ. ಡ್ರಾಯರ್ ಹಂಚಿಕೆಯಾಗಿರುತ್ತದೆ.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">ಮನೆಯ ಎಡಭಾಗದಲ್ಲಿ Google News ಪುಟವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ. ಈ ವೈಶಿಷ್ಟ್ಯದಿಂದ ಯಾವುದೇ ಸಮಯದಲ್ಲಿ ಡೀಫಾಲ್ಟ್ ವಿಷಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
     <string name="energy_beads">ಶಕ್ತಿ ಮಣಿಗಳು</string>
     <string name="enter_a_name_for_this_category">ಈ ವರ್ಗಕ್ಕೆ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.</string>
     <string name="enter_a_valid_web_address">ಮಾನ್ಯವಾದ ವೆಬ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">ಗ್ಲಾಸ್ ಚಿಪ್ಸ್</string>
     <string name="go_for_a_walk">ಒಂದು ವಾಕ್ ಹೋಗಿ</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">ಮನೆಯ ಪಕ್ಕದಲ್ಲಿ Google News</string>
-    <string name="google_news_today_headlines_topics_swipe">google news today ಮುಖ್ಯಾಂಶಗಳು ವಿಷಯಗಳು ಸ್ವೈಪ್</string>
     <string name="google_search_suggestion">Google ಹುಡುಕಾಟ ಸಲಹೆ</string>
     <string name="group_several_apps_in_one_app_open_routine">ಒಂದು ಅಪ್ಲಿಕೇಶನ್-ತೆರೆದ ದಿನಚರಿಯಲ್ಲಿ ಹಲವಾರು ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಗುಂಪು ಮಾಡಿ</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">ಶಾಲೆ, ಕೆಲಸ ಅಥವಾ ಯೋಜನೆಗಾಗಿ ನೀವು ಬಳಸುವ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಗುಂಪು ಮಾಡಿ.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">ಎಲೆ ಕೋಶ</string>
     <string name="left">ಬಿಟ್ಟರು</string>
     <string name="link_board">ಲಿಂಕ್ ಬೋರ್ಡ್</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">ಹುಡುಕಾಟ ಮತ್ತು Google News ನಿಂದ ಲಿಂಕ್‌ಗಳು ನಿಮ್ಮ ಸಿಸ್ಟಮ್ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆದುಕೊಳ್ಳುತ್ತವೆ. ಹಳೆಯ ಬ್ರೌಸರ್ ಡ್ರಾಯರ್ ಪಿನ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಲಾಗಿದೆ.</string>
     <string name="liquid_core">ಲಿಕ್ವಿಡ್ ಕೋರ್</string>
     <string name="liquid_wave">ದ್ರವ ತರಂಗ</string>
     <string name="loading_weather">ಹವಾಮಾನ ಲೋಡ್ ಆಗುತ್ತಿದೆ…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">ಚಲನೆ ಇಲ್ಲ; ಬದಲಾವಣೆಗಳು ತಕ್ಷಣವೇ ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತವೆ.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">ಈವೆಂಟ್ ಟ್ರಿಗ್ಗರ್‌ಗಳಿಗೆ ಯಾವುದೇ ಅನುಮತಿ ಕೇಳುವುದಿಲ್ಲ. KabirUI ಚಾಲನೆಯಲ್ಲಿರುವಾಗ ಅಪ್ಲಿಕೇಶನ್, ಹೆಡ್‌ಫೋನ್, ಅನ್‌ಲಾಕ್, ಸ್ಕ್ರೀನ್, ವೈ-ಫೈ, ಬ್ಯಾಟರಿ ಮತ್ತು ಪವರ್ ಬದಲಾವಣೆಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ. ಸಮಯದ ದಿನಚರಿಗಳನ್ನು ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಮಾಡಬಹುದು. Wi-Fi ಹೆಸರುಗಳನ್ನು ಎಂದಿಗೂ ಓದಲಾಗುವುದಿಲ್ಲ.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">ಯಾವುದೇ ಅನುಮತಿಗಳ ಅಗತ್ಯವಿಲ್ಲ. ಫಾಂಟ್‌ಗಳನ್ನು KabirUI ನಲ್ಲಿ ನಿರ್ಮಿಸಲಾಗಿದೆ.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">ಯಾವುದೇ ಅನುಮತಿಗಳ ಅಗತ್ಯವಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಮೂಲಕ Google News ನಿಂದ ಕಥೆಗಳು ಲೋಡ್ ಆಗುತ್ತವೆ.</string>
     <string name="no_widgets_match_your_search">ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ವಿಜೆಟ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುವುದಿಲ್ಲ.</string>
     <string name="none">ಯಾವುದೂ ಇಲ್ಲ</string>
     <string name="notes_that_stay_close">ಹತ್ತಿರವಿರುವ ಟಿಪ್ಪಣಿಗಳು</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">ಸೂರ್ಯೋದಯ ಆರ್ಕ್</string>
     <string name="sunset_arc">ಸೂರ್ಯಾಸ್ತದ ಆರ್ಕ್</string>
     <string name="swipe_down_on_home">ಮನೆಯ ಮೇಲೆ ಕೆಳಗೆ ಸ್ವೈಪ್ ಮಾಡಿ</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Google News ಮುಖ್ಯಾಂಶಗಳಿಗಾಗಿ ಮನೆಯಿಂದ ಬಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ. ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ವಿಷಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಕಥೆಗಳನ್ನು ತೆರೆಯಿರಿ.</string>
     <string name="swipe_up_on_home">ಮನೆಯ ಮೇಲೆ ಸ್ವೈಪ್ ಮಾಡಿ</string>
     <string name="switch_between_grid_and_list">ಗ್ರಿಡ್ ಮತ್ತು ಪಟ್ಟಿಯ ನಡುವೆ ಬದಲಿಸಿ</string>
     <string name="switch_by_hand_or_on_a_schedule">ಕೈಯಿಂದ ಅಥವಾ ವೇಳಾಪಟ್ಟಿಯಲ್ಲಿ ಬದಲಿಸಿ</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">ನೀವು $MAX_CUSTOM_CATEGORIES ಕಸ್ಟಮ್ ವರ್ಗಗಳವರೆಗೆ ರಚಿಸಬಹುದು.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">ನೀವು ಇಲ್ಲಿ $MAX_PROFILES_PER_APP ಪ್ರೊಫೈಲ್‌ಗಳನ್ನು ಉಳಿಸಬಹುದು.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">ನಿಮ್ಮ ಸಕ್ರಿಯ ಲಾಂಚರ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮತ್ತು ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್‌ಗಳು ಈ ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತವೆ.</string>
-    <string name="your_default_google_news_topic_preference">ನಿಮ್ಮ ಡೀಫಾಲ್ಟ್ Google News ವಿಷಯದ ಆದ್ಯತೆ.</string>
     <string name="your_recent_apps_are_already_shown_above">ನಿಮ್ಮ ಇತ್ತೀಚಿನ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಈಗಾಗಲೇ ಮೇಲೆ ತೋರಿಸಲಾಗಿದೆ.</string>
     <string name="your_reusable_text_shelf">ನಿಮ್ಮ ಮರುಬಳಕೆ ಮಾಡಬಹುದಾದ ಪಠ್ಯ ಶೆಲ್ಫ್</string>
     <string name="your_routines_stay_saved_and_continue_to_run">ನಿಮ್ಮ ದಿನಚರಿಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ ಮತ್ತು ರನ್ ಮಾಡುವುದನ್ನು ಮುಂದುವರಿಸಿ.</string>
@@ -1640,12 +1613,12 @@
     <string name="intro_search_preview_cd">ಟೈಪ್ ಮಾಡಿದ ಅಪ್ಲಿಕೇಶನ್ ಹೆಸರು ಮತ್ತು ಹೊಂದಾಣಿಕೆಯ ಫಲಿತಾಂಶದೊಂದಿಗೆ ತ್ವರಿತ ಹುಡುಕಾಟ ಪೂರ್ವವೀಕ್ಷಣೆ</string>
     <string name="skip_intro">ಪರಿಚಯವನ್ನು ಬಿಟ್ಟುಬಿಡಿ</string>
     <string name="feedback_section_title">ಪ್ರತಿಕ್ರಿಯೆ</string>
-    <string name="feedback_section_copy">KabirUI 6 ಅನ್ನು ಸುಧಾರಿಸಲು ಸಹಾಯ ಮಾಡಲು ರೇಟಿಂಗ್ ಅನ್ನು ಹಂಚಿಕೊಳ್ಳಿ ಅಥವಾ ದೋಷವನ್ನು ವರದಿ ಮಾಡಿ.</string>
+    <string name="feedback_section_copy">KabirUI 6.5 ಅನ್ನು ಸುಧಾರಿಸಲು ಸಹಾಯ ಮಾಡಲು ರೇಟಿಂಗ್ ಅನ್ನು ಹಂಚಿಕೊಳ್ಳಿ ಅಥವಾ ದೋಷವನ್ನು ವರದಿ ಮಾಡಿ.</string>
     <string name="feedback_rate_action">ರೇಟ್ ಮಾಡಿ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳಿ</string>
     <string name="feedback_bug_action">ದೋಷವನ್ನು ವರದಿ ಮಾಡಿ</string>
-    <string name="feedback_rating_title">KabirUI 6 ಅನ್ನು ರೇಟ್ ಮಾಡಿ</string>
-    <string name="feedback_rating_prompt">KabirUI 6 ನಿಮಗಾಗಿ ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದೆ?</string>
-    <string name="feedback_star_description">KabirUI 6 ರೇಟ್ ಮಾಡಿ: %1$d ನಕ್ಷತ್ರಗಳು</string>
+    <string name="feedback_rating_title">KabirUI 6.5 ಅನ್ನು ರೇಟ್ ಮಾಡಿ</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 ನಿಮಗಾಗಿ ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದೆ?</string>
+    <string name="feedback_star_description">KabirUI 6.5 ರೇಟ್ ಮಾಡಿ: %1$d ನಕ್ಷತ್ರಗಳು</string>
     <string name="feedback_comment_label">ಕಾಮೆಂಟ್ (ಐಚ್ಛಿಕ)</string>
     <string name="feedback_bug_title">ದೋಷವನ್ನು ವರದಿ ಮಾಡಿ</string>
     <string name="feedback_bug_description_label">ಏನಾಯಿತು?</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">ನಿಮಗೆ ಬೇಕಾದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಇಲ್ಲಿ ಆರಿಸಿ. ನೀವು ನಂತರ ಹೋಮ್ ಸ್ಕ್ರೀನ್ ಅನ್ನು ಜೋಡಿಸಬಹುದು.</string>
     <string name="no_installed_apps_available">ಯಾವುದೇ ಸ್ಥಾಪಿಸಲಾದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಲಭ್ಯವಿಲ್ಲ.</string>
     <string name="home_modes_limit_reached">ಗರಿಷ್ಠ $count ಮೋಡ್‌ಗಳನ್ನು ತಲುಪಿದೆ</string>
-    <string name="google_news_settings_hint">ಮುಖಪುಟದ ಪಕ್ಕದಲ್ಲಿ ಮುಖ್ಯಾಂಶಗಳನ್ನು ತೋರಿಸಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ Google News ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.</string>
     <string name="open_features">ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ತೆರೆಯಿರಿ</string>
     <string name="clock_line_spacing_value">ಸಾಲಿನ ಅಂತರ: $value</string>
     <string name="app_widget_count">$count ವಿಜೆಟ್‌ಗಳು</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">ಗೀಸ್ಟ್ ಸಾನ್ಸ್, ಕಪ್ಪು ಮೇಲ್ಮೈಗಳು ಮತ್ತು ಬಿಳಿ ನಿಯಂತ್ರಣಗಳು ಲಾಂಚರ್‌ಗೆ ಸ್ಥಿರವಾದ ನೋಟವನ್ನು ನೀಡುತ್ತವೆ.</string>
     <string name="glacier">ಗ್ಲೇಸಿಯರ್</string>
     <string name="gold">ಚಿನ್ನ</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google news today ಮುಖ್ಯಾಂಶಗಳು ವಿಷಯಗಳು ಸ್ವೈಪ್ ಐಚ್ಛಿಕ ವೈಶಿಷ್ಟ್ಯ</string>
     <string name="groups_camera_photo_music_and_video_apps">ಗುಂಪುಗಳ ಕ್ಯಾಮರಾ, ಫೋಟೋ, ಸಂಗೀತ ಮತ್ತು ವೀಡಿಯೊ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">ಮುಚ್ಚಿ</string>
     <string name="drawer_category_buttons">ಕೆಳಗಿನ ವರ್ಗ ಬಟನ್‌ಗಳು</string>
     <string name="drawer_category_buttons_sub">ಆ್ಯಪ್ ಡ್ರಾಯರ್ ಕೆಳಭಾಗದಲ್ಲಿ ವರ್ಗ ಬಟನ್‌ಗಳನ್ನು ತೋರಿಸಿ</string>
-    <string name="gesture_lock_screen">ಪರದೆ ಲಾಕ್ ಮಾಡಿ</string>
-    <string name="enable_lock_accessibility_service">ಪ್ರವೇಶಿಸುವಿಕೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ KabirUI ಡಬಲ್-ಟ್ಯಾಪ್ ಲಾಕ್ ಸಕ್ರಿಯಗೊಳಿಸಿ.</string>
     <string name="lock_app">ಆ್ಯಪ್ ಲಾಕ್ ಮಾಡಿ</string>
     <string name="unlock_app">ಆ್ಯಪ್ ಅನ್‌ಲಾಕ್ ಮಾಡಿ</string>
     <string name="app_lock_prompt_title">ಆ್ಯಪ್ ಲಾಕ್ ಆಗಿದೆ</string>
@@ -2423,7 +2387,7 @@
     <string name="app_lock_remove_sub">ಈ ಆ್ಯಪ್ ಅನ್‌ಲಾಕ್ ಮಾಡಲು ನೀವೇ ಎಂದು ಖಚಿತಪಡಿಸಿ.</string>
     <string name="app_lock_requires_security">ಮೊದಲು Android ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಸ್ಕ್ರೀನ್ ಲಾಕ್ (PIN ಅಥವಾ ಫಿಂಗರ್‌ಪ್ರಿಂಟ್) ಹೊಂದಿಸಿ.</string>
     <string name="intro_introducing">ಪರಿಚಯಿಸುತ್ತಿದ್ದೇವೆ</string>
-    <string name="intro_live_preview_title">KabirUI 6 ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="intro_live_preview_title">KabirUI 6.5 ಪ್ರಯತ್ನಿಸಿ</string>
     <string name="intro_preview_tab_home">ಹೋಮ್</string>
     <string name="intro_preview_tab_drawer">ಆ್ಯಪ್‌ಗಳು</string>
     <string name="intro_preview_tab_search">ಹುಡುಕಿ</string>

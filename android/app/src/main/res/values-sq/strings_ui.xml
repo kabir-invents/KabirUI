@@ -1,7 +1,7 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (sq) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Miniaplikacioni i padisponueshëm</string>
     <string name="settings_title">Cilësimet</string>
     <string name="settings_language">Gjuha</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Madhësia e rrjetës, vendosja e lirë, theksi dhe kyçja</string>
     <string name="settings_edit_tray_labels">Redakto etiketat e shiritave</string>
     <string name="settings_edit_tray_labels_sub">Shfaq sfondin, miniaplikacionet, tekstin e aplikacioneve nën secilën ikonë. Joaktiv mban vetëm ikonat.</string>
-    <string name="settings_google_news">Google News</string>
-    <string name="settings_google_news_sub">Faqja e titujve pranë shtëpisë</string>
     <string name="settings_adaptive_home">Shtëpi adaptive</string>
     <string name="settings_adaptive_home_sub">Tani rrip i aplikacioneve të sugjeruara - jo profilet e shtëpisë</string>
     <string name="settings_home_modes">Mënyrat e shtëpisë</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Aktivizo ose çaktivizo veçoritë opsionale të lëshuesit</string>
     <string name="settings_feature_open">Hap %1$s</string>
     <string name="settings_feature_turn_off">Të çaktivizohet %1$s?</string>
-    <string name="settings_feature_reset_news">Tema e ruajtur e Google News do të rivendoset.</string>
     <string name="settings_feature_remove_modes">Ekranet tuaja kryesore mbeten të ruajtura. Oraret tuaja fillojnë përsëri kur ndizni përsëri \"Modalitetet e shtëpisë\".</string>
     <string name="settings_feature_keep_font">Fonti juaj i zgjedhur qëndron aktiv derisa të zgjidhni një tjetër te Cilësimet.</string>
     <string name="settings_feature_change_error">%1$s nuk mund të përditësohej. Provo sërish.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Redakto dosjen</string>
     <string name="enable">Aktivizo</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Aktivizo veçoritë ose shto shkurtore sa herë të duash. Hapni KabirUI Market më vonë nga aplikacionet KabirUI në sirtarin tuaj të aplikacioneve.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Aktivizo Google News në KabirUI Market për titujt pranë shtëpisë.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Aktivizo qasjen në njoftim për të shfaqur dhe kontrolluar riprodhimin.</string>
     <string name="enter_a_city">Hyni në një qytet</string>
     <string name="example_content">Shembull i përmbajtjes</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Vendosje falas</string>
     <string name="gesture_profiles">PROFILET E GJESTIT</string>
     <string name="get_started">Filloni â</string>
-    <string name="google_news">Google News</string>
     <string name="got_it">E kuptova</string>
     <string name="grid">Rrjeti i paraqitjes</string>
-    <string name="headlines_beside_home">Titujt pranë shtëpisë</string>
     <string name="hidden_apps_are_locked">Aplikacionet e fshehura janë të kyçura</string>
     <string name="hidden_apps_stayed_locked">Aplikacionet e fshehura qëndruan të kyçura.</string>
     <string name="hide">Fshih</string>
@@ -376,17 +370,6 @@
     <string name="name">Emri</string>
     <string name="new_home_mode">Modaliteti i ri në shtëpi</string>
     <string name="new_mode">Modaliteti i ri</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Lajme nga Google News. Prekni një histori për të lexuar.</string>
-    <string name="news_for_you_topics">Zgjidhni tema</string>
-    <string name="news_for_you_local_feed_note">Ky është një përzierje KabirUI e temave tuaja të zgjedhura RSS në këtë pajisje, jo një furnizim i renditur sipas llogarisë Google.</string>
-    <string name="news_for_you_general_feed_note">Asnjë temë e zgjedhur. Duke shfaqur titujt e përgjithshëm të Google News.</string>
-    <string name="news_open_google_news">Hapni Google News</string>
-    <string name="news_topic_for_you">Për ju</string>
-    <string name="news_topic_technology">Teknologjia</string>
-    <string name="news_topic_world">Bota</string>
-    <string name="news_topic_business">Biznesi</string>
-    <string name="news_topic_science">Shkenca</string>
-    <string name="news_topic_entertainment">Argëtim</string>
     <string name="no_kabirui_widgets_saved_here_yet">Asnjë miniaplikacion KabirUI nuk është ruajtur ende këtu.</string>
     <string name="no_matches">Nuk ka ndeshje</string>
     <string name="no_music_apps_found">Nuk u gjet asnjë aplikacion muzikor.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Hap cilësimet</string>
     <string name="open_wallpaper_market">Hapni Tregun e Wallpapers</string>
     <string name="opening_the_app_drawer">Hapja e sirtarit të aplikacionit</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Hapet në këtë temë kur rrëshqitni te Google News.</string>
     <string name="organize_categories">Organizoni kategoritë</string>
     <string name="pause_every_routine_at_once">Ndalo çdo rutinë menjëherë</string>
     <string name="performance">Performanca</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Filloni të dëgjoni</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Filloni me Featured · shfletoni Të gjitha nëse dëshironi çdo fytyrë</string>
     <string name="stays_on_your_phone">Qëndron në telefonin tuaj</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Historitë hapen në shfletuesin tuaj. Përmbajtja vjen nga Google News RSS.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Studiot mbajnë paracaktime dhe transferojnë. Kontrollet e përditshme jetojnë nën \"Shtëpia dhe përdorimi\".</string>
     <string name="study_session">â Sesion studimi</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Një ritëm i qetë me lëvizje të përmbajtur.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Një shtëpi e njohur 4 × 6 me ngjyrë të përputhur me letër-muri.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Një unazë xhami për telefonin, orën dhe kufjet tuaja</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Një furnizim Google News në të majtë me çipa temash. Prekni çdo histori për ta hapur në shfletuesin tuaj.</string>
     <string name="a_list_for_your_next_shop">Një listë për dyqanin tuaj të ardhshëm</string>
     <string name="a_little_fresh_air">Pak ajër të pastër</string>
     <string name="a_little_space_for_focused_work">Pak hapësirë ​​për punë të fokusuar.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Aktivizo qasjen në përdorim në cilësimet e Android për të shfaqur aplikacionet më të përdorura.</string>
     <string name="enabled">Aktivizuar</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Aktivizon profile të veçanta të shtëpisë që mund t\'i ndërroni ose planifikoni. Sirtari mbetet i përbashkët.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Aktivizon faqen e Google News në të majtë të shtëpisë. Zgjidhni një temë të paracaktuar në çdo kohë nga kjo veçori.</string>
     <string name="energy_beads">Rruaza të Energjisë</string>
     <string name="enter_a_name_for_this_category">Futni një emër për këtë kategori.</string>
     <string name="enter_a_valid_web_address">Fut një adresë të vlefshme ueb.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Patate të skuqura qelqi</string>
     <string name="go_for_a_walk">Shkoni për një shëtitje</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Google News pranë shtëpisë</string>
-    <string name="google_news_today_headlines_topics_swipe">google news sot titujt e temave rrëshqitni</string>
     <string name="google_search_suggestion">Sugjerimi i kërkimit në Google</string>
     <string name="group_several_apps_in_one_app_open_routine">Gruponi disa aplikacione në një rutinë të hapur të aplikacionit</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Gruponi aplikacionet që përdorni për shkollë, punë ose një projekt.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Qeliza e gjetheve</string>
     <string name="left">majtas</string>
     <string name="link_board">Lidhja e Bordit</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Lidhjet nga Kërkimi dhe Google News hapen në shfletuesin e sistemit tuaj. Kunjat e vjetra të sirtarit të shfletuesit janë pastruar.</string>
     <string name="liquid_core">Bërthama e lëngshme</string>
     <string name="liquid_wave">Vala e lëngshme</string>
     <string name="loading_weather">Moti po ngarkohet…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Asnjë lëvizje; ndryshimet shfaqen menjëherë.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Nuk ka kërkesa për leje për shkaktuesit e ngjarjeve. Ndryshimet e aplikacionit, kufjeve, shkyçjes, ekranit, Wi-Fi, baterisë dhe rrymës kontrollohen ndërsa KabirUI po funksionon. Rutinat kohore mund të funksionojnë në sfond. Emrat e Wi-Fi nuk lexohen kurrë.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Nuk nevojiten leje. Fontet janë ndërtuar në KabirUI.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Nuk nevojiten leje. Historitë ngarkohen nga Google News përmes internetit.</string>
     <string name="no_widgets_match_your_search">Asnjë miniaplikacion nuk përputhet me kërkimin tuaj.</string>
     <string name="none">asnjë</string>
     <string name="notes_that_stay_close">Shënime që qëndrojnë afër</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Harku i lindjes së diellit</string>
     <string name="sunset_arc">Harku i perëndimit të diellit</string>
     <string name="swipe_down_on_home">Rrëshqit shpejt poshtë në shtëpi</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Rrëshqit shpejt djathtas nga shtëpia për titujt e Google News. Zgjidhni një temë dhe hapni histori në shfletuesin tuaj.</string>
     <string name="swipe_up_on_home">Rrëshqit shpejt lart në shtëpi</string>
     <string name="switch_between_grid_and_list">Kaloni midis rrjetit dhe listës</string>
     <string name="switch_by_hand_or_on_a_schedule">Ndërroni me dorë ose sipas një orari</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Mund të krijoni deri në $MAX_CUSTOM_CATEGORIES kategori të personalizuara.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Këtu mund të ruani deri në $MAX_PROFILES_PER_APP profile.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Cilësimet e nisësit aktiv dhe profilet e ruajtura qëndrojnë në këtë telefon.</string>
-    <string name="your_default_google_news_topic_preference">Preferenca jote e paracaktuar e temës së Google News.</string>
     <string name="your_recent_apps_are_already_shown_above">Aplikacionet tuaja të fundit janë shfaqur tashmë më lart.</string>
     <string name="your_reusable_text_shelf">Rafti juaj i tekstit të ripërdorshëm</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Rutinat tuaja mbeten të ruajtura dhe vazhdojnë të ekzekutohen.</string>
@@ -1643,8 +1616,8 @@
     <string name="feedback_section_copy">Ndani një vlerësim ose raportoni një gabim për të ndihmuar në përmirësimin e KabirUI 6.</string>
     <string name="feedback_rate_action">Vlerësoni dhe ndani komentet</string>
     <string name="feedback_bug_action">Raportoni një defekt</string>
-    <string name="feedback_rating_title">Vlerësoni KabirUI 6</string>
-    <string name="feedback_rating_prompt">Si funksionon KabirUI 6 për ju?</string>
+    <string name="feedback_rating_title">Vlerësoni KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Si funksionon KabirUI 6.5 për ju?</string>
     <string name="feedback_star_description">Vlerëso KabirUI me 6: %1$d yje</string>
     <string name="feedback_comment_label">Koment (opsionale)</string>
     <string name="feedback_bug_title">Raportoni një defekt</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Zgjidhni aplikacionet që dëshironi këtu. Mund ta rregulloni ekranin bazë më vonë.</string>
     <string name="no_installed_apps_available">Nuk disponohet asnjë aplikacion i instaluar.</string>
     <string name="home_modes_limit_reached">Është arritur maksimumi i modaliteteve $count</string>
-    <string name="google_news_settings_hint">Aktivizo Google News te \"Cilësimet\" për të shfaqur titujt pranë Faqja kryesore.</string>
     <string name="open_features">Hap Veçoritë</string>
     <string name="clock_line_spacing_value">Hapësira e rreshtave: $value</string>
     <string name="app_widget_count">Miniaplikacionet $count</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, sipërfaqet e zeza dhe kontrollet e bardha i japin lëshuesit një pamje të qëndrueshme.</string>
     <string name="glacier">akullnajë</string>
     <string name="gold">Ari</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google news sot titujt e temave rrëshqitni funksion opsional</string>
     <string name="groups_camera_photo_music_and_video_apps">Grupon aplikacionet e kamerës, fotografive, muzikës dhe videove.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Mbyll</string>
     <string name="drawer_category_buttons">Butonat e kategorive poshtë</string>
     <string name="drawer_category_buttons_sub">Shfaq butonat e kategorive në fund të sirtarit të aplikacioneve</string>
-    <string name="gesture_lock_screen">Kyç ekranin</string>
-    <string name="enable_lock_accessibility_service">Aktivizo prekjen e dyfishtë për kyçje të KabirUI te cilësimet e Aksesueshmërisë.</string>
     <string name="lock_app">Kyç aplikacionin</string>
     <string name="unlock_app">Zhblloko aplikacionin</string>
     <string name="app_lock_prompt_title">Aplikacioni është kyçur</string>
@@ -2423,7 +2387,7 @@
     <string name="app_lock_remove_sub">Konfirmo që je ti për të zhbllokuar këtë aplikacion.</string>
     <string name="app_lock_requires_security">Vendos më parë një kyçje ekrani (PIN ose gjurmë gishti) te cilësimet e Android.</string>
     <string name="intro_introducing">Ju prezantojmë</string>
-    <string name="intro_live_preview_title">Provoni KabirUI 6</string>
+    <string name="intro_live_preview_title">Provoni KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Kryefaqja</string>
     <string name="intro_preview_tab_drawer">Aplikacionet</string>
     <string name="intro_preview_tab_search">Kërko</string>

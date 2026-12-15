@@ -181,7 +181,7 @@ private val folderPageMemory = mutableMapOf<String, Int>()
                     singleLine = true,
                     placeholder = { Text(uiString(R.string.filter_apps)) },
                     trailingIcon = {
-                        if (searchQuery.isNotBlank()) IconButton(onClick = { searchQuery = "" },modifier=Modifier.semantics{contentDescription=uiString(R.string.clear_folder_search)}) { CloseGlyph(MaterialTheme.colorScheme.onSurface.copy(alpha = .75f), Modifier.size(14.dp)) }
+                        if (searchQuery.isNotBlank()) PineGlassIconButton(onClick = { searchQuery = "" },modifier=Modifier.semantics{contentDescription=uiString(R.string.clear_folder_search)}) { CloseGlyph(MaterialTheme.colorScheme.onSurface.copy(alpha = .75f), Modifier.size(14.dp)) }
                     },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp)
@@ -200,7 +200,7 @@ private val folderPageMemory = mutableMapOf<String, Int>()
                 }
             }
         },
-        confirmButton = { TextButton(enabled = chosen.isNotEmpty() && !a.locked, onClick = { if (a.saveFolder(folder?.id, name, chosen.toList(), page)) onClose() }) { Text(uiString(R.string.save)) } },
-        dismissButton = { TextButton(onClick = onClose) { Text(uiString(R.string.cancel)) } }
+        confirmButton = { PineGlassButton(enabled = chosen.isNotEmpty() && !a.locked, onClick = { if (a.saveFolder(folder?.id, name, chosen.toList(), page)) onClose() }) { Text(uiString(R.string.save)) } },
+        dismissButton = { PineGlassSecondaryButton(onClick = onClose) { Text(uiString(R.string.cancel)) } }
     )
 }

@@ -147,7 +147,7 @@ private fun studioPresets(id: String): List<StudioPreset> = when (id) {
     )
     "icon_studio" -> listOf(
         preset("Soft circle", "Round icons, comfortable labels, and badges.", JSONObject().put("shape", 1).put("scale", 1.02).put("textScale", 1.0).put("labels", true).put("badgeEnabled", true).put("badgeCounts", false)),
-        preset("Continuous (default)", "KabirUI’s default continuous corners with slightly larger icons.", JSONObject().put("shape", 5).put("scale", 1.08).put("textScale", 1.0).put("labels", true).put("badgeEnabled", true).put("badgeCounts", false)),
+        preset("Continuous", "Smooth continuous corners with slightly larger icons.", JSONObject().put("shape", 5).put("scale", 1.08).put("textScale", 1.0).put("labels", true).put("badgeEnabled", true).put("badgeCounts", false)),
         preset("Soft squircle", "A soft-square silhouette with rounded corners.", JSONObject().put("shape", 2).put("scale", 1.12).put("textScale", 1.0).put("labels", true).put("badgeEnabled", true).put("badgeCounts", false)),
         preset("Minimal", "Smaller icons, no labels, and quiet badge dots.", JSONObject().put("shape", 4).put("scale", .94).put("textScale", .9).put("labels", false).put("badgeEnabled", true).put("badgeCounts", false)),
         preset("Bold labels", "Larger icons and more readable app names.", JSONObject().put("shape", 3).put("scale", 1.18).put("textScale", 1.2).put("labels", true).put("badgeEnabled", true).put("badgeCounts", true))
@@ -245,7 +245,7 @@ private fun applyStudioConfig(id: String, raw: String, a: MainActivity): Boolean
             true
         }
         "gesture_studio" -> {
-            a.doubleTapAction = json.optString("double", "search").takeIf { it in setOf("search", "drawer", "settings", "edit", "none") } ?: "search"
+            a.doubleTapAction = configuredDoubleTapAction(json.optString("double"))
             a.swipeDownAction = json.optString("down", "search").takeIf { it in setOf("search", "drawer") } ?: "search"
             a.swipeUpAction = json.optString("up", "drawer").takeIf { it in setOf("search", "drawer", "none") } ?: "drawer"
             a.save()
@@ -274,7 +274,7 @@ private fun presetGestureActionLabel(action: String): String = when (action) {
 private fun presetSummary(id: String, json: JSONObject): String = when (id) {
     "layout_studio" -> "${json.optInt("columns")} × ${json.optInt("rows")} ${uiString(R.string.grid)} · ${uiString(if (json.optBoolean("dynamic")) R.string.wallpaper_colors else R.string.accent_color)}"
     "drawer_studio" -> AppDrawerStore.decode(json.optString("drawer")).let { config ->
-        "${uiString(if (config.viewMode == DrawerViewMode.GRID) R.string.grid else R.string.list)} · ${uiText(config.density.name.lowercase().replaceFirstChar { it.uppercase() })} · ${when (config.sortMode) { DrawerSortMode.CUSTOM -> "Custom order"; DrawerSortMode.NAME -> uiString(R.string.sort_a_to_z); DrawerSortMode.NEWEST -> uiString(R.string.recently_added); DrawerSortMode.MOST_USED -> uiString(R.string.most_used) }}"
+        "${uiString(config.viewMode.labelRes)} · ${uiText(config.density.name.lowercase().replaceFirstChar { it.uppercase() })} · ${when (config.sortMode) { DrawerSortMode.CUSTOM -> "Custom order"; DrawerSortMode.NAME -> uiString(R.string.sort_a_to_z); DrawerSortMode.NEWEST -> uiString(R.string.recently_added); DrawerSortMode.MOST_USED -> uiString(R.string.most_used) }}"
     }
     "icon_studio" -> "${if (json.optBoolean("labels", true)) uiString(R.string.show_app_labels) else uiString(R.string.studio_minimal_labels)} · ${uiFormat(R.string.icon_size_percent_label, "percent" to ((json.optJSONObject("icon")?.optDouble("scale", 1.0) ?: json.optDouble("scale", 1.0)) * 100).toInt())}"
     "search_studio" -> "${uiFormat(R.string.studio_sources_count, "count" to listOf("apps", "contacts", "settings", "files", "web", "play").count { json.optBoolean(it) })} · ${uiString(if (json.optBoolean("frosted", true)) R.string.frosted_label else R.string.clear)}"
@@ -355,7 +355,7 @@ internal fun KabirFeatureProfileStudio(a: MainActivity, id: String, back: () -> 
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).testTag("studio_profiles_$id"), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 ProfileStatusCard(entry.title, presetSummary(id, JSONObject(captureStudioConfig(id, a))))
                 undoConfig?.let { previous ->
-                    OutlinedButton(
+                    PineGlassSecondaryButton(
                         onClick = {
                             val restored = runCatching { applyStudioConfig(id, previous, a) }.getOrDefault(false)
                             if (restored) {
@@ -395,11 +395,11 @@ internal fun KabirFeatureProfileStudio(a: MainActivity, id: String, back: () -> 
                     TextButton(onClick = { profileName = ""; profileError = null; showSave = true }, enabled = !previewOnly, modifier = Modifier.testTag("studio_save_current_$id")) { Text(uiString(R.string.save_current)) }
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    OutlinedButton(
+                    PineGlassSecondaryButton(
                         onClick = { exportPack.launch("KabirUI-$id-styles.json") },
                         enabled = profiles.isNotEmpty() && !previewOnly, modifier = Modifier.weight(1f).testTag("studio_export_$id")
                     ) { Text(uiString(R.string.export_styles)) }
-                    OutlinedButton(
+                    PineGlassSecondaryButton(
                         onClick = { importPack.launch(arrayOf("application/json", "text/*", "application/octet-stream")) },
                         enabled = !previewOnly, modifier = Modifier.weight(1f).testTag("studio_import_$id")
                     ) { Text(uiString(R.string.import_styles)) }
@@ -413,7 +413,7 @@ internal fun KabirFeatureProfileStudio(a: MainActivity, id: String, back: () -> 
                             Text(saved.name, fontWeight = FontWeight.SemiBold)
                             Text(presetSummary(id, JSONObject(saved.config)), fontSize=13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                OutlinedButton(onClick = {
+                                PineGlassSecondaryButton(onClick = {
                                     applyTracked(saved.config, "${saved.name} applied")
                                 }, enabled = !previewOnly, modifier = Modifier.weight(1f).testTag("studio_apply_profile_${id}_${saved.name}")) { Text(uiString(R.string.apply)) }
                                 TextButton(onClick = {
@@ -440,7 +440,7 @@ internal fun KabirFeatureProfileStudio(a: MainActivity, id: String, back: () -> 
                 Text(uiText(profileError ?: if (copyingProfile != null) uiString(R.string.copy_stays_editable_on_this_phone_the_original_s_45a26f9c) else uiString(R.string.saved_only_on_this_phone_you_can_replace_a_style_94c46de8)), fontSize=13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
-        confirmButton = { TextButton(onClick = {
+        confirmButton = { PineGlassButton(onClick = {
             runCatching {
                 val source = copyingProfile
                 if (source == null) KabirFeatureProfileStore.upsert(profiles, profileName, captureStudioConfig(id, a), System.currentTimeMillis())
@@ -453,7 +453,7 @@ internal fun KabirFeatureProfileStudio(a: MainActivity, id: String, back: () -> 
                 }
                 .onFailure { profileError = uiText(it.message ?: "Could not save this style.") }
         }, modifier = Modifier.testTag("studio_profile_save_confirm_$id")) { Text(if (copyingProfile != null) uiString(R.string.copy) else uiString(R.string.save)) } },
-        dismissButton = { TextButton(onClick = { showSave = false; copyingProfile = null }) { Text(uiString(R.string.cancel)) } }
+        dismissButton = { PineGlassSecondaryButton(onClick = { showSave = false; copyingProfile = null }) { Text(uiString(R.string.cancel)) } }
     )
 }
 

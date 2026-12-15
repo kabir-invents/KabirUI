@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (ko) — Android resource translations -->
     <string name="app_name">카비루이</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">그리드 크기와 자유 위치, 억양, 잠금</string>
     <string name="settings_edit_tray_labels">바 레이블을 편집</string>
     <string name="settings_edit_tray_labels_sub">각 아이콘 아래의 벽화, 위젯, 앱 텍스트를 표시합니다.</string>
-    <string name="settings_google_news">구글 뉴스</string>
-    <string name="settings_google_news_sub">홈 옆의 헤드라인 페이지</string>
     <string name="settings_adaptive_home">적응력 있는 가정</string>
     <string name="settings_adaptive_home_sub">이제 홈 프로필이 아닌 추천 앱 제거</string>
     <string name="settings_home_modes">가정 모드</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">선택적 실행 프로그램 기능을 켜거나 끕니다.</string>
     <string name="settings_feature_open">%1$s 열기</string>
     <string name="settings_feature_turn_off">%1$s를 끄시겠습니까?</string>
-    <string name="settings_feature_reset_news">저장된 Google 뉴스 주제가 재설정됩니다.</string>
     <string name="settings_feature_remove_modes">귀하의 모드와 일정이 유지됩니다. 홈 모드가 꺼져 있으면 자동 전환이 일시 중지됩니다. 활성화된 일정은 다시 켜면 재개됩니다.</string>
     <string name="settings_feature_keep_font">선택한 글꼴은 설정에서 다른 글꼴을 선택할 때까지 활성 상태로 유지됩니다.</string>
     <string name="settings_feature_change_error">%1$s을 업데이트할 수 없습니다. 다시 시도해 보세요.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">폴더를 편집</string>
     <string name="enable">활성화</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">기능을 활성화하거나 원하는 시간에 단축키를 추가하십시오. 나중에 앱 드래저에 있는 KabirUI 앱에서 KabirUI 마켓을 열십시오.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">가비루시장에서 홈즈 외의 헤드라인에 구글 뉴스 기능을 활성화하십시오.</string>
     <string name="enable_notification_access_to_show_and_control_playback">표시 및 제어 재생을 위한 알림 액세스 권한을 허용합니다.</string>
     <string name="enter_a_city">도시로 들어가라</string>
     <string name="example_content">예제 내용</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">무료 입원</string>
     <string name="gesture_profiles">관리 프로파일</string>
     <string name="get_started">시작해</string>
-    <string name="google_news">구글 뉴스</string>
     <string name="got_it">알았어</string>
     <string name="grid">레이아웃 그리드</string>
-    <string name="headlines_beside_home">집 옆의 헤드라인</string>
     <string name="hidden_apps_are_locked">숨겨진 앱은 잠겨 있습니다</string>
     <string name="hidden_apps_stayed_locked">숨겨진 앱은 잠겨있었어요.</string>
     <string name="hide">숨기기</string>
@@ -376,17 +370,6 @@
     <string name="name">이름</string>
     <string name="new_home_mode">새로운 홈 모드</string>
     <string name="new_mode">새로운 모드</string>
-    <string name="news_from_google_news_tap_a_story_to_read">구글 뉴스에서 뉴스를 클릭해서 읽어보세요.</string>
-    <string name="news_for_you_topics">당신을 위한 주제</string>
-    <string name="news_for_you_local_feed_note">이는 Google 계정 순위 피드가 아닌 이 기기에서 선택한 RSS 주제의 KabirUI 믹스입니다.</string>
-    <string name="news_for_you_general_feed_note">선택된 주제가 없습니다. 일반적인 Google 뉴스 헤드라인을 표시합니다.</string>
-    <string name="news_open_google_news">Google 뉴스 열기</string>
-    <string name="news_topic_for_you">추천</string>
-    <string name="news_topic_technology">기술</string>
-    <string name="news_topic_world">세계</string>
-    <string name="news_topic_business">비즈니스</string>
-    <string name="news_topic_science">과학</string>
-    <string name="news_topic_entertainment">엔터테인먼트</string>
     <string name="no_kabirui_widgets_saved_here_yet">KabirUI 위젯은 아직 저장되지 않았습니다.</string>
     <string name="no_matches">짝이 없어</string>
     <string name="no_music_apps_found">음악 앱은 발견되지 않았습니다.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">열기 설정</string>
     <string name="open_wallpaper_market">오픈 워크샵</string>
     <string name="opening_the_app_drawer">앱 드래저를 열기</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">구글 뉴스에서 검색할 때 해당 주제에 대해 열립니다.</string>
     <string name="organize_categories">분류를 정리</string>
     <string name="pause_every_routine_at_once">모든 일들을 한꺼번에 중단하라</string>
     <string name="performance">성능</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">듣기 시작해</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">모든 얼굴이 필요하다면 모든 얼굴을 검색하기 시작하십시오</string>
     <string name="stays_on_your_phone">전화로 전화해</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">스토리들은 브라우저에서 열립니다. 콘텐츠는 구글 뉴스 RSS에서 나옵니다.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">스튜디오는 미리 설정하고 전송을 합니다. 일상적인 컨트롤은 홈 앤 사용 하에 있습니다.</string>
     <string name="study_session">\" 연구 세션</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">조용한 속도가 있고, 제한적인 움직임이 있습니다.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">벽화와 일치하는 색을 가진 익숙한 4 × 6 집.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">휴대폰, 시계, 귀지대에 유리 반지</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">주제가 칩을 가진 왼쪽 구글 뉴스 피드. 브라우저에서 열기 위해 어떤 스토리를 누르세요.</string>
     <string name="a_list_for_your_next_shop">다음 가게에 대한 목록</string>
     <string name="a_little_fresh_air">신선한 공기가 좀</string>
     <string name="a_little_space_for_focused_work">집중적인 작업에 약간의 공간이 있습니다.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">대부분의 사용된 앱을 표시하기 위해 Android 설정에서 사용 액세스 기능을 활성화하십시오.</string>
     <string name="enabled">허용</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">별도의 홈 프로필을 설정하여 변경하거나 일정할 수 있습니다. 드래워는 공유됩니다.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">홈의 왼쪽에서 구글 뉴스 페이지를 활성화합니다. 이 기능에서 언제든 기본 주제를 선택하세요.</string>
     <string name="energy_beads">에너지 전자</string>
     <string name="enter_a_name_for_this_category">이 카테고리 이름을 입력하세요.</string>
     <string name="enter_a_valid_web_address">유효한 웹 주소를 입력하세요.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">유리 칩</string>
     <string name="go_for_a_walk">산책하러 가</string>
     <string name="google">구글</string>
-    <string name="google_news_beside_home">집 옆에서 구글 뉴스</string>
-    <string name="google_news_today_headlines_topics_swipe">구글 뉴스 오늘 헤드라인 주제는 스라이프</string>
     <string name="google_search_suggestion">구글 검색 제안</string>
     <string name="group_several_apps_in_one_app_open_routine">여러 앱을 하나의 앱 오픈 루틴에 그룹화</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">학교, 직장, 프로젝트에서 사용하는 앱을 그룹으로 묶어 보세요.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">잎 세포</string>
     <string name="left">왼쪽</string>
     <string name="link_board">링크 보드</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">검색 및 구글 뉴스에서 링크가 시스템 브라우저에서 열립니다. 오래된 브라우저 드래저 핀은 삭제됩니다.</string>
     <string name="liquid_core">액체핵</string>
     <string name="liquid_wave">액체 파동</string>
     <string name="loading_weather">운하 날씨…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">움직임이 없습니다. 변화가 즉시 나타납니다.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">이벤트 트리거에 대한 권한 요청이 없습니다. KabirUI가 실행되는 동안 앱, 헤드폰, 잠금 해제, 화면, Wi-Fi, 배터리 및 전력 변경 사항이 확인됩니다. 시간 루틴은 배경에서 실행될 수 있습니다. Wi-Fi 이름은 결코 읽지 않습니다.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">권한이 필요없습니다. 글꼴은 KabirUI에 내장되어 있습니다.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">권한이 필요 없습니다. 스토리는 구글 뉴스에서 인터넷으로 로드됩니다.</string>
     <string name="no_widgets_match_your_search">검색에 해당하는 유치가 없습니다.</string>
     <string name="none">아무 것도</string>
     <string name="notes_that_stay_close">가까이 있는 메모</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">해가 뜨는 활</string>
     <string name="sunset_arc">서식 아크</string>
     <string name="swipe_down_on_home">집 아래로 이동</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">구글 뉴스 헤드라인을 찾아서 집에서 직접 이동해 주제를 선택하고 브라우저에서 스토리를 열십시오.</string>
     <string name="swipe_up_on_home">집까지 이동</string>
     <string name="switch_between_grid_and_list">그리드와 리스트 사이를 전환</string>
     <string name="switch_by_hand_or_on_a_schedule">수동 또는 일정에 따라 전환</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">최대 $MAX_CUSTOM_CATEGORIES 맞춤 카테고리를 만들 수 있습니다.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">여기에 최대 $MAX_PROFILES_PER_APP 프로필을 저장할 수 있습니다.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">여러분의 활발한 발사 장치 설정과 저장된 프로필은 이 전화에 남아 있습니다.</string>
-    <string name="your_default_google_news_topic_preference">기본 구글 뉴스 주제 선호도</string>
     <string name="your_recent_apps_are_already_shown_above">최근 앱은 이미 위쪽에 표시되어 있습니다.</string>
     <string name="your_reusable_text_shelf">다시 사용할 수 있는 문자 래프트</string>
     <string name="your_routines_stay_saved_and_continue_to_run">당신의 일상은 보존되어 계속 실행됩니다.</string>
@@ -1640,12 +1613,12 @@
     <string name="intro_search_preview_cd">앱 이름을 입력하고 일치하는 결과가 표시된 빠른 검색 미리보기</string>
     <string name="skip_intro">소개 건너뛰기</string>
     <string name="feedback_section_title">피드백</string>
-    <string name="feedback_section_copy">평가를 남기거나 버그를 신고해 KabirUI 6 개선에 도움을 주세요.</string>
+    <string name="feedback_section_copy">평가를 남기거나 버그를 신고해 KabirUI 6.5 개선에 도움을 주세요.</string>
     <string name="feedback_rate_action">평가하고 피드백 보내기</string>
     <string name="feedback_bug_action">버그 신고</string>
-    <string name="feedback_rating_title">KabirUI 6 평가하기</string>
-    <string name="feedback_rating_prompt">KabirUI 6을 어떻게 사용하고 계신가요?</string>
-    <string name="feedback_star_description">KabirUI 6 평가: 별 %1$d개</string>
+    <string name="feedback_rating_title">KabirUI 6.5 평가하기</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5을 어떻게 사용하고 계신가요?</string>
+    <string name="feedback_star_description">KabirUI 6.5 평가: 별 %1$d개</string>
     <string name="feedback_comment_label">의견 (선택사항)</string>
     <string name="feedback_bug_title">버그 신고</string>
     <string name="feedback_bug_description_label">어떤 문제가 발생했나요?</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">여기에서 원하는 앱을 선택하세요. 나중에 홈 화면을 정렬할 수 있습니다.</string>
     <string name="no_installed_apps_available">설치된 앱이 없습니다.</string>
     <string name="home_modes_limit_reached">최대 $count 모드에 도달했습니다.</string>
-    <string name="google_news_settings_hint">홈 옆에 헤드라인을 표시하려면 설정에서 Google 뉴스를 활성화하세요.</string>
     <string name="open_features">개방형 기능</string>
     <string name="clock_line_spacing_value">줄 간격: $value</string>
     <string name="app_widget_count">$count 위젯</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, 검은색 표면 및 흰색 컨트롤은 런처에 일관된 모양을 제공합니다.</string>
     <string name="glacier">빙하</string>
     <string name="gold">금</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">오늘의 Google 뉴스 헤드라인 주제 스와이프 옵션 기능</string>
     <string name="groups_camera_photo_music_and_video_apps">카메라, 사진, 음악, 비디오 앱을 그룹화합니다.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">닫기</string>
     <string name="drawer_category_buttons">하단 카테고리 버튼</string>
     <string name="drawer_category_buttons_sub">앱 서랍 하단에 카테고리 버튼 표시</string>
-    <string name="gesture_lock_screen">화면 잠금</string>
-    <string name="enable_lock_accessibility_service">접근성 설정에서 KabirUI 두 번 탭하여 화면 잠금을 켜세요.</string>
     <string name="lock_app">앱 잠금</string>
     <string name="unlock_app">앱 잠금 해제</string>
     <string name="app_lock_prompt_title">앱 잠김</string>
@@ -2423,7 +2387,7 @@
     <string name="app_lock_remove_sub">이 앱의 잠금을 해제하려면 본인 인증이 필요합니다.</string>
     <string name="app_lock_requires_security">먼저 Android 설정에서 화면 잠금(PIN 또는 지문)을 설정하세요.</string>
     <string name="intro_introducing">새롭게 선보이는</string>
-    <string name="intro_live_preview_title">KabirUI 6 체험하기</string>
+    <string name="intro_live_preview_title">KabirUI 6.5 체험하기</string>
     <string name="intro_preview_tab_home">홈</string>
     <string name="intro_preview_tab_drawer">앱</string>
     <string name="intro_preview_tab_search">검색</string>

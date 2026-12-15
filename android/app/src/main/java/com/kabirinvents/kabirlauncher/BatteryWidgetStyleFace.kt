@@ -34,9 +34,19 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
     showPercentage: Boolean = true,
     showStatus: Boolean = true,
     surfaceAlpha: Float = 1f,
-    showChargingIndicator: Boolean = true
+    showChargingIndicator: Boolean = true,
+    compactAccent: Color? = null
 ) {
     val st = WidgetStyleCatalog.normalize("battery", style)
+    if (st == WidgetStyleCatalog.SOLID_BATTERY_STYLE) {
+        CompactBatteryFace(battery, charging, level, compactAccent, reducedMotion,
+            showPercentage, showStatus, surfaceAlpha, showChargingIndicator)
+        return
+    }
+    if (st == WidgetStyleCatalog.CLASSIC_BATTERY_STYLE) {
+        ClassicBarBatteryFace(battery, charging, level, fillColor, reducedMotion, true, showPercentage, showChargingIndicator, surfaceAlpha, showStatus)
+        return
+    }
     val cs = MaterialTheme.colorScheme
     val isPaper = st in listOf(20, 31, 33)
     val isPrimaryTone = st in listOf(3, 11, 22, 34, 46)
@@ -55,7 +65,7 @@ private fun Float.coerceInOrCenter(first: Float, last: Float): Float =
             battery = battery,
             charging = charging,
             level = level,
-            fillColor = activeFill,
+            fillColor = fillColor,
             reducedMotion = reducedMotion,
             preview = true,
             showPercentage = showPercentage,

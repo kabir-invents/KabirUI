@@ -1,7 +1,7 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (sv) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Widget är inte tillgänglig</string>
     <string name="settings_title">Inställningar</string>
     <string name="settings_language">Språk</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Rutnätsstorlek, fri placering, accent och lås</string>
     <string name="settings_edit_tray_labels">Redigera stapeletiketter</string>
     <string name="settings_edit_tray_labels_sub">Visa bakgrundsbild, widgets, apptext under varje ikon. Av behåller endast ikoner.</string>
-    <string name="settings_google_news">Google Nyheter</string>
-    <string name="settings_google_news_sub">Rubriksidan bredvid hemmet</string>
     <string name="settings_adaptive_home">Adaptivt hem</string>
     <string name="settings_adaptive_home_sub">Nu remsa av föreslagna appar – inte hemprofiler</string>
     <string name="settings_home_modes">Hemlägen</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Slå på eller av valfria startfunktioner</string>
     <string name="settings_feature_open">Öppna %1$s</string>
     <string name="settings_feature_turn_off">Vill du stänga av %1$s?</string>
-    <string name="settings_feature_reset_news">Ditt sparade Google Nyheter-ämne återställs.</string>
     <string name="settings_feature_remove_modes">Dina hemskärmar förblir sparade. Dina scheman börjar igen när du aktiverar hemlägen igen.</string>
     <string name="settings_feature_keep_font">Ditt valda teckensnitt förblir aktivt tills du väljer ett annat i Inställningar.</string>
     <string name="settings_feature_change_error">Det gick inte att uppdatera %1$s. Försök igen.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Redigera mapp</string>
     <string name="enable">Aktivera</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Aktivera funktioner eller lägg till genvägar när du vill. Öppna KabirUI Market senare från KabirUI-appar i din applåda.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Aktivera Google Nyheter i KabirUI Market för rubriker bredvid hemmet.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Aktivera aviseringsåtkomst för att visa och styra uppspelningen.</string>
     <string name="enter_a_city">Ange en stad</string>
     <string name="example_content">Exempel på innehåll</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Gratis placering</string>
     <string name="gesture_profiles">GESTPROFILER</string>
     <string name="get_started">Kom igång â</string>
-    <string name="google_news">Google Nyheter</string>
     <string name="got_it">Jag förstår</string>
     <string name="grid">Layoutrutnät</string>
-    <string name="headlines_beside_home">Rubriker bredvid hemmet</string>
     <string name="hidden_apps_are_locked">Dolda appar är låsta</string>
     <string name="hidden_apps_stayed_locked">Dolda appar förblev låsta.</string>
     <string name="hide">Dölja</string>
@@ -376,17 +370,6 @@
     <string name="name">Namn</string>
     <string name="new_home_mode">Nytt hemläge</string>
     <string name="new_mode">Nytt läge</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Nyheter från Google Nyheter. Tryck på en berättelse för att läsa.</string>
-    <string name="news_for_you_topics">Välj ämnen</string>
-    <string name="news_for_you_local_feed_note">Det här är en KabirUI-blandning av dina valda RSS-ämnen på den här enheten, inte ett Google-kontorankat flöde.</string>
-    <string name="news_for_you_general_feed_note">Inga ämnen har valts. Visar allmänna Google Nyheter-rubriker.</string>
-    <string name="news_open_google_news">Öppna Google Nyheter</string>
-    <string name="news_topic_for_you">För dig</string>
-    <string name="news_topic_technology">Teknologi</string>
-    <string name="news_topic_world">Värld</string>
-    <string name="news_topic_business">Företag</string>
-    <string name="news_topic_science">Vetenskap</string>
-    <string name="news_topic_entertainment">Underhållning</string>
     <string name="no_kabirui_widgets_saved_here_yet">Inga KabirUI-widgets sparade här ännu.</string>
     <string name="no_matches">Inga matchningar</string>
     <string name="no_music_apps_found">Inga musikappar hittades.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Öppna inställningar</string>
     <string name="open_wallpaper_market">Öppna Tapetmarknaden</string>
     <string name="opening_the_app_drawer">Öppna applådan</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Öppnas om det här ämnet när du sveper till Google Nyheter.</string>
     <string name="organize_categories">Organisera kategorier</string>
     <string name="pause_every_routine_at_once">Pausa varje rutin på en gång</string>
     <string name="performance">Prestanda</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Börja lyssna</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Börja med Utvalda · bläddra i Alla om du vill ha alla ansikten</string>
     <string name="stays_on_your_phone">Håller kvar på din telefon</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Berättelser öppnas i din webbläsare. Innehåll kommer från Google Nyheter RSS.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Studios behåller förinställningar och överför. Vardagskontroller live under Hem och Använd.</string>
     <string name="study_session">â Studiepass</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Ett lugnt tempo med återhållsamma rörelser.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Ett välbekant 4 × 6 hem med tapetmatchad färg.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">En glasig ring för din telefon, klocka och öronsnäckor</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Ett Google News-flöde hemifrån med ämneschips. Tryck på valfri berättelse för att öppna den i din webbläsare.</string>
     <string name="a_list_for_your_next_shop">En lista för din nästa butik</string>
     <string name="a_little_fresh_air">Lite frisk luft</string>
     <string name="a_little_space_for_focused_work">Lite utrymme för fokuserat arbete.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Aktivera användningsåtkomst i Android-inställningar för att visa de mest använda apparna.</string>
     <string name="enabled">Aktiverad</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Aktiverar separata hemprofiler som du kan byta eller schemalägga. Lådan förblir delad.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Aktiverar sidan Google Nyheter till vänster om hemmet. Välj ett standardämne när som helst från den här funktionen.</string>
     <string name="energy_beads">Energipärlor</string>
     <string name="enter_a_name_for_this_category">Ange ett namn för denna kategori.</string>
     <string name="enter_a_valid_web_address">Ange en giltig webbadress.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Glaschips</string>
     <string name="go_for_a_walk">Gå en promenad</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Google Nyheter bredvid hemmet</string>
-    <string name="google_news_today_headlines_topics_swipe">google news today rubriker ämnen svep</string>
     <string name="google_search_suggestion">Google sökförslag</string>
     <string name="group_several_apps_in_one_app_open_routine">Gruppera flera appar i en appöppen rutin</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Gruppera de appar du använder för skolan, jobbet eller ett projekt.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Lövcell</string>
     <string name="left">vänster</string>
     <string name="link_board">Länktavla</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Länkar från Sök och Google Nyheter öppnas i din systemwebbläsare. Gamla webbläsarlådstift rensas.</string>
     <string name="liquid_core">Flytande kärna</string>
     <string name="liquid_wave">Liquid Wave</string>
     <string name="loading_weather">Laddar väder…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Ingen rörelse; förändringar dyker upp omedelbart.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Inga tillståndsmeddelanden för händelseutlösare. App-, hörlurs-, upplåsnings-, skärm-, Wi-Fi-, batteri- och strömändringar kontrolleras medan KabirUI körs. Tidsrutiner kan köras i bakgrunden. Wi-Fi-namn läses aldrig.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Inga behörigheter behövs. Teckensnitt är inbyggda i KabirUI.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Inga behörigheter behövs. Berättelser laddas från Google Nyheter över internet.</string>
     <string name="no_widgets_match_your_search">Inga widgetar matchar din sökning.</string>
     <string name="none">ingen</string>
     <string name="notes_that_stay_close">Anteckningar som håller sig nära</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Soluppgångsbåge</string>
     <string name="sunset_arc">Solnedgångsbåge</string>
     <string name="swipe_down_on_home">Svep nedåt hem</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Svep direkt hemifrån för Google Nyheters rubriker. Välj ett ämne och öppna berättelser i din webbläsare.</string>
     <string name="swipe_up_on_home">Svep uppåt hem</string>
     <string name="switch_between_grid_and_list">Växla mellan rutnät och lista</string>
     <string name="switch_by_hand_or_on_a_schedule">Byt för hand eller enligt ett schema</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Du kan skapa upp till $MAX_CUSTOM_CATEGORIES anpassade kategorier.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Du kan spara upp till $MAX_PROFILES_PER_APP profiler här.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Dina aktiva startinställningar och sparade profiler finns kvar på den här telefonen.</string>
-    <string name="your_default_google_news_topic_preference">Din standardämneinställning för Google Nyheter.</string>
     <string name="your_recent_apps_are_already_shown_above">Dina senaste appar visas redan ovan.</string>
     <string name="your_reusable_text_shelf">Din återanvändbara texthylla</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Dina rutiner förblir sparade och fortsätter att köras.</string>
@@ -1643,9 +1616,9 @@
     <string name="feedback_section_copy">Dela ett betyg eller rapportera ett fel för att förbättra KabirUI 6.</string>
     <string name="feedback_rate_action">Betygsätt och dela feedback</string>
     <string name="feedback_bug_action">Rapportera ett fel</string>
-    <string name="feedback_rating_title">Betygsätt KabirUI 6</string>
-    <string name="feedback_rating_prompt">Hur fungerar KabirUI 6 för dig?</string>
-    <string name="feedback_star_description">Betygsätt KabirUI 6: %1$d stjärnor</string>
+    <string name="feedback_rating_title">Betygsätt KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Hur fungerar KabirUI 6.5 för dig?</string>
+    <string name="feedback_star_description">Betygsätt KabirUI 6.5: %1$d stjärnor</string>
     <string name="feedback_comment_label">Kommentar (valfritt)</string>
     <string name="feedback_bug_title">Rapportera ett fel</string>
     <string name="feedback_bug_description_label">Vad hände?</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Välj de appar du vill ha här. Du kan ordna startskärmen senare.</string>
     <string name="no_installed_apps_available">Inga installerade appar är tillgängliga.</string>
     <string name="home_modes_limit_reached">Maximalt antal $count-lägen har uppnåtts</string>
-    <string name="google_news_settings_hint">Aktivera Google Nyheter i Inställningar för att visa rubriker bredvid Hem.</string>
     <string name="open_features">Öppna funktioner</string>
     <string name="clock_line_spacing_value">Radavstånd: $value</string>
     <string name="app_widget_count">$count-widgets</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, svarta ytor och vita kontroller ger bärraketen ett konsekvent utseende.</string>
     <string name="glacier">Glaciär</string>
     <string name="gold">Guld</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google news today rubriker ämnen svep valfri funktion</string>
     <string name="groups_camera_photo_music_and_video_apps">Grupperar kamera-, foto-, musik- och videoappar.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Stäng</string>
     <string name="drawer_category_buttons">Nedre kategoriknappar</string>
     <string name="drawer_category_buttons_sub">Visa kategoriknappar längst ned i applådan</string>
-    <string name="gesture_lock_screen">Lås skärmen</string>
-    <string name="enable_lock_accessibility_service">Aktivera KabirUI Dubbeltryck för att låsa i Tillgänglighetsinställningar.</string>
     <string name="lock_app">Lås app</string>
     <string name="unlock_app">Lås upp app</string>
     <string name="app_lock_prompt_title">Appen är låst</string>
@@ -2423,7 +2387,7 @@
     <string name="app_lock_remove_sub">Bekräfta att det är du för att låsa upp den här appen.</string>
     <string name="app_lock_requires_security">Ange först ett skärmlås (PIN eller fingeravtryck) i Android-inställningarna.</string>
     <string name="intro_introducing">Vi presenterar</string>
-    <string name="intro_live_preview_title">Testa KabirUI 6</string>
+    <string name="intro_live_preview_title">Testa KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Hem</string>
     <string name="intro_preview_tab_drawer">Appar</string>
     <string name="intro_preview_tab_search">Sök</string>

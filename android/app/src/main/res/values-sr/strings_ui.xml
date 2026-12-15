@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (sr) — Android resource translations -->
     <string name="app_name">КабирУИ 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Величина мреже, слободно постављање, нагласак и закључавање</string>
     <string name="settings_edit_tray_labels">Уредите ознаке трака</string>
     <string name="settings_edit_tray_labels_sub">Прикажи текст позадине, виџета, апликација испод сваке иконе. Искључено задржава само иконе.</string>
-    <string name="settings_google_news">Гоогле вести</string>
-    <string name="settings_google_news_sub">Страница са насловима поред куће</string>
     <string name="settings_adaptive_home">Адаптиве Хоме</string>
     <string name="settings_adaptive_home_sub">Сада трака предложених апликација - не кућних профила</string>
     <string name="settings_home_modes">Кућни режими</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Укључите или искључите опционалне функције покретача</string>
     <string name="settings_feature_open">Отворите КБРПХКС0КСКБР %1$s</string>
     <string name="settings_feature_turn_off">Желите ли да искључите КБРПХКС0КСКБР? %1$s</string>
-    <string name="settings_feature_reset_news">Ваша сачувана тема Гоогле вести ће бити ресетована.</string>
     <string name="settings_feature_remove_modes">Ваши почетни екрани остају сачувани. Ваши распореди почињу поново када поново укључите кућне режиме.</string>
     <string name="settings_feature_keep_font">Изабрани фонт остаје активан док не изаберете други у подешавањима.</string>
     <string name="settings_feature_change_error">Није могуће ажурирати КБРПХКС0КСКБР. Покушајте поново. %1$s</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Уреди фолдер</string>
     <string name="enable">Омогући</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Омогућите функције или додајте пречице кад год желите. Отворите КабирУИ Маркет касније из КабирУИ апликација у фиоци апликација.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Омогућите Гоогле вести у КабирУИ Маркету за наслове поред куће.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Омогућите приступ обавештењима да бисте приказали и контролисали репродукцију.</string>
     <string name="enter_a_city">Унесите град</string>
     <string name="example_content">Пример садржаја</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Бесплатно постављање</string>
     <string name="gesture_profiles">ПРОФИЛИ ГЕСТОВА</string>
     <string name="get_started">Започните а</string>
-    <string name="google_news">Гоогле вести</string>
     <string name="got_it">Схватио сам</string>
     <string name="grid">Распоредна мрежа</string>
-    <string name="headlines_beside_home">Наслови поред куће</string>
     <string name="hidden_apps_are_locked">Скривене апликације су закључане</string>
     <string name="hidden_apps_stayed_locked">Скривене апликације су остале закључане.</string>
     <string name="hide">Сакриј се</string>
@@ -376,17 +370,6 @@
     <string name="name">Име</string>
     <string name="new_home_mode">Нови кућни режим</string>
     <string name="new_mode">Нови режим</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Вести из Гоогле вести. Додирните причу да бисте је прочитали.</string>
-    <string name="news_for_you_topics">Изаберите теме</string>
-    <string name="news_for_you_local_feed_note">Ово је КабирУИ мешавина ваших изабраних РСС тема на овом уређају, а не фид рангиран на Гоогле налогу.</string>
-    <string name="news_for_you_general_feed_note">Нема изабраних тема. Приказ општих наслова Гоогле вести.</string>
-    <string name="news_open_google_news">Отворите Гоогле вести</string>
-    <string name="news_topic_for_you">За тебе</string>
-    <string name="news_topic_technology">Технологија</string>
-    <string name="news_topic_world">Свет</string>
-    <string name="news_topic_business">Посао</string>
-    <string name="news_topic_science">Наука</string>
-    <string name="news_topic_entertainment">Забава</string>
     <string name="no_kabirui_widgets_saved_here_yet">Овде још увек нису сачувани КабирУИ виџети.</string>
     <string name="no_matches">Нема поклапања</string>
     <string name="no_music_apps_found">Није пронађена ниједна музичка апликација.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Отворите подешавања</string>
     <string name="open_wallpaper_market">Отворите тржиште позадина</string>
     <string name="opening_the_app_drawer">Отварање фиоке апликација</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Отвара се на ову тему када превучете до Гоогле вести.</string>
     <string name="organize_categories">Организујте категорије</string>
     <string name="pause_every_routine_at_once">Паузирајте сваку рутину одједном</string>
     <string name="performance">Перформансе</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Почните да слушате</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Почните са Истакнуто · прегледајте Све ако желите свако лице</string>
     <string name="stays_on_your_phone">Остаје на вашем телефону</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Приче се отварају у вашем претраживачу. Садржај долази из РСС-а Гоогле вести.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Студији чувају унапред подешене вредности и преносе. Свакодневне контроле живе под Домом и употребом.</string>
     <string name="study_session">а Студијска сесија</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Миран темпо са суздржаним покретом.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Познати дом 4 × 6 са бојом у складу са тапетама.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Стаклени прстен за ваш телефон, сат и слушалице</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Фид Гоогле вести са леве стране куће са темама. Додирните било коју причу да бисте је отворили у прегледачу.</string>
     <string name="a_list_for_your_next_shop">Листа за вашу следећу радњу</string>
     <string name="a_little_fresh_air">Мало свежег ваздуха</string>
     <string name="a_little_space_for_focused_work">Мало простора за фокусиран рад.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Омогућите приступ коришћењу у Андроид подешавањима да бисте приказали најчешће коришћене апликације.</string>
     <string name="enabled">Омогућено</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Омогућава засебне кућне профиле које можете мењати или заказивати. Фиока остаје заједничка.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Омогућава страницу Гоогле вести лево од куће. Изаберите подразумевану тему у било ком тренутку из ове функције.</string>
     <string name="energy_beads">Енерги Беадс</string>
     <string name="enter_a_name_for_this_category">Унесите назив за ову категорију.</string>
     <string name="enter_a_valid_web_address">Унесите исправну веб адресу.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Стаклени чипс</string>
     <string name="go_for_a_walk">Иди у шетњу</string>
     <string name="google">гоогле</string>
-    <string name="google_news_beside_home">Гоогле вести поред куће</string>
-    <string name="google_news_today_headlines_topics_swipe">гугл вести данас насловне теме превуците прстом</string>
     <string name="google_search_suggestion">Предлог за Гоогле претрагу</string>
     <string name="group_several_apps_in_one_app_open_routine">Групишите неколико апликација у једној рутини за отварање апликације</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Групишите апликације које користите за школу, посао или пројекат.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Леаф Целл</string>
     <string name="left">лево</string>
     <string name="link_board">Линк Боард</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Везе из претраге и Гоогле вести отварају се у прегледачу вашег система. Стари пинови фиока прегледача су обрисани.</string>
     <string name="liquid_core">Ликуид Цоре</string>
     <string name="liquid_wave">Ликуид Ваве</string>
     <string name="loading_weather">Учитавање времена…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Нема покрета; промене се појављују одмах.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Нема упита за дозволу за покретаче догађаја. Апликација, слушалице, откључавање, екран, Ви-Фи, батерија и промене напајања се проверавају док је КабирУИ покренут. Временске рутине могу да раде у позадини. Ви-Фи имена се никада не читају.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Нису потребне дозволе. Фонтови су уграђени у КабирУИ.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Нису потребне дозволе. Приче се учитавају из Гоогле вести преко интернета.</string>
     <string name="no_widgets_match_your_search">Ниједан виџет не одговара вашој претрази.</string>
     <string name="none">ниједан</string>
     <string name="notes_that_stay_close">Белешке које остају близу</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Сунрисе Арц</string>
     <string name="sunset_arc">Сунсет Арц</string>
     <string name="swipe_down_on_home">Превуците надоле на кући</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Превуците удесно од куће за наслове Гоогле вести. Изаберите тему и отворите приче у свом претраживачу.</string>
     <string name="swipe_up_on_home">Превуците нагоре на кући</string>
     <string name="switch_between_grid_and_list">Пребацивање између мреже и листе</string>
     <string name="switch_by_hand_or_on_a_schedule">Пребаците се ручно или по распореду</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Можете креирати до КБРПХКС0КСКБР прилагођене категорије. $MAX_CUSTOM_CATEGORIES</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Овде можете сачувати до КБРПХКС0КСКБР профила. $MAX_PROFILES_PER_APP</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Ваша активна подешавања покретача и сачувани профили остају на овом телефону.</string>
-    <string name="your_default_google_news_topic_preference">Ваше подразумевано подешавање теме за Гоогле вести.</string>
     <string name="your_recent_apps_are_already_shown_above">Ваше недавне апликације су већ приказане изнад.</string>
     <string name="your_reusable_text_shelf">Ваша полица за вишекратну употребу</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Ваше рутине остају сачуване и настављају да раде.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Изаберите апликације које желите овде. Почетни екран можете уредити касније.</string>
     <string name="no_installed_apps_available">Нема доступних инсталираних апликација.</string>
     <string name="home_modes_limit_reached">Достигнут је максимум КБРПХКС0КСКБР режима $count</string>
-    <string name="google_news_settings_hint">Омогућите Гоогле вести у подешавањима да бисте приказивали наслове поред Почетна.</string>
     <string name="open_features">Отворите функције</string>
     <string name="clock_line_spacing_value">Проред: КБРПХКС0КСКБР $value</string>
     <string name="app_widget_count">КБРПХКС0КСКБР виџети $count</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Геист Санс, црне површине и беле контроле дају покретачу доследан изглед.</string>
     <string name="glacier">Глациер</string>
     <string name="gold">Злато</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">гоогле вести данас наслови теме превлачење опциона функција</string>
     <string name="groups_camera_photo_music_and_video_apps">Групише апликације за камеру, фотографије, музику и видео.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Затвори</string>
     <string name="drawer_category_buttons">Доња дугмад категорија</string>
     <string name="drawer_category_buttons_sub">Прикажи дугмад категорија на дну фиоке апликација</string>
-    <string name="gesture_lock_screen">Закључај екран</string>
-    <string name="enable_lock_accessibility_service">Омогућите KabirUI двоструки додир за закључавање у подешавањима Приступачности.</string>
     <string name="lock_app">Закључај апликацију</string>
     <string name="unlock_app">Откључај апликацију</string>
     <string name="app_lock_prompt_title">Апликација је закључана</string>
@@ -2423,7 +2387,7 @@
     <string name="app_lock_remove_sub">Потврдите да сте то ви да бисте откључали ову апликацију.</string>
     <string name="app_lock_requires_security">Прво подесите закључавање екрана (PIN или отисак прста) у Android подешавањима.</string>
     <string name="intro_introducing">Представљамо</string>
-    <string name="intro_live_preview_title">Испробајте KabirUI 6</string>
+    <string name="intro_live_preview_title">Испробајте KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Почетна</string>
     <string name="intro_preview_tab_drawer">Апликације</string>
     <string name="intro_preview_tab_search">Претрага</string>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (mn) — Android resource translations -->
     <string name="app_name">КабирUI 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Сүлжээний хэмжээ, чөлөөт байршил, өргөлт, түгжээ</string>
     <string name="settings_edit_tray_labels">Барын шошгыг засах</string>
     <string name="settings_edit_tray_labels_sub">Дүрс бүрийн доор ханын цаас, виджет, програмын текстийг харуул. Унтраах нь зөвхөн дүрсийг хадгалдаг.</string>
-    <string name="settings_google_news">Google Мэдээ</string>
-    <string name="settings_google_news_sub">Гэрийн хажуугийн гарчиг хуудас</string>
     <string name="settings_adaptive_home">Дасан зохицох гэр</string>
     <string name="settings_adaptive_home_sub">Одоо гэрийн профайл биш, санал болгож буй програмуудыг хас</string>
     <string name="settings_home_modes">Гэрийн горимууд</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Нэмэлт эхлүүлэгчийн функцуудыг асаах, унтраах</string>
     <string name="settings_feature_open">%1$s нээх</string>
     <string name="settings_feature_turn_off">%1$s-г унтраах уу?</string>
-    <string name="settings_feature_reset_news">Таны хадгалсан Google Мэдээний сэдвийг шинэчлэх болно.</string>
     <string name="settings_feature_remove_modes">Таны нүүр дэлгэц хадгалагдсан хэвээр байна. Гэрийн горимыг асаахад таны хуваарь дахин эхэлнэ.</string>
     <string name="settings_feature_keep_font">Таныг \"Тохиргоо\" хэсэгт өөр фонт сонгох хүртэл таны сонгосон фонт идэвхтэй хэвээр байна.</string>
     <string name="settings_feature_change_error">%1$s-г шинэчилж чадсангүй. Дахин оролдоно уу.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Фолдер засах</string>
     <string name="enable">Идэвхжүүлэх</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Хүссэн үедээ функцуудыг идэвхжүүлж эсвэл товчлол нэмнэ үү. KabirUI Market-ийг дараа нь өөрийн аппын шургуулга дахь KabirUI програмуудаас нээнэ үү.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Google News-ийг KabirUI Market-д идэвхжүүлж, гэрийн хажууд гарчгийг гаргана уу.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Дахин тоглуулахыг харуулах, хянахын тулд мэдэгдлийн хандалтыг идэвхжүүлнэ үү.</string>
     <string name="enter_a_city">Хот оруулна уу</string>
     <string name="example_content">Жишээ контент</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Үнэгүй байршуулах</string>
     <string name="gesture_profiles">ДАХЬ ЗОХИОН БАЙГУУЛЛАГА</string>
     <string name="get_started">Эхлээрэй â</string>
-    <string name="google_news">Google Мэдээ</string>
     <string name="got_it">Ойлголоо</string>
     <string name="grid">Байршлын сүлжээ</string>
-    <string name="headlines_beside_home">Гэрийн хажуугийн гарчиг</string>
     <string name="hidden_apps_are_locked">Нуугдсан програмууд түгжигдсэн байна</string>
     <string name="hidden_apps_stayed_locked">Нууцлагдсан програмууд түгжигдсэн хэвээр байв.</string>
     <string name="hide">Нуух</string>
@@ -376,17 +370,6 @@
     <string name="name">Нэр</string>
     <string name="new_home_mode">Гэрийн шинэ горим</string>
     <string name="new_mode">Шинэ горим</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Google Мэдээний мэдээ. Уншихын тулд түүхийг товшино уу.</string>
-    <string name="news_for_you_topics">Сэдвүүдийг сонго</string>
-    <string name="news_for_you_local_feed_note">Энэ нь таны сонгосон RSS сэдвүүдийн KabirUI холимог бөгөөд энэ төхөөрөмж дээрх Google акаунтаар эрэмблэгдсэн хангамж биш юм.</string>
-    <string name="news_for_you_general_feed_note">Сонгосон сэдэв алга. Google Мэдээний ерөнхий гарчгийг харуулж байна.</string>
-    <string name="news_open_google_news">Google Мэдээг нээнэ үү</string>
-    <string name="news_topic_for_you">Чиний төлөө</string>
-    <string name="news_topic_technology">Технологи</string>
-    <string name="news_topic_world">Дэлхий</string>
-    <string name="news_topic_business">Бизнес</string>
-    <string name="news_topic_science">Шинжлэх ухаан</string>
-    <string name="news_topic_entertainment">Үзвэр үйлчилгээ</string>
     <string name="no_kabirui_widgets_saved_here_yet">Одоогоор энд хадгалагдсан KabirUI виджет байхгүй байна.</string>
     <string name="no_matches">Тохирох зүйл алга</string>
     <string name="no_music_apps_found">Хөгжмийн програм олдсонгүй.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Тохиргоог нээх</string>
     <string name="open_wallpaper_market">Ханын цаасны зах зээлийг нээх</string>
     <string name="opening_the_app_drawer">Програмын шүүгээг нээж байна</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Таныг Google Мэдээ рүү шудархад энэ сэдэв нээгдэнэ.</string>
     <string name="organize_categories">Ангилал зохион байгуулах</string>
     <string name="pause_every_routine_at_once">Дасгал бүрийг нэг дор түр зогсоо</string>
     <string name="performance">Гүйцэтгэл</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Сонсож эхлээрэй</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Онцлох гэж эхэл · Хэрэв та царай бүрийг хүсвэл Бүгдийг гүйлгэ</string>
     <string name="stays_on_your_phone">Таны утсан дээр үлдэнэ</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Таны хөтөч дээр түүхүүд нээгдэнэ. Контент нь Google News RSS-ээс ирдэг.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Studios нь урьдчилан тохируулж, шилжүүлдэг. Өдөр тутмын хяналтууд нь Нүүр хуудас болон ашиглалтын хэсэгт байдаг.</string>
     <string name="study_session">â Сургалтын хэсэг</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Хязгаарлагдмал хөдөлгөөнтэй тайван хэмнэл.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Ханын цаасны өнгөнд тохирсон 4 × 6 хэмжээтэй гэр.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Таны утас, цаг, чихэвч зэрэгт зориулсан шилэн бөгж</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Сэдвийн чип бүхий гэрийн зүүн талын Google Мэдээний хангамж. Дурын түүхийг хөтөч дээрээ нээхийн тулд товшино уу.</string>
     <string name="a_list_for_your_next_shop">Таны дараагийн дэлгүүрийн жагсаалт</string>
     <string name="a_little_fresh_air">Бага зэрэг цэвэр агаар</string>
     <string name="a_little_space_for_focused_work">Анхаарал төвлөрүүлэх ажилд бага зэрэг зай.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Хамгийн их ашиглагддаг програмуудыг харуулахын тулд Android тохиргоонд Хэрэглээний хандалтыг идэвхжүүлнэ үү.</string>
     <string name="enabled">Идэвхжүүлсэн</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Таны сольж эсвэл төлөвлөх боломжтой тусдаа гэрийн профайлыг идэвхжүүлдэг. Шүүгээ хуваалцсан хэвээр байна.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Гэрийн зүүн талд байгаа Google Мэдээний хуудсыг идэвхжүүлнэ. Энэ функцээс хүссэн үедээ өгөгдмөл сэдвийг сонгоно уу.</string>
     <string name="energy_beads">Эрчим хүчний бөмбөлгүүдийг</string>
     <string name="enter_a_name_for_this_category">Энэ ангилалд нэр оруулна уу.</string>
     <string name="enter_a_valid_web_address">Зөв вэб хаяг оруулна уу.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Шилэн чипс</string>
     <string name="go_for_a_walk">Алхаж яв</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Гэрийн дэргэд Google Мэдээ</string>
-    <string name="google_news_today_headlines_topics_swipe">google news өнөөдрийн гарчигтай сэдвүүдийг шудар</string>
     <string name="google_search_suggestion">Google хайлтын санал</string>
     <string name="group_several_apps_in_one_app_open_routine">Нэг програм нээх горимд хэд хэдэн програмыг бүлэглээрэй</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Сургууль, ажил эсвэл төсөлд ашигладаг програмуудаа бүлэглээрэй.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Навчны эс</string>
     <string name="left">зүүн</string>
     <string name="link_board">Холболтын самбар</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Хайлт болон Google Мэдээний холбоосууд таны системийн хөтөч дээр нээгдэнэ. Хуучин хөтчийн шүүгээний зүү арилсан.</string>
     <string name="liquid_core">Шингэн цөм</string>
     <string name="liquid_wave">Шингэн долгион</string>
     <string name="loading_weather">Цаг агаарыг ачаалж байна…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Хөдөлгөөнгүй; өөрчлөлтүүд шууд гарч ирнэ.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Үйл явдлын өдөөлтөд ямар ч зөвшөөрөл байхгүй. KabirUI ажиллаж байх үед програм, чихэвч, түгжээ тайлах, дэлгэц, Wi-Fi, батарей болон тэжээлийн өөрчлөлтийг шалгана. Цагийн горимууд ард ажиллаж болно. Wi-Fi нэрийг хэзээ ч уншдаггүй.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Зөвшөөрөл шаардлагагүй. Фонтуудыг KabirUI-д суулгасан.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Зөвшөөрөл шаардлагагүй. Google News-ээс түүхүүдийг интернетээр ачаалдаг.</string>
     <string name="no_widgets_match_your_search">Таны хайлтад тохирох виджет байхгүй байна.</string>
     <string name="none">аль нь ч биш</string>
     <string name="notes_that_stay_close">Ойролцоох тэмдэглэлүүд</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Нар мандах нуман</string>
     <string name="sunset_arc">Нар жаргах нуман</string>
     <string name="swipe_down_on_home">Гэртээ доош шударна уу</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Google Мэдээний гарчгийг харахын тулд гэрээсээ баруун тийш шударна уу. Сэдвээ сонгоод хөтчөөсөө түүхүүдийг нээнэ үү.</string>
     <string name="swipe_up_on_home">Гэртээ дээш шударна уу</string>
     <string name="switch_between_grid_and_list">Сүлжээ болон жагсаалт хооронд сэлгэх</string>
     <string name="switch_by_hand_or_on_a_schedule">Гараар эсвэл хуваарийн дагуу солино</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Та $MAX_CUSTOM_CATEGORIES хүртэлх захиалгат категори үүсгэх боломжтой.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Та энд $MAX_PROFILES_PER_APP хүртэлх профайл хадгалах боломжтой.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Таны идэвхтэй эхлүүлэгчийн тохиргоо болон хадгалсан профайл энэ утсан дээр үлдэнэ.</string>
-    <string name="your_default_google_news_topic_preference">Таны Google Мэдээний өгөгдмөл сэдвийн сонголт.</string>
     <string name="your_recent_apps_are_already_shown_above">Таны сүүлийн апп-ууд дээр аль хэдийн харагдаж байна.</string>
     <string name="your_reusable_text_shelf">Таны дахин ашиглах боломжтой текст тавиур</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Таны хэвшлүүд хадгалагдаж, үргэлжлүүлэн ажиллана.</string>
@@ -1640,11 +1613,11 @@
     <string name="intro_search_preview_cd">Бичсэн програмын нэр болон тохирох илэрц бүхий Түргэн хайлтыг урьдчилан харах</string>
     <string name="skip_intro">Танилцуулга алгасах</string>
     <string name="feedback_section_title">Санал хүсэлт</string>
-    <string name="feedback_section_copy">KabirUI 6-г сайжруулахад туслах үнэлгээг хуваалц эсвэл алдааг мэдээлнэ үү.</string>
+    <string name="feedback_section_copy">KabirUI 6.5-г сайжруулахад туслах үнэлгээг хуваалц эсвэл алдааг мэдээлнэ үү.</string>
     <string name="feedback_rate_action">Үнэлгээ өгч, санал хүсэлтээ хуваалцаарай</string>
     <string name="feedback_bug_action">Алдаа мэдээлэх</string>
     <string name="feedback_rating_title">КабирUI 6-г үнэл</string>
-    <string name="feedback_rating_prompt">KabirUI 6 таны хувьд хэр ажиллаж байна вэ?</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 таны хувьд хэр ажиллаж байна вэ?</string>
     <string name="feedback_star_description">КабирUI 6-г үнэлнэ үү: %1$d одоор</string>
     <string name="feedback_comment_label">Сэтгэгдэл (заавал биш)</string>
     <string name="feedback_bug_title">Алдаа мэдээлэх</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Хүссэн програмаа эндээс сонгоно уу. Та дараа нь үндсэн дэлгэцийг зохион байгуулж болно.</string>
     <string name="no_installed_apps_available">Суулгасан програм байхгүй байна.</string>
     <string name="home_modes_limit_reached">$count горимын дээд хязгаарт хүрсэн</string>
-    <string name="google_news_settings_hint">Нүүр хуудасны хажууд гарчигийг харуулахын тулд Тохиргоо хэсэгт Google Мэдээг идэвхжүүлнэ үү.</string>
     <string name="open_features">Онцлогуудыг нээх</string>
     <string name="clock_line_spacing_value">Мөр хоорондын зай: $value</string>
     <string name="app_widget_count">$count виджетүүд</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, хар гадаргуу, цагаан удирдлага нь эхлүүлэгчийг тогтвортой харагдуулдаг.</string>
     <string name="glacier">Мөсөн гол</string>
     <string name="gold">алт</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google news өнөөдрийн гарчигтай сэдвүүдийг шудрах нэмэлт функц</string>
     <string name="groups_camera_photo_music_and_video_apps">Камер, зураг, хөгжим, видео програмуудыг бүлэглэнэ.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Хаах</string>
     <string name="drawer_category_buttons">Доод ангиллын товчлуурууд</string>
     <string name="drawer_category_buttons_sub">Апп шургуулгын доод хэсэгт ангиллын товчлууруудыг харуулах</string>
-    <string name="gesture_lock_screen">Дэлгэц түгжих</string>
-    <string name="enable_lock_accessibility_service">Хүртээмжийн тохиргооноос KabirUI давхар товшилтоор түгжихийг асаана уу.</string>
     <string name="lock_app">Апп түгжих</string>
     <string name="unlock_app">Аппын түгжээг тайлах</string>
     <string name="app_lock_prompt_title">Апп түгжигдсэн</string>
@@ -2423,7 +2387,7 @@
     <string name="app_lock_remove_sub">Энэ аппын түгжээг тайлахын тулд өөрөө мөн гэдгээ баталгаажуулна уу.</string>
     <string name="app_lock_requires_security">Эхлээд Android тохиргоонд дэлгэцийн түгжээ (PIN эсвэл хурууны хээ) тохируулна уу.</string>
     <string name="intro_introducing">Танилцуулж байна</string>
-    <string name="intro_live_preview_title">KabirUI 6-г турших</string>
+    <string name="intro_live_preview_title">KabirUI 6.5-г турших</string>
     <string name="intro_preview_tab_home">Нүүр</string>
     <string name="intro_preview_tab_drawer">Аппууд</string>
     <string name="intro_preview_tab_search">Хайх</string>

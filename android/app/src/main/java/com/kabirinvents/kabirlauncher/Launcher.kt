@@ -44,7 +44,6 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -68,6 +67,7 @@ import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.SemanticsPropertyKey
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -98,6 +98,9 @@ import kotlin.math.roundToInt
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
+// Gesture completion is independent of reduced-motion transforms.
+internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSearchGestureProgress")
+
 @Composable fun Launcher(a: MainActivity) {
     val launcherColors = rememberLauncherColors(a)
     val accent = launcherColors.primary
@@ -119,8 +122,8 @@ import kotlin.math.roundToInt
         var importWidgetId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
         var featureReturnScreen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(LauncherDestination.HOME) }
         var clockSettingsReturnScreen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(LauncherDestination.HOME) }
-        var activeFeatureId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("today_page") }
-        var featureSettingsPage by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(SettingsPage.TODAY) }
+        var activeFeatureId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("universal_font") }
+        var featureSettingsPage by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(SettingsPage.UNIVERSAL_FONT) }
         var featureFineTune by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
         var searchHandoff by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
         var setupReturnScreen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(LauncherDestination.HOME) }
@@ -186,11 +189,12 @@ import kotlin.math.roundToInt
             screen = LauncherDestination.WIDGET_SETTINGS
         }
 
-        // Pager page 0 is the installable Google News page; workspace storage keeps its existing 0-based model.
-        val pager = rememberPagerState(initialPage = 1, pageCount = { a.homePageCount + 1 + if (editing && !a.locked && a.homePageCount < 8) 1 else 0 })
+        // Pager and saved workspace both use zero-based page indices.
+        val pager = key("workspace-pager-v2") {
+            rememberPagerState(pageCount = { a.homePageCount + if (editing && !a.locked && a.homePageCount < 8) 1 else 0 })
+        }
         val pagerFlingBehavior = PagerDefaults.flingBehavior(pager, snapPositionalThreshold = .32f)
         val dockDragState = remember(pager) { DraggableState { delta -> pager.dispatchRawDelta(delta * 1.9f) } }
-        var dockDragActive by remember { mutableStateOf(false) }
         var dockDragOver by remember { mutableStateOf(false) }
         var trashDragOver by remember { mutableStateOf(false) }
         var dockDragging by remember { mutableStateOf(false) }
@@ -211,10 +215,6 @@ import kotlin.math.roundToInt
             activeDragId = null
             lastHoveredCell = null
         }
-        val workspacePageProgress by remember(pager) {
-            derivedStateOf { (pager.currentPage + pager.currentPageOffsetFraction).coerceIn(0f, 1f) }
-        }
-        val todayPageActive = screen == LauncherDestination.HOME && pager.currentPage == 0
         var dragSourcePage by remember { mutableStateOf<Int?>(null) }
         var dragEdge by remember { mutableIntStateOf(0) }
         var pageSlideJob by remember { mutableStateOf<Job?>(null) }
@@ -225,7 +225,7 @@ import kotlin.math.roundToInt
         val wallpaperWorkspaceSize = LocalResources.current.displayMetrics.let { it.widthPixels to it.heightPixels }
         val wallpaperProgress by remember {
             derivedStateOf {
-                val totalPages = a.homePageCount + 1
+                val totalPages = a.homePageCount
                 val step = 1f / maxOf(1, totalPages - 1)
                 ((pager.currentPage + pager.currentPageOffsetFraction) * step).coerceIn(0f, 1f)
             }
@@ -233,7 +233,7 @@ import kotlin.math.roundToInt
         
         LaunchedEffect(windowToken, pager, a.homePageCount, a.activeHomeModeId, wallpaperWorkspaceSize) {
             val wallpaperManager = android.app.WallpaperManager.getInstance(context)
-            val pageCount = a.homePageCount + 1
+            val pageCount = a.homePageCount
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 runCatching { wallpaperManager.setWallpaperOffsetSteps(1f / maxOf(1, pageCount - 1), 0f) }
                 if (a.isDefaultHome()) {
@@ -257,9 +257,13 @@ import kotlin.math.roundToInt
         // Gesture progress is updated synchronously so overlays follow each input event.
         var searchProgress by remember { mutableFloatStateOf(if(screen == LauncherDestination.SEARCH) 1f else 0f) }
         var searchSettle by remember { mutableStateOf<Job?>(null) }
+        var searchInputReady by remember { mutableStateOf(screen == LauncherDestination.SEARCH) }
         fun settleSearch(open: Boolean) {
             searchSettle?.cancel()
-            if (!open) searchHandoff = ""
+            if (!open) {
+                searchHandoff = ""
+                searchInputReady = false
+            }
             if (open != (searchProgress > .5f)) performLauncherHaptic(launcherHaptic, a, HapticFeedbackType.TextHandleMove)
             screen = if (open) LauncherDestination.SEARCH else LauncherDestination.HOME
             searchSettle = scope.launch {
@@ -267,6 +271,7 @@ import kotlin.math.roundToInt
                 val duration = searchMotion.settleDuration(searchProgress, target)
                 if (duration == 0) searchProgress = target
                 else animate(searchProgress, target, animationSpec = tween(duration, easing = FastOutSlowInEasing)) { value, _ -> searchProgress = value }
+                if (open) searchInputReady = true
             }
         }
         var drawerProgress by remember { mutableFloatStateOf(if(screen == LauncherDestination.DRAWER) 1f else 0f) }
@@ -284,7 +289,7 @@ import kotlin.math.roundToInt
         }
         val dockIconScale = a.iconConfig.scale.coerceIn(.8f, 1.3f)
         val dockHeight = (62.dp * dockIconScale + 30.dp).coerceAtLeast(84.dp)
-        val dockAreaHeight = dockHeight + 4.dp
+        val dockAreaHeight = if (a.showHomeDock) dockHeight + 4.dp else 0.dp
         val dockContent: @Composable () -> Unit = {
             val dockHighlight = dockDragOver
             BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -297,19 +302,22 @@ import kotlin.math.roundToInt
                     .coerceIn(0.dp, (62.dp * dockIconScale + 16.dp).coerceAtLeast(48.dp))
             } else 72.dp
             val slotHeight = dockHeight - 8.dp
-            Surface(
-                Modifier.wrapContentWidth().widthIn(min = 140.dp).height(dockHeight).testTag("home_dock"),
-                shape = KabirDesign.shape(KabirDesign.Radii.dock),
-                color = when {
-                    dockHighlight -> Color.White.copy(alpha = .20f)
-                    a.highContrast -> Color.White.copy(alpha = .16f)
-                    else -> KabirDesign.glassFillSoft.compositeOver(accent.copy(alpha = .08f))
-                },
-                border = when {
-                    dockHighlight -> BorderStroke(1.5.dp, Color.White.copy(alpha = .75f))
-                    a.highContrast -> BorderStroke(1.5.dp, Color.White.copy(alpha = .28f))
-                    else -> KabirDesign.glassStrokeSoft
-                }
+            val dockShape = KabirDesign.shape(KabirDesign.Radii.dock)
+            // Dock icons float directly on the wallpaper; draw only the active drop target.
+            Box(
+                Modifier.wrapContentWidth().widthIn(min = 140.dp).height(dockHeight)
+                    .then(
+                        when {
+                            dockHighlight -> Modifier
+                                .background(Color.White.copy(alpha = .20f), dockShape)
+                                .border(1.5.dp, Color.White.copy(alpha = .75f), dockShape)
+                            a.dockOutlineEnabled && dockApps.isNotEmpty() -> Modifier
+                                .border(1.dp, Color.White.copy(alpha = if (a.highContrast) .88f else .55f), dockShape)
+                            else -> Modifier
+                        }
+                    )
+                    .testTag("home_dock"),
+                contentAlignment = Alignment.Center
             ) {
                 Row(
                     Modifier
@@ -352,8 +360,7 @@ import kotlin.math.roundToInt
                                 a.save()
                             }
                             fun moveDockOutToHome() {
-                                val targetUiPage = pager.currentPage.coerceIn(1, a.homePageCount)
-                                val savedPage = targetUiPage - 1
+                                val savedPage = pager.currentPage.coerceIn(0, a.homePageCount - 1)
                                 val freeSpot = (0 until a.rows).firstNotNullOfOrNull { r ->
                                     (0 until a.columns).firstNotNullOfOrNull { c ->
                                         val candidate = HomeItem(
@@ -466,8 +473,13 @@ import kotlin.math.roundToInt
         // Composition observes only boundary changes; graphics layers read every drag frame.
         val drawerVisible by remember { derivedStateOf { drawerProgress > 0f || screen == LauncherDestination.DRAWER } }
         val searchVisible by remember { derivedStateOf { searchProgress > 0f || screen == LauncherDestination.SEARCH } }
-        val searchReady by remember { derivedStateOf { screen == LauncherDestination.SEARCH && searchProgress == 1f } }
-        val darkAppearance=androidx.compose.foundation.isSystemInDarkTheme()
+        val updateRelease = a.availableLauncherUpdate
+        val updateUiVisible = screen == LauncherDestination.HOME && a.onboarded && !editing && !a.defaultLauncherGatePending && !drawerVisible && !searchVisible && !a.setupCelebration
+        // One banner at a time so the home grid stays the visual anchor.
+        val showUpdateBanner = updateUiVisible && updateRelease != null && !a.updateBannerDismissed
+        val showKofiCard = updateUiVisible && !showUpdateBanner && a.kofiReminderDue && !a.kofiCardDismissed
+        val showWhatsNewBanner = updateUiVisible && !showUpdateBanner && !showKofiCard && !a.whatsNewBannerDismissed
+        val darkAppearance=androidx.compose.foundation.isSystemInDarkTheme() || !a.onboarded || screen==LauncherDestination.WELCOME
         val opaquePage=screen !in setOf(LauncherDestination.HOME,LauncherDestination.SEARCH) || !a.onboarded
         SideEffect {
             // Older Android versions retain the explicit navigation-bar background.
@@ -544,7 +556,7 @@ import kotlin.math.roundToInt
             a.homeInteractionActive = screen != LauncherDestination.HOME || !a.onboarded || editing || drawerVisible || searchVisible || openFolder != null || folderEditor || menu != null || widgetMenuId != null || widgetSettingsId != null
             if (!a.homeInteractionActive) a.applyPendingScheduledMode()
         }
-        BackHandler(screen != LauncherDestination.HOME || editing || drawerVisible || searchVisible || todayPageActive) {
+        BackHandler(screen != LauncherDestination.HOME || editing || drawerVisible || searchVisible) {
             when {
                 searchVisible -> settleSearch(false)
                 drawerVisible -> settleDrawer(false) // Keep edit mode if the tray opened Apps.
@@ -552,38 +564,39 @@ import kotlin.math.roundToInt
                     compactBlankDock(); if (a.dock.isEmpty()) a.save()
                     editing = false; selected = null
                 }
-                todayPageActive -> scope.launch { if (a.reducedMotion) pager.scrollToPage(1) else pager.animateScrollToPage(1) }
                 else -> { screen = LauncherDestination.HOME; selected = null }
             }
         }
 
         Surface(color = Color.Transparent, contentColor = Color.White) {
-            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = .15f), Color.Black.copy(alpha = .40f))))) {
+            Box(Modifier.fillMaxSize()) {
+                // The system wallpaper is already visible behind the launcher window.
+                Box(Modifier.matchParentSize().background(Brush.verticalGradient(
+                    listOf(Color.Black.copy(alpha = .15f), Color.Black.copy(alpha = .40f)))))
                 PowerBackdrop(
                     a,
-                    animate=a.onboarded && screen==LauncherDestination.HOME && !todayPageActive && !searchVisible && !drawerVisible && !editing,
+                    animate=a.onboarded && !a.defaultLauncherGatePending && !a.setupCelebration && screen==LauncherDestination.HOME && !searchVisible && !drawerVisible && !editing,
                     modifier = Modifier.graphicsLayer {
                         translationX = if (!a.reducedMotion && screen == LauncherDestination.HOME) {
-                            -((pager.currentPage + pager.currentPageOffsetFraction - 1f) * 14.dp.toPx())
+                            -((pager.currentPage + pager.currentPageOffsetFraction) * 14.dp.toPx())
                         } else 0f
                     }
                 )
-                if (screen == LauncherDestination.HOME && a.isKabirUiModuleInstalled("today_page")) {
-                    Box(Modifier.fillMaxSize().graphicsLayer {
-                        alpha = (1f - pager.currentPage - pager.currentPageOffsetFraction).coerceIn(0f, 1f)
-                    }.background(googleNewsBackground))
-                }
 
                 Column(Modifier.fillMaxSize()) {
 
                     Box(Modifier.weight(1f)) {
-                        if (AppCatalog.isError && a.apps.isEmpty()) {
+                        if (a.onboarded && a.defaultLauncherGatePending) {
+                            DefaultLauncherGate(a)
+                        } else if (a.onboarded && a.setupCelebration) {
+                            SetupCelebration(a)
+                        } else if (AppCatalog.isError && a.apps.isEmpty()) {
                             Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                                 Text(uiString(R.string.apps_couldn_t_load), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                                 Spacer(Modifier.height(8.dp))
                                 Text(uiString(R.string.we_couldnt_load_your_apps), color = Color.White.copy(alpha = 0.6f))
                                 Spacer(Modifier.height(24.dp))
-                                Button(onClick = { AppCatalog.load(context, force = true) }) {
+                                PineGlassButton(onClick = { AppCatalog.load(context, force = true) }) {
                                     Text(uiString(R.string.retry))
                                 }
                             }
@@ -598,16 +611,11 @@ import kotlin.math.roundToInt
                             Box(Modifier.fillMaxSize()) {
                                 Box(Modifier.fillMaxSize().graphicsLayer {
                                     scaleX = homeScale; scaleY = homeScale; clip = homeRadius > 0f; shape = RoundedCornerShape(homeRadius)
-                                    val frostDrawer = visual.allowBlur && drawerVisible && drawerProgress > .94f
-                                    val frostSearch = visual.allowBlur && a.searchFrosted && searchVisible && searchProgress > .94f
-                                    renderEffect = if ((frostDrawer || frostSearch) && android.os.Build.VERSION.SDK_INT >= 31) {
-                                        val amount = visual.blurPx.coerceIn(2f, 30f)
-                                        androidx.compose.ui.graphics.BlurEffect(amount, amount)
-                                    } else null
-                                    alpha = if (frostDrawer) (1f - .12f * drawerProgress * visual.glassEdgeFactor.coerceIn(.5f, 1.2f)) else 1f
+                                    // Keep wallpaper visible, not a second copy of Home app icons or widgets.
+                                    alpha = if (searchVisible) 1f - searchProgress.coerceIn(0f, 1f) else 1f
                                 }) {
-                                    val gestureModifier = Modifier.pointerInput(editing, screen, todayPageActive, a.swipeDownAction, a.swipeUpAction) {
-                                        if (!editing && screen == LauncherDestination.HOME && !todayPageActive) {
+                                    val gestureModifier = Modifier.pointerInput(editing, screen, a.swipeDownAction, a.swipeUpAction) {
+                                        if (!editing && screen == LauncherDestination.HOME) {
                                             awaitEachGesture {
                                                 val down = awaitFirstDown(
                                                     requireUnconsumed = false,
@@ -676,7 +684,7 @@ import kotlin.math.roundToInt
                                             // Edit miniaturizes the home as one piece (scale) â€” layout size stays full so the grid
                                             // keeps its real proportions. Tray/actions overlay the free space below.
                                             val editMini by animateFloatAsState(
-                                                targetValue = if (editing && !todayPageActive) .82f else 1f,
+                                                targetValue = if (editing) .82f else 1f,
                                                 animationSpec = if (a.reducedMotion) snap() else tween(a.motionDuration(240), easing = FastOutSlowInEasing),
                                                 label = "edit_home_mini"
                                             )
@@ -692,12 +700,12 @@ import kotlin.math.roundToInt
                                             ) {
                                             HorizontalPager(
                                                 pager,
-                                                Modifier.fillMaxSize(),
+                                                Modifier.fillMaxSize().testTag("home_workspace"),
                                                 userScrollEnabled = dragSourcePage == null,
                                                 flingBehavior = pagerFlingBehavior,
                                                 beyondViewportPageCount = if (dragSourcePage != null) (kotlin.math.abs(pager.currentPage - dragSourcePage!!) + 1).coerceAtMost(8) else 0
                                             ) { page ->
-                                                if (page > a.homePageCount) {
+                                                if (page >= a.homePageCount) {
                                                     Column(
                                                         Modifier.fillMaxSize().padding(horizontal = 26.dp, vertical = 32.dp),
                                                         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
@@ -716,12 +724,7 @@ import kotlin.math.roundToInt
                                                     }
                                                     return@HorizontalPager
                                                 }
-                                                if (page == 0) {
-                                                    if(a.isKabirUiModuleInstalled("today_page")) GoogleFeedPage(a, onOpenNewsSettings = { openSettings(SettingsPage.TODAY) })
-                                                    else TodayModuleUnavailable(onFeatures={openFeatures(LauncherDestination.HOME)})
-                                                    return@HorizontalPager
-                                                }
-                                                Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+                                                Column(Modifier.fillMaxSize().padding(horizontal = 16.dp).testTag("home_page_$page")) {
                                                 Spacer(Modifier.height(when {
                                                     else -> 8.dp
                                                 }))
@@ -753,7 +756,7 @@ import kotlin.math.roundToInt
                                                     }
                                                     .pointerInput(a.locked,a.doubleTapAction,editing) {
                                                     detectTapGestures(onLongPress = {
-                                                        if (!a.locked && page != 0) {
+                                                        if (!a.locked) {
                                                             editing = true
                                                             performLauncherHaptic(launcherHaptic, a, HapticFeedbackType.LongPress)
                                                         }
@@ -764,7 +767,6 @@ import kotlin.math.roundToInt
                                                             "search"->settleSearch(true)
                                                             "drawer"->settleDrawer(true)
                                                             "settings"->openSettings()
-                                                            "lock"->a.lockPhoneScreen()
                                                             "edit"->if(!a.locked){
                                                                 editing=true
                                                                 performLauncherHaptic(launcherHaptic, a, HapticFeedbackType.LongPress)
@@ -783,7 +785,7 @@ import kotlin.math.roundToInt
                                                         for (x in 0..a.columns) drawLine(grid, Offset(x * cellX, 0f), Offset(x * cellX, size.height), strokeWidth = 1.dp.toPx())
                                                     }
 
-                                                    val pageItems = a.items.filter { it.page == page - 1 }
+                                                    val pageItems = a.items.filter { it.page == page }
 
                                                     pageItems.forEach { savedItem ->
                                                         val stackMembers = widgetStackMembers(a.items, savedItem)
@@ -828,7 +830,7 @@ import kotlin.math.roundToInt
                                                                 }
                                                                 editing=true;selected=item.id;selectedItemBounds=itemBounds;dragging=true;dragSourcePage=page;touchX=positionX
                                                                 activeDragId=item.id
-                                                                lastHoveredCell=Triple((page-1).coerceAtLeast(0),item.x,item.y)
+                                                                lastHoveredCell=Triple(page,item.x,item.y)
                                                                 liveGridPreview=null
                                                                 dockDragOver=false
                                                                 trashDragOver=false
@@ -840,14 +842,14 @@ import kotlin.math.roundToInt
                                                                 val fingerX=(if(a.freePlacementEnabled)freeX*cellX*a.columns else item.x*cellX)+touchX+drag.x
                                                                 val fingerY=(if(a.freePlacementEnabled)freeY*cellY*a.rows else item.y*cellY)+cellY*0.5f+drag.y
                                                                 val margin=with(density){32.dp.toPx()}
-                                                                edge=when{fingerX<margin && pager.currentPage>1 -> -1;fingerX>cellX*a.columns-margin && pager.currentPage<8 -> 1;else -> 0}
+                                                                edge=when{fingerX<margin && pager.currentPage>0 -> -1;fingerX>cellX*a.columns-margin && pager.currentPage<7 -> 1;else -> 0}
                                                                 dragEdge=edge
                                                                 val overTrash=fingerY<-with(density){12.dp.toPx()} && fingerX in (cellX*a.columns*0.18f)..(cellX*a.columns*0.82f)
                                                                 if(overTrash!=trashDragOver){
                                                                     trashDragOver=overTrash
                                                                     if(overTrash) performLauncherHaptic(haptic,a,HapticFeedbackType.TextHandleMove)
                                                                 }
-                                                                val overDock=!overTrash && item.kind=="app" && fingerY>cellY*a.rows+with(density){10.dp.toPx()} && a.dock.count{it.isNotBlank()}<a.dockSlots
+                                                                val overDock=a.showHomeDock && !overTrash && item.kind=="app" && fingerY>cellY*a.rows+with(density){10.dp.toPx()} && a.dock.count{it.isNotBlank()}<a.dockSlots
                                                                 if(overDock!=dockDragOver){
                                                                     dockDragOver=overDock
                                                                     if(overDock){ editing=true; performLauncherHaptic(haptic,a,HapticFeedbackType.TextHandleMove) }
@@ -855,7 +857,7 @@ import kotlin.math.roundToInt
                                                                 if(overTrash || overDock){
                                                                     liveGridPreview=null
                                                                 }else if(!a.freePlacementEnabled && cellX>0f && cellY>0f){
-                                                                    val destSavedPage=((pageSlideTarget ?: pager.currentPage)-1).coerceAtLeast(0)
+                                                                    val destSavedPage=pageSlideTarget ?: pager.currentPage
                                                                     val hx=(item.x+(drag.x/cellX).roundToInt()).coerceIn(0,(a.columns-item.w).coerceAtLeast(0))
                                                                     val hy=(item.y+(drag.y/cellY).roundToInt()).coerceIn(0,(a.rows-item.h).coerceAtLeast(0))
                                                                     val cell=Triple(destSavedPage,hx,hy)
@@ -875,7 +877,7 @@ import kotlin.math.roundToInt
                                                                     dockDragOver=false;trashDragOver=false;liveGridPreview=null;activeDragId=null;lastHoveredCell=null;selected=null
                                                                     return
                                                                 }
-                                                                if(!cancel && dockDragOver && item.kind=="app" && a.dock.count{it.isNotBlank()}<a.dockSlots){
+                                                                if(!cancel && a.showHomeDock && dockDragOver && item.kind=="app" && a.dock.count{it.isNotBlank()}<a.dockSlots){
                                                                     if(item.key !in a.dock){
                                                                         val blankIdx=a.dock.indexOfFirst{it.isBlank()}
                                                                         if(blankIdx>=0)a.dock[blankIdx]=item.key else a.dock.add(item.key)
@@ -903,8 +905,7 @@ import kotlin.math.roundToInt
                                                                     widgetMenuAnchor=itemBounds;widgetMenuId=item.id
                                                                     return
                                                                 }
-                                                                val destinationUiPage=pageSlideTarget ?: pager.currentPage
-                                                                val destinationPage=(destinationUiPage-1).coerceAtLeast(0)
+                                                                val destinationPage=pageSlideTarget ?: pager.currentPage
                                                                 val workspaceWidth=(cellX*a.columns).coerceAtLeast(1f)
                                                                 val workspaceHeight=(cellY*a.rows).coerceAtLeast(1f)
                                                                 val safeCellX=cellX.coerceAtLeast(1f)
@@ -917,8 +918,7 @@ import kotlin.math.roundToInt
                                                                 val gridTarget=if(!cancel&&!a.freePlacementEnabled)moveGridItemWithWidgetStacks(a.items,item.id,destinationPage,targetX,targetY,a.columns,a.rows)else null
                                                                 val canDrop=if(a.freePlacementEnabled)freeTarget!=null else gridTarget!=null
                                                                 val proposedItem=if(a.freePlacementEnabled)freeTarget?.find{it.id==item.id}else gridTarget?.find{it.id==item.id}
-                                                                val finalPage=if(canDrop)(proposedItem?.page?.plus(1)?:destinationUiPage)else page
-                                                                val finalSavedPage=if(canDrop)(proposedItem?.page?:destinationPage)else (page-1).coerceAtLeast(0)
+                                                                val finalPage=if(canDrop)(proposedItem?.page?:destinationPage)else page
                                                                 val finalX=if(canDrop)(proposedItem?.x?:targetX)else item.x
                                                                 val finalY=if(canDrop)(proposedItem?.y?:targetY)else item.y
                                                                 val finalFreeX=if(a.freePlacementEnabled&&canDrop)proposedItem?.let{FreeWorkspace.x(it,a.columns)}?:requestedFreeX else freeX
@@ -936,7 +936,7 @@ import kotlin.math.roundToInt
                                                                         val position=Animatable(start,Offset.VectorConverter)
                                                                         position.animateTo(end,if(a.reducedMotion)snap() else spring(dampingRatio=0.82f,stiffness=540f)){drag=value}
                                                                          if(canDrop){
-                                                                             a.moveHomeItemWithStacks(item.id,finalSavedPage,finalX,finalY,finalFreeX,finalFreeY,a.freePlacementEnabled)
+                                                                             a.moveHomeItemWithStacks(item.id,finalPage,finalX,finalY,finalFreeX,finalFreeY,a.freePlacementEnabled)
                                                                              performLauncherHaptic(haptic,a,HapticFeedbackType.TextHandleMove)
                                                                          }
                                                                          else if(!cancel && !item.positionLocked)a.message(uiString(R.string.that_spot_is_already_in_use))
@@ -1020,9 +1020,21 @@ import kotlin.math.roundToInt
                                                                             showChargingIndicator = settings.showChargingIndicator,
                                                                             surfaceAlpha = settings.surfaceAlpha)
                                                                     }
-                                                                    "weather" -> {val settings=a.weatherWidgetSettings(item);WeatherWidget(a.widgetWeather[item.id],settings.copy(place=if(settings.source=="auto")a.deviceWeatherPlace?:settings.place else settings.place), a.widgetWeatherError[item.id]?:false,a.reducedMotion,Modifier.fillMaxSize().clickable { if(editing)selected=item.id else a.openWeatherApp() })}
+                                                                    "weather" -> {
+                                                                        val settings = a.weatherWidgetSettings(item)
+                                                                        val city = if (settings.source == "auto") a.deviceWeatherPlace ?: settings.place else settings.place
+                                                                        WeatherWidget(a.widgetWeather[item.id], settings.copy(place = city),
+                                                                            a.widgetWeatherError[item.id] ?: false, a.reducedMotion,
+                                                                            Modifier.fillMaxSize().clickable {
+                                                                                when {
+                                                                                    editing -> selected = item.id
+                                                                                    city == null -> openWidgetSettings(item.id)
+                                                                                    else -> a.openWeatherApp()
+                                                                                }
+                                                                            })
+                                                                    }
                                                                     "changelog" -> WhatsNewWidget(a.changelogVersionName,Modifier.fillMaxSize()){changelogReturnScreen=LauncherDestination.HOME;screen=LauncherDestination.CHANGELOG}
-                                                                    "search_bar" -> Box(Modifier.fillMaxSize().clickable { if (editing) selected = item.id else settleSearch(true) }) { SearchWidget() }
+                                                                    "search_bar" -> Box(Modifier.fillMaxSize().testTag("home_quick_search").clickable { if (editing) selected = item.id else settleSearch(true) }) { SearchWidget() }
                                                                     "quick_apps" -> Box(Modifier.fillMaxSize().clickable { if (editing) selected = item.id }) { QuickAppsWidget(a) }
                                                                     "import_widget" -> {
                                                                         Surface(
@@ -1251,45 +1263,37 @@ import kotlin.math.roundToInt
                                                 Spacer(Modifier.height(dockAreaHeight + 22.dp))
                                                 } // Home page
                                             } // HorizontalPager
-                                            if ((pager.currentPage <= a.homePageCount || (editing && pager.currentPage < pager.pageCount)) && workspacePageProgress > .001f) {
+                                            if (pager.pageCount > 1) {
                                                 KabirPageIndicators(
                                                     count = pager.pageCount,
                                                     selected = pager.currentPage,
                                                     accent = accent,
-                                                    todayIndex = 0,
                                                     reducedMotion = a.reducedMotion,
                                                     onSelect = { i -> scope.launch { if (a.reducedMotion) pager.scrollToPage(i) else pager.animateScrollToPage(i) } },
                                                     modifier = Modifier
                                                         .align(Alignment.BottomCenter)
                                                         .fillMaxWidth()
                                                         .padding(bottom = dockAreaHeight)
-                                                        .graphicsLayer { alpha = workspacePageProgress }
                                                         .zIndex(16f)
                                                 )
                                             }
-                                            if (pager.currentPage <= a.homePageCount && (workspacePageProgress > .001f || dockDragActive || pager.isScrollInProgress)) {
+                                            if (a.showHomeDock && pager.currentPage < a.homePageCount) {
                                                 Box(
                                                     Modifier
                                                         .align(Alignment.BottomCenter)
                                                         .fillMaxWidth()
                                                         .padding(horizontal = 12.dp)
                                                         .height(dockAreaHeight)
-                                                        .graphicsLayer { alpha = workspacePageProgress }
                                                         .zIndex(16f)
                                                         .draggable(
                                                             state = dockDragState,
                                                             orientation = Orientation.Horizontal,
                                                             enabled = dragSourcePage == null,
                                                             reverseDirection = LocalLayoutDirection.current == LayoutDirection.Ltr,
-                                                            onDragStarted = { dockDragActive = true },
                                                             onDragStopped = { velocity ->
-                                                                try {
-                                                                    pager.scroll { with(pagerFlingBehavior) { performFling(velocity * 2.2f) } }
-                                                                    if (kotlin.math.abs(pager.currentPageOffsetFraction) > 0.01f) {
-                                                                        pager.animateScrollToPage(pager.currentPage.coerceIn(0, pager.pageCount - 1))
-                                                                    }
-                                                                } finally {
-                                                                    dockDragActive = false
+                                                                pager.scroll { with(pagerFlingBehavior) { performFling(velocity * 2.2f) } }
+                                                                if (kotlin.math.abs(pager.currentPageOffsetFraction) > 0.01f) {
+                                                                    pager.animateScrollToPage(pager.currentPage.coerceIn(0, pager.pageCount - 1))
                                                                 }
                                                             }
                                                         ),
@@ -1321,7 +1325,7 @@ import kotlin.math.roundToInt
                                                     )
                                                 }
                                             }
-                                            if (editing && !todayPageActive) {
+                                            if (editing) {
                                                 Row(
                                                     Modifier
                                                         .align(Alignment.BottomCenter)
@@ -1330,11 +1334,11 @@ import kotlin.math.roundToInt
                                                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                                                     verticalAlignment = Alignment.CenterVertically
                                                 ) {
-                                                    if (pager.currentPage <= a.homePageCount) {
+                                                    if (pager.currentPage < a.homePageCount) {
                                                         Box(
                                                             Modifier
                                                                 .clip(RoundedCornerShape(999.dp))
-                                                                .background(Color(0xFF0A0A0A))
+                                                                .opticalChrome(RoundedCornerShape(999.dp), Color(0xFF0A0A0A))
                                                                 .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(999.dp))
                                                                 .clickable {
                                                                     importWidgetId = null
@@ -1357,7 +1361,7 @@ import kotlin.math.roundToInt
                                                     Box(
                                                         Modifier
                                                             .clip(RoundedCornerShape(999.dp))
-                                                            .background(Color(0xFF0A0A0A))
+                                                            .opticalChrome(RoundedCornerShape(999.dp), Color(0xFF0A0A0A))
                                                             .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(999.dp))
                                                             .clickable {
                                                                 wallpaperHubReturnScreen = LauncherDestination.HOME
@@ -1378,7 +1382,7 @@ import kotlin.math.roundToInt
                                                     Box(
                                                         Modifier
                                                             .clip(RoundedCornerShape(999.dp))
-                                                            .background(Color(0xFF0A0A0A))
+                                                            .opticalChrome(RoundedCornerShape(999.dp), Color(0xFF0A0A0A))
                                                             .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(999.dp))
                                                             .clickable { openSettings() }
                                                             .padding(horizontal = 16.dp, vertical = 10.dp)
@@ -1397,7 +1401,7 @@ import kotlin.math.roundToInt
                                                     Box(
                                                         Modifier
                                                             .clip(RoundedCornerShape(999.dp))
-                                                            .background(Color(0xFF0A0A0A))
+                                                            .opticalChrome(RoundedCornerShape(999.dp), Color(0xFF0A0A0A))
                                                             .border(1.dp, Color.White.copy(alpha = 0.70f), RoundedCornerShape(999.dp))
                                                             .clickable { exitEditMode() }
                                                             .semantics { contentDescription = doneLabel }
@@ -1427,7 +1431,39 @@ import kotlin.math.roundToInt
                                     } // LocalHomeEditing
                                         }
 
-                                        // Home dimming handled by overlays
+                                        if (screen == LauncherDestination.HOME && !drawerVisible && !searchVisible) {
+                                            HomeEditUndoHost(a, Modifier.align(Alignment.BottomCenter)
+                                                .navigationBarsPadding().padding(horizontal = 12.dp)
+                                                .padding(bottom = dockAreaHeight + if (editing) 76.dp else 28.dp))
+                                        }
+                                        // Home notices float over the grid and never reserve layout space.
+                                        if (screen == LauncherDestination.HOME && !editing &&
+                                            !drawerVisible && !searchVisible && (showUpdateBanner || showKofiCard || showWhatsNewBanner)) {
+                                            Column(Modifier.align(Alignment.TopCenter).fillMaxWidth().systemBarsPadding()
+                                                .padding(horizontal = 16.dp, vertical = 4.dp)) {
+                                                if (showUpdateBanner && updateRelease != null) {
+                                                    LauncherUpdateBanner(
+                                                        release = updateRelease,
+                                                        modifier = Modifier.fillMaxWidth(),
+                                                        onUpdate = a::openLauncherUpdate,
+                                                        onDismiss = a::dismissLauncherUpdateBanner
+                                                    )
+                                                } else if (showKofiCard) {
+                                                    KofiHomeBanner(
+                                                        onOpen = { a.dismissKofiCard(); a.openKofi() },
+                                                        onDismiss = a::dismissKofiCard
+                                                    )
+                                                } else if (showWhatsNewBanner) {
+                                                    WhatsNewBanner(
+                                                        versionName = a.changelogVersionName,
+                                                        summary = KabirUIChangelog.bannerSummary(a.changelogChanges),
+                                                        onOpen = { a.dismissWhatsNewBanner(); changelogReturnScreen = LauncherDestination.HOME; screen = LauncherDestination.CHANGELOG },
+                                                        onDismiss = a::dismissWhatsNewBanner
+                                                    )
+                                                }
+                                            }
+                                        }
+
                                     }
 
                                     // OVERLAYS (AnimatedVisibility)
@@ -1466,8 +1502,8 @@ import kotlin.math.roundToInt
                                             scaleX = s
                                             scaleY = s
                                         }.then(if (drawerVisible) Modifier.testTag("app_drawer") else Modifier.clearAndSetSemantics { })
-                                            .background(KabirDesign.chromeBackground.copy(alpha = 0.66f * drawerProgress))
                                             .nestedScroll(dismissConnection)) {
+                                            Box(Modifier.fillMaxSize().background(KabirDesign.chromeBackground))
                                             Drawer(a, isOpen = drawerVisible, onBack = { settleDrawer(false) }, onLaunch = { a.launch(it) }, onHold = { showAppMenu(it) }, onSearchEverything = { query -> searchHandoff = query; settleDrawer(false); settleSearch(true) }, onOpenSettings = { settleDrawer(false); openSettings(SettingsPage.APP_DRAWER) }, onDrawerDrag = { amount -> drawerSettle?.cancel(); drawerProgress = (drawerProgress - amount / (screenHeightPx * .18f)).coerceIn(0f, 1f) }, onDrawerDragEnd = { settleDrawer(drawerProgress > .80f) }, kabirApps = KabirUiFeatureModules.drawerApps(a.installedKabirUiModules), onKabirApp = { app ->
                                                 val id=KabirUiFeatureModules.idForAppKey(app.key)
                                                 settleDrawer(false)
@@ -1478,24 +1514,19 @@ import kotlin.math.roundToInt
                                     run {
                                       if(searchVisible){
                                         Box(Modifier.fillMaxSize()
-                                            .then(if (searchVisible) Modifier.searchDismissGesture(
-                                                onStart = { searchSettle?.cancel() },
-                                                onDrag = { amount -> searchProgress = (searchProgress + amount / (screenHeightPx * .28f)).coerceIn(0f, 1f) },
-                                                onEnd = { velocity -> settleSearch(if(kotlin.math.abs(velocity) > 600f) velocity > 0f else searchProgress > .9f) }) else Modifier)
                                             .graphicsLayer {
                                                 translationY = searchMotion.offset(searchProgress, 20.dp.toPx())
                                                 scaleX = searchMotion.scale(searchProgress); scaleY = scaleX
                                                 transformOrigin = TransformOrigin(.5f,.22f)
                                                 alpha = searchProgress
                                             }
-                                            .then(if (searchVisible) Modifier.testTag("quick_search") else Modifier.clearAndSetSemantics { })) {
+                                            .testTag("quick_search")
+                                            .semantics { this[QuickSearchGestureProgress] = searchProgress }) {
                                             Box(Modifier.fillMaxSize().background(
-                                                if (a.searchFrosted) KabirDesign.chromeBackground.copy(alpha = a.visualQuality.frostScrimAlpha)
-                                                else KabirDesign.glassFill.copy(alpha = .72f)
+                                                Color.Black.copy(alpha = if (a.highContrast) .90f else if (a.searchFrosted) .52f else .29f)
                                             ))
                                             if(searchVisible)Box(Modifier.fillMaxSize().clickable(interactionSource=remember{androidx.compose.foundation.interaction.MutableInteractionSource()},indication=null){settleSearch(false)})
-                                            Column(Modifier.fillMaxSize().imePadding()) {
-                                                UniversalSearch(a, onBack = { settleSearch(false) }, onLaunch = { app ->
+                                            UniversalSearch(a, onBack = { settleSearch(false) }, onLaunch = { app ->
                                                     val kabirId = KabirUiFeatureModules.idForAppKey(app.key)?.takeIf { KabirUiFeatureModules.isVirtualAppKey(app.key) }
                                                     if (kabirId != null) {
                                                         settleSearch(false)
@@ -1515,7 +1546,7 @@ import kotlin.math.roundToInt
                                                             a.message(uiText("This shortcut is already on your home screen."))
                                                         } else {
                                                             val oldSize = a.items.size
-                                                            val targetPage = (pager.currentPage - 1).coerceIn(0, 7)
+                                                            val targetPage = pager.currentPage.coerceIn(0, 7)
                                                             a.place(HomeItem(UUID.randomUUID().toString(), "app_shortcut", key = shortcut.packageName, page = targetPage, title = shortcut.label, settingsJson = shortcut.id), targetPage)
                                                             if (a.items.size > oldSize) {
                                                                 a.message(uiText("Added ${shortcut.label} to your home screen."))
@@ -1529,10 +1560,12 @@ import kotlin.math.roundToInt
                                                         }
                                                     },
                                                     initialQuery = searchHandoff,
-                                                    requestFocus = searchReady,
-                                                    modifier = Modifier.weight(1f))
-
-                                            }
+                                                    requestFocus = searchInputReady && screen == LauncherDestination.SEARCH,
+                                                    inputGesture = Modifier.searchDismissGesture(
+                                                        onStart = { searchSettle?.cancel() },
+                                                        onDrag = { amount -> searchProgress = (searchProgress + amount / (screenHeightPx * .28f)).coerceIn(0f, 1f) },
+                                                        onEnd = { velocity -> settleSearch(if(kotlin.math.abs(velocity) > 600f) velocity > 0f else searchProgress > .9f) }
+                                                    ))
                                         }
                                     }
                                     }
@@ -1544,7 +1577,7 @@ import kotlin.math.roundToInt
                                         ChangeLogScreen(a, onBack = { screen = changelogReturnScreen })
                                     }
                                     androidx.compose.animation.AnimatedVisibility(visible = screen == LauncherDestination.SETTINGS, enter = overlayEnter, exit = overlayExit) {
-                                        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.65f))) {
+                                        Box(Modifier.fillMaxSize()) {
                                             pageStates.SaveableStateProvider("launcher_settings_${settingsStartPage.name}"){
                                                 SettingsScreen(
                                                     a,
@@ -1567,7 +1600,7 @@ import kotlin.math.roundToInt
                                     androidx.compose.animation.AnimatedVisibility(visible = screen == LauncherDestination.CLOCK_SETTINGS, enter = overlayEnter, exit = overlayExit) {
                                         androidx.activity.compose.BackHandler { screen=if(widgetSettingsId!=null)LauncherDestination.WIDGET_SETTINGS else LauncherDestination.HOME }
                                         val item=a.items.find{it.id==widgetSettingsId && it.kind=="clock"}
-                                        if(item!=null){val settings=a.clockWidgetSettings(item);ClockSettings(a,onBack={screen=LauncherDestination.WIDGET_SETTINGS},config=settings.config,onConfigChange={a.updateClockWidgetSettings(item.id,settings.copy(config=it))},source=settings.source,place=settings.place,onSelection={mode,city->a.updateClockWidgetSettings(item.id,settings.copy(source=mode,place=city))},weatherOverride=a.widgetWeather[item.id],staleOverride=a.widgetWeatherError[item.id]?:false)}
+                                        if(item!=null){val settings=a.clockWidgetSettings(item);ClockSettings(a,onBack={screen=LauncherDestination.WIDGET_SETTINGS},config=settings.config,onConfigChange={a.updateClockWidgetSettings(item.id,settings.copy(config=it))},source=settings.source,place=settings.place,onSelection={mode,city->a.updateClockWidgetSettings(item.id,settings.copy(source=mode,place=city))},weatherOverride=a.widgetWeather[item.id],staleOverride=a.widgetWeatherError[item.id]?:false,widget=item)}
                                         else ClockSettings(a, onBack = { screen = LauncherDestination.HOME })
                                     }
                                     androidx.compose.animation.AnimatedVisibility(visible=screen==LauncherDestination.WIDGET_SETTINGS,enter=overlayEnter,exit=overlayExit){
@@ -1594,13 +1627,12 @@ import kotlin.math.roundToInt
                                                 screen = LauncherDestination.HOME
                                                 editing = false
                                                 selected = null
-                                                a.requireDefaultHome()
                                             }, onCancel = { openSettings() }) }
                                         }
                                     }
                                     androidx.compose.animation.AnimatedVisibility(visible = screen == LauncherDestination.WIDGETS, enter = overlayEnter, exit = overlayExit) {
                                         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.65f))) {
-                                            WidgetsScreen(a, (pager.currentPage-1).coerceAtLeast(0), importWidgetId = importWidgetId) {
+                                            WidgetsScreen(a, pager.currentPage, importWidgetId = importWidgetId) {
                                                 importWidgetId = null
                                                 screen = widgetPickerReturnScreen
                                             }
@@ -1611,7 +1643,6 @@ import kotlin.math.roundToInt
                     }
                 }
 
-                if(a.setupCelebration)SetupCelebration(a)
                 widgetMenuId?.let { id ->
                     a.items.find{it.id==id}?.let{widget->
                         WidgetManagePopup(a,widget,widgetMenuAnchor,onDismiss={widgetMenuId=null},
@@ -1643,7 +1674,7 @@ import kotlin.math.roundToInt
                         FolderEditor(
                             a,
                             folder,
-                            (pager.currentPage - 1).coerceAtLeast(0),
+                            pager.currentPage,
                             seedKeys = folderSeedKeys
                         ) {
                             folderEditor = false
@@ -1661,7 +1692,7 @@ import kotlin.math.roundToInt
                         onHome={
                             if(menuHomeId!=null){a.remove(menuHomeId!!);selected=null}
                             else {
-                                a.addApp(app,(pager.currentPage-1).coerceAtLeast(0))
+                                a.addApp(app,pager.currentPage)
                                 if(drawerVisible) settleDrawer(false)
                                 if(searchVisible) settleSearch(false)
                             }
@@ -1681,6 +1712,7 @@ import kotlin.math.roundToInt
                                     else -> a.message(uiString(R.string.remove_a_dock_app_first))
                                 }
                                 if (added) {
+                                    if (!a.showHomeDock) a.setHomeDockVisibility(true)
                                     if(drawerVisible) settleDrawer(false)
                                     if(searchVisible) settleSearch(false)
                                 }
@@ -1701,45 +1733,15 @@ import kotlin.math.roundToInt
                 if (showHomeLayoutEditor && editing && screen == LauncherDestination.HOME) {
                     HomeLayoutEditor(
                         a = a,
-                        minimumPageCount = maxOf(1, pager.currentPage),
+                        minimumPageCount = (pager.currentPage + 1).coerceAtMost(a.homePageCount),
                         onDismiss = { showHomeLayoutEditor = false },
-                        onDeletePage = if (pager.currentPage in 1..a.homePageCount && a.homePageCount > 1) {
-                            { if (a.deleteHomePage(pager.currentPage - 1)) showHomeLayoutEditor = false }
+                        onDeletePage = if (pager.currentPage < a.homePageCount && a.homePageCount > 1) {
+                            { if (a.deleteHomePage(pager.currentPage)) showHomeLayoutEditor = false }
                         } else null,
                         onApply = { columns, rows, iconScale, labels, dockSlots, homePages ->
                             a.applyHomeLayout(columns, rows, iconScale, labels, dockSlots, homePages)
                         }
                     )
-                }
-                val updateRelease = a.availableLauncherUpdate
-                val updateUiVisible = screen == LauncherDestination.HOME && a.onboarded && !editing && !a.defaultLauncherGatePending && !drawerVisible && !searchVisible && !a.setupCelebration
-                // One banner at a time so the home grid stays the visual anchor.
-                val showUpdateBanner = updateUiVisible && updateRelease != null && !a.updateBannerDismissed
-                val showKofiCard = updateUiVisible && !showUpdateBanner && !a.kofiCardDismissed
-                val showWhatsNewBanner = updateUiVisible && !showUpdateBanner && !showKofiCard && !a.whatsNewBannerDismissed
-                if (showUpdateBanner || showKofiCard || showWhatsNewBanner) {
-                    Column(Modifier.align(Alignment.TopCenter).systemBarsPadding().padding(horizontal = 14.dp, vertical = 6.dp)) {
-                        if (showUpdateBanner && updateRelease != null) {
-                            LauncherUpdateBanner(
-                                release = updateRelease,
-                                modifier = Modifier.fillMaxWidth(),
-                                onUpdate = a::openLauncherUpdate,
-                                onDismiss = a::dismissLauncherUpdateBanner
-                            )
-                        } else if (showKofiCard) {
-                            KofiHomeBanner(
-                                onOpen = { a.dismissKofiCard(); a.openKofi() },
-                                onDismiss = a::dismissKofiCard
-                            )
-                        } else if (showWhatsNewBanner) {
-                            WhatsNewBanner(
-                                versionName = a.changelogVersionName,
-                                summary = KabirUIChangelog.bannerSummary(a.changelogChanges),
-                                onOpen = { a.dismissWhatsNewBanner(); changelogReturnScreen = LauncherDestination.HOME; screen = LauncherDestination.CHANGELOG },
-                                onDismiss = a::dismissWhatsNewBanner
-                            )
-                        }
-                    }
                 }
                 if (updateUiVisible && updateRelease != null && a.showImportantUpdatePopup) {
                     LauncherImportantUpdateDialog(
@@ -1748,8 +1750,8 @@ import kotlin.math.roundToInt
                         onLater = a::deferImportantLauncherUpdate
                     )
                 }
-                if(a.defaultLauncherGatePending && !a.setupCelebration)DefaultLauncherGate(a)
-                var showStartupLoading by remember { mutableStateOf(!startupLoadingShown) }
+                // First launch has its own timed introduction. Never obscure its reveal.
+                var showStartupLoading by remember { mutableStateOf(a.onboarded && !startupLoadingShown) }
                 if (showStartupLoading) {
                     StartupLoadingOverlay(onFinished = {
                         startupLoadingShown = true
@@ -1764,7 +1766,7 @@ import kotlin.math.roundToInt
 
 private var startupLoadingShown = false
 
-@Composable private fun Intro(a:MainActivity){HomeSetup(a,onComplete={a.requireDefaultHome()},onCancel={a.startManualHome();a.requireDefaultHome()})}
+@Composable private fun Intro(a:MainActivity){HomeSetup(a,onCancel={a.startManualHome()})}
 
 @Composable internal fun SettingsSection(title: String) {
     Text(title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary,
@@ -1777,7 +1779,7 @@ private var startupLoadingShown = false
  var expanded by remember(title){mutableStateOf(false)}
  val label=options.firstOrNull{it.first==selected}?.second?:options.first().second
  Row(Modifier.fillMaxWidth().padding(vertical=6.dp),verticalAlignment=Alignment.CenterVertically){Text(uiText(title),modifier=Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge);Box{
-  OutlinedButton(onClick={expanded=true}){Text(uiText(label))}
-  DropdownMenu(expanded=expanded,onDismissRequest={expanded=false}){options.forEach{(value,text)->DropdownMenuItem(text={Text(uiText(text))},onClick={expanded=false;onSelect(value)})}}
+  PineGlassSecondaryButton(onClick={expanded=true}){Text(uiText(label))}
+  GlassDropdownMenu(expanded=expanded,onDismissRequest={expanded=false}){options.forEach{(value,text)->DropdownMenuItem(text={Text(uiText(text))},onClick={expanded=false;onSelect(value)})}}
  }}
 }

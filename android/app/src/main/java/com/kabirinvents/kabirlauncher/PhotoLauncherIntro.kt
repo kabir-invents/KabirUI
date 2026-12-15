@@ -17,8 +17,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -53,31 +53,19 @@ internal fun PhotoLauncherIntro(a: MainActivity, onStartSetup: () -> Unit) {
     }
 
     IntroPanel(
-        label = uiString(R.string.intro_gallery_label),
         title = uiString(photo.title),
         caption = uiString(photo.caption),
         tag = "intro_photo_gallery",
+        progress = uiFormat(R.string.intro_gallery_count, "page" to (photoIndex + 1), "total" to IntroPhoto.entries.size),
         footer = {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    uiFormat(R.string.intro_gallery_count, "page" to (photoIndex + 1), "total" to IntroPhoto.entries.size),
-                    color = IntroSecondaryGrey,
-                    modifier = Modifier.weight(1f)
-                )
-                if (photoIndex > 0) {
-                    TextButton(onClick = { photoIndex-- }) { Text(uiString(R.string.intro_gallery_previous)) }
-                }
+            if (photoIndex > 0) {
+                TextButton(onClick = { photoIndex-- }) { Text(uiString(R.string.intro_gallery_previous)) }
             }
             PremiumButton(
                 text = uiString(if (photo == IntroPhoto.SEARCH) R.string.start_setup else R.string.intro_gallery_next),
                 onClick = { if (photo == IntroPhoto.SEARCH) onStartSetup() else photoIndex++ },
                 modifier = Modifier.fillMaxWidth()
             )
-            if (photo != IntroPhoto.SEARCH) {
-                TextButton(onClick = onStartSetup, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                    Text(uiString(R.string.start_setup))
-                }
-            }
         }
     ) {
         AnimatedContent(
@@ -99,36 +87,41 @@ internal fun PhotoLauncherIntro(a: MainActivity, onStartSetup: () -> Unit) {
             },
             label = "intro gallery photo"
         ) { current ->
-            ScreenshotPanel(current, Modifier.fillMaxSize().testTag("intro_photo_" + current.name.lowercase()))
+            val panel = Modifier.fillMaxSize().testTag("intro_photo_" + current.name.lowercase())
+            if (current == IntroPhoto.DRAWER) {
+                Box(panel, contentAlignment = Alignment.Center) {
+                    AppDrawerIntroPreview(a, Modifier.widthIn(max = 305.dp).fillMaxWidth().heightIn(max = 420.dp).fillMaxHeight())
+                }
+            } else ScreenshotPanel(current, panel)
         }
     }
 }
 
 @Composable
 private fun IntroPanel(
-    label: String,
     title: String,
     caption: String,
     tag: String,
+    progress: String,
     footer: @Composable ColumnScope.() -> Unit,
     content: @Composable () -> Unit
 ) {
     Box(
         Modifier.fillMaxSize().background(
-            Brush.verticalGradient(listOf(Color(0xFF102020), Color.Black, Color.Black))
+            Brush.verticalGradient(listOf(Color(0xFF181A1E), Color(0xFF101114), Color(0xFF101114)))
         ).systemBarsPadding().testTag(tag),
         contentAlignment = Alignment.TopCenter
     ) {
         BoxWithConstraints(Modifier.widthIn(max = 480.dp).fillMaxSize()) {
             // Keep the frame readable on short screens without hiding the exit.
-            val compact = maxHeight < 510.dp
+            val compact = maxHeight < 510.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.2f
             Column(
                 Modifier.fillMaxSize().then(if (compact) Modifier.verticalScroll(rememberScrollState()) else Modifier)
                     .padding(horizontal = 22.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Column {
-                    IntroLabel(label)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(progress, color = IntroSecondaryGrey)
                     IntroTitle(title)
                     IntroCopy(caption)
                 }
@@ -147,8 +140,8 @@ private fun ScreenshotPanel(photo: IntroPhoto, modifier: Modifier = Modifier) {
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
         val shape = RoundedCornerShape(23.dp)
         val screenshot = ImageBitmap.imageResource(photo.image)
-        // Crop the top 60 px of the 1080×2400 screenshot, matching the website.
-        val statusBarHeight = screenshot.height / 40
+        // Crop past the captured status icons, including their lower edge.
+        val statusBarHeight = screenshot.height / 25
         val visibleSize = IntSize(screenshot.width, screenshot.height - statusBarHeight)
         val imageRatio = visibleSize.width.toFloat() / visibleSize.height
         val imageWidth = minOf(maxWidth, maxHeight * imageRatio, 260.dp)

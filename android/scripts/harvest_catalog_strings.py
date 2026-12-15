@@ -42,7 +42,6 @@ TARGETS = [
     "DeviceBatteryTrio.kt",
     "Folders.kt",
     "FocusedUi.kt",
-    "GoogleFeed.kt",
     "HomeLayoutEditor.kt",
     "IconSettingsScreen.kt",
     "LegalConsent.kt",

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (fr) — Android resource translations -->
     <string name="app_name">KabirUI</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Taille de la grille, placement libre, accent et verrouillage</string>
     <string name="settings_edit_tray_labels">Modifier les étiquettes des barres</string>
     <string name="settings_edit_tray_labels_sub">Afficher le texte de papier peint, Widgets, Apps sous chaque icône.</string>
-    <string name="settings_google_news">Google Actualités</string>
-    <string name="settings_google_news_sub">Page de titre à côté de chez vous</string>
     <string name="settings_adaptive_home">Une maison adaptée</string>
     <string name="settings_adaptive_home_sub">Maintenant, supprimez les applications suggérées – pas les profils personnels</string>
     <string name="settings_home_modes">Mode de la maison</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Activer ou désactiver les fonctionnalités facultatives du lanceur</string>
     <string name="settings_feature_open">Ouvrez %1$s</string>
     <string name="settings_feature_turn_off">Désactiver %1$s ?</string>
-    <string name="settings_feature_reset_news">Votre sujet Google Actualités enregistré sera réinitialisé.</string>
     <string name="settings_feature_remove_modes">Vos modes et horaires sont conservés. La commutation automatique s\'interrompt lorsque les modes Accueil sont désactivés ; les programmes activés reprennent lorsque vous le rallumez.</string>
     <string name="settings_feature_keep_font">La police sélectionnée reste active jusqu\'à ce que vous en choisissiez une autre dans Paramètres.</string>
     <string name="settings_feature_change_error">Impossible de mettre à jour %1$s. Essayer à nouveau.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Modifier le dossier</string>
     <string name="enable">Activer</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Activez les fonctionnalités ou ajoutez des raccourcis quand vous le souhaitez. Ouvrez KabirUI Market plus tard à partir des applications KabirUI dans votre tiroir d\'applications.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Activer Google News dans KabirUI Market pour les titres à côté de chez vous.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Activer l\'accès aux notifications pour afficher et contrôler la lecture.</string>
     <string name="enter_a_city">Entrez dans une ville</string>
     <string name="example_content">Contenu d\'exemple</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Placement gratuit</string>
     <string name="gesture_profiles">PROFILS de gestion</string>
     <string name="get_started">Commencez à</string>
-    <string name="google_news">Google Actualités</string>
     <string name="got_it">Je l\'ai compris.</string>
     <string name="grid">Grille de mise en page</string>
-    <string name="headlines_beside_home">Titres à côté de chez moi</string>
     <string name="hidden_apps_are_locked">Les applications cachées sont verrouillées</string>
     <string name="hidden_apps_stayed_locked">Les applications cachées sont restées verrouillées.</string>
     <string name="hide">Je me cache</string>
@@ -376,17 +370,6 @@
     <string name="name">Nom</string>
     <string name="new_home_mode">Mode de la maison</string>
     <string name="new_mode">Nouveau mode</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Nouvelles de Google News. Appuyez sur une histoire pour lire.</string>
-    <string name="news_for_you_topics">Pour vous les sujets</string>
-    <string name="news_for_you_local_feed_note">Ce flux KabirUI combine les sujets RSS choisis sur cet appareil. Le classement ne depend pas de votre compte Google.</string>
-    <string name="news_for_you_general_feed_note">Aucun sujet sélectionné. Affichage des titres généraux de Google Actualités.</string>
-    <string name="news_open_google_news">Ouvrir Google Actualités</string>
-    <string name="news_topic_for_you">Pour vous</string>
-    <string name="news_topic_technology">Technologie</string>
-    <string name="news_topic_world">Monde</string>
-    <string name="news_topic_business">Économie</string>
-    <string name="news_topic_science">Sciences</string>
-    <string name="news_topic_entertainment">Divertissement</string>
     <string name="no_kabirui_widgets_saved_here_yet">Aucun widget KabirUI n\'a encore été enregistré ici.</string>
     <string name="no_matches">Pas de matchs</string>
     <string name="no_music_apps_found">Aucune application musicale n\'a été trouvée.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Paramètres ouverts</string>
     <string name="open_wallpaper_market">Marché ouvert du papier peint</string>
     <string name="opening_the_app_drawer">Ouvrir le tiroir des applications</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Il s\'ouvre sur ce sujet lorsque vous passez sur Google News.</string>
     <string name="organize_categories">Organiser les catégories</string>
     <string name="pause_every_routine_at_once">Arrêtez toutes les activités à la fois.</string>
     <string name="performance">Performances</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Commencez à écouter</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Commencez par Featured · navigation Tout si vous voulez chaque visage</string>
     <string name="stays_on_your_phone">Reste sur ton téléphone</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Les histoires sont ouvertes dans votre navigateur. Le contenu provient de Google News RSS.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Les studios gardent les pré-configurations et les transferts.</string>
     <string name="study_session">\" \" Sessions d\' étude</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Un rythme calme avec un mouvement restreint.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Une maison 4×6 familière avec une couleur correspondante au papier peint.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Une bague en verre pour votre téléphone, votre montre et vos écouteurs</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Un flux de Google News à gauche avec des puces de sujet.</string>
     <string name="a_list_for_your_next_shop">Une liste pour votre prochain magasin</string>
     <string name="a_little_fresh_air">Un peu d\'air frais .</string>
     <string name="a_little_space_for_focused_work">Un peu d\'espace pour le travail concentré.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Activer l\'accès à l\'utilisation dans les paramètres Android pour afficher la plupart des applications utilisées.</string>
     <string name="enabled">Actifié</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Vous pouvez changer de profil ou de planifier.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Activer la page Google News à gauche de la maison. Choisissez un sujet par défaut à tout moment à partir de cette fonctionnalité.</string>
     <string name="energy_beads">Perles énergétiques</string>
     <string name="enter_a_name_for_this_category">Entrez un nom pour cette catégorie.</string>
     <string name="enter_a_valid_web_address">Entrez une adresse Web valide.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Les puces en verre</string>
     <string name="go_for_a_walk">Allez faire une promenade</string>
     <string name="google">Google</string>
-    <string name="google_news_beside_home">Google News à côté de chez vous</string>
-    <string name="google_news_today_headlines_topics_swipe">Google News aujourd\'hui les titres des sujets</string>
     <string name="google_search_suggestion">Suggestion de recherche sur Google</string>
     <string name="group_several_apps_in_one_app_open_routine">Groupe plusieurs applications dans une routine d\'ouverture d\'une application</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Rassemblez les applications que vous utilisez pour l\'école, le travail ou un projet.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Celle de feuille</string>
     <string name="left">gauche</string>
     <string name="link_board">Tableau de liaison</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Les liens de recherche et de Google News sont ouverts dans votre navigateur système.</string>
     <string name="liquid_core">Cœur liquide</string>
     <string name="liquid_wave">Vagues liquides</string>
     <string name="loading_weather">La météo de chargement…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Aucun mouvement; les changements apparaissent instantanément.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Aucune demande d\'autorisation pour les déclencheurs d\'événements. Application, casque, déverrouillage, écran, Wi-Fi, batterie et changements de puissance sont vérifiés pendant que KabirUI est en cours d\'exécution. Routines de temps peuvent être exécutées en arrière-plan. Les noms Wi-Fi ne sont jamais lus.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Aucune autorisation n\'est nécessaire.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Aucune autorisation n\'est nécessaire. Les histoires se chargent depuis Google News sur Internet.</string>
     <string name="no_widgets_match_your_search">Aucun widget ne correspond à votre recherche.</string>
     <string name="none">aucun</string>
     <string name="notes_that_stay_close">Les notes qui restent proches</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Arc du lever du soleil</string>
     <string name="sunset_arc">Arc du coucher du soleil</string>
     <string name="swipe_down_on_home">Faites glisser vers le bas sur la maison</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Faites défiler les titres de Google News depuis votre domicile, choisissez un sujet et ouvrez des histoires dans votre navigateur.</string>
     <string name="swipe_up_on_home">Faites glisser le cap sur la maison</string>
     <string name="switch_between_grid_and_list">Transition entre la grille et la liste</string>
     <string name="switch_by_hand_or_on_a_schedule">Transition manuelle ou à l\' horaire</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Vous pouvez créer jusqu\'à $MAX_CUSTOM_CATEGORIES catégories personnalisées.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Vous pouvez enregistrer jusqu\'à $MAX_PROFILES_PER_APP profils ici.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Vos paramètres de lanceur actif et vos profils enregistrés restent sur ce téléphone.</string>
-    <string name="your_default_google_news_topic_preference">Votre préférence de thème par défaut de Google News.</string>
     <string name="your_recent_apps_are_already_shown_above">Vos dernières applications sont déjà affichées ci-dessus.</string>
     <string name="your_reusable_text_shelf">Votre étagère de texte réutilisable</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Vos routines restent sauvegardées et continuent de fonctionner.</string>
@@ -1643,9 +1616,9 @@
     <string name="feedback_section_copy">Partagez une note ou signalez un bug pour aider à améliorer KabirUI 6.</string>
     <string name="feedback_rate_action">Noter et partager un commentaire</string>
     <string name="feedback_bug_action">Signaler un bug</string>
-    <string name="feedback_rating_title">Noter KabirUI 6</string>
-    <string name="feedback_rating_prompt">Que pensez-vous de KabirUI 6 ?</string>
-    <string name="feedback_star_description">Noter KabirUI 6 : %1$d étoiles</string>
+    <string name="feedback_rating_title">Noter KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Que pensez-vous de KabirUI 6.5 ?</string>
+    <string name="feedback_star_description">Noter KabirUI 6.5 : %1$d étoiles</string>
     <string name="feedback_comment_label">Commentaire (facultatif)</string>
     <string name="feedback_bug_title">Signaler un bug</string>
     <string name="feedback_bug_description_label">Que s’est-il passé ?</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Choisissez les applications que vous souhaitez ici. Vous pourrez organiser l\'écran d\'accueil plus tard.</string>
     <string name="no_installed_apps_available">Aucune application installée n\'est disponible.</string>
     <string name="home_modes_limit_reached">Maximum de modes $count atteint</string>
-    <string name="google_news_settings_hint">Activez Google Actualités dans Paramètres pour afficher les titres à côté de Accueil.</string>
     <string name="open_features">Fonctionnalités ouvertes</string>
     <string name="clock_line_spacing_value">Espacement des lignes : $value</string>
     <string name="app_widget_count">Widgets $count</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, les surfaces noires et les commandes blanches donnent au lanceur un aspect cohérent.</string>
     <string name="glacier">Glacier</string>
     <string name="gold">Or</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">Google Actualités du jour : sujets, fonctionnalité facultative de balayage</string>
     <string name="groups_camera_photo_music_and_video_apps">Regroupe les applications d’appareil photo, photo, musique et vidéo.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm un</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=applications</string>
-    <string name="headlines_section_topic_business">/titres/section/sujet/AFFAIRES</string>
-    <string name="headlines_section_topic_entertainment">/titres/section/sujet/DIVERTISSEMENT</string>
-    <string name="headlines_section_topic_science">/titres/section/sujet/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/titres/section/sujet/TECHNOLOGIE</string>
-    <string name="headlines_section_topic_world">/titres/section/sujet/MONDE</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^a-zA-Z0-9#!</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Fermer</string>
     <string name="drawer_category_buttons">Boutons de catégorie en bas</string>
     <string name="drawer_category_buttons_sub">Afficher les boutons de catégorie en bas du tiroir d\'applications</string>
-    <string name="gesture_lock_screen">Verrouiller l\'écran</string>
-    <string name="enable_lock_accessibility_service">Activez le double appui pour verrouiller KabirUI dans les paramètres d\'Accessibilité.</string>
     <string name="lock_app">Verrouiller l\'application</string>
     <string name="unlock_app">Déverrouiller l\'application</string>
     <string name="app_lock_prompt_title">Application verrouillée</string>
@@ -2423,7 +2387,7 @@
     <string name="app_lock_remove_sub">Confirmez votre identité pour déverrouiller cette application.</string>
     <string name="app_lock_requires_security">Définissez d\'abord un verrouillage d\'écran (code PIN ou empreinte) dans les paramètres Android.</string>
     <string name="intro_introducing">Voici</string>
-    <string name="intro_live_preview_title">Découvrir KabirUI 6</string>
+    <string name="intro_live_preview_title">Découvrir KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Accueil</string>
     <string name="intro_preview_tab_drawer">Apps</string>
     <string name="intro_preview_tab_search">Recherche</string>

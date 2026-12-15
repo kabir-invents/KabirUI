@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (ms) — Android resource translations -->
     <string name="app_name">KabirUI</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Ukuran grid, penempatan percuma, aksen, dan kunci</string>
     <string name="settings_edit_tray_labels">Mengedit label bar</string>
     <string name="settings_edit_tray_labels_sub">Tunjukkan kertas dinding, Widget, aplikasi teks di bawah setiap ikon. Off menyimpan ikon sahaja.</string>
-    <string name="settings_google_news">Berita Google</string>
-    <string name="settings_google_news_sub">Halaman tajuk di sebelah rumah</string>
     <string name="settings_adaptive_home">Rumah yang Sesuai</string>
     <string name="settings_adaptive_home_sub">Kini jalur aplikasi yang dicadangkan — bukan profil halaman utama</string>
     <string name="settings_home_modes">Mod Rumah</string>
@@ -55,7 +53,7 @@
     <string name="settings_backup">Bekas &amp; pemindahan</string>
     <string name="settings_backup_sub">Salin setup anda ke fail, atau memulihkan satu</string>
     <string name="settings_performance">Prestasi</string>
-    <string name="settings_performance_sub">Gambar dan pernafasan yang mesra bateri</string>
+    <string name="settings_performance_sub">Laraskan gerakan dan kesan</string>
     <string name="settings_whats_new">Apa yang baru</string>
     <string name="settings_whats_new_sub">Versi ini berubah</string>
     <string name="settings_launcher">Aplikasi rumah lalai</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Hidupkan atau matikan ciri pelancar pilihan</string>
     <string name="settings_feature_open">Buka %1$s</string>
     <string name="settings_feature_turn_off">Matikan %1$s?</string>
-    <string name="settings_feature_reset_news">Topik Berita Google anda yang disimpan akan ditetapkan semula.</string>
     <string name="settings_feature_remove_modes">Mod dan jadual anda dikekalkan. Penukaran automatik dijeda semasa Mod Rumah dimatikan; jadual yang didayakan disambung semula apabila anda menghidupkannya semula.</string>
     <string name="settings_feature_keep_font">Fon yang anda pilih kekal aktif sehingga anda memilih fon lain dalam Tetapan.</string>
     <string name="settings_feature_change_error">Tidak dapat mengemas kini %1$s. Cuba sekali lagi.</string>
@@ -84,7 +81,7 @@
     <string name="settings_preset_icons">Ikon</string>
     <string name="settings_preset_icons_sub">Bentuk, skala, label, dan lencana</string>
     <string name="settings_preset_search">Pencarian Cepat</string>
-    <string name="settings_preset_search_sub">Sumber, panel beku, pesanan pertama web</string>
+    <string name="settings_preset_search_sub">Sumber, latar dan hasil web</string>
     <string name="settings_preset_gestures">Gerak</string>
     <string name="settings_preset_gestures_sub">Ketuk dua kali, geser ke bawah, geser ke atas</string>
     <string name="settings_preset_accessibility">Aksesibiliti</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Mengedit folder</string>
     <string name="enable">Membolehkannya</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Membolehkan ciri-ciri atau menambah jalan pintas bila-bila masa anda mahu. Buka KabirUI Market kemudian dari aplikasi KabirUI di dalam laci aplikasi anda.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Membolehkan Google News di KabirUI Market untuk tajuk berita di samping rumah.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Membolehkan akses pemberitahuan untuk menunjukkan dan mengawal puter semula.</string>
     <string name="enter_a_city">Masuklah ke dalam sebuah bandar.</string>
     <string name="example_content">Contoh isi</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Pendaftaran percuma</string>
     <string name="gesture_profiles">PROFIL Pengurusan</string>
     <string name="get_started">Mulakan</string>
-    <string name="google_news">Berita Google</string>
     <string name="got_it">Sudah faham.</string>
     <string name="grid">Grid susun atur</string>
-    <string name="headlines_beside_home">tajuk berita di samping rumah</string>
     <string name="hidden_apps_are_locked">Aplikasi tersembunyi dikunci</string>
     <string name="hidden_apps_stayed_locked">Aplikasi tersembunyi tetap terkunci.</string>
     <string name="hide">Berlindung</string>
@@ -376,17 +370,6 @@
     <string name="name">Nama</string>
     <string name="new_home_mode">Mod rumah baru</string>
     <string name="new_mode">Mod baru</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Berita dari Google News. Ketuk cerita untuk dibaca.</string>
-    <string name="news_for_you_topics">Topik untuk Anda</string>
-    <string name="news_for_you_local_feed_note">Ini ialah campuran KabirUI daripada topik RSS yang anda pilih pada peranti ini, bukan suapan yang disusun mengikut akaun Google.</string>
-    <string name="news_for_you_general_feed_note">Tiada topik dipilih. Memaparkan tajuk umum Google News.</string>
-    <string name="news_open_google_news">Buka Google News</string>
-    <string name="news_topic_for_you">Untuk Anda</string>
-    <string name="news_topic_technology">Teknologi</string>
-    <string name="news_topic_world">Dunia</string>
-    <string name="news_topic_business">Perniagaan</string>
-    <string name="news_topic_science">Sains</string>
-    <string name="news_topic_entertainment">Hiburan</string>
     <string name="no_kabirui_widgets_saved_here_yet">Tiada widget KabirUI disimpan di sini belum.</string>
     <string name="no_matches">Tiada jodoh</string>
     <string name="no_music_apps_found">Tiada aplikasi muzik yang ditemui.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Tetapan terbuka</string>
     <string name="open_wallpaper_market">Pasar Wallpaper Terbuka</string>
     <string name="opening_the_app_drawer">Membuka laci aplikasi</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Membuka mengenai topik ini apabila anda menggeser ke Google Berita.</string>
     <string name="organize_categories">Mengatur kategori</string>
     <string name="pause_every_routine_at_once">Hentikan setiap rutin sekaligus</string>
     <string name="performance">Prestasi</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Mula dengar</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Mulakan dengan Featured · melayari Semua jika anda mahu setiap muka</string>
     <string name="stays_on_your_phone">Tinggal di telefon anda</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Cerita dibuka di penyemak imbas anda. Kandungan datang dari Google News RSS.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Studio menyimpan preset dan transfer.</string>
     <string name="study_session">\" \" Sesi kajian</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Pergerakan yang tenang dengan pergerakan yang terhad.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Rumah 4 × 6 yang biasa dengan warna yang sesuai dengan kertas dinding.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Cincin kaca untuk telefon, jam tangan, dan earbuds anda</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Satu feed Google Berita yang ditinggalkan dengan cip topik. Ketuk mana-mana cerita untuk membukanya di penyemak imbas anda.</string>
     <string name="a_list_for_your_next_shop">Senarai untuk kedai seterusnya anda</string>
     <string name="a_little_fresh_air">Ada sedikit udara segar.</string>
     <string name="a_little_space_for_focused_work">Sedikit ruang untuk kerja yang fokus.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Membolehkan Penggunaan Akses dalam tetapan Android untuk menunjukkan kebanyakan aplikasi yang digunakan.</string>
     <string name="enabled">Dibolehkan</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Membolehkan profil rumah yang berasingan yang boleh anda tukar atau jadual.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Membolehkan halaman Berita Google di sebelah kiri rumah. Pilih topik lalai pada bila-bila masa dari ciri ini.</string>
     <string name="energy_beads">Manik Tenaga</string>
     <string name="enter_a_name_for_this_category">Masukkan nama untuk kategori ini.</string>
     <string name="enter_a_valid_web_address">Masukkan alamat web yang sah.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Cip Kaca</string>
     <string name="go_for_a_walk">Pergi jalan-jalan.</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Google News di sebelah rumah</string>
-    <string name="google_news_today_headlines_topics_swipe">Google berita hari ini tajuk topik geser</string>
     <string name="google_search_suggestion">Cadangan carian Google</string>
     <string name="group_several_apps_in_one_app_open_routine">Kumpulan beberapa aplikasi dalam satu rutin aplikasi terbuka</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Kumpulan aplikasi yang anda gunakan untuk sekolah, kerja, atau projek.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Sel Daun</string>
     <string name="left">kiri</string>
     <string name="link_board">Papan Link</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Pautan dari Pencarian dan Google Berita dibuka di pelayar sistem anda. Pin laci pelayar lama dibersihkan.</string>
     <string name="liquid_core">Inti cair</string>
     <string name="liquid_wave">Gelombang Cairan</string>
     <string name="loading_weather">Cuaca pengangkutan…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Tiada pergerakan; perubahan muncul dengan serta-merta.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Tiada permintaan kebenaran untuk pemicu acara. Aplikasi, fon kepala, membuka kunci, skrin, Wi-Fi, bateri, dan perubahan kuasa diperiksa semasa KabirUI berjalan. Rutin masa boleh dijalankan di latar belakang. Nama Wi-Fi tidak pernah dibaca.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Tiada kebenaran diperlukan. Fonts dibina dalam KabirUI.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Tiada kebenaran diperlukan. Cerita dimuat dari Google Berita melalui internet.</string>
     <string name="no_widgets_match_your_search">Tiada widget yang sesuai dengan carian anda.</string>
     <string name="none">tiada</string>
     <string name="notes_that_stay_close">Nota yang tinggal dekat</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Arkas Sunrise</string>
     <string name="sunset_arc">Arka Matahari Terbenam</string>
     <string name="swipe_down_on_home">Pindahkan ke bawah di rumah</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Pindalah tajuk berita dari rumah untuk Google News, pilih topik dan buka cerita di penyemak imbas anda.</string>
     <string name="swipe_up_on_home">Pindah ke atas di rumah</string>
     <string name="switch_between_grid_and_list">Bertukar antara grid dan senarai</string>
     <string name="switch_by_hand_or_on_a_schedule">Bertukar secara manual atau mengikut jadual</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Anda boleh mencipta sehingga $MAX_CUSTOM_CATEGORIES kategori tersuai.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Anda boleh menyimpan sehingga $MAX_PROFILES_PER_APP profil di sini.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Tetapan peluncur aktif dan profil yang disimpan anda tinggal di telefon ini.</string>
-    <string name="your_default_google_news_topic_preference">Keutamaan topik Google News anda.</string>
     <string name="your_recent_apps_are_already_shown_above">Aplikasi baru anda sudah ditunjukkan di atas.</string>
     <string name="your_reusable_text_shelf">Rak teks anda yang boleh digunakan semula</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Rutin anda tetap selamat dan terus berjalan.</string>
@@ -1643,9 +1616,9 @@
     <string name="feedback_section_copy">Kongsi penilaian atau laporkan pepijat untuk membantu menambah baik KabirUI 6.</string>
     <string name="feedback_rate_action">Beri penilaian dan kongsi maklum balas</string>
     <string name="feedback_bug_action">Laporkan pepijat</string>
-    <string name="feedback_rating_title">Nilai KabirUI 6</string>
-    <string name="feedback_rating_prompt">Bagaimanakah KabirUI 6 berfungsi untuk anda?</string>
-    <string name="feedback_star_description">Nilai KabirUI 6: %1$d bintang</string>
+    <string name="feedback_rating_title">Nilai KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Bagaimanakah KabirUI 6.5 berfungsi untuk anda?</string>
+    <string name="feedback_star_description">Nilai KabirUI 6.5: %1$d bintang</string>
     <string name="feedback_comment_label">Komen (pilihan)</string>
     <string name="feedback_bug_title">Laporkan pepijat</string>
     <string name="feedback_bug_description_label">Apakah yang berlaku?</string>
@@ -1671,7 +1644,7 @@
     <string name="mode_schedule_needs_two">Tambahkan skrin utama kedua untuk menggunakan jadual</string>
     <string name="effects_less">Kurang</string>
     <string name="effects_more">Lagi</string>
-    <string name="effects_description">Laraskan jumlah pergerakan dan kabur yang anda lihat.</string>
+    <string name="effects_description">Laraskan tahap gerakan.</string>
     <string name="choose_mode_apps_limit">Pilih sehingga 14 apl.</string>
     <string name="mode_selected_count">%1$d daripada 14 dipilih</string>
     <string name="contact_access_action">Benarkan akses untuk mencari kenalan mengikut nama</string>
@@ -1700,9 +1673,9 @@
     <string name="battery_status_low">Bateri lemah</string>
     <string name="battery_status_ready">sedia</string>
     <string name="battery_status_unknown">Status tidak tersedia</string>
-    <string name="frosted_label">beku</string>
-    <string name="blurred_background_description">Latar belakang kabur.</string>
-    <string name="transparent_background_description">Latar belakang lutsinar.</string>
+    <string name="frosted_label">Malap</string>
+    <string name="blurred_background_description">Latar lebih gelap.</string>
+    <string name="transparent_background_description">Latar lebih cerah.</string>
     <string name="new_folder_title">Folder baharu</string>
     <string name="folder_app_count">Apl: $count</string>
     <string name="current_home_mode_accessibility">Mod rumah semasa: $name. Pilih mod rumah.</string>
@@ -1726,7 +1699,7 @@
     <string name="wallpaper_search_empty">Tiada kertas dinding sepadan dengan \"$query\".</string>
     <string name="files_indexed_count">Fail $count diindeks</string>
     <string name="update_available_version">Kemas kini tersedia: v</string>
-    <string name="motion_score_description">Skor $score/1000 caps gerakan, kaca dan kabur. Tetapan gerakan berkurangan Android dan pratetap Senyap masih diutamakan.</string>
+    <string name="motion_score_description">Skor $score/1000 mengehadkan gerakan. Tetapan kurangkan gerakan dan mod senyap tetap diutamakan.</string>
     <string name="pocket_item_empty_prompt">Ketik Edit untuk menambah $content.</string>
     <string name="pocket_search_named">Cari $name</string>
     <string name="pocket_up_to_item_count">Sehingga item $count</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Pilih apl yang anda mahukan di sini. Anda boleh mengatur skrin utama kemudian.</string>
     <string name="no_installed_apps_available">Tiada apl yang dipasang tersedia.</string>
     <string name="home_modes_limit_reached">Maksimum mod $count dicapai</string>
-    <string name="google_news_settings_hint">Dayakan Google News dalam Tetapan untuk memaparkan tajuk berita di sebelah Laman Utama.</string>
     <string name="open_features">Buka Ciri</string>
     <string name="clock_line_spacing_value">Jarak baris: $value</string>
     <string name="app_widget_count">Widget $count</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, permukaan hitam dan kawalan putih memberikan pelancar rupa yang konsisten.</string>
     <string name="glacier">Glasier</string>
     <string name="gold">emas</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">berita google hari ini tajuk utama topik leret ciri pilihan</string>
     <string name="groups_camera_photo_music_and_video_apps">Kumpulan kamera, foto, muzik dan apl video.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Tutup</string>
     <string name="drawer_category_buttons">Butang kategori bawah</string>
     <string name="drawer_category_buttons_sub">Tunjukkan butang kategori di bahagian bawah laci aplikasi</string>
-    <string name="gesture_lock_screen">Kunci skrin</string>
-    <string name="enable_lock_accessibility_service">Dayakan Ketik dua kali untuk mengunci KabirUI dalam tetapan Kebolehcapaian.</string>
     <string name="lock_app">Kunci aplikasi</string>
     <string name="unlock_app">Buka kunci aplikasi</string>
     <string name="app_lock_prompt_title">Aplikasi dikunci</string>
@@ -2423,7 +2387,7 @@
     <string name="app_lock_remove_sub">Sahkan bahawa ini anda untuk membuka kunci aplikasi ini.</string>
     <string name="app_lock_requires_security">Tetapkan kunci skrin (PIN atau cap jari) dalam Tetapan Android dahulu.</string>
     <string name="intro_introducing">Memperkenalkan</string>
-    <string name="intro_live_preview_title">Cuba KabirUI 6</string>
+    <string name="intro_live_preview_title">Cuba KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Utama</string>
     <string name="intro_preview_tab_drawer">Aplikasi</string>
     <string name="intro_preview_tab_search">Cari</string>
@@ -2435,4 +2399,45 @@
     <string name="intro_did_you_like_copy">Mari sediakan aplikasi, widget, dan hiasan latar anda.</string>
     <string name="intro_did_you_like_yes">Ya, mari sediakan</string>
     <string name="intro_did_you_like_no">Langkau ke persediaan</string>
+    <string name="backup_launcher_data">Simpan reka letak skrin utama, kertas dinding, ikon tersuai, kategori aplikasi dan tetapan dalam fail sandaran.</string>
+    <string name="backup_replace_launcher_data">Fail sandaran akan menggantikan reka letak skrin utama dan tetapan anda. Anda perlu menambah semula widget Android dan memberikan semula kebenaran.</string>
+    <string name="backup_restored_launcher_data">Sandaran dipulihkan. Reka letak skrin utama dan tetapan anda sedia digunakan.</string>
+    <string name="changelog_at_a_glance">Sepintas lalu</string>
+    <string name="changelog_classic_bar">Bar Klasik</string>
+    <string name="changelog_pine_glass">Pine Glass</string>
+    <string name="changelog_visual_battery">Dua gaya penunjuk bateri</string>
+    <string name="changelog_visual_battery_sub">Pilih penunjuk bulat atau bar mendatar klasik.</string>
+    <string name="changelog_visual_drawer_sub">Buka Semua aplikasi dan gunakan bar carian di bahagian bawah.</string>
+    <string name="changelog_visual_look">Penampilan baharu</string>
+    <string name="changelog_visual_look_sub">Ikon segi empat berbucu bulat, dok yang lebih ringkas dan lebih banyak ruang untuk kertas dinding anda.</string>
+    <string name="default_home_unchanged">Aplikasi skrin utama lalai anda tidak berubah.</string>
+    <string name="do_later">Buat kemudian</string>
+    <string name="drawer_layout_and_categories_description">Pilih cara aplikasi dipaparkan dan disusun.</string>
+    <string name="google_search_home_widget">Carian Google</string>
+    <string name="settings_show_home_dock">Papar dok</string>
+    <string name="settings_show_home_dock_sub">Kekalkan satu baris aplikasi kegemaran di bahagian bawah. Pilihan anda disimpan walaupun baris ini disembunyikan.</string>
+    <string name="setup_custom_home_layout">Cipta reka letak skrin utama sendiri</string>
+    <string name="setup_optional_choose_layout">Pilihan: Pilih reka letak</string>
+    <string name="setup_pick_apps_or_layout">Pilih kedudukan aplikasi atau gunakan reka letak pratetap.</string>
+    <string name="setup_use_layout">Gunakan reka letak ini</string>
+    <string name="setup_make_changes">Buat perubahan</string>
+    <string name="quick_installed_apps">Apl dipasang</string>
+    <string name="backup_reading">Membaca sandaran…</string>
+    <string name="backup_replaces_current">Susun atur skrin utama dan tetapan pelancar semasa akan digantikan.</string>
+    <string name="backup_in_file">Pulihkan daripada fail ini</string>
+    <string name="backup_contents">Jadual: %1$d · Kertas dinding disimpan: %2$d · Imej ikon tersuai: %3$d · Tetapan dikongsi: %4$d</string>
+    <string name="backup_on_device">Sediakan pada peranti ini</string>
+    <string name="backup_manual_items">Widget Android yang perlu ditambah semula: %1$d. Berikan kebenaran yang diperlukan dan akses penggunaan dalam Android. Aktifkan semula kunci apl tersembunyi jika digunakan.</string>
+    <string name="quick_no_apps">Tiada apl yang sepadan</string>
+    <string name="wallpaper_hub_title">Hab kertas dinding</string>
+    <string name="wallpaper_collection_sample">Sampel koleksi</string>
+    <string name="wallpaper_browse_collection">Semak imbas koleksi</string>
+    <string name="wallpaper_from_collection">Daripada koleksi</string>
+    <string name="widget_picker_add">Tambah</string>
+    <string name="motion_studio_title">Studio gerakan</string>
+    <string name="motion_studio_presets">Pratetap</string>
+    <string name="motion_studio_fine_tune">Pelarasan halus</string>
+    <string name="motion_tuning_expanded">Dikembangkan</string>
+    <string name="motion_tuning_collapsed">Diruntuhkan</string>
+    <string name="wallpaper_aurora_preview">Pratonton Aurora</string>
 </resources>

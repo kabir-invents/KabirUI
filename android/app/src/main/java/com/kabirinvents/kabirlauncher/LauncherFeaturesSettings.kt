@@ -12,11 +12,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -86,7 +86,6 @@ internal fun LauncherFeaturesSettings(
     val entry = KabirUiFeatureCatalog.definitionFor(id) ?: return
     val title = uiText(entry.title)
     val impact = when (id) {
-        "today_page" -> R.string.settings_feature_reset_news
         "home_modes" -> R.string.settings_feature_remove_modes
         "universal_font" -> R.string.settings_feature_keep_font
         else -> null
@@ -98,7 +97,7 @@ internal fun LauncherFeaturesSettings(
             Text(if (impact != null) stringResource(impact) else KabirUiFeatureModules.dataSummary(id))
         },
         confirmButton = {
-            TextButton(
+            PineGlassButton(
                 onClick = {
                     pendingDisable = null
                     disabling = true
@@ -118,7 +117,7 @@ internal fun LauncherFeaturesSettings(
             ) { Text(stringResource(R.string.turn_off)) }
         },
         dismissButton = {
-            TextButton(onClick = { pendingDisable = null }) {
+            PineGlassSecondaryButton(onClick = { pendingDisable = null }) {
                 Text(stringResource(R.string.keep_enabled))
             }
         }
@@ -134,6 +133,7 @@ internal fun OptionalFeatureSettingRow(
     modifier: Modifier = Modifier,
     switchModifier: Modifier = Modifier,
     enabled: Boolean = true,
+    grouped: Boolean = false,
     onOpen: () -> Unit,
     onChange: (Boolean) -> Unit
 ) {
@@ -141,19 +141,19 @@ internal fun OptionalFeatureSettingRow(
     val colors = MaterialTheme.colorScheme
     val highContrast = activity?.highContrast == true
     val largeTouchTargets = activity?.largeTouchTargets == true
-    val shape = KabirDesign.shape(KabirDesign.Radii.md)
+    val shape = if (grouped) androidx.compose.ui.graphics.RectangleShape else KabirDesign.shape(KabirDesign.Radii.md)
 
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .padding(bottom = 6.dp)
+            .padding(bottom = if (grouped) 0.dp else 6.dp)
             .defaultMinSize(minHeight = if (largeTouchTargets) 76.dp else 68.dp)
             .clip(shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onOpen),
         shape = shape,
         contentColor = colors.onSurface,
-        color = colors.surfaceVariant,
-        border = BorderStroke(
+        color = if (grouped) colors.surface else colors.surfaceVariant,
+        border = if (grouped) null else BorderStroke(
             if (highContrast) 1.5.dp else 1.dp,
             colors.onSurface.copy(alpha = if (highContrast) .24f else .06f)
         )
@@ -199,7 +199,6 @@ internal fun OptionalFeatureSettingRow(
 }
 
 internal fun optionalFeatureSettingsIcon(id: String): SettingsNavIcon = when (id) {
-    "today_page" -> SettingsNavIcon.NEWS
     "home_modes" -> SettingsNavIcon.MODES
     "universal_font" -> SettingsNavIcon.FONT
     else -> SettingsNavIcon.PRESETS

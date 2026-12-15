@@ -1,7 +1,7 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (hr) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Widget nije dostupan</string>
     <string name="settings_title">postavke</string>
     <string name="settings_language">Jezik</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Veličina rešetke, slobodan položaj, naglasak i zaključavanje</string>
     <string name="settings_edit_tray_labels">Uredite oznake trake</string>
     <string name="settings_edit_tray_labels_sub">Prikaz pozadine, widgeta, teksta aplikacija ispod svake ikone. Isključeno zadržava samo ikone.</string>
-    <string name="settings_google_news">Google vijesti</string>
-    <string name="settings_google_news_sub">Stranica s naslovima pored početne stranice</string>
     <string name="settings_adaptive_home">Adaptivni dom</string>
     <string name="settings_adaptive_home_sub">Sada skinite predložene aplikacije — ne kućne profile</string>
     <string name="settings_home_modes">Kućni načini rada</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Uključite ili isključite dodatne značajke pokretača</string>
     <string name="settings_feature_open">Otvori %1$s</string>
     <string name="settings_feature_turn_off">Isključiti %1$s?</string>
-    <string name="settings_feature_reset_news">Vaša spremljena tema Google vijesti bit će poništena.</string>
     <string name="settings_feature_remove_modes">Vaši početni zasloni ostaju spremljeni. Vaši rasporedi ponovno počinju kada ponovno uključite Home Modes.</string>
     <string name="settings_feature_keep_font">Vaš odabrani font ostaje aktivan dok ne odaberete drugi u Postavkama.</string>
     <string name="settings_feature_change_error">Nije moguće ažurirati %1$s. Pokušajte ponovno.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Uredi mapu</string>
     <string name="enable">Omogućiti</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Omogućite značajke ili dodajte prečace kad god želite. Otvorite KabirUI Market kasnije iz KabirUI aplikacija u ladici s aplikacijama.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Omogućite Google vijesti u KabirUI Marketu za naslove pored kuće.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Omogućite pristup obavijestima za prikaz i kontrolu reprodukcije.</string>
     <string name="enter_a_city">Unesite grad</string>
     <string name="example_content">Primjer sadržaja</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Slobodno postavljanje</string>
     <string name="gesture_profiles">PROFILI GESTOVA</string>
     <string name="get_started">Započnite â</string>
-    <string name="google_news">Google vijesti</string>
     <string name="got_it">shvaćam</string>
     <string name="grid">Mreža izgleda</string>
-    <string name="headlines_beside_home">Naslovi pored kuće</string>
     <string name="hidden_apps_are_locked">Skrivene aplikacije su zaključane</string>
     <string name="hidden_apps_stayed_locked">Skrivene aplikacije ostale su zaključane.</string>
     <string name="hide">Sakriti</string>
@@ -376,17 +370,6 @@
     <string name="name">Ime</string>
     <string name="new_home_mode">Novi kućni način rada</string>
     <string name="new_mode">Novi način rada</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Vijesti s Google vijesti. Dodirnite priču za čitanje.</string>
-    <string name="news_for_you_topics">Odaberite teme</string>
-    <string name="news_for_you_local_feed_note">Ovo je KabirUI mješavina vaših odabranih RSS tema na ovom uređaju, a ne feed rangiran na Google računu.</string>
-    <string name="news_for_you_general_feed_note">Nema odabranih tema. Prikaz općih naslova Google vijesti.</string>
-    <string name="news_open_google_news">Otvorite Google vijesti</string>
-    <string name="news_topic_for_you">Za tebe</string>
-    <string name="news_topic_technology">Tehnologija</string>
-    <string name="news_topic_world">Svijet</string>
-    <string name="news_topic_business">posao</string>
-    <string name="news_topic_science">Znanost</string>
-    <string name="news_topic_entertainment">Zabava</string>
     <string name="no_kabirui_widgets_saved_here_yet">Ovdje još nije spremljen nijedan KabirUI widget.</string>
     <string name="no_matches">Nema podudaranja</string>
     <string name="no_music_apps_found">Nije pronađena nijedna glazbena aplikacija.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Otvori postavke</string>
     <string name="open_wallpaper_market">Otvorite tržište pozadina</string>
     <string name="opening_the_app_drawer">Otvaranje ladice aplikacije</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Otvara se na ovoj temi kada prijeđete na Google vijesti.</string>
     <string name="organize_categories">Organizirajte kategorije</string>
     <string name="pause_every_routine_at_once">Pauzirajte svaku rutinu odjednom</string>
     <string name="performance">Performanse</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Počnite slušati</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Započnite s istaknutim · pregledajte sve ako želite svako lice</string>
     <string name="stays_on_your_phone">Ostaje na vašem telefonu</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Priče se otvaraju u vašem pregledniku. Sadržaj dolazi iz Google News RSS-a.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Studiji čuvaju unaprijed postavljene postavke i prenose ih. Svakodnevne kontrole nalaze se pod Dom i upotreba.</string>
     <string name="study_session">â Sesija učenja</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Miran tempo sa suzdržanim pokretom.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Poznati dom 4 × 6 s pozadinom u boji.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Stakleni prsten za vaš telefon, sat i slušalice</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Feed Google vijesti lijevo od doma s elementima tema. Dodirnite bilo koju priču da je otvorite u svom pregledniku.</string>
     <string name="a_list_for_your_next_shop">Popis za vašu sljedeću trgovinu</string>
     <string name="a_little_fresh_air">Malo svježeg zraka</string>
     <string name="a_little_space_for_focused_work">Malo prostora za fokusiran rad.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Omogućite pristup upotrebi u postavkama Androida za prikaz najčešće korištenih aplikacija.</string>
     <string name="enabled">Omogućeno</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Omogućuje zasebne kućne profile koje možete mijenjati ili rasporediti. Ladica ostaje zajednička.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Omogućuje stranicu Google vijesti lijevo od početne stranice. Odaberite zadanu temu u bilo kojem trenutku iz ove značajke.</string>
     <string name="energy_beads">Energetske kuglice</string>
     <string name="enter_a_name_for_this_category">Unesite naziv za ovu kategoriju.</string>
     <string name="enter_a_valid_web_address">Unesite valjanu web adresu.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Stakleni čips</string>
     <string name="go_for_a_walk">Idi u šetnju</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Google vijesti pored doma</string>
-    <string name="google_news_today_headlines_topics_swipe">google vijesti danas naslovi teme prevlačenje</string>
     <string name="google_search_suggestion">Google prijedlog za pretraživanje</string>
     <string name="group_several_apps_in_one_app_open_routine">Grupirajte nekoliko aplikacija u jednu rutinu otvaranja aplikacije</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Grupirajte aplikacije koje koristite za školu, posao ili projekt.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">stanica lista</string>
     <string name="left">lijevo</string>
     <string name="link_board">Link ploča</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Veze iz pretraživanja i Google vijesti otvaraju se u pregledniku vašeg sustava. Stare igle ladice preglednika su izbrisane.</string>
     <string name="liquid_core">Tekuća jezgra</string>
     <string name="liquid_wave">Tekući val</string>
     <string name="loading_weather">Učitavanje vremena…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Bez kretanja; promjene se pojavljuju odmah.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Ne traže se dopuštenja za okidače događaja. Promjene aplikacije, slušalica, otključavanja, zaslona, ​​Wi-Fi-ja, baterije i napajanja provjeravaju se dok je KabirUI pokrenut. Vremenske rutine mogu se izvoditi u pozadini. Wi-Fi nazivi se nikad ne čitaju.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Dopuštenja nisu potrebna. Fontovi su ugrađeni u KabirUI.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Dopuštenja nisu potrebna. Priče se učitavaju s Google vijesti putem interneta.</string>
     <string name="no_widgets_match_your_search">Nijedan widget ne odgovara vašem pretraživanju.</string>
     <string name="none">nikakav</string>
     <string name="notes_that_stay_close">Bilješke koje ostaju blizu</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Sunrise Arc</string>
     <string name="sunset_arc">Sunset Arc</string>
     <string name="swipe_down_on_home">Prijeđite prstom prema dolje na početnoj stranici</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Prijeđite prstom udesno od doma za naslove Google vijesti. Odaberite temu i otvorite priče u svom pregledniku.</string>
     <string name="swipe_up_on_home">Prijeđite prstom prema gore na početnoj stranici</string>
     <string name="switch_between_grid_and_list">Prebacivanje između mreže i popisa</string>
     <string name="switch_by_hand_or_on_a_schedule">Prebacite ručno ili prema rasporedu</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Možete izraditi do $MAX_CUSTOM_CATEGORIES prilagođenih kategorija.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Ovdje možete spremiti do $MAX_PROFILES_PER_APP profila.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Vaše aktivne postavke pokretača i spremljeni profili ostaju na ovom telefonu.</string>
-    <string name="your_default_google_news_topic_preference">Vaša zadana postavka teme Google vijesti.</string>
     <string name="your_recent_apps_are_already_shown_above">Vaše nedavne aplikacije već su prikazane iznad.</string>
     <string name="your_reusable_text_shelf">Vaša polica s tekstom za višekratnu upotrebu</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Vaše rutine ostaju spremljene i nastavljaju se izvoditi.</string>
@@ -1643,9 +1616,9 @@
     <string name="feedback_section_copy">Podijelite ocjenu ili prijavite grešku kako biste poboljšali KabirUI 6.</string>
     <string name="feedback_rate_action">Ocijenite i podijelite povratne informacije</string>
     <string name="feedback_bug_action">Prijavi grešku</string>
-    <string name="feedback_rating_title">Ocijenite KabirUI 6</string>
-    <string name="feedback_rating_prompt">Kako KabirUI 6 radi za vas?</string>
-    <string name="feedback_star_description">Ocijenite KabirUI 6: %1$d zvjezdica</string>
+    <string name="feedback_rating_title">Ocijenite KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Kako KabirUI 6.5 radi za vas?</string>
+    <string name="feedback_star_description">Ocijenite KabirUI 6.5: %1$d zvjezdica</string>
     <string name="feedback_comment_label">Komentar (neobavezno)</string>
     <string name="feedback_bug_title">Prijavi grešku</string>
     <string name="feedback_bug_description_label">Što se dogodilo?</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Ovdje odaberite aplikacije koje želite. Početni zaslon možete urediti kasnije.</string>
     <string name="no_installed_apps_available">Nema dostupnih instaliranih aplikacija.</string>
     <string name="home_modes_limit_reached">Dosegnut je maksimum $count načina rada</string>
-    <string name="google_news_settings_hint">Omogućite Google vijesti u Postavkama za prikaz naslova pored Početna.</string>
     <string name="open_features">Otvori značajke</string>
     <string name="clock_line_spacing_value">Prored: $value</string>
     <string name="app_widget_count">$count widgeti</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, crne površine i bijele kontrole daju pokretaču dosljedan izgled.</string>
     <string name="glacier">Ledenjak</string>
     <string name="gold">Zlato</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google vijesti današnji naslovi teme prevlačenje izborna značajka</string>
     <string name="groups_camera_photo_music_and_video_apps">Grupira aplikacije za kameru, fotografije, glazbu i video.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Odbaci</string>
     <string name="drawer_category_buttons">Donji gumbi kategorija</string>
     <string name="drawer_category_buttons_sub">Prikaži gumbe kategorija pri dnu ladice aplikacija</string>
-    <string name="gesture_lock_screen">Zaključaj zaslon</string>
-    <string name="enable_lock_accessibility_service">Omogućite KabirUI dvostruki dodir za zaključavanje u postavkama Pristupačnosti.</string>
     <string name="lock_app">Zaključaj aplikaciju</string>
     <string name="unlock_app">Otključaj aplikaciju</string>
     <string name="app_lock_prompt_title">Aplikacija je zaključana</string>
@@ -2423,7 +2387,7 @@
     <string name="app_lock_remove_sub">Potvrdite da ste to vi za otključavanje ove aplikacije.</string>
     <string name="app_lock_requires_security">Prvo postavite zaključavanje zaslona (PIN ili otisak prsta) u postavkama Androida.</string>
     <string name="intro_introducing">Predstavljamo</string>
-    <string name="intro_live_preview_title">Isprobajte KabirUI 6</string>
+    <string name="intro_live_preview_title">Isprobajte KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Početna</string>
     <string name="intro_preview_tab_drawer">Aplikacije</string>
     <string name="intro_preview_tab_search">Pretraga</string>

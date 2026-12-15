@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (lv) — Android resource translations -->
     <string name="app_name">KabirUI 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Režģa izmērs, brīvs izvietojums, akcents un bloķēšana</string>
     <string name="settings_edit_tray_labels">Rediģēt joslu etiķetes</string>
     <string name="settings_edit_tray_labels_sub">Rādīt fona attēlu, logrīkus, lietotņu tekstu zem katras ikonas. Izslēgts saglabā tikai ikonas.</string>
-    <string name="settings_google_news">Google ziņas</string>
-    <string name="settings_google_news_sub">Virsrakstu lapa blakus sākumam</string>
     <string name="settings_adaptive_home">Adaptīvā mājas lapa</string>
     <string name="settings_adaptive_home_sub">Tagad ieteikto lietotņu josla, nevis mājas profili</string>
     <string name="settings_home_modes">Mājas režīmi</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Ieslēdziet vai izslēdziet papildu palaišanas funkcijas</string>
     <string name="settings_feature_open">Atvērt %1$s</string>
     <string name="settings_feature_turn_off">Vai izslēgt %1$s?</string>
-    <string name="settings_feature_reset_news">Jūsu saglabātā Google ziņu tēma tiks atiestatīta.</string>
     <string name="settings_feature_remove_modes">Jūsu sākuma ekrāni tiek saglabāti. Jūsu grafiki sākas no jauna, kad atkal ieslēdzat mājas režīmus.</string>
     <string name="settings_feature_keep_font">Atlasītais fonts paliek aktīvs, līdz iestatījumos izvēlaties citu fontu.</string>
     <string name="settings_feature_change_error">Nevarēja atjaunināt %1$s. Mēģiniet vēlreiz.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Rediģēt mapi</string>
     <string name="enable">Iespējot</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Iespējojiet funkcijas vai pievienojiet īsceļus, kad vien vēlaties. Atveriet KabirUI Market vēlāk no KabirUI lietotnēm savā lietotņu atvilktnē.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Iespējojiet Google ziņas pakalpojumā KabirUI Market, lai skatītu virsrakstus blakus sākumam.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Iespējojiet piekļuvi paziņojumiem, lai rādītu un kontrolētu atskaņošanu.</string>
     <string name="enter_a_city">Ievadiet pilsētu</string>
     <string name="example_content">Satura piemērs</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Bezmaksas izvietošana</string>
     <string name="gesture_profiles">ŽESTU PROFILI</string>
     <string name="get_started">Sāciet darbu â</string>
-    <string name="google_news">Google ziņas</string>
     <string name="got_it">Sapratu</string>
     <string name="grid">Izkārtojuma režģis</string>
-    <string name="headlines_beside_home">Virsraksti blakus mājām</string>
     <string name="hidden_apps_are_locked">Slēptās lietotnes ir bloķētas</string>
     <string name="hidden_apps_stayed_locked">Slēptās lietotnes palika bloķētas.</string>
     <string name="hide">Slēpt</string>
@@ -376,17 +370,6 @@
     <string name="name">Vārds</string>
     <string name="new_home_mode">Jauns mājas režīms</string>
     <string name="new_mode">Jauns režīms</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Ziņas no pakalpojuma Google ziņas. Pieskarieties stāstam, lai to izlasītu.</string>
-    <string name="news_for_you_topics">Izvēlieties tēmas</string>
-    <string name="news_for_you_local_feed_note">Šī ir jūsu atlasīto RSS tēmu KabirUI kombinācija šajā ierīcē, nevis Google konta ranžēta plūsma.</string>
-    <string name="news_for_you_general_feed_note">Nav atlasīta neviena tēma. Tiek rādīti vispārīgi Google ziņu virsraksti.</string>
-    <string name="news_open_google_news">Atveriet Google ziņas</string>
-    <string name="news_topic_for_you">Tev</string>
-    <string name="news_topic_technology">Tehnoloģija</string>
-    <string name="news_topic_world">Pasaule</string>
-    <string name="news_topic_business">Bizness</string>
-    <string name="news_topic_science">Zinātne</string>
-    <string name="news_topic_entertainment">Izklaide</string>
     <string name="no_kabirui_widgets_saved_here_yet">Šeit vēl nav saglabāts neviens KabirUI logrīks.</string>
     <string name="no_matches">Nav nevienas spēles</string>
     <string name="no_music_apps_found">Nav atrasta neviena mūzikas lietotne.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Atveriet iestatījumus</string>
     <string name="open_wallpaper_market">Atveriet Tapešu tirgu</string>
     <string name="opening_the_app_drawer">Programmu atvilktnes atvēršana</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Tiek atvērts par šo tēmu, pārvelkot uz Google ziņām.</string>
     <string name="organize_categories">Sakārtot kategorijas</string>
     <string name="pause_every_routine_at_once">Apturiet katru rutīnu uzreiz</string>
     <string name="performance">Sniegumu</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Sāciet klausīties</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Sāciet ar Featured · pārlūkojiet Visu, ja vēlaties katru seju</string>
     <string name="stays_on_your_phone">Paliek tālrunī</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Stāsti tiek atvērti jūsu pārlūkprogrammā. Saturs nāk no Google ziņu RSS.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Studijas saglabā sākotnējos iestatījumus un pārsūta. Ikdienas vadīklas ir pieejamas sadaļā Sākums un lietošana.</string>
     <string name="study_session">â Mācību sesija</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Mierīgs temps ar atturīgām kustībām.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Pazīstama 4 × 6 māja ar tapetēm pieskaņotu krāsu.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Stikla gredzens jūsu tālrunim, pulkstenim un austiņām</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Google ziņu plūsma no mājas lapas ar tēmu fragmentiem. Pieskarieties jebkuram stāstam, lai to atvērtu savā pārlūkprogrammā.</string>
     <string name="a_list_for_your_next_shop">Saraksts jūsu nākamajam veikalam</string>
     <string name="a_little_fresh_air">Mazliet svaiga gaisa</string>
     <string name="a_little_space_for_focused_work">Nedaudz vietas koncentrētam darbam.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Android iestatījumos iespējojiet lietojuma piekļuvi, lai parādītu visbiežāk izmantotās lietotnes.</string>
     <string name="enabled">Iespējots</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Iespējo atsevišķus mājas profilus, kurus varat pārslēgt vai ieplānot. Atvilktne paliek kopīga.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Iespējo Google ziņu lapu pa kreisi no sākuma. Jebkurā laikā no šīs funkcijas izvēlieties noklusējuma tēmu.</string>
     <string name="energy_beads">Enerģijas krelles</string>
     <string name="enter_a_name_for_this_category">Ievadiet šīs kategorijas nosaukumu.</string>
     <string name="enter_a_valid_web_address">Ievadiet derīgu tīmekļa adresi.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Stikla skaidas</string>
     <string name="go_for_a_walk">Iet pastaigāties</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Google ziņas blakus mājām</string>
-    <string name="google_news_today_headlines_topics_swipe">google ziņas šodien virsraksti tēmas velciet</string>
     <string name="google_search_suggestion">Google meklēšanas ieteikums</string>
     <string name="group_several_apps_in_one_app_open_routine">Grupējiet vairākas lietotnes vienā lietotņu atvēršanas rutīnā</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Grupējiet lietotnes, kuras izmantojat skolā, darbā vai projektā.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Lapu šūna</string>
     <string name="left">pa kreisi</string>
     <string name="link_board">Saites dēlis</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Saites no pakalpojuma Meklēšana un Google ziņas tiek atvērtas jūsu sistēmas pārlūkprogrammā. Vecās pārlūkprogrammas atvilktņu tapas ir notīrītas.</string>
     <string name="liquid_core">Šķidrais kodols</string>
     <string name="liquid_wave">Šķidrais vilnis</string>
     <string name="loading_weather">Notiek laikapstākļu ielāde…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Nav kustības; izmaiņas parādās uzreiz.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Notikumu aktivizētājiem netiek rādītas atļaujas. KabirUI darbojas, tiek pārbaudītas lietotņu, austiņu, atbloķēšanas, ekrāna, Wi-Fi, akumulatora un jaudas izmaiņas. Laika rutīnas var darboties fonā. Wi-Fi nosaukumi nekad netiek lasīti.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Nav nepieciešamas atļaujas. Fonti ir iebūvēti KabirUI.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Nav nepieciešamas atļaujas. Stāsti tiek ielādēti no pakalpojuma Google ziņas internetā.</string>
     <string name="no_widgets_match_your_search">Neviens logrīks neatbilst jūsu meklēšanas vaicājumam.</string>
     <string name="none">neviens</string>
     <string name="notes_that_stay_close">Piezīmes, kas paliek tuvu</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Saullēkta loka</string>
     <string name="sunset_arc">Saulrieta loka</string>
     <string name="swipe_down_on_home">Pārvelciet uz leju mājas lapā</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Lai skatītu Google ziņu virsrakstus, velciet pa labi no mājas. Izvēlieties tēmu un atveriet stāstus savā pārlūkprogrammā.</string>
     <string name="swipe_up_on_home">Velciet uz augšu uz sākumlapu</string>
     <string name="switch_between_grid_and_list">Pārslēgties starp režģi un sarakstu</string>
     <string name="switch_by_hand_or_on_a_schedule">Pārslēdziet ar roku vai pēc grafika</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Varat izveidot līdz $MAX_CUSTOM_CATEGORIES pielāgotajām kategorijām.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Šeit varat saglabāt līdz $MAX_PROFILES_PER_APP profiliem.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Jūsu aktīvie palaidēja iestatījumi un saglabātie profili paliek šajā tālrunī.</string>
-    <string name="your_default_google_news_topic_preference">Jūsu noklusējuma Google ziņu tēmas preference.</string>
     <string name="your_recent_apps_are_already_shown_above">Jūsu jaunākās lietotnes jau ir parādītas iepriekš.</string>
     <string name="your_reusable_text_shelf">Jūsu atkārtoti lietojamais teksta plaukts</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Jūsu rutīnas tiek saglabātas un turpina darboties.</string>
@@ -1644,8 +1617,8 @@
     <string name="feedback_rate_action">Novērtējiet un dalieties atsauksmēs</string>
     <string name="feedback_bug_action">Ziņot par kļūdu</string>
     <string name="feedback_rating_title">Novērtējiet KabirUI 6</string>
-    <string name="feedback_rating_prompt">Kā KabirUI 6 darbojas jūsu labā?</string>
-    <string name="feedback_star_description">Novērtējiet KabirUI 6: %1$d zvaigznes</string>
+    <string name="feedback_rating_prompt">Kā KabirUI 6.5 darbojas jūsu labā?</string>
+    <string name="feedback_star_description">Novērtējiet KabirUI 6.5: %1$d zvaigznes</string>
     <string name="feedback_comment_label">Komentēt (pēc izvēles)</string>
     <string name="feedback_bug_title">Ziņot par kļūdu</string>
     <string name="feedback_bug_description_label">Kas noticis?</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Šeit izvēlieties vajadzīgās lietotnes. Sākuma ekrānu varat sakārtot vēlāk.</string>
     <string name="no_installed_apps_available">Nav pieejama neviena instalēta lietotne.</string>
     <string name="home_modes_limit_reached">Sasniegts $count režīmu maksimālais skaits</string>
-    <string name="google_news_settings_hint">Iespējojiet Google ziņas sadaļā Iestatījumi, lai blakus sākumam tiktu rādīti virsraksti.</string>
     <string name="open_features">Atveriet funkcijas</string>
     <string name="clock_line_spacing_value">Atstarpe starp rindām: $value</string>
     <string name="app_widget_count">$count logrīki</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, melnās virsmas un baltās vadības ierīces nodrošina palaidējai konsekventu izskatu.</string>
     <string name="glacier">Ledājs</string>
     <string name="gold">Zelts</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google ziņas šodien virsraksti tēmas velciet izvēles funkcija</string>
     <string name="groups_camera_photo_music_and_video_apps">Grupas kameras, fotoattēlu, mūzikas un video lietotnes.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Aizvērt</string>
     <string name="drawer_category_buttons">Apakšējās kategoriju pogas</string>
     <string name="drawer_category_buttons_sub">Rādīt kategoriju pogas lietotņu atvilktnes apakšā</string>
-    <string name="gesture_lock_screen">Bloķēt ekrānu</string>
-    <string name="enable_lock_accessibility_service">Pieejamības iestatījumos ieslēdziet KabirUI dubultskāriena bloķēšanu.</string>
     <string name="lock_app">Bloķēt lietotni</string>
     <string name="unlock_app">Atbloķēt lietotni</string>
     <string name="app_lock_prompt_title">Lietotne bloķēta</string>
@@ -2423,7 +2387,7 @@
     <string name="app_lock_remove_sub">Apstipriniet identitāti, lai atbloķētu šo lietotni.</string>
     <string name="app_lock_requires_security">Vispirms Android iestatījumos iestatiet ekrāna bloķēšanu (PIN vai pirkstu nospiedumu).</string>
     <string name="intro_introducing">Iepazīstiet</string>
-    <string name="intro_live_preview_title">Izmēģiniet KabirUI 6</string>
+    <string name="intro_live_preview_title">Izmēģiniet KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Sākums</string>
     <string name="intro_preview_tab_drawer">Lietotnes</string>
     <string name="intro_preview_tab_search">Meklēt</string>

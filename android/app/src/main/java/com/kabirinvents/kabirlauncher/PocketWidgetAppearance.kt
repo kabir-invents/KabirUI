@@ -40,9 +40,9 @@ internal val pocketWidgetAccents=listOf(Color.White,Color(0xFFADCDF0),Color(0xFF
             FocusToggle(uiString(R.string.show_details),config.showDetails){update(config.copy(showDetails=it))}
             if(widget.kind in setOf("habit_tracker","shopping_list","daily_checkin"))FocusToggle(uiString(R.string.show_completed_items),config.showCompleted){update(config.copy(showCompleted=it))}
             Text(uiFormat(R.string.pocket_up_to_item_count,"count" to limit.toInt()),fontSize=14.sp)
-            LiquidGlassSlider(modifier=Modifier.semantics{contentDescription=uiString(R.string.visible_items)},value=limit,onValueChange={limit=it},valueRange=1f..12f,steps=10,onValueChangeFinished={update(config.copy(maxItems=limit.toInt()))})
+            LauncherSlider(modifier=Modifier.semantics{contentDescription=uiString(R.string.visible_items)},value=limit,onValueChange={limit=it},valueRange=1f..12f,steps=10,onValueChangeFinished={update(config.copy(maxItems=limit.toInt()))})
             Text(uiFormat(R.string.pocket_background_opacity_percent,"percent" to (opacity*100).toInt()),fontSize=14.sp)
-            LiquidGlassSlider(modifier=Modifier.semantics{contentDescription=uiString(R.string.background_opacity)},value=opacity,onValueChange={opacity=it},valueRange=.25f..1f,onValueChangeFinished={update(config.copy(opacity=opacity))})
+            LauncherSlider(modifier=Modifier.semantics{contentDescription=uiString(R.string.background_opacity)},value=opacity,onValueChange={opacity=it},valueRange=.25f..1f,onValueChangeFinished={update(config.copy(opacity=opacity))})
             PremiumButton(uiString(R.string.reset_appearance),{update(PocketWidgetAppearance())},secondary=true)
         }
     }}

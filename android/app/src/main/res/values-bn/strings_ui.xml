@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (bn) — Android resource translations -->
     <string name="app_name">KabirUI</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">গ্রিড, প্লেসমেন্ট, রং এবং লক</string>
     <string name="settings_edit_tray_labels">বার লেবেল সম্পাদনা করুন</string>
     <string name="settings_edit_tray_labels_sub">প্রতিটি আইকনের নিচে ওয়ালপেপার, উইজেট, অ্যাপস টেক্সট দেখান। বন্ধ শুধুমাত্র আইকন রাখে.</string>
-    <string name="settings_google_news">গুগল নিউজ</string>
-    <string name="settings_google_news_sub">বাড়ির পাশে শিরোনাম পৃষ্ঠা</string>
     <string name="settings_adaptive_home">অভিযোজিত হোম</string>
     <string name="settings_adaptive_home_sub">এখন প্রস্তাবিত অ্যাপের স্ট্রিপ — হোম প্রোফাইল নয়</string>
     <string name="settings_home_modes">হোম মোড</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">ঐচ্ছিক লঞ্চার বৈশিষ্ট্য চালু বা বন্ধ করুন</string>
     <string name="settings_feature_open">%1$s খুলুন</string>
     <string name="settings_feature_turn_off">%1$s বন্ধ করবেন?</string>
-    <string name="settings_feature_reset_news">আপনার সেভ করা Google News বিষয় রিসেট হবে।</string>
     <string name="settings_feature_remove_modes">আপনার হোম স্ক্রিন সংরক্ষিত থাকে। আপনি হোম মোডগুলি আবার চালু করলে আপনার সময়সূচী আবার শুরু হয়।</string>
     <string name="settings_feature_keep_font">আপনার নির্বাচিত ফন্ট সক্রিয় থাকবে যতক্ষণ না আপনি সেটিংসে অন্য একটি নির্বাচন করেন।</string>
     <string name="settings_feature_change_error">%1$s আপডেট করা যায়নি। আবার চেষ্টা করুন</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">ফোল্ডার সম্পাদনা করুন</string>
     <string name="enable">সক্ষম করুন</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">আপনি যখনই চান বৈশিষ্ট্যগুলি সক্ষম করুন বা শর্টকাট যোগ করুন৷ আপনার অ্যাপ ড্রয়ারে KabirUI অ্যাপস থেকে পরে KabirUI মার্কেট খুলুন।</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">বাড়ির পাশে শিরোনামগুলির জন্য কবিরইউআই মার্কেটে Google News সক্ষম করুন।</string>
     <string name="enable_notification_access_to_show_and_control_playback">প্লেব্যাক দেখাতে এবং নিয়ন্ত্রণ করতে বিজ্ঞপ্তি অ্যাক্সেস সক্ষম করুন।</string>
     <string name="enter_a_city">একটি শহরে প্রবেশ করুন</string>
     <string name="example_content">উদাহরণ বিষয়বস্তু</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">বিনামূল্যে বসানো</string>
     <string name="gesture_profiles">অঙ্গভঙ্গি প্রোফাইল</string>
     <string name="get_started">শুরু করুন â</string>
-    <string name="google_news">গুগল সংবাদ</string>
     <string name="got_it">বুঝেছি</string>
     <string name="grid">লেআউট গ্রিড</string>
-    <string name="headlines_beside_home">বাড়ির পাশে শিরোনাম</string>
     <string name="hidden_apps_are_locked">লুকানো অ্যাপ লক করা আছে</string>
     <string name="hidden_apps_stayed_locked">লুকানো অ্যাপ লক রয়ে গেছে।</string>
     <string name="hide">লুকান</string>
@@ -376,17 +370,6 @@
     <string name="name">নাম</string>
     <string name="new_home_mode">নতুন হোম মোড</string>
     <string name="new_mode">নতুন মোড</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Google News থেকে খবর। পড়তে একটি গল্প আলতো চাপুন.</string>
-    <string name="news_for_you_topics">বিষয় নির্বাচন করুন</string>
-    <string name="news_for_you_local_feed_note">এটি এই ডিভাইসে আপনার নির্বাচিত RSS বিষয়গুলির একটি KabirUI মিশ্রণ, একটি Google অ্যাকাউন্ট-র্যাঙ্ক করা ফিড নয়।</string>
-    <string name="news_for_you_general_feed_note">কোন বিষয় নির্বাচন করা হয়নি. সাধারণ Google News শিরোনাম দেখানো হচ্ছে।</string>
-    <string name="news_open_google_news">Google News খুলুন</string>
-    <string name="news_topic_for_you">তোমার জন্য</string>
-    <string name="news_topic_technology">প্রযুক্তি</string>
-    <string name="news_topic_world">বিশ্ব</string>
-    <string name="news_topic_business">ব্যবসা</string>
-    <string name="news_topic_science">বিজ্ঞান</string>
-    <string name="news_topic_entertainment">বিনোদন</string>
     <string name="no_kabirui_widgets_saved_here_yet">এখানে এখনও পর্যন্ত কোনো KabirUI উইজেট সংরক্ষিত হয়নি।</string>
     <string name="no_matches">কোন মিল নেই</string>
     <string name="no_music_apps_found">কোনো মিউজিক অ্যাপ পাওয়া যায়নি।</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">সেটিংস খুলুন</string>
     <string name="open_wallpaper_market">ওয়ালপেপার বাজার খুলুন</string>
     <string name="opening_the_app_drawer">অ্যাপের ড্রয়ার খুলছে</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">আপনি Google News-এ সোয়াইপ করলে এই বিষয়ে খোলে।</string>
     <string name="organize_categories">বিভাগগুলি সংগঠিত করুন</string>
     <string name="pause_every_routine_at_once">একবারে প্রতিটি রুটিন বিরতি দিন</string>
     <string name="performance">কর্মক্ষমতা</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">শুনতে শুরু করুন</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">বৈশিষ্ট্যযুক্ত · দিয়ে শুরু করুন আপনি যদি প্রতিটি মুখ চান তবে সব ব্রাউজ করুন</string>
     <string name="stays_on_your_phone">আপনার ফোনে থাকে</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">আপনার ব্রাউজারে গল্প খোলা। বিষয়বস্তু Google News RSS থেকে আসে।</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">স্টুডিওগুলি প্রিসেট রাখে এবং স্থানান্তর করে। দৈনন্দিন নিয়ন্ত্রণ হোম এবং ব্যবহারের অধীনে থাকে।</string>
     <string name="study_session">â স্টাডি সেশন</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">সংযত আন্দোলনের সাথে একটি শান্ত গতি।</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">ওয়ালপেপার-মেলা রঙ সহ একটি পরিচিত 4 × 6 বাড়ি।</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">আপনার ফোন, ঘড়ি এবং ইয়ারবাডের জন্য একটি গ্লাসযুক্ত রিং</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">টপিক চিপ সহ বাড়ির বামে একটি Google News ফিড। আপনার ব্রাউজারে যে কোনো গল্প খুলতে ট্যাপ করুন।</string>
     <string name="a_list_for_your_next_shop">আপনার পরবর্তী দোকানের জন্য একটি তালিকা</string>
     <string name="a_little_fresh_air">একটু তাজা বাতাস</string>
     <string name="a_little_space_for_focused_work">ফোকাসড কাজের জন্য একটু জায়গা।</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">সর্বাধিক ব্যবহৃত অ্যাপগুলি দেখানোর জন্য Android সেটিংসে ব্যবহারের অ্যাক্সেস সক্ষম করুন৷</string>
     <string name="enabled">সক্রিয়</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">আপনি সুইচ করতে বা সময়সূচী করতে পারেন এমন পৃথক হোম প্রোফাইল সক্ষম করে৷ ড্রয়ার শেয়ার করা থাকে।</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">বাড়ির বাম দিকে Google News পৃষ্ঠা চালু করে। এই বৈশিষ্ট্য থেকে যেকোনো সময় একটি ডিফল্ট বিষয় চয়ন করুন।</string>
     <string name="energy_beads">শক্তি জপমালা</string>
     <string name="enter_a_name_for_this_category">এই বিভাগের জন্য একটি নাম লিখুন.</string>
     <string name="enter_a_valid_web_address">একটি বৈধ ওয়েব ঠিকানা লিখুন।</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">গ্লাস চিপস</string>
     <string name="go_for_a_walk">বেড়াতে যান</string>
     <string name="google">গুগল</string>
-    <string name="google_news_beside_home">বাড়ির পাশে গুগল নিউজ</string>
-    <string name="google_news_today_headlines_topics_swipe">গুগল সংবাদ আজকের শিরোনাম বিষয় সোয়াইপ</string>
     <string name="google_search_suggestion">গুগল অনুসন্ধান পরামর্শ</string>
     <string name="group_several_apps_in_one_app_open_routine">একটি অ্যাপ-ওপেন রুটিনে একাধিক অ্যাপ গ্রুপ করুন</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">আপনি স্কুল, কাজ বা একটি প্রকল্পের জন্য যে অ্যাপগুলি ব্যবহার করেন সেগুলিকে গোষ্ঠীভুক্ত করুন।</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">পাতার কোষ</string>
     <string name="left">বাম</string>
     <string name="link_board">লিঙ্ক বোর্ড</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">অনুসন্ধান এবং Google News থেকে লিঙ্কগুলি আপনার সিস্টেম ব্রাউজারে খোলে। পুরানো ব্রাউজার ড্রয়ার পিন সাফ করা হয়.</string>
     <string name="liquid_core">তরল কোর</string>
     <string name="liquid_wave">তরল তরঙ্গ</string>
     <string name="loading_weather">আবহাওয়া লোড হচ্ছে…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">আন্দোলন নেই; পরিবর্তন অবিলম্বে প্রদর্শিত হবে.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">ইভেন্ট ট্রিগারের জন্য কোন অনুমতি অনুরোধ নেই. অ্যাপ, হেডফোন, আনলক, স্ক্রিন, ওয়াই-ফাই, ব্যাটারি এবং পাওয়ার পরিবর্তনগুলি কবীরইউআই চলাকালীন চেক করা হয়। টাইম রুটিন ব্যাকগ্রাউন্ডে চলতে পারে। Wi-Fi নামগুলি কখনই পড়া হয় না।</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">কোন অনুমতি প্রয়োজন. কবিরইউআই-এ ফন্ট তৈরি করা হয়েছে।</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">কোন অনুমতি প্রয়োজন. ইন্টারনেটে Google News থেকে গল্প লোড হয়।</string>
     <string name="no_widgets_match_your_search">কোনো উইজেট আপনার অনুসন্ধানের সাথে মেলে না।</string>
     <string name="none">কোনটি</string>
     <string name="notes_that_stay_close">নোট যে কাছাকাছি থাকুন</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">সূর্যোদয় আর্ক</string>
     <string name="sunset_arc">সূর্যাস্ত আর্ক</string>
     <string name="swipe_down_on_home">বাড়িতে নিচে সোয়াইপ করুন</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Google News শিরোনামের জন্য বাড়ি থেকে ডানদিকে সোয়াইপ করুন। একটি বিষয় বেছে নিন এবং আপনার ব্রাউজারে গল্প খুলুন।</string>
     <string name="swipe_up_on_home">বাড়ির উপর সোয়াইপ করুন</string>
     <string name="switch_between_grid_and_list">গ্রিড এবং তালিকার মধ্যে স্যুইচ করুন</string>
     <string name="switch_by_hand_or_on_a_schedule">হাত দ্বারা বা একটি সময়সূচী পরিবর্তন করুন</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">আপনি $MAX_CUSTOM_CATEGORIES পর্যন্ত কাস্টম বিভাগ তৈরি করতে পারেন।</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">আপনি এখানে $MAX_PROFILES_PER_APP প্রোফাইল পর্যন্ত সংরক্ষণ করতে পারেন।</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">আপনার সক্রিয় লঞ্চার সেটিংস এবং সংরক্ষিত প্রোফাইলগুলি এই ফোনে থাকে৷</string>
-    <string name="your_default_google_news_topic_preference">আপনার ডিফল্ট Google News বিষয় পছন্দ।</string>
     <string name="your_recent_apps_are_already_shown_above">আপনার সাম্প্রতিক অ্যাপ্লিকেশানগুলি ইতিমধ্যে উপরে দেখানো হয়েছে৷</string>
     <string name="your_reusable_text_shelf">আপনার পুনঃব্যবহারযোগ্য পাঠ্য তাক</string>
     <string name="your_routines_stay_saved_and_continue_to_run">আপনার রুটিন সংরক্ষিত থাকবে এবং চলতে থাকবে।</string>
@@ -1640,12 +1613,12 @@
     <string name="intro_search_preview_cd">একটি টাইপ করা অ্যাপের নাম এবং ম্যাচিং ফলাফল সহ দ্রুত অনুসন্ধান পূর্বরূপ</string>
     <string name="skip_intro">ভূমিকা এড়িয়ে যান</string>
     <string name="feedback_section_title">প্রতিক্রিয়া</string>
-    <string name="feedback_section_copy">KabirUI 6 উন্নত করতে সাহায্য করার জন্য একটি রেটিং শেয়ার করুন বা একটি বাগ রিপোর্ট করুন।</string>
+    <string name="feedback_section_copy">KabirUI 6.5 উন্নত করতে সাহায্য করার জন্য একটি রেটিং শেয়ার করুন বা একটি বাগ রিপোর্ট করুন।</string>
     <string name="feedback_rate_action">রেট এবং মতামত শেয়ার করুন</string>
     <string name="feedback_bug_action">একটি বাগ রিপোর্ট করুন</string>
-    <string name="feedback_rating_title">KabirUI 6 রেট করুন</string>
-    <string name="feedback_rating_prompt">KabirUI 6 আপনার জন্য কেমন কাজ করছে?</string>
-    <string name="feedback_star_description">KabirUI 6: %1$d তারা রেট করুন</string>
+    <string name="feedback_rating_title">KabirUI 6.5 রেট করুন</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 আপনার জন্য কেমন কাজ করছে?</string>
+    <string name="feedback_star_description">KabirUI 6.5: %1$d তারা রেট করুন</string>
     <string name="feedback_comment_label">মন্তব্য (ঐচ্ছিক)</string>
     <string name="feedback_bug_title">একটি বাগ রিপোর্ট করুন</string>
     <string name="feedback_bug_description_label">কি হয়েছে?</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">আপনি এখানে চান অ্যাপ্লিকেশন বাছুন. আপনি পরে হোম স্ক্রীন সাজাতে পারেন।</string>
     <string name="no_installed_apps_available">কোন ইনস্টল করা অ্যাপ্লিকেশন উপলব্ধ নেই.</string>
     <string name="home_modes_limit_reached">সর্বাধিক $count মোড পৌঁছে গেছে</string>
-    <string name="google_news_settings_hint">বাড়ির পাশে শিরোনাম দেখাতে সেটিংসে Google News সক্ষম করুন৷</string>
     <string name="open_features">খুলুন বৈশিষ্ট্য</string>
     <string name="clock_line_spacing_value">লাইন ব্যবধান: $value</string>
     <string name="app_widget_count">$count উইজেট</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, কালো পৃষ্ঠ, এবং সাদা নিয়ন্ত্রণ লঞ্চার একটি সামঞ্জস্যপূর্ণ চেহারা দেয়.</string>
     <string name="glacier">হিমবাহ</string>
     <string name="gold">সোনা</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">গুগল নিউজ আজকের শিরোনাম বিষয় সোয়াইপ ঐচ্ছিক বৈশিষ্ট্য</string>
     <string name="groups_camera_photo_music_and_video_apps">গ্রুপ ক্যামেরা, ফটো, মিউজিক এবং ভিডিও অ্যাপ।</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">বাদ দিন</string>
     <string name="drawer_category_buttons">নিচের ক্যাটাগরি বোতাম</string>
     <string name="drawer_category_buttons_sub">অ্যাপ ড্রয়ারের নিচে ক্যাটাগরি বোতাম দেখান</string>
-    <string name="gesture_lock_screen">স্ক্রিন লক করুন</string>
-    <string name="enable_lock_accessibility_service">অ্যাক্সেসিবিলিটি সেটিংসে KabirUI ডাবল-ট্যাপ করে লক চালু করুন।</string>
     <string name="lock_app">অ্যাপ লক করুন</string>
     <string name="unlock_app">অ্যাপ আনলক করুন</string>
     <string name="app_lock_prompt_title">অ্যাপ লক করা আছে</string>
@@ -2423,7 +2387,7 @@
     <string name="app_lock_remove_sub">এই অ্যাপটি আনলক করতে আপনিই যে তা নিশ্চিত করুন।</string>
     <string name="app_lock_requires_security">প্রথমে Android সেটিংসে একটি স্ক্রিন লক (PIN বা ফিঙ্গারপ্রিন্ট) সেট করুন।</string>
     <string name="intro_introducing">পরিচিতি</string>
-    <string name="intro_live_preview_title">KabirUI 6 ব্যবহার করে দেখুন</string>
+    <string name="intro_live_preview_title">KabirUI 6.5 ব্যবহার করে দেখুন</string>
     <string name="intro_preview_tab_home">হোম</string>
     <string name="intro_preview_tab_drawer">অ্যাপস</string>
     <string name="intro_preview_tab_search">খুঁজুন</string>

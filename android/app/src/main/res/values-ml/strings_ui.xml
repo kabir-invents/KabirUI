@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (ml) — Android resource translations -->
     <string name="app_name">കബീർയുഐ 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">ഗ്രിഡ് വലുപ്പം, സൗജന്യ പ്ലെയ്‌സ്‌മെൻ്റ്, ആക്സൻ്റ്, ലോക്ക്</string>
     <string name="settings_edit_tray_labels">ബാർ ലേബലുകൾ എഡിറ്റ് ചെയ്യുക</string>
     <string name="settings_edit_tray_labels_sub">ഓരോ ഐക്കണിനു കീഴിലും വാൾപേപ്പർ, വിജറ്റുകൾ, ആപ്പ് ടെക്സ്റ്റ് എന്നിവ കാണിക്കുക. ഓഫ് ഐക്കണുകൾ മാത്രം സൂക്ഷിക്കുന്നു.</string>
-    <string name="settings_google_news">Google വാർത്ത</string>
-    <string name="settings_google_news_sub">വീടിനടുത്തുള്ള തലക്കെട്ടുകൾ പേജ്</string>
     <string name="settings_adaptive_home">അഡാപ്റ്റീവ് ഹോം</string>
     <string name="settings_adaptive_home_sub">ഇപ്പോൾ നിർദ്ദേശിച്ച ആപ്പുകളുടെ സ്ട്രിപ്പ് - ഹോം പ്രൊഫൈലുകളല്ല</string>
     <string name="settings_home_modes">ഹോം മോഡുകൾ</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">ഓപ്ഷണൽ ലോഞ്ചർ ഫീച്ചറുകൾ ഓൺ അല്ലെങ്കിൽ ഓഫ് ചെയ്യുക</string>
     <string name="settings_feature_open">%1$s തുറക്കുക</string>
     <string name="settings_feature_turn_off">%1$s ഓഫാക്കണോ?</string>
-    <string name="settings_feature_reset_news">നിങ്ങളുടെ സംരക്ഷിച്ച Google വാർത്താ വിഷയം റീസെറ്റ് ചെയ്യും.</string>
     <string name="settings_feature_remove_modes">നിങ്ങളുടെ ഹോം സ്ക്രീനുകൾ സംരക്ഷിക്കപ്പെട്ടിരിക്കുന്നു. നിങ്ങൾ ഹോം മോഡുകൾ വീണ്ടും ഓണാക്കുമ്പോൾ നിങ്ങളുടെ ഷെഡ്യൂളുകൾ വീണ്ടും ആരംഭിക്കുന്നു.</string>
     <string name="settings_feature_keep_font">ക്രമീകരണങ്ങളിൽ മറ്റൊന്ന് തിരഞ്ഞെടുക്കുന്നത് വരെ നിങ്ങൾ തിരഞ്ഞെടുത്ത ഫോണ്ട് സജീവമായി തുടരും.</string>
     <string name="settings_feature_change_error">%1$s അപ്ഡേറ്റ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">ഫോൾഡർ എഡിറ്റ് ചെയ്യുക</string>
     <string name="enable">പ്രവർത്തനക്ഷമമാക്കുക</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">നിങ്ങൾക്ക് ആവശ്യമുള്ളപ്പോഴെല്ലാം സവിശേഷതകൾ പ്രവർത്തനക്ഷമമാക്കുക അല്ലെങ്കിൽ കുറുക്കുവഴികൾ ചേർക്കുക. നിങ്ങളുടെ ആപ്പ് ഡ്രോയറിലെ KabirUI ആപ്പുകളിൽ നിന്ന് KabirUI മാർക്കറ്റ് പിന്നീട് തുറക്കുക.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">വീടിനടുത്തുള്ള തലക്കെട്ടുകൾക്കായി KabirUI മാർക്കറ്റിൽ Google വാർത്ത പ്രവർത്തനക്ഷമമാക്കുക.</string>
     <string name="enable_notification_access_to_show_and_control_playback">പ്ലേബാക്ക് കാണിക്കുന്നതിനും നിയന്ത്രിക്കുന്നതിനും അറിയിപ്പ് ആക്‌സസ് പ്രവർത്തനക്ഷമമാക്കുക.</string>
     <string name="enter_a_city">ഒരു നഗരത്തിൽ പ്രവേശിക്കുക</string>
     <string name="example_content">ഉദാഹരണ ഉള്ളടക്കം</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">സൗജന്യ പ്ലേസ്മെൻ്റ്</string>
     <string name="gesture_profiles">ജെസ്റ്റർ പ്രൊഫൈലുകൾ</string>
     <string name="get_started">ആരംഭിക്കുക â</string>
-    <string name="google_news">Google വാർത്ത</string>
     <string name="got_it">മനസ്സിലായി</string>
     <string name="grid">ലേഔട്ട് ഗ്രിഡ്</string>
-    <string name="headlines_beside_home">വീടിനടുത്തുള്ള തലക്കെട്ടുകൾ</string>
     <string name="hidden_apps_are_locked">മറഞ്ഞിരിക്കുന്ന ആപ്പുകൾ ലോക്ക് ചെയ്‌തിരിക്കുന്നു</string>
     <string name="hidden_apps_stayed_locked">മറച്ച ആപ്പുകൾ ലോക്ക് ചെയ്‌ത നിലയിലാണ്.</string>
     <string name="hide">മറയ്ക്കുക</string>
@@ -376,17 +370,6 @@
     <string name="name">പേര്</string>
     <string name="new_home_mode">പുതിയ ഹോം മോഡ്</string>
     <string name="new_mode">പുതിയ മോഡ്</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Google വാർത്തയിൽ നിന്നുള്ള വാർത്തകൾ. വായിക്കാൻ ഒരു സ്റ്റോറി ടാപ്പ് ചെയ്യുക.</string>
-    <string name="news_for_you_topics">വിഷയങ്ങൾ തിരഞ്ഞെടുക്കുക</string>
-    <string name="news_for_you_local_feed_note">ഇത് ഈ ഉപകരണത്തിൽ നിങ്ങൾ തിരഞ്ഞെടുത്ത RSS വിഷയങ്ങളുടെ KabirUI മിക്സാണ്, Google അക്കൗണ്ട് റാങ്ക് ചെയ്ത ഫീഡല്ല.</string>
-    <string name="news_for_you_general_feed_note">വിഷയങ്ങളൊന്നും തിരഞ്ഞെടുത്തിട്ടില്ല. പൊതുവായ Google വാർത്തയുടെ തലക്കെട്ടുകൾ കാണിക്കുന്നു.</string>
-    <string name="news_open_google_news">Google വാർത്ത തുറക്കുക</string>
-    <string name="news_topic_for_you">നിനക്കായ്</string>
-    <string name="news_topic_technology">സാങ്കേതികവിദ്യ</string>
-    <string name="news_topic_world">ലോകം</string>
-    <string name="news_topic_business">ബിസിനസ്സ്</string>
-    <string name="news_topic_science">ശാസ്ത്രം</string>
-    <string name="news_topic_entertainment">വിനോദം</string>
     <string name="no_kabirui_widgets_saved_here_yet">KabirUI വിജറ്റുകളൊന്നും ഇതുവരെ ഇവിടെ സംരക്ഷിച്ചിട്ടില്ല.</string>
     <string name="no_matches">പൊരുത്തങ്ങളൊന്നുമില്ല</string>
     <string name="no_music_apps_found">സംഗീത ആപ്പുകളൊന്നും കണ്ടെത്തിയില്ല.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">ക്രമീകരണങ്ങൾ തുറക്കുക</string>
     <string name="open_wallpaper_market">വാൾപേപ്പർ മാർക്കറ്റ് തുറക്കുക</string>
     <string name="opening_the_app_drawer">ആപ്പ് ഡ്രോയർ തുറക്കുന്നു</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">നിങ്ങൾ Google വാർത്തയിലേക്ക് സ്വൈപ്പ് ചെയ്യുമ്പോൾ ഈ വിഷയത്തിൽ തുറക്കുന്നു.</string>
     <string name="organize_categories">വിഭാഗങ്ങൾ സംഘടിപ്പിക്കുക</string>
     <string name="pause_every_routine_at_once">എല്ലാ ദിനചര്യകളും ഒരേസമയം നിർത്തുക</string>
     <string name="performance">പ്രകടനം</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">കേൾക്കാൻ തുടങ്ങുക</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">ഫീച്ചർ ചെയ്‌തത് ഉപയോഗിച്ച് ആരംഭിക്കുക · നിങ്ങൾക്ക് ഓരോ മുഖവും വേണമെങ്കിൽ എല്ലാം ബ്രൗസ് ചെയ്യുക</string>
     <string name="stays_on_your_phone">നിങ്ങളുടെ ഫോണിൽ തുടരുന്നു</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">നിങ്ങളുടെ ബ്രൗസറിൽ സ്റ്റോറികൾ തുറക്കുന്നു. Google News RSS-ൽ നിന്നാണ് ഉള്ളടക്കം വരുന്നത്.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">സ്റ്റുഡിയോകൾ പ്രീസെറ്റുകൾ സൂക്ഷിക്കുകയും കൈമാറ്റം ചെയ്യുകയും ചെയ്യുന്നു. ദൈനംദിന നിയന്ത്രണങ്ങൾ വീടിനും ഉപയോഗത്തിനും കീഴിൽ പ്രവർത്തിക്കുന്നു.</string>
     <string name="study_session">â പഠന സെഷൻ</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">നിയന്ത്രിത ചലനത്തോടുകൂടിയ ശാന്തമായ വേഗത.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">വാൾപേപ്പറുമായി പൊരുത്തപ്പെടുന്ന നിറമുള്ള പരിചിതമായ 4 × 6 വീട്.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">നിങ്ങളുടെ ഫോൺ, വാച്ച്, ഇയർബഡുകൾ എന്നിവയ്‌ക്കായി ഒരു ഗ്ലാസ് റിംഗ്</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">വിഷയ ചിപ്പുകളുള്ള ഒരു ഇടത്-ഓഫ് ഹോം Google വാർത്താ ഫീഡ്. ഏതെങ്കിലും സ്റ്റോറി നിങ്ങളുടെ ബ്രൗസറിൽ തുറക്കാൻ ടാപ്പ് ചെയ്യുക.</string>
     <string name="a_list_for_your_next_shop">നിങ്ങളുടെ അടുത്ത ഷോപ്പിനുള്ള ഒരു ലിസ്റ്റ്</string>
     <string name="a_little_fresh_air">അല്പം ശുദ്ധവായു</string>
     <string name="a_little_space_for_focused_work">ശ്രദ്ധ കേന്ദ്രീകരിച്ചുള്ള ജോലിക്ക് കുറച്ച് ഇടം.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">ഏറ്റവും കൂടുതൽ ഉപയോഗിച്ച ആപ്പുകൾ കാണിക്കാൻ ആൻഡ്രോയിഡ് ക്രമീകരണങ്ങളിൽ ഉപയോഗ ആക്‌സസ് പ്രവർത്തനക്ഷമമാക്കുക.</string>
     <string name="enabled">പ്രവർത്തനക്ഷമമാക്കി</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">നിങ്ങൾക്ക് മാറാനോ ഷെഡ്യൂൾ ചെയ്യാനോ കഴിയുന്ന പ്രത്യേക ഹോം പ്രൊഫൈലുകൾ പ്രവർത്തനക്ഷമമാക്കുന്നു. ഡ്രോയർ പങ്കിടുന്നു.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">വീടിൻ്റെ ഇടതുവശത്തുള്ള Google വാർത്താ പേജ് പ്രവർത്തനക്ഷമമാക്കുന്നു. ഈ ഫീച്ചറിൽ നിന്ന് എപ്പോൾ വേണമെങ്കിലും ഡിഫോൾട്ട് വിഷയം തിരഞ്ഞെടുക്കുക.</string>
     <string name="energy_beads">ഊർജ്ജ മുത്തുകൾ</string>
     <string name="enter_a_name_for_this_category">ഈ വിഭാഗത്തിന് ഒരു പേര് നൽകുക.</string>
     <string name="enter_a_valid_web_address">സാധുവായ ഒരു വെബ് വിലാസം നൽകുക.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">ഗ്ലാസ് ചിപ്സ്</string>
     <string name="go_for_a_walk">നടക്കാൻ പോകുക</string>
     <string name="google">ഗൂഗിൾ</string>
-    <string name="google_news_beside_home">വീടിനടുത്തുള്ള Google വാർത്ത</string>
-    <string name="google_news_today_headlines_topics_swipe">ഗൂഗിൾ ന്യൂസ് ഇന്നത്തെ തലക്കെട്ടുകൾ വിഷയങ്ങൾ സ്വൈപ്പ് ചെയ്യുന്നു</string>
     <string name="google_search_suggestion">Google തിരയൽ നിർദ്ദേശം</string>
     <string name="group_several_apps_in_one_app_open_routine">ഒരു ആപ്പ്-ഓപ്പൺ ദിനചര്യയിൽ നിരവധി ആപ്പുകൾ ഗ്രൂപ്പ് ചെയ്യുക</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">സ്‌കൂൾ, ജോലി, അല്ലെങ്കിൽ പ്രോജക്‌റ്റ് എന്നിവയ്‌ക്കായി നിങ്ങൾ ഉപയോഗിക്കുന്ന ആപ്പുകൾ ഗ്രൂപ്പുചെയ്യുക.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">ഇല സെൽ</string>
     <string name="left">വിട്ടുപോയി</string>
     <string name="link_board">ലിങ്ക് ബോർഡ്</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">തിരയൽ, Google വാർത്ത എന്നിവയിൽ നിന്നുള്ള ലിങ്കുകൾ നിങ്ങളുടെ സിസ്റ്റം ബ്രൗസറിൽ തുറക്കുന്നു. പഴയ ബ്രൗസർ ഡ്രോയർ പിന്നുകൾ മായ്‌ച്ചു.</string>
     <string name="liquid_core">ലിക്വിഡ് കോർ</string>
     <string name="liquid_wave">ദ്രാവക തരംഗം</string>
     <string name="loading_weather">കാലാവസ്ഥ ലോഡുചെയ്യുന്നു…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">ചലനമില്ല; മാറ്റങ്ങൾ തൽക്ഷണം ദൃശ്യമാകും.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">ഇവൻ്റ് ട്രിഗറുകൾക്ക് അനുമതി ആവശ്യപ്പെടുന്നില്ല. KabirUI പ്രവർത്തിക്കുമ്പോൾ ആപ്പ്, ഹെഡ്‌ഫോൺ, അൺലോക്ക്, സ്‌ക്രീൻ, Wi-Fi, ബാറ്ററി, പവർ മാറ്റങ്ങൾ എന്നിവ പരിശോധിക്കുന്നു. സമയക്രമങ്ങൾ പശ്ചാത്തലത്തിൽ പ്രവർത്തിക്കാം. Wi-Fi പേരുകൾ ഒരിക്കലും വായിക്കില്ല.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">അനുമതികൾ ആവശ്യമില്ല. ഫോണ്ടുകൾ KabirUI-യിൽ നിർമ്മിച്ചിരിക്കുന്നു.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">അനുമതികൾ ആവശ്യമില്ല. ഇൻ്റർനെറ്റിലൂടെ Google വാർത്തയിൽ നിന്ന് സ്റ്റോറികൾ ലോഡ് ചെയ്യുന്നു.</string>
     <string name="no_widgets_match_your_search">നിങ്ങളുടെ തിരയലുമായി പൊരുത്തപ്പെടുന്ന വിജറ്റുകളൊന്നും ഇല്ല.</string>
     <string name="none">ഒന്നുമില്ല</string>
     <string name="notes_that_stay_close">അടുത്ത് നിൽക്കുന്ന കുറിപ്പുകൾ</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">സൺറൈസ് ആർക്ക്</string>
     <string name="sunset_arc">സൺസെറ്റ് ആർക്ക്</string>
     <string name="swipe_down_on_home">വീട്ടിലേക്ക് താഴേക്ക് സ്വൈപ്പ് ചെയ്യുക</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Google വാർത്താ തലക്കെട്ടുകൾക്കായി വീട്ടിൽ നിന്ന് വലത്തേക്ക് സ്വൈപ്പ് ചെയ്യുക. നിങ്ങളുടെ ബ്രൗസറിൽ ഒരു വിഷയം തിരഞ്ഞെടുത്ത് സ്റ്റോറികൾ തുറക്കുക.</string>
     <string name="swipe_up_on_home">ഹോം മുകളിലേക്ക് സ്വൈപ്പ് ചെയ്യുക</string>
     <string name="switch_between_grid_and_list">ഗ്രിഡിനും ലിസ്റ്റിനും ഇടയിൽ മാറുക</string>
     <string name="switch_by_hand_or_on_a_schedule">കൈകൊണ്ടോ ഷെഡ്യൂളിലോ മാറുക</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">നിങ്ങൾക്ക് $MAX_CUSTOM_CATEGORIES ഇഷ്‌ടാനുസൃത വിഭാഗങ്ങൾ വരെ സൃഷ്‌ടിക്കാനാകും.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">നിങ്ങൾക്ക് ഇവിടെ $MAX_PROFILES_PER_APP പ്രൊഫൈലുകൾ വരെ സംരക്ഷിക്കാം.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">നിങ്ങളുടെ സജീവ ലോഞ്ചർ ക്രമീകരണങ്ങളും സംരക്ഷിച്ച പ്രൊഫൈലുകളും ഈ ഫോണിൽ നിലനിൽക്കും.</string>
-    <string name="your_default_google_news_topic_preference">നിങ്ങളുടെ ഡിഫോൾട്ട് Google വാർത്താ വിഷയ മുൻഗണന.</string>
     <string name="your_recent_apps_are_already_shown_above">നിങ്ങളുടെ സമീപകാല ആപ്പുകൾ ഇതിനകം മുകളിൽ കാണിച്ചിരിക്കുന്നു.</string>
     <string name="your_reusable_text_shelf">നിങ്ങളുടെ വീണ്ടും ഉപയോഗിക്കാവുന്ന ടെക്സ്റ്റ് ഷെൽഫ്</string>
     <string name="your_routines_stay_saved_and_continue_to_run">നിങ്ങളുടെ ദിനചര്യകൾ സംരക്ഷിച്ച് പ്രവർത്തിക്കുന്നത് തുടരുക.</string>
@@ -1640,12 +1613,12 @@
     <string name="intro_search_preview_cd">ടൈപ്പ് ചെയ്‌ത ആപ്പ് പേരും പൊരുത്തപ്പെടുന്ന ഫലവുമുള്ള ദ്രുത തിരയൽ പ്രിവ്യൂ</string>
     <string name="skip_intro">ആമുഖം ഒഴിവാക്കുക</string>
     <string name="feedback_section_title">പ്രതികരണം</string>
-    <string name="feedback_section_copy">KabirUI 6 മെച്ചപ്പെടുത്താൻ സഹായിക്കുന്നതിന് ഒരു റേറ്റിംഗ് പങ്കിടുക അല്ലെങ്കിൽ ഒരു ബഗ് റിപ്പോർട്ട് ചെയ്യുക.</string>
+    <string name="feedback_section_copy">KabirUI 6.5 മെച്ചപ്പെടുത്താൻ സഹായിക്കുന്നതിന് ഒരു റേറ്റിംഗ് പങ്കിടുക അല്ലെങ്കിൽ ഒരു ബഗ് റിപ്പോർട്ട് ചെയ്യുക.</string>
     <string name="feedback_rate_action">ഫീഡ്ബാക്ക് റേറ്റുചെയ്ത് പങ്കിടുക</string>
     <string name="feedback_bug_action">ഒരു ബഗ് റിപ്പോർട്ട് ചെയ്യുക</string>
-    <string name="feedback_rating_title">KabirUI 6 റേറ്റ് ചെയ്യുക</string>
-    <string name="feedback_rating_prompt">KabirUI 6 നിങ്ങൾക്കായി എങ്ങനെ പ്രവർത്തിക്കുന്നു?</string>
-    <string name="feedback_star_description">KabirUI 6 റേറ്റ് ചെയ്യുക: %1$d നക്ഷത്രങ്ങൾ</string>
+    <string name="feedback_rating_title">KabirUI 6.5 റേറ്റ് ചെയ്യുക</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 നിങ്ങൾക്കായി എങ്ങനെ പ്രവർത്തിക്കുന്നു?</string>
+    <string name="feedback_star_description">KabirUI 6.5 റേറ്റ് ചെയ്യുക: %1$d നക്ഷത്രങ്ങൾ</string>
     <string name="feedback_comment_label">അഭിപ്രായം (ഓപ്ഷണൽ)</string>
     <string name="feedback_bug_title">ഒരു ബഗ് റിപ്പോർട്ട് ചെയ്യുക</string>
     <string name="feedback_bug_description_label">എന്ത് സംഭവിച്ചു?</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">നിങ്ങൾക്ക് ആവശ്യമുള്ള ആപ്പുകൾ ഇവിടെ തിരഞ്ഞെടുക്കുക. നിങ്ങൾക്ക് പിന്നീട് ഹോം സ്‌ക്രീൻ ക്രമീകരിക്കാം.</string>
     <string name="no_installed_apps_available">ഇൻസ്റ്റാൾ ചെയ്ത ആപ്പുകളൊന്നും ലഭ്യമല്ല.</string>
     <string name="home_modes_limit_reached">പരമാവധി $count മോഡുകൾ എത്തി</string>
-    <string name="google_news_settings_hint">ഹോമിന് അരികിൽ തലക്കെട്ടുകൾ കാണിക്കാൻ ക്രമീകരണങ്ങളിൽ Google വാർത്ത പ്രവർത്തനക്ഷമമാക്കുക.</string>
     <string name="open_features">ഫീച്ചറുകൾ തുറക്കുക</string>
     <string name="clock_line_spacing_value">ലൈൻ സ്പേസിംഗ്: $value</string>
     <string name="app_widget_count">$count വിജറ്റുകൾ</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">ഗീസ്റ്റ് സാൻസ്, കറുത്ത പ്രതലങ്ങൾ, വെള്ള നിയന്ത്രണങ്ങൾ എന്നിവ ലോഞ്ചറിന് സ്ഥിരമായ രൂപം നൽകുന്നു.</string>
     <string name="glacier">ഹിമാനികൾ</string>
     <string name="gold">സ്വർണ്ണം</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">ഗൂഗിൾ ന്യൂസ് ടുഡേ തലക്കെട്ടുകൾ വിഷയങ്ങൾ സ്വൈപ്പ് ഓപ്ഷണൽ ഫീച്ചർ</string>
     <string name="groups_camera_photo_music_and_video_apps">ക്യാമറ, ഫോട്ടോ, സംഗീതം, വീഡിയോ ആപ്പുകൾ എന്നിവ ഗ്രൂപ്പുകൾ.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">അടയ്ക്കുക</string>
     <string name="drawer_category_buttons">താഴെയുള്ള വിഭാഗ ബട്ടണുകൾ</string>
     <string name="drawer_category_buttons_sub">ആപ്പ് ഡ്രോയറിന്റെ താഴെ വിഭാഗ ബട്ടണുകൾ കാണിക്കുക</string>
-    <string name="gesture_lock_screen">സ്ക്രീൻ ലോക്ക് ചെയ്യുക</string>
-    <string name="enable_lock_accessibility_service">പ്രവേശനക്ഷമത ക്രമീകരണങ്ങളിൽ KabirUI ഡബിൾ-ടാപ്പ് ലോക്ക് പ്രവർത്തനക്ഷമമാക്കുക.</string>
     <string name="lock_app">ആപ്പ് ലോക്ക് ചെയ്യുക</string>
     <string name="unlock_app">ആപ്പ് അൺലോക്ക് ചെയ്യുക</string>
     <string name="app_lock_prompt_title">ആപ്പ് ലോക്ക് ചെയ്തു</string>
@@ -2423,7 +2387,7 @@
     <string name="app_lock_remove_sub">ഈ ആപ്പ് അൺലോക്ക് ചെയ്യാൻ നിങ്ങളാണെന്ന് സ്ഥിരീകരിക്കുക.</string>
     <string name="app_lock_requires_security">ആദ്യം Android ക്രമീകരണങ്ങളിൽ സ്ക്രീൻ ലോക്ക് (PIN അല്ലെങ്കിൽ വിരലടയാളം) സജ്ജമാക്കുക.</string>
     <string name="intro_introducing">അവതരിപ്പിക്കുന്നു</string>
-    <string name="intro_live_preview_title">KabirUI 6 പരീക്ഷിക്കൂ</string>
+    <string name="intro_live_preview_title">KabirUI 6.5 പരീക്ഷിക്കൂ</string>
     <string name="intro_preview_tab_home">ഹോം</string>
     <string name="intro_preview_tab_drawer">ആപ്പുകൾ</string>
     <string name="intro_preview_tab_search">തിരയുക</string>

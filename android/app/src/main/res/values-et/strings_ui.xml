@@ -1,7 +1,7 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (et) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Vidin pole saadaval</string>
     <string name="settings_title">Seaded</string>
     <string name="settings_language">Keel</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Võre suurus, vaba paigutus, aktsent ja lukk</string>
     <string name="settings_edit_tray_labels">Redigeeri ribade silte</string>
     <string name="settings_edit_tray_labels_sub">Kuva taustapilt, vidinad, rakenduste tekst iga ikooni all. Väljas säilitab ainult ikoonid.</string>
-    <string name="settings_google_news">Google News</string>
-    <string name="settings_google_news_sub">Pealkirjade leht kodu kõrval</string>
     <string name="settings_adaptive_home">Kohanduv kodu</string>
     <string name="settings_adaptive_home_sub">Nüüd riba soovitatud rakendustest – mitte koduprofiilidest</string>
     <string name="settings_home_modes">Kodurežiimid</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Lülitage valikulised käivitusfunktsioonid sisse või välja</string>
     <string name="settings_feature_open">Ava %1$s</string>
     <string name="settings_feature_turn_off">Kas lülitada %1$s välja?</string>
-    <string name="settings_feature_reset_news">Teie salvestatud Google Newsi teema lähtestatakse.</string>
     <string name="settings_feature_remove_modes">Teie avakuvad jäävad salvestatuks. Teie ajakava algab uuesti, kui lülitate kodurežiimid uuesti sisse.</string>
     <string name="settings_feature_keep_font">Teie valitud font jääb aktiivseks, kuni valite seadetes teise fondi.</string>
     <string name="settings_feature_change_error">%1$s ei saanud värskendada. Proovi uuesti.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Redigeeri kausta</string>
     <string name="enable">Luba</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Lubage funktsioonid või lisage otseteed millal iganes soovite. Avage KabirUI turg hiljem oma rakenduste sahtlis olevast KabirUI rakendustest.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Lubage Google News KabirUI Marketis kodu kõrval olevate pealkirjade jaoks.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Taasesituse kuvamiseks ja juhtimiseks lubage juurdepääs märguannetele.</string>
     <string name="enter_a_city">Sisestage linn</string>
     <string name="example_content">Näidissisu</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Tasuta paigutus</string>
     <string name="gesture_profiles">ŽESTE PROFIILID</string>
     <string name="get_started">Alustage â</string>
-    <string name="google_news">Google News</string>
     <string name="got_it">Sain aru</string>
     <string name="grid">Paigutusruudustik</string>
-    <string name="headlines_beside_home">Pealkirjad kodu kõrval</string>
     <string name="hidden_apps_are_locked">Peidetud rakendused on lukustatud</string>
     <string name="hidden_apps_stayed_locked">Peidetud rakendused jäid lukustatuks.</string>
     <string name="hide">Peida</string>
@@ -376,17 +370,6 @@
     <string name="name">Nimi</string>
     <string name="new_home_mode">Uus kodurežiim</string>
     <string name="new_mode">Uus režiim</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Uudised Google Newsist. Puudutage lugemiseks lugu.</string>
-    <string name="news_for_you_topics">Valige teemad</string>
-    <string name="news_for_you_local_feed_note">See on KabirUI segu teie valitud RSS-i teemadest selles seadmes, mitte Google\'i konto asetusega voog.</string>
-    <string name="news_for_you_general_feed_note">Teemasid pole valitud. Kuvatakse Google Newsi üldpealkirjad.</string>
-    <string name="news_open_google_news">Avage Google News</string>
-    <string name="news_topic_for_you">Sinu jaoks</string>
-    <string name="news_topic_technology">Tehnoloogia</string>
-    <string name="news_topic_world">Maailm</string>
-    <string name="news_topic_business">Äri</string>
-    <string name="news_topic_science">Teadus</string>
-    <string name="news_topic_entertainment">Meelelahutus</string>
     <string name="no_kabirui_widgets_saved_here_yet">Siia pole veel KabirUI vidinaid salvestatud.</string>
     <string name="no_matches">Vasteid pole</string>
     <string name="no_music_apps_found">Muusikarakendusi ei leitud.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Ava seaded</string>
     <string name="open_wallpaper_market">Avage taustapilditurg</string>
     <string name="opening_the_app_drawer">Rakenduste sahtli avamine</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Avaneb selle teema kohta, kui libistate Google Newsi.</string>
     <string name="organize_categories">Kategooriate korraldamine</string>
     <string name="pause_every_routine_at_once">Peatage iga rutiin korraga</string>
     <string name="performance">Esitus</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Hakka kuulama</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Alustage valikust Esiletõstetud · sirvige kõiki, kui soovite iga nägu</string>
     <string name="stays_on_your_phone">Jääb teie telefoni</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Lood avanevad teie brauseris. Sisu pärineb Google Newsi RSS-ist.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Stuudiod säilitavad eelseadeid ja edastavad. Igapäevased juhtnupud asuvad jaotises Kodu ja kasutamine.</string>
     <string name="study_session">â Õppesessioon</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Rahulik tempo vaoshoitud liikumisega.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Tuttav 4 × 6 kodu tapeediga sobiva värviga.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Klaasjas sõrmus teie telefonile, kellale ja kõrvaklappidele</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Kodu vasakpoolne Google\'i uudiste voog teemalõikudega. Puudutage mis tahes lugu, et see brauseris avada.</string>
     <string name="a_list_for_your_next_shop">Teie järgmise poe nimekiri</string>
     <string name="a_little_fresh_air">Natuke värsket õhku</string>
     <string name="a_little_space_for_focused_work">Natuke ruumi keskendunud tööks.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Enimkasutatavate rakenduste kuvamiseks lubage Androidi seadetes kasutusjuurdepääs.</string>
     <string name="enabled">Lubatud</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Lubab eraldi koduprofiilid, mida saate vahetada või ajastada. Sahtel jääb ühiseks.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Lubab Google Newsi lehe kodu vasakul. Valige sellest funktsioonist igal ajal vaiketeema.</string>
     <string name="energy_beads">Energia helmed</string>
     <string name="enter_a_name_for_this_category">Sisestage sellele kategooriale nimi.</string>
     <string name="enter_a_valid_web_address">Sisestage kehtiv veebiaadress.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Klaasitükid</string>
     <string name="go_for_a_walk">Mine jalutama</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Google News kodu kõrval</string>
-    <string name="google_news_today_headlines_topics_swipe">Google\'i uudiste tänaste pealkirjade teemad pühkige</string>
     <string name="google_search_suggestion">Google\'i otsingu soovitus</string>
     <string name="group_several_apps_in_one_app_open_routine">Grupeerige mitu rakendust ühte rakenduste avamise rutiini</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Grupeerige rakendused, mida kasutate koolis, tööl või projektis.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Leaf Cell</string>
     <string name="left">vasakule</string>
     <string name="link_board">Link tahvel</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Otsingu ja Google Newsi lingid avanevad teie süsteemibrauseris. Vanad brauseri sahtli tihvtid on tühjendatud.</string>
     <string name="liquid_core">Vedel südamik</string>
     <string name="liquid_wave">Vedellaine</string>
     <string name="loading_weather">Ilmateate laadimine…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Liikumine puudub; muutused ilmuvad koheselt.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Sündmuste käivitajate jaoks pole luba küsitud. KabirUI töötamise ajal kontrollitakse rakenduse, kõrvaklappide, avamise, ekraani, WiFi, aku ja toite muudatusi. Ajarutiinid võivad taustal töötada. Wi-Fi nimesid ei loeta kunagi.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Lube pole vaja. Fondid on KabirUI-sse sisse ehitatud.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Lube pole vaja. Lood laaditakse Google Newsist Interneti kaudu.</string>
     <string name="no_widgets_match_your_search">Teie otsingule ei vasta ükski vidin.</string>
     <string name="none">mitte ühtegi</string>
     <string name="notes_that_stay_close">Märkmed, mis jäävad lähedale</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Päikesetõusu kaar</string>
     <string name="sunset_arc">Päikeseloojangu kaar</string>
     <string name="swipe_down_on_home">Pühkige avalehel alla</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Google Newsi pealkirjade vaatamiseks pühkige kodust paremale. Valige teema ja avage oma brauseris lood.</string>
     <string name="swipe_up_on_home">Pühkige avalehel üles</string>
     <string name="switch_between_grid_and_list">Liiguta ruudustiku ja loendi vahel</string>
     <string name="switch_by_hand_or_on_a_schedule">Lülitage käsitsi või graafiku alusel</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Saate luua kuni $MAX_CUSTOM_CATEGORIES kohandatud kategooriat.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Siin saate salvestada kuni $MAX_PROFILES_PER_APP profiili.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Teie aktiivsed käivitusprogrammi seaded ja salvestatud profiilid jäävad sellesse telefoni.</string>
-    <string name="your_default_google_news_topic_preference">Teie Google Newsi vaiketeema-eelistus.</string>
     <string name="your_recent_apps_are_already_shown_above">Teie hiljutised rakendused on juba ülal kuvatud.</string>
     <string name="your_reusable_text_shelf">Teie korduvkasutatav tekstiriiul</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Teie rutiinid jäävad salvestatuks ja jätkavad töötamist.</string>
@@ -1640,12 +1613,12 @@
     <string name="intro_search_preview_cd">Kiirotsingu eelvaade sisestatud rakenduse nime ja vastava tulemusega</string>
     <string name="skip_intro">Jäta sissejuhatus vahele</string>
     <string name="feedback_section_title">Tagasiside</string>
-    <string name="feedback_section_copy">Jagage hinnangut või teatage veast, et aidata KabirUI 6 täiustada.</string>
+    <string name="feedback_section_copy">Jagage hinnangut või teatage veast, et aidata KabirUI 6.5 täiustada.</string>
     <string name="feedback_rate_action">Hinnake ja jagage tagasisidet</string>
     <string name="feedback_bug_action">Teatage veast</string>
-    <string name="feedback_rating_title">Hinda KabirUI 6</string>
-    <string name="feedback_rating_prompt">Kuidas KabirUI 6 teie jaoks töötab?</string>
-    <string name="feedback_star_description">Hinda KabirUI 6: %1$d tärni</string>
+    <string name="feedback_rating_title">Hinda KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Kuidas KabirUI 6.5 teie jaoks töötab?</string>
+    <string name="feedback_star_description">Hinda KabirUI 6.5: %1$d tärni</string>
     <string name="feedback_comment_label">Kommentaar (valikuline)</string>
     <string name="feedback_bug_title">Teatage veast</string>
     <string name="feedback_bug_description_label">Mis juhtus?</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Valige siit soovitud rakendused. Saate avakuva hiljem korraldada.</string>
     <string name="no_installed_apps_available">Installitud rakendusi pole saadaval.</string>
     <string name="home_modes_limit_reached">$count režiimide maksimum on saavutatud</string>
-    <string name="google_news_settings_hint">Lubage seadetes Google News, et kuvada avalehe kõrval pealkirju.</string>
     <string name="open_features">Ava funktsioonid</string>
     <string name="clock_line_spacing_value">Reavahe: $value</string>
     <string name="app_widget_count">$count vidinad</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, mustad pinnad ja valged juhtnupud annavad kanderaketile ühtlase välimuse.</string>
     <string name="glacier">Liustik</string>
     <string name="gold">Kuldne</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">Google\'i uudised täna pealkirjad teemad pühkimine valikuline funktsioon</string>
     <string name="groups_camera_photo_music_and_video_apps">Grupib kaamera-, foto-, muusika- ja videorakendusi.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Sulge</string>
     <string name="drawer_category_buttons">Alumised kategoorianupud</string>
     <string name="drawer_category_buttons_sub">Kuva kategoorianuppe rakenduste sahtli allosas</string>
-    <string name="gesture_lock_screen">Lukusta ekraan</string>
-    <string name="enable_lock_accessibility_service">Luba Juurdepääsetavuse seadetes KabirUI topeltpuudutusega lukustamine.</string>
     <string name="lock_app">Lukusta rakendus</string>
     <string name="unlock_app">Ava rakenduse lukustus</string>
     <string name="app_lock_prompt_title">Rakendus on lukustatud</string>
@@ -2423,7 +2387,7 @@
     <string name="app_lock_remove_sub">Kinnita, et see oled sina, et see rakendus avada.</string>
     <string name="app_lock_requires_security">Määra esmalt Androidi seadetes ekraanilukk (PIN või sõrmejälg).</string>
     <string name="intro_introducing">Tutvustame</string>
-    <string name="intro_live_preview_title">Proovi KabirUI 6</string>
+    <string name="intro_live_preview_title">Proovi KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Avakuva</string>
     <string name="intro_preview_tab_drawer">Rakendused</string>
     <string name="intro_preview_tab_search">Otsi</string>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (b+fil) — Android resource translations -->
     <string name="app_name">KabirUI</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Grid, pagkakalagay, mga kulay, at lock</string>
     <string name="settings_edit_tray_labels">I-edit ang mga label ng bar</string>
     <string name="settings_edit_tray_labels_sub">Ipakita ang Wallpaper, Mga Widget, teksto ng Apps sa ilalim ng bawat icon. Naka-off ang mga icon lamang.</string>
-    <string name="settings_google_news">Google News</string>
-    <string name="settings_google_news_sub">Pahina ng mga headline sa tabi ng bahay</string>
     <string name="settings_adaptive_home">Naaangkop na Home</string>
     <string name="settings_adaptive_home_sub">Mag-alis ngayon ng mga iminungkahing app — hindi mga profile sa bahay</string>
     <string name="settings_home_modes">Mga Mode ng Tahanan</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">I-on o i-off ang mga opsyonal na feature ng launcher</string>
     <string name="settings_feature_open">Buksan ang %1$s</string>
     <string name="settings_feature_turn_off">I-off ang %1$s?</string>
-    <string name="settings_feature_reset_news">Mare-reset ang iyong naka-save na paksa sa Google News.</string>
     <string name="settings_feature_remove_modes">Mananatiling naka-save ang iyong mga home screen. Magsisimula muli ang iyong mga iskedyul kapag na-on mo muli ang Mga Home Mode.</string>
     <string name="settings_feature_keep_font">Ang iyong napiling font ay mananatiling aktibo hanggang sa pumili ka ng isa pa sa Mga Setting.</string>
     <string name="settings_feature_change_error">Hindi ma-update ang %1$s. Subukan muli.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">I-edit ang folder</string>
     <string name="enable">Paganahin</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Paganahin ang mga feature o magdagdag ng mga shortcut kahit kailan mo gusto. Buksan ang KabirUI Market mamaya mula sa KabirUI apps sa iyong app drawer.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Paganahin ang Google News sa KabirUI Market para sa mga headline sa tabi ng bahay.</string>
     <string name="enable_notification_access_to_show_and_control_playback">I-enable ang access sa notification para ipakita at kontrolin ang pag-playback.</string>
     <string name="enter_a_city">Pumasok sa isang lungsod</string>
     <string name="example_content">Halimbawang nilalaman</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Libreng paglalagay</string>
     <string name="gesture_profiles">MGA PROFILE NG GESTURE</string>
     <string name="get_started">Magsimula â</string>
-    <string name="google_news">Google News</string>
     <string name="got_it">Nakuha ko</string>
     <string name="grid">Layout grid</string>
-    <string name="headlines_beside_home">Mga headline sa tabi ng bahay</string>
     <string name="hidden_apps_are_locked">Naka-lock ang mga nakatagong app</string>
     <string name="hidden_apps_stayed_locked">Nanatiling naka-lock ang mga nakatagong app.</string>
     <string name="hide">Magtago</string>
@@ -376,17 +370,6 @@
     <string name="name">Pangalan</string>
     <string name="new_home_mode">Bagong mode sa bahay</string>
     <string name="new_mode">BAGONG MODO</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Balita mula sa Google News. Pindutin ang isang kuwento para basahin.</string>
-    <string name="news_for_you_topics">Pumili ng mga paksa</string>
-    <string name="news_for_you_local_feed_note">Isa itong KabirUI mix ng iyong mga napiling RSS na paksa sa device na ito, hindi isang Google account-ranked feed.</string>
-    <string name="news_for_you_general_feed_note">Walang napiling paksa. Ipinapakita ang pangkalahatang mga headline ng Google News.</string>
-    <string name="news_open_google_news">Buksan ang Google News</string>
-    <string name="news_topic_for_you">Para sayo</string>
-    <string name="news_topic_technology">Teknolohiya</string>
-    <string name="news_topic_world">mundo</string>
-    <string name="news_topic_business">negosyo</string>
-    <string name="news_topic_science">Agham</string>
-    <string name="news_topic_entertainment">Libangan</string>
     <string name="no_kabirui_widgets_saved_here_yet">Wala pang naka-save na mga widget ng KabirUI dito.</string>
     <string name="no_matches">Walang tugma</string>
     <string name="no_music_apps_found">Walang nakitang music app.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Buksan ang mga setting</string>
     <string name="open_wallpaper_market">Buksan ang Wallpaper Market</string>
     <string name="opening_the_app_drawer">Binubuksan ang drawer ng app</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Nagbubukas sa paksang ito kapag nag-swipe ka sa Google News.</string>
     <string name="organize_categories">Ayusin ang mga kategorya</string>
     <string name="pause_every_routine_at_once">I-pause ang bawat routine nang sabay-sabay</string>
     <string name="performance">Pagganap</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Simulan ang pakikinig</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Magsimula sa Itinatampok · i-browse ang Lahat kung gusto mo ang bawat mukha</string>
     <string name="stays_on_your_phone">Nananatili sa iyong telepono</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Bukas ang mga kwento sa iyong browser. Ang nilalaman ay mula sa Google News RSS.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Ang mga studio ay nagpapanatili ng mga preset at paglipat. Ang mga pang-araw-araw na kontrol ay live sa ilalim ng Tahanan at Paggamit.</string>
     <string name="study_session">â Sesyon ng pag-aaral</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Isang kalmadong bilis na may pinipigilang paggalaw.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Isang pamilyar na 4 × 6 na bahay na may kulay na katugma sa wallpaper.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Isang malasalaming singsing para sa iyong telepono, relo, at earbuds</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Isang left-of-home na Google News feed na may mga chips ng paksa. I-tap ang anumang kwento para buksan ito sa iyong browser.</string>
     <string name="a_list_for_your_next_shop">Isang listahan para sa iyong susunod na tindahan</string>
     <string name="a_little_fresh_air">Medyo sariwang hangin</string>
     <string name="a_little_space_for_focused_work">Isang maliit na espasyo para sa nakatutok na trabaho.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Paganahin ang Pag-access sa Paggamit sa mga setting ng Android upang ipakita ang karamihan sa mga ginagamit na app.</string>
     <string name="enabled">Pinagana</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Pinapagana ang mga hiwalay na profile sa bahay na maaari mong palitan o iiskedyul. Ang drawer ay nananatiling nakabahagi.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Pinapagana ang pahina ng Google News sa kaliwa ng tahanan. Pumili ng default na paksa anumang oras mula sa feature na ito.</string>
     <string name="energy_beads">Enerhiya Beads</string>
     <string name="enter_a_name_for_this_category">Maglagay ng pangalan para sa kategoryang ito.</string>
     <string name="enter_a_valid_web_address">Maglagay ng wastong web address.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Mga Glass Chip</string>
     <string name="go_for_a_walk">Mamasyal</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Google News sa tabi ng bahay</string>
-    <string name="google_news_today_headlines_topics_swipe">mga headline ng google news ngayong araw mga paksa mag-swipe</string>
     <string name="google_search_suggestion">Mungkahi sa paghahanap sa Google</string>
     <string name="group_several_apps_in_one_app_open_routine">Magpangkat ng ilang app sa isang naka-open na app na routine</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Igrupo ang mga app na ginagamit mo para sa paaralan, trabaho, o isang proyekto.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Selula ng Dahon</string>
     <string name="left">umalis</string>
     <string name="link_board">I-link ang Board</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Ang mga link mula sa Paghahanap at Google News ay bubukas sa iyong system browser. Na-clear ang mga lumang drawer pin ng browser.</string>
     <string name="liquid_core">Liquid Core</string>
     <string name="liquid_wave">Liquid Wave</string>
     <string name="loading_weather">Nilo-load ang panahon…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Walang paggalaw; lalabas kaagad ang mga pagbabago.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Walang mga prompt ng pahintulot para sa mga trigger ng kaganapan. Ang app, headphone, pag-unlock, screen, Wi-Fi, baterya, at mga pagbabago sa kuryente ay sinusuri habang tumatakbo ang KabirUI. Ang mga gawain sa oras ay maaaring tumakbo sa background. Ang mga pangalan ng Wi-Fi ay hindi kailanman nababasa.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Walang kinakailangang pahintulot. Ang mga font ay binuo sa KabirUI.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Walang kinakailangang pahintulot. Naglo-load ang mga kwento mula sa Google News sa internet.</string>
     <string name="no_widgets_match_your_search">Walang mga widget na tumutugma sa iyong paghahanap.</string>
     <string name="none">wala</string>
     <string name="notes_that_stay_close">Mga tala na nananatiling malapit</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Sunrise Arc</string>
     <string name="sunset_arc">Paglubog ng araw Arc</string>
     <string name="swipe_down_on_home">Mag-swipe pababa sa bahay</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Mag-swipe pakanan mula sa bahay para sa mga headline ng Google News. Pumili ng paksa at magbukas ng mga kwento sa iyong browser.</string>
     <string name="swipe_up_on_home">Mag-swipe pataas sa bahay</string>
     <string name="switch_between_grid_and_list">Lumipat sa pagitan ng grid at listahan</string>
     <string name="switch_by_hand_or_on_a_schedule">Lumipat sa pamamagitan ng kamay o sa isang iskedyul</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Maaari kang lumikha ng hanggang $MAX_CUSTOM_CATEGORIES mga custom na kategorya.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Makakatipid ka ng hanggang $MAX_PROFILES_PER_APP na mga profile dito.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Ang iyong mga aktibong setting ng launcher at mga naka-save na profile ay mananatili sa teleponong ito.</string>
-    <string name="your_default_google_news_topic_preference">Ang iyong default na kagustuhan sa paksa ng Google News.</string>
     <string name="your_recent_apps_are_already_shown_above">Ang iyong mga kamakailang app ay ipinapakita na sa itaas.</string>
     <string name="your_reusable_text_shelf">Ang iyong reusable na text shelf</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Ang iyong mga gawain ay mananatiling naka-save at patuloy na tumatakbo.</string>
@@ -1643,9 +1616,9 @@
     <string name="feedback_section_copy">Magbahagi ng rating o mag-ulat ng bug upang makatulong na mapabuti ang KabirUI 6.</string>
     <string name="feedback_rate_action">I-rate at ibahagi ang feedback</string>
     <string name="feedback_bug_action">Mag-ulat ng bug</string>
-    <string name="feedback_rating_title">I-rate ang KabirUI 6</string>
-    <string name="feedback_rating_prompt">Paano gumagana ang KabirUI 6 para sa iyo?</string>
-    <string name="feedback_star_description">I-rate ang KabirUI 6: %1$d mga bituin</string>
+    <string name="feedback_rating_title">I-rate ang KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Paano gumagana ang KabirUI 6.5 para sa iyo?</string>
+    <string name="feedback_star_description">I-rate ang KabirUI 6.5: %1$d mga bituin</string>
     <string name="feedback_comment_label">Komento (opsyonal)</string>
     <string name="feedback_bug_title">Mag-ulat ng bug</string>
     <string name="feedback_bug_description_label">anong nangyari?</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Piliin ang mga app na gusto mo dito. Maaari mong ayusin ang home screen sa ibang pagkakataon.</string>
     <string name="no_installed_apps_available">Walang available na naka-install na app.</string>
     <string name="home_modes_limit_reached">Naabot na ang maximum na $count mode</string>
-    <string name="google_news_settings_hint">Paganahin ang Google News sa Mga Setting upang ipakita ang mga headline sa tabi ng Home.</string>
     <string name="open_features">Buksan ang Mga Tampok</string>
     <string name="clock_line_spacing_value">Spacing ng linya: $value</string>
     <string name="app_widget_count">Mga widget ng $count</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Ang mga Geist Sans, itim na ibabaw, at puting mga kontrol ay nagbibigay sa launcher ng pare-parehong hitsura.</string>
     <string name="glacier">Glacier</string>
     <string name="gold">ginto</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google news ngayon ulo ng balita paksa swipe opsyonal na tampok</string>
     <string name="groups_camera_photo_music_and_video_apps">Mga app ng camera, larawan, musika, at video.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Isara</string>
     <string name="drawer_category_buttons">Mga button ng kategorya sa ibaba</string>
     <string name="drawer_category_buttons_sub">Ipakita ang mga button ng kategorya sa ibaba ng app drawer</string>
-    <string name="gesture_lock_screen">I-lock ang screen</string>
-    <string name="enable_lock_accessibility_service">I-enable ang KabirUI Double-tap to lock sa mga setting ng Accessibility.</string>
     <string name="lock_app">I-lock ang app</string>
     <string name="unlock_app">I-unlock ang app</string>
     <string name="app_lock_prompt_title">Naka-lock ang app</string>
@@ -2423,7 +2387,7 @@
     <string name="app_lock_remove_sub">Kumpirmahin na ikaw ito para i-unlock ang app na ito.</string>
     <string name="app_lock_requires_security">Magtakda muna ng screen lock (PIN o fingerprint) sa Mga Setting ng Android.</string>
     <string name="intro_introducing">Ipinapakilala</string>
-    <string name="intro_live_preview_title">Subukan ang KabirUI 6</string>
+    <string name="intro_live_preview_title">Subukan ang KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Home</string>
     <string name="intro_preview_tab_drawer">Mga App</string>
     <string name="intro_preview_tab_search">Maghanap</string>

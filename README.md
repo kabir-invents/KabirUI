@@ -28,9 +28,9 @@
 
 ---
 
-**KabirUI** is an individual open-source Android launcher by **Kabir Gagneja** ([kabirinvents.com](https://kabirinvents.com)). The [6.5 preview notes](changelog.html) describe the website preview on `staging`. Downloads for 6.5 are temporarily unavailable. The Android source below is still 6.0.0.
+**KabirUI** is an individual open-source Android launcher by **Kabir Gagneja** ([kabirinvents.com](https://kabirinvents.com)). The [6.5 preview notes](changelog.html) describe the website preview on `staging`. Downloads for 6.5 are temporarily unavailable. The Android project is at 6.5.0 (version code 28).
 
-## Highlights
+## Live 6.0 highlights
 
 - **Clock & Battery Widgets** — Clear face and Pine glass keep the essentials easy to read.
 - **73+ Curated Wallpapers** — *Dusk* is built in, with 73 downloadable scenes in `/api/wallpapers` (plus 10 bundled AMOLED space scenes) in 720p, 1080p, 2K, and 4K WebP.
@@ -45,7 +45,7 @@
 | Path / Branch | Purpose |
 | --- | --- |
 | `main` branch | Live website (`kabirui.kabirinvents.com`), API, wallpaper catalog, and `version.json` (`5.2.0` live). |
-| `staging` branch | `6.0.0` Android app (`android/`) + 6.5 website preview and existing API (target this branch for PRs). |
+| `staging` branch | `6.5.0` Android preview (`android/`) + 6.5 website preview and existing API (target this branch for PRs). |
 | [`android/`](android/) | Full Android Studio / Gradle project (Jetpack Compose). |
 | [`wallpapers/`](wallpapers/) & [`wallpapers.json`](wallpapers.json) | Wallpaper WebP assets and catalog metadata. |
 | [`version.json`](version.json) | Live release metadata served at `/api/version`. |

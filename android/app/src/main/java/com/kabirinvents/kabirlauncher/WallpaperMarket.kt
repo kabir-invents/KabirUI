@@ -215,7 +215,7 @@ internal fun WallpaperMarketContent(
                         if (onPickPhoto != null && selected == PersonalWallpaper.STYLE &&
                             PersonalWallpaper.hasPendingOrSaved(a, a.activeHomeModeId)
                         ) {
-                            TextButton(onClick = {
+                            PineGlassSecondaryButton(onClick = {
                                 onPreviewChange()
                                 studioSettings = a.currentWallpaperStudioSettings()
                                 studioError = null
@@ -230,7 +230,7 @@ internal fun WallpaperMarketContent(
                         if (catalogLoading) LinearProgressIndicator(Modifier.fillMaxWidth().padding(bottom = 4.dp))
                         catalogError?.let { message ->
                             Text(uiText(message), color = MaterialTheme.colorScheme.error)
-                            TextButton(onClick = { refresh++ }) { Text(uiString(R.string.retry)) }
+                            PineGlassSecondaryButton(onClick = { refresh++ }) { Text(uiString(R.string.retry)) }
                         }
                     }
                     val wallpaperGrid: @Composable (Modifier) -> Unit = { gridModifier ->
@@ -503,7 +503,7 @@ private fun WallpaperStudioEditor(
                 Text(uiString(R.string.zoom), fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
                 Text("${(settings.zoom * 100).toInt()}%", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            LiquidGlassSlider(
+            LauncherSlider(
                 value = settings.zoom,
                 onValueChange = { onSettings(settings.copy(zoom = it)) },
                 valueRange = 1f..2.5f,
@@ -516,7 +516,7 @@ private fun WallpaperStudioEditor(
                 Text(uiString(R.string.readability), fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
                 Text(if (settings.dim < .04f) uiText("Original") else uiFormat(R.string.wallpaper_dim_percent, "percent" to (settings.dim * 100).toInt()), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            LiquidGlassSlider(
+            LauncherSlider(
                 value = settings.dim,
                 onValueChange = { onSettings(settings.copy(dim = it)) },
                 valueRange = 0f..0.55f,
@@ -543,7 +543,7 @@ private fun WallpaperStudioEditor(
                 Text(uiString(R.string.framing), fontSize = 14.sp, fontWeight = FontWeight.Medium)
                 Text(uiString(R.string.reset_the_crop_and_brightness), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            TextButton(onClick = { onSettings(WallpaperStudioSettings()) }, modifier = Modifier.testTag("wallpaper_studio_reset")) { Text(uiString(R.string.reset)) }
+            PineGlassSecondaryButton(onClick = { onSettings(WallpaperStudioSettings()) }, modifier = Modifier.testTag("wallpaper_studio_reset")) { Text(uiString(R.string.reset)) }
         }
       }
     }
@@ -602,7 +602,7 @@ private fun WallpaperSourceAction(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    TextButton(
+    PineGlassSecondaryButton(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier.semantics { this.selected = selected },
@@ -786,8 +786,8 @@ internal fun WallpaperMarketExamplePreview(a: MainActivity) {
 }
 
 @Composable
-internal fun WallpaperMarketScreen(a: MainActivity, onBack: () -> Unit, onApplied: () -> Unit) {
-    var selected by rememberSaveable { mutableIntStateOf(a.wallpaperStyle) }
+internal fun WallpaperMarketScreen(a: MainActivity, onBack: () -> Unit, initialSelection: Int? = null, onApplied: () -> Unit) {
+    var selected by rememberSaveable { mutableIntStateOf(initialSelection ?: a.wallpaperStyle) }
     var resolution by rememberSaveable { mutableIntStateOf(a.wallpaperResolution) }
     var applying by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }

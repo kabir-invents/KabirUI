@@ -221,11 +221,7 @@ private fun resolveIntroDeviceApp(a: MainActivity, index: Int): DeviceApp? {
      Box(Modifier.size(if(dot==0)7.dp else 5.dp).clip(CircleShape).background(Color.White.copy(alpha=if(dot==0)0.92f else 0.30f)))
     }
    }
-   Row(Modifier.fillMaxWidth().padding(top=4.dp),horizontalArrangement=Arrangement.spacedBy(10.dp,Alignment.CenterHorizontally)){
-    listOf("Communication","Media","Games","Utilities").forEachIndexed{idx,name->
-     Text(name,fontSize=9.5.sp,fontWeight=if(idx==0)FontWeight.SemiBold else FontWeight.Normal,color=Color.White.copy(alpha=if(idx==0)0.92f else 0.36f))
-    }
-   }
+
   }
  }
 }

@@ -46,15 +46,18 @@ class AppearanceCompletionUiTest {
     }
     private fun picture(name:String){
         compose.waitForIdle()
-        val active=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation.rootInActiveWindow
-        Assert.assertTrue("System UI blocked the screenshot",active?.findAccessibilityNodeInfosByText("isn't responding").isNullOrEmpty())
+        val ui=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation
+        compose.waitUntil(12_000){
+            ui.dismissPixelLauncherAnr()
+            val active=ui.rootInActiveWindow
+            active!=null && active.packageName?.toString()==compose.activity.packageName &&
+                active.findAccessibilityNodeInfosByText("isn't responding").isEmpty()
+        }
         val dialog=compose.onAllNodes(isDialog()).fetchSemanticsNodes().isNotEmpty()
         if(dialog&&android.os.Build.VERSION.SDK_INT<28)return
-        val image=runCatching {
-            (if(dialog)compose.onNode(isDialog()) else compose.onRoot()).captureToImage().asAndroidBitmap()
-        }.getOrElse {
-            androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: throw it
-        }
+        val image=if(dialog) checkNotNull(ui.takeScreenshot())
+            else runCatching { compose.onRoot().captureToImage().asAndroidBitmap() }
+                .getOrElse { ui.takeScreenshot() ?: throw it }
         File(compose.activity.getExternalFilesDir(null),"completion-$name.png").outputStream().use { image.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) }
     }
     @Test fun everySettingsDestinationInBothAppearancesAndLargeText(){
@@ -68,6 +71,45 @@ class AppearanceCompletionUiTest {
             }
         } }
     }
+    @Test fun groupedSettingsAtPhoneWidth(){
+        val a = compose.activity
+        compose.runOnUiThread { resetSettingsNavigationState(a) }
+        show(dark = true) { SettingsScreen(a, {}, {}, {}, {}) }
+        val density = a.resources.displayMetrics.density
+        val back = compose.onNodeWithContentDescription("Back").assertHasClickAction()
+        Assert.assertTrue(back.fetchSemanticsNode().boundsInRoot.height >= 48f * density - 1f)
+        val home = compose.onNodeWithText("Home screen").performScrollTo().assertHasClickAction()
+        Assert.assertTrue(home.fetchSemanticsNode().boundsInRoot.height >= 48f * density - 1f)
+        compose.onNodeWithTag("settings_home_hero").assertDoesNotExist()
+        picture("grouped-settings-topics")
+        compose.onNodeWithTag("settings_search_input").performTextReplacement("search")
+        compose.onNodeWithText("Quick search").performScrollTo().assertIsDisplayed()
+        picture("grouped-settings-results")
+        compose.onNodeWithText("Quick search").performClick()
+        compose.onNodeWithText(a.getString(R.string.result_types)).performScrollTo().assertIsDisplayed()
+        picture("grouped-settings-quick-search")
+        compose.runOnIdle { a.onBackPressedDispatcher.onBackPressed() }
+        compose.onNodeWithTag("settings_search_input").assertExists()
+    }
+
+    @Test fun settingsTopicsNavigateAndSearchKeepsResultsOnly(){
+        val a = compose.activity
+        compose.runOnUiThread { resetSettingsNavigationState(a) }
+        show(dark = true, scale = 2f) { SettingsScreen(a, {}, {}, {}, {}) }
+        compose.onNodeWithTag("settings_home_hero").assertDoesNotExist()
+        compose.onNodeWithText("Home screen").performScrollTo().performClick()
+        compose.onNodeWithTag("settings_home_layout_preview").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithContentDescription("Back").performClick()
+        compose.onNodeWithTag("settings_search_input").performScrollTo().performTextReplacement("app drawer")
+        compose.onNodeWithTag("settings_home_hero").assertDoesNotExist()
+        compose.onNodeWithText("App drawer").performScrollTo().performClick()
+        val preview = compose.onNodeWithTag("settings_drawer_layout_preview")
+        preview.performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("List").performScrollTo().performClick()
+        compose.onNode(hasTestTag("settings_drawer_layout_preview") and hasAnyDescendant(hasText("Layout: List")))
+            .performScrollTo().assertIsDisplayed()
+    }
+
     @Test fun appMenuHasOnlyOneModalAndCustomizationIsAccessible(){
         val a=compose.activity
         listOf(false,true).forEach { dark ->
@@ -162,6 +204,13 @@ class AppearanceCompletionUiTest {
             show(dark){ChangeLogScreen(a,{})}
             compose.onNodeWithTag("changelog_published_on").assertIsDisplayed()
             picture("changelog-$dark")
+            listOf("Floating dock", "More room on Home", "Simpler setup").forEach { card ->
+                compose.onNodeWithText(card).performScrollTo().assertIsDisplayed()
+                picture("changelog-${card.lowercase().replace(' ', '-')}-$dark")
+            }
+            show(dark,2f){ChangeLogScreen(a,{})}
+            compose.onNodeWithText("Simpler setup").performScrollTo().assertIsDisplayed()
+            picture("changelog-setup-large-$dark")
             show(dark){HomeSetup(a,showIntro=true)};picture("onboarding-$dark")
             show(dark,2f){HomeSetup(a,showIntro=true)};picture("onboarding-large-$dark")
             show(dark,2f){LegalConsentScreen(a,{})};picture("consent-$dark")

@@ -13,8 +13,8 @@ android {
         applicationId = "com.kabirinvents.kabirlauncher"
         minSdk = 24
         targetSdk = 37
-        versionCode = 25
-        versionName = "6.0.0"
+        versionCode = 28
+        versionName = "6.5.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -47,6 +47,13 @@ android {
         }
     }
     buildTypes {
+        // Opt-in QA build can coexist with the installed Play launcher.
+        if (providers.gradleProperty("kabirPreview").orNull == "true") {
+            getByName("debug") {
+                applicationIdSuffix = ".preview"
+                versionNameSuffix = "-preview"
+            }
+        }
         release {
             // Supply private release credentials through user Gradle properties or environment.
             signingConfig = signingConfigs.findByName("privateRelease")
@@ -71,6 +78,9 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+    if (providers.gradleProperty("kabirPreview").orNull == "true") {
+        sourceSets.getByName("debug").res.directories.add("src/preview/res")
     }
     sourceSets.getByName("main").assets.directories.apply {
         clear()

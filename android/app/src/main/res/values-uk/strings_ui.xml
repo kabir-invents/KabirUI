@@ -1,7 +1,7 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (uk) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Віджет недоступний</string>
     <string name="settings_title">Налаштування</string>
     <string name="settings_language">Мова</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Розмір сітки, вільне розміщення, акцент і замок</string>
     <string name="settings_edit_tray_labels">Редагувати мітки панелей</string>
     <string name="settings_edit_tray_labels_sub">Показувати шпалери, віджети, текст програм під кожним значком. Якщо вимкнено, зберігаються лише значки.</string>
-    <string name="settings_google_news">Новини Google</string>
-    <string name="settings_google_news_sub">Сторінка із заголовками поряд із домашньою сторінкою</string>
     <string name="settings_adaptive_home">Адаптивний будинок</string>
     <string name="settings_adaptive_home_sub">Тепер смужка запропонованих програм — не домашні профілі</string>
     <string name="settings_home_modes">Домашні режими</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Увімкніть або вимкніть додаткові функції панелі запуску</string>
     <string name="settings_feature_open">Відкрити %1$s</string>
     <string name="settings_feature_turn_off">Вимкнути %1$s?</string>
-    <string name="settings_feature_reset_news">Вашу збережену тему Новин Google буде скинуто.</string>
     <string name="settings_feature_remove_modes">Ваші головні екрани залишаються збереженими. Ваші розклади починаються знову, коли ви знову ввімкнете Home Modes.</string>
     <string name="settings_feature_keep_font">Вибраний шрифт залишається активним, доки ви не виберете інший у налаштуваннях.</string>
     <string name="settings_feature_change_error">Не вдалося оновити %1$s. Спробуйте знову.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Редагувати папку</string>
     <string name="enable">Увімкнути</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Увімкніть функції або додайте ярлики будь-коли. Пізніше відкрийте KabirUI Market із програм KabirUI у панелі програм.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Увімкніть Google News у KabirUI Market для заголовків поруч із домашньою сторінкою.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Увімкніть доступ до сповіщень, щоб показувати та керувати відтворенням.</string>
     <string name="enter_a_city">Введіть місто</string>
     <string name="example_content">Приклад вмісту</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Безкоштовне розміщення</string>
     <string name="gesture_profiles">ПРОФІЛІ ЖЕСТІВ</string>
     <string name="get_started">Почніть â</string>
-    <string name="google_news">Новини Google</string>
     <string name="got_it">зрозумів</string>
     <string name="grid">Сітка макета</string>
-    <string name="headlines_beside_home">Заголовки біля дому</string>
     <string name="hidden_apps_are_locked">Приховані програми заблоковано</string>
     <string name="hidden_apps_stayed_locked">Приховані програми залишалися заблокованими.</string>
     <string name="hide">Сховати</string>
@@ -376,17 +370,6 @@
     <string name="name">Ім\'я</string>
     <string name="new_home_mode">Новий домашній режим</string>
     <string name="new_mode">Новий режим</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Новини від Google News. Натисніть історію, щоб прочитати.</string>
-    <string name="news_for_you_topics">Виберіть теми</string>
-    <string name="news_for_you_local_feed_note">Це суміш KabirUI із вибраних вами RSS-тем на цьому пристрої, а не рейтингова стрічка облікового запису Google.</string>
-    <string name="news_for_you_general_feed_note">Теми не вибрано. Показ загальних заголовків Новин Google.</string>
-    <string name="news_open_google_news">Відкрийте Новини Google</string>
-    <string name="news_topic_for_you">Для тебе</string>
-    <string name="news_topic_technology">технології</string>
-    <string name="news_topic_world">світ</string>
-    <string name="news_topic_business">Бізнес</string>
-    <string name="news_topic_science">Наука</string>
-    <string name="news_topic_entertainment">Розваги</string>
     <string name="no_kabirui_widgets_saved_here_yet">Тут ще немає збережених віджетів KabirUI.</string>
     <string name="no_matches">Немає збігів</string>
     <string name="no_music_apps_found">Музичні програми не знайдено.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Відкрийте налаштування</string>
     <string name="open_wallpaper_market">Відкрийте Market Market</string>
     <string name="opening_the_app_drawer">Відкриття панелі програм</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Відкривається на цю тему, коли ви гортаєте до Новин Google.</string>
     <string name="organize_categories">Упорядкуйте категорії</string>
     <string name="pause_every_routine_at_once">Призупиняйте кожну програму одночасно</string>
     <string name="performance">Продуктивність</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Почніть слухати</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Почніть із рекомендованих · перегляньте все, якщо хочете кожне обличчя</string>
     <string name="stays_on_your_phone">Залишається на телефоні</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Історії відкриваються у вашому браузері. Вміст надходить із Google News RSS.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Студії зберігають пресети та передають. Елементи щоденного керування доступні в розділі «Дім і використання».</string>
     <string name="study_session">â Навчальна сесія</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Спокійний темп зі стриманим рухом.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Звичний дім 4 × 6 із шпалерами в тон.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Скляне кільце для телефону, годинника та навушників</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Стрічка Новин Google із фрагментами тем. Торкніться будь-якої історії, щоб відкрити її у своєму браузері.</string>
     <string name="a_list_for_your_next_shop">Список для вашого наступного магазину</string>
     <string name="a_little_fresh_air">Трохи свіжого повітря</string>
     <string name="a_little_space_for_focused_work">Трохи місця для цілеспрямованої роботи.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Увімкніть доступ до використання в налаштуваннях Android, щоб показати програми, які найчастіше використовуються.</string>
     <string name="enabled">Увімкнено</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Вмикає окремі домашні профілі, які можна перемикати або планувати. Ящик залишається спільним.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Вмикає сторінку Новин Google ліворуч від дому. У будь-який час виберіть тему за замовчуванням із цієї функції.</string>
     <string name="energy_beads">Енергетичні намистини</string>
     <string name="enter_a_name_for_this_category">Введіть назву для цієї категорії.</string>
     <string name="enter_a_valid_web_address">Введіть дійсну веб-адресу.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Скляна стружка</string>
     <string name="go_for_a_walk">Піти погуляти</string>
     <string name="google">Google</string>
-    <string name="google_news_beside_home">Новини Google біля дому</string>
-    <string name="google_news_today_headlines_topics_swipe">новини google сьогодні заголовки теми гортайте</string>
     <string name="google_search_suggestion">Пропозиція пошуку Google</string>
     <string name="group_several_apps_in_one_app_open_routine">Згрупуйте кілька програм в одну процедуру відкриття програми</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Згрупуйте програми, якими ви користуєтеся для навчання, роботи чи проекту.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Листова клітина</string>
     <string name="left">зліва</string>
     <string name="link_board">Дошка посилань</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Посилання з Пошуку та Новин Google відкриваються у системному браузері. Старі шпильки ящика браузера видалено.</string>
     <string name="liquid_core">Рідке ядро</string>
     <string name="liquid_wave">Рідка хвиля</string>
     <string name="loading_weather">Завантаження погоди…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Без руху; зміни проявляються миттєво.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Немає запитів на дозвіл для тригерів подій. Зміни програми, навушників, розблокування, екрана, Wi-Fi, акумулятора та живлення перевіряються під час роботи KabirUI. Процедури часу можуть працювати у фоновому режимі. Імена Wi-Fi ніколи не читаються.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Дозволи не потрібні. Шрифти вбудовані в KabirUI.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Дозволи не потрібні. Історії завантажуються з Новин Google через Інтернет.</string>
     <string name="no_widgets_match_your_search">Жоден віджет не відповідає вашому пошуку.</string>
     <string name="none">немає</string>
     <string name="notes_that_stay_close">Нотатки, які залишаються поруч</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Схід сонця Arc</string>
     <string name="sunset_arc">Західна арка</string>
     <string name="swipe_down_on_home">Проведіть пальцем вниз по головній сторінці</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Проведіть пальцем праворуч від головного екрана, щоб переглянути заголовки Новин Google. Виберіть тему та відкрийте історії у своєму браузері.</string>
     <string name="swipe_up_on_home">Проведіть пальцем угору по головній сторінці</string>
     <string name="switch_between_grid_and_list">Перемикання між сіткою та списком</string>
     <string name="switch_by_hand_or_on_a_schedule">Перемикайтеся вручну або за розкладом</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Ви можете створити до $MAX_CUSTOM_CATEGORIES спеціальних категорій.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Тут можна зберегти до $MAX_PROFILES_PER_APP профілів.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Ваші активні налаштування панелі запуску та збережені профілі залишаються на цьому телефоні.</string>
-    <string name="your_default_google_news_topic_preference">Ваші налаштування теми Google Новин за умовчанням.</string>
     <string name="your_recent_apps_are_already_shown_above">Ваші останні програми вже показано вище.</string>
     <string name="your_reusable_text_shelf">Ваша багаторазова текстова полиця</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Ваші процедури залишаються збереженими та продовжують працювати.</string>
@@ -1643,9 +1616,9 @@
     <string name="feedback_section_copy">Поділіться оцінкою або повідомте про помилку, щоб допомогти покращити KabirUI 6.</string>
     <string name="feedback_rate_action">Оцініть і поділіться відгуками</string>
     <string name="feedback_bug_action">Повідомити про помилку</string>
-    <string name="feedback_rating_title">Оцініть KabirUI 6</string>
-    <string name="feedback_rating_prompt">Як KabirUI 6 працює для вас?</string>
-    <string name="feedback_star_description">Оцініть KabirUI 6: %1$d зірок</string>
+    <string name="feedback_rating_title">Оцініть KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Як KabirUI 6.5 працює для вас?</string>
+    <string name="feedback_star_description">Оцініть KabirUI 6.5: %1$d зірок</string>
     <string name="feedback_comment_label">Коментар (необов\'язково)</string>
     <string name="feedback_bug_title">Повідомити про помилку</string>
     <string name="feedback_bug_description_label">що сталося</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Виберіть тут потрібні програми. Ви можете організувати головний екран пізніше.</string>
     <string name="no_installed_apps_available">Немає встановлених програм.</string>
     <string name="home_modes_limit_reached">Досягнуто максимум режимів $count</string>
-    <string name="google_news_settings_hint">Увімкніть Новини Google у налаштуваннях, щоб відображати заголовки біля домашньої.</string>
     <string name="open_features">Відкрийте Функції</string>
     <string name="clock_line_spacing_value">Міжрядковий інтервал: $value</string>
     <string name="app_widget_count">Віджети $count</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, чорні поверхні та білі елементи керування надають програмі запуску єдиний вигляд.</string>
     <string name="glacier">Льодовик</string>
     <string name="gold">золото</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">новини google сьогодні заголовки теми гортати необов’язкова функція</string>
     <string name="groups_camera_photo_music_and_video_apps">Групує програми для камери, фото, музики та відео.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Закрити</string>
     <string name="drawer_category_buttons">Нижні кнопки категорій</string>
     <string name="drawer_category_buttons_sub">Показувати кнопки категорій унизу панелі програм</string>
-    <string name="gesture_lock_screen">Заблокувати екран</string>
-    <string name="enable_lock_accessibility_service">Увімкніть подвійне натискання для блокування KabirUI в налаштуваннях Спеціальних можливостей.</string>
     <string name="lock_app">Заблокувати програму</string>
     <string name="unlock_app">Розблокувати програму</string>
     <string name="app_lock_prompt_title">Програму заблоковано</string>
@@ -2423,7 +2387,7 @@
     <string name="app_lock_remove_sub">Підтвердьте, що це ви, щоб розблокувати цю програму.</string>
     <string name="app_lock_requires_security">Спочатку налаштуйте блокування екрана (PIN або відбиток пальця) в налаштуваннях Android.</string>
     <string name="intro_introducing">Представляємо</string>
-    <string name="intro_live_preview_title">Спробуйте KabirUI 6</string>
+    <string name="intro_live_preview_title">Спробуйте KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Головна</string>
     <string name="intro_preview_tab_drawer">Програми</string>
     <string name="intro_preview_tab_search">Пошук</string>

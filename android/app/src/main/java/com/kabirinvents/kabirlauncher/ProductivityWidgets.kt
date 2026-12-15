@@ -130,7 +130,7 @@ internal fun TimerWidget(settings: TimerWidgetSettings, onChange: (TimerWidgetSe
         Text(formatTimer(remaining), fontSize = 30.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-1).sp)
         if (interactive) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Button(onClick = { onChange(settings.toggleAt(System.currentTimeMillis())) }, contentPadding = PaddingValues(horizontal = 16.dp, vertical = 7.dp)) { Text(if (settings.running) uiString(R.string.pause) else if (remaining == 0L) uiString(R.string.pocket_restart) else uiString(R.string.start).trim().replaceFirstChar{it.titlecase()}) }
+                PineGlassButton(onClick = { onChange(settings.toggleAt(System.currentTimeMillis())) }, contentPadding = PaddingValues(horizontal = 16.dp, vertical = 7.dp)) { Text(if (settings.running) uiString(R.string.pause) else if (remaining == 0L) uiString(R.string.pocket_restart) else uiString(R.string.start).trim().replaceFirstChar{it.titlecase()}) }
                 TextButton(onClick = { onChange(settings.reset()) }, contentPadding = PaddingValues(horizontal = 8.dp, vertical = 7.dp)) { Text(uiString(R.string.reset)) }
             }
         }
@@ -192,7 +192,7 @@ internal fun QuickNoteWidget(settings: QuickNoteWidgetSettings, onChange: (Quick
             if (interactive) TextButton(onClick = onSettings, contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)) { Text(uiString(R.string.edit), fontSize = 12.sp) }
         }
         Text(settings.note.ifBlank { uiString(R.string.productivity_widget_add_note) }, maxLines = 2, overflow = TextOverflow.Ellipsis, fontSize = 14.sp, color = if (settings.note.isBlank()) LocalContentColor.current.copy(alpha = .72f) else LocalContentColor.current, modifier = Modifier.weight(1f))
-        if (interactive) Button(onClick = {
+        if (interactive) PineGlassButton(onClick = {
             val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM).putExtra(RecognizerIntent.EXTRA_PROMPT, uiString(R.string.productivity_widget_speech_prompt))
             runCatching { speech.launch(intent) }.onFailure { onVoiceUnavailable() }
         }, contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)) { Text(uiString(R.string.voice_note), fontSize = 12.sp) }
@@ -243,7 +243,7 @@ internal fun TimerWidgetSettingsPage(a: MainActivity, widget: HomeItem, onBack: 
                 Spacer(Modifier.height(12.dp))
                 OutlinedTextField(localizedProductivityTitle(settings.title), { update(settings.copy(title = it.take(32))) }, label = { Text(uiString(R.string.timer_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("timer_widget_title"))
                 Text(uiFormat(R.string.duration_minutes,"count" to settings.durationSeconds / 60L), fontSize = 14.sp, modifier = Modifier.padding(top = 18.dp, bottom = 6.dp))
-                LiquidGlassSlider(modifier=Modifier.semantics{contentDescription=uiString(R.string.session_length)},value = (settings.durationSeconds / 60f).coerceIn(1f, 120f), onValueChange = { update(settings.withDuration(it.toLong() * 60L)) }, valueRange = 1f..120f, steps = 118)
+                LauncherSlider(modifier=Modifier.semantics{contentDescription=uiString(R.string.session_length)},value = (settings.durationSeconds / 60f).coerceIn(1f, 120f), onValueChange = { update(settings.withDuration(it.toLong() * 60L)) }, valueRange = 1f..120f, steps = 118)
                 Text(uiString(R.string.changing_duration_resets_the_timer), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 PremiumButton(uiString(R.string.reset_timer), { update(settings.reset()) }, modifier = Modifier.fillMaxWidth().padding(top = 16.dp), secondary = true)
             }

@@ -201,8 +201,8 @@ internal fun ModeLayoutComparison(a: MainActivity, target: HomeMode, close: () -
                 }
             }
         },
-        confirmButton = { Button({ close(); a.activateHomeMode(target.id) },enabled=!current) { Text(uiString(R.string.use_this_layout)) } },
-        dismissButton = { TextButton(close) { Text(uiString(R.string.cancel)) } })
+        confirmButton = { PineGlassButton({ close(); a.activateHomeMode(target.id) },enabled=!current) { Text(uiString(R.string.use_this_layout)) } },
+        dismissButton = { PineGlassSecondaryButton(close) { Text(uiString(R.string.cancel)) } })
 }
 
 @Composable

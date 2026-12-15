@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-internal enum class SettingsPage(val title:String) { ROOT("Settings"), LANGUAGE("Language"), STYLES("Saved looks"), MOTION("Motion"), HOME("Home screen"), TODAY("Google News"), BACKUP("Backup & transfer"), IMPORT("Backup & transfer"), APP_DRAWER("App drawer"), UNIVERSAL_FONT("Font"), ICONS("Icons"), SEARCH("Quick search"), SEARCH_TYPES("Result types"), RECENTS("Recent apps"), FILES("Files"), GESTURES("Gestures"), ACCESSIBILITY("Accessibility"), POWER_LEVEL("Performance"), LAUNCHER("Default home app"), ABOUT("About & support"), FEATURES("Features") }
+internal enum class SettingsPage(val title:String) { ROOT("Settings"), LANGUAGE("Language"), STYLES("Saved looks"), MOTION("Motion"), HOME("Home screen"), BACKUP("Backup & transfer"), IMPORT("Backup & transfer"), APP_DRAWER("App drawer"), UNIVERSAL_FONT("Font"), ICONS("Icons"), SEARCH("Quick search"), SEARCH_TYPES("Result types"), RECENTS("Recent apps"), FILES("Files"), GESTURES("Gestures"), ACCESSIBILITY("Accessibility"), POWER_LEVEL("Performance"), LAUNCHER("Default home app"), ABOUT("About & support"), FEATURES("Features") }
 
 @Composable
 internal fun settingsPageTitle(page: SettingsPage): String = when (page) {
@@ -136,9 +136,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
  }
  var nativeStyle by rememberSaveable {mutableStateOf<String?>(null)}
  var openedFromFeatures by rememberSaveable { mutableStateOf(false) }
- var confirmBackupRestore by rememberSaveable{mutableStateOf(false)}
- var confirmGoogleNewsDisable by rememberSaveable{mutableStateOf(false)}
- var googleNewsDisabling by remember{mutableStateOf(false)}
+
  var pendingRootFeatureDisable by rememberSaveable{mutableStateOf<String?>(null)}
  var rootFeatureDisabling by remember{mutableStateOf(false)}
  var settingsQuery by rememberSaveable{mutableStateOf("")}
@@ -165,7 +163,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
  if(nativeStyle!=null){val id=nativeStyle!!;KabirFeatureProfileStudio(a,id,back={nativeStyle=null},onFineTune={nativeStyle=null;page=KabirUiFeatureModules.settingsPageFor(id)?:SettingsPage.ROOT});return}
  if(page==SettingsPage.MOTION){MotionStudioScreen(a,back={if(initialPage==SettingsPage.MOTION)back()else page=SettingsPage.ROOT});return}
  if(page==SettingsPage.ICONS){IconSettingsScreen(a,onBack={if(initialPage==SettingsPage.ICONS)back()else page=SettingsPage.ROOT},draftPreview=true);return}
- FocusedTheme(a){val colors=MaterialTheme.colorScheme;val accents=KabirDesign.monochromeAccents;FocusedPage(settingsPageTitle(page),"",onBack={goBack()}){
+ FocusedTheme(a){val colors=MaterialTheme.colorScheme;val accents=KabirDesign.monochromeAccents;FocusedPage(settingsPageTitle(page),"",onBack={goBack()},plainBack=true){
    val scrollState = remember(page) {
     ScrollState(SettingsNavigationState.scrollPositions[page] ?: 0)
    }
@@ -173,7 +171,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
     SettingsNavigationState.scrollPositions[page] = scrollState.value
    }
    // Language uses its own LazyColumn — nesting it in verticalScroll blocks taps.
-   val bodyModifier = if(page==SettingsPage.TODAY || page==SettingsPage.LANGUAGE) Modifier.fillMaxSize()
+   val bodyModifier = if(page==SettingsPage.LANGUAGE) Modifier.fillMaxSize()
     else Modifier.fillMaxSize().verticalScroll(scrollState).testTag("settings_page_scroll")
    Column(bodyModifier.padding(bottom=24.dp)){
    when(page){
@@ -181,10 +179,10 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
      val languageTitle = stringResource(R.string.settings_language)
      val languageSubtitle = stringResource(R.string.settings_language_subtitle)
      val languageKeywords = stringResource(R.string.settings_language_keywords)
-     val sectionHomeScreen = stringResource(R.string.settings_home_layout)
+     val sectionHomeScreen = stringResource(R.string.settings_section_home)
      val sectionAppsSearch = stringResource(R.string.settings_section_apps_search)
      val sectionWallpaperStyle = stringResource(R.string.settings_section_wallpaper_style)
-     val sectionGestures = stringResource(R.string.settings_gestures)
+     val sectionGestures = stringResource(R.string.settings_section_use)
      val sectionSystem = stringResource(R.string.settings_section_system)
      val clearSearchCd = stringResource(R.string.settings_clear_search_cd)
      val searchPlaceholder = stringResource(R.string.settings_search_placeholder)
@@ -196,7 +194,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
       leadingIcon = { IconSearch(color = colors.onSurfaceVariant) },
       trailingIcon = {
        if (settingsQuery.isNotBlank()) {
-        IconButton(onClick = { settingsQuery = "" },modifier=Modifier.semantics{contentDescription=clearSearchCd}) { CloseGlyph(color = colors.onSurfaceVariant, size = 13.dp) }
+        PineGlassIconButton(onClick = { settingsQuery = "" },modifier=Modifier.semantics{contentDescription=clearSearchCd}) { CloseGlyph(color = colors.onSurfaceVariant, size = 13.dp) }
        }
       },
       shape = KabirDesign.shape(KabirDesign.Radii.field),
@@ -205,11 +203,10 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
      var showMoreSettings by rememberSaveable { mutableStateOf(false) }
      val entries = listOf(
       // Home
-      RootSettingsEntry(stringResource(R.string.settings_home_layout), stringResource(R.string.settings_home_layout_sub), "home grid columns rows free placement lock accent wallpaper material you edit bar labels", SettingsNavIcon.HOME, SettingsRootSection.HOME_SCREEN) { page = SettingsPage.HOME },
+      RootSettingsEntry(stringResource(R.string.settings_home_layout), stringResource(R.string.settings_home_layout_sub), "home grid columns rows free placement lock accent wallpaper material you edit bar labels dock", SettingsNavIcon.HOME, SettingsRootSection.HOME_SCREEN) { page = SettingsPage.HOME },
       RootSettingsEntry(stringResource(R.string.settings_clock_weather), stringResource(R.string.settings_clock_weather_sub), "clock weather temperature city format", SettingsNavIcon.CLOCK, SettingsRootSection.HOME_SCREEN) { onClockSettings() },
       RootSettingsEntry(stringResource(R.string.settings_app_drawer), stringResource(R.string.settings_app_drawer_sub), "drawer grid list hidden apps biometric most used", SettingsNavIcon.DRAWER, SettingsRootSection.APPS_SEARCH) { page = SettingsPage.APP_DRAWER },
-      RootSettingsEntry(stringResource(R.string.settings_quick_search), stringResource(R.string.settings_quick_search_sub), "search contacts web google play store frosted recent files", SettingsNavIcon.SEARCH, SettingsRootSection.APPS_SEARCH) { page = SettingsPage.SEARCH },
-      RootSettingsEntry(stringResource(R.string.settings_google_news), stringResource(R.string.settings_google_news_sub), "google news today headlines topics swipe optional feature", SettingsNavIcon.NEWS, SettingsRootSection.APPS_SEARCH, optionalFeatureId = "today_page", advanced = true) { page = SettingsPage.TODAY },
+      RootSettingsEntry(stringResource(R.string.settings_quick_search), stringResource(R.string.settings_quick_search_sub), "search contacts web google play store backdrop recent files", SettingsNavIcon.SEARCH, SettingsRootSection.APPS_SEARCH) { page = SettingsPage.SEARCH },
       RootSettingsEntry(stringResource(R.string.settings_wallpapers), stringResource(R.string.settings_wallpapers_sub), "wallpaper gallery scene photo personal favorites market downloads", SettingsNavIcon.WALLPAPER, SettingsRootSection.WALLPAPER_STYLE) { onWallpapers() },
       RootSettingsEntry(stringResource(R.string.settings_icons), stringResource(R.string.settings_icons_sub), "icons shape scale labels badges pack round squircle continuous", SettingsNavIcon.ICONS, SettingsRootSection.WALLPAPER_STYLE) { page = SettingsPage.ICONS },
       RootSettingsEntry(stringResource(R.string.settings_font), stringResource(R.string.settings_universal_font_sub), "font typeface text labels widgets universal optional feature", SettingsNavIcon.FONT, SettingsRootSection.WALLPAPER_STYLE, optionalFeatureId = "universal_font", advanced = true) { page = SettingsPage.UNIVERSAL_FONT },
@@ -218,7 +215,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
       RootSettingsEntry(stringResource(R.string.settings_gestures), stringResource(R.string.settings_gestures_sub), "gestures double tap swipe down up", SettingsNavIcon.GESTURES, SettingsRootSection.GESTURES) { page = SettingsPage.GESTURES },
       // System
       RootSettingsEntry(languageTitle, languageSubtitle, languageKeywords, SettingsNavIcon.LANGUAGE, SettingsRootSection.SYSTEM, advanced = true) { page = SettingsPage.LANGUAGE },
-      RootSettingsEntry(stringResource(R.string.settings_accessibility), stringResource(R.string.settings_accessibility_sub), "accessibility scale high contrast larger buttons", SettingsNavIcon.ACCESSIBILITY, SettingsRootSection.SYSTEM, advanced = true) { page = SettingsPage.ACCESSIBILITY },
+      RootSettingsEntry(stringResource(R.string.settings_accessibility), stringResource(R.string.settings_accessibility_sub), "accessibility scale high contrast larger buttons action sounds audio chime ${stringResource(R.string.action_sounds)}", SettingsNavIcon.ACCESSIBILITY, SettingsRootSection.SYSTEM, advanced = true) { page = SettingsPage.ACCESSIBILITY },
       RootSettingsEntry(stringResource(R.string.settings_launcher), stringResource(R.string.settings_launcher_sub), "launcher default home setup introduction replay", SettingsNavIcon.LAUNCHER, SettingsRootSection.SYSTEM) { page = SettingsPage.LAUNCHER },
       RootSettingsEntry(stringResource(R.string.settings_performance), stringResource(R.string.settings_performance_sub), "power battery motion refresh rate performance root boost", SettingsNavIcon.PERFORMANCE, SettingsRootSection.SYSTEM) { page = SettingsPage.POWER_LEVEL },
       RootSettingsEntry(stringResource(R.string.settings_backup), stringResource(R.string.settings_backup_sub), "export import restore zip backup transfer", SettingsNavIcon.BACKUP, SettingsRootSection.SYSTEM, advanced = true) { page = SettingsPage.BACKUP },
@@ -235,28 +232,17 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
       Text(stringResource(R.string.settings_no_results_hint),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=6.dp))
       TextButton(onClick={settingsQuery=""}){Text(stringResource(R.string.settings_clear_search))}
      }
-     var previousGroup: SettingsRootSection? = null
-     filtered.forEach { entry ->
-      if(q.isBlank() && entry.section != previousGroup) {
-       val label = when (entry.section) {
-        SettingsRootSection.HOME_SCREEN -> sectionHomeScreen
-        SettingsRootSection.APPS_SEARCH -> sectionAppsSearch
-        SettingsRootSection.WALLPAPER_STYLE -> sectionWallpaperStyle
-        SettingsRootSection.GESTURES -> sectionGestures
-        SettingsRootSection.SYSTEM -> sectionSystem
-       }
-       Text(uiText(label),style=MaterialTheme.typography.titleSmall,color=colors.onSurfaceVariant,modifier=Modifier.padding(start=4.dp,top=14.dp,bottom=10.dp))
-       previousGroup=entry.section
-      }
+     @Composable fun ResultRow(entry: RootSettingsEntry) {
        val optionalFeatureId = entry.optionalFeatureId
        if (optionalFeatureId == null) {
-        NavigationCard(entry.title, entry.subtitle, icon = entry.icon, onClick = entry.onClick)
+        SettingsHubRow(a, entry.title, entry.subtitle, entry.icon, entry.onClick)
        } else {
         OptionalFeatureSettingRow(
          title = entry.title,
          description = entry.subtitle,
          icon = entry.icon,
          value = a.isKabirUiModuleInstalled(optionalFeatureId),
+         grouped = true,
          modifier = Modifier.testTag("settings_optional_feature_row_$optionalFeatureId"),
          switchModifier = Modifier.testTag("settings_optional_feature_toggle_$optionalFeatureId"),
          enabled = !rootFeatureDisabling,
@@ -273,7 +259,31 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
        }
      }
      if (q.isBlank()) {
-      OutlinedButton(
+      filtered.groupBy { it.section }.forEach { (section, items) ->
+       val label = when (section) {
+        SettingsRootSection.HOME_SCREEN -> sectionHomeScreen
+        SettingsRootSection.APPS_SEARCH -> sectionAppsSearch
+        SettingsRootSection.WALLPAPER_STYLE -> sectionWallpaperStyle
+        SettingsRootSection.GESTURES -> sectionGestures
+        SettingsRootSection.SYSTEM -> sectionSystem
+       }
+       SettingsTaskGroup(label) {
+        items.forEachIndexed { index, entry ->
+         if (index > 0) SettingsRowDivider()
+         ResultRow(entry)
+        }
+       }
+      }
+     } else if (filtered.isNotEmpty()) {
+      SettingsTaskGroup("") {
+       filtered.forEachIndexed { index, entry ->
+        if (index > 0) SettingsRowDivider()
+        ResultRow(entry)
+       }
+      }
+     }
+     if (q.isBlank()) {
+      PineGlassSecondaryButton(
        onClick = { showMoreSettings = !showMoreSettings },
        modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 12.dp).heightIn(min = 48.dp)
       ) {
@@ -285,7 +295,6 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
       if (pendingId != null && pendingEntry != null) {
        val title = uiText(pendingEntry.title)
        val impact = when (pendingId) {
-        "today_page" -> stringResource(R.string.settings_feature_reset_news)
         "universal_font" -> stringResource(R.string.settings_feature_keep_font)
         else -> KabirUiFeatureModules.dataSummary(pendingId)
        }
@@ -294,7 +303,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
         title = { Text(stringResource(R.string.settings_feature_turn_off, title)) },
         text = { Text(impact) },
         confirmButton = {
-         TextButton(
+         PineGlassButton(
           enabled = !rootFeatureDisabling,
           onClick = {
            pendingRootFeatureDisable = null
@@ -315,7 +324,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
          ) { Text(stringResource(R.string.turn_off)) }
         },
         dismissButton = {
-         TextButton(
+         PineGlassSecondaryButton(
           enabled = !rootFeatureDisabling,
           onClick = { pendingRootFeatureDisable = null }
          ) { Text(stringResource(R.string.keep_enabled)) }
@@ -372,13 +381,23 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
                             (4..7).forEach { r -> FilterChip(selected = a.rows == r, onClick = { a.grid(a.columns, r) }, label = { Text(r.toString()) }) }
                         }
                     }
+                    SettingToggle(
+                        stringResource(R.string.settings_show_home_dock),
+                        stringResource(R.string.settings_show_home_dock_sub),
+                        a.showHomeDock
+                    ) { a.setHomeDockVisibility(it) }
+                    SettingToggle(
+                        stringResource(R.string.settings_dock_outline),
+                        stringResource(R.string.settings_dock_outline_sub),
+                        a.dockOutlineEnabled,
+                    ) { a.setDockOutlineEnabled(it) }
                     SettingToggle(uiString(R.string.lock_layout), "Prevent accidental changes on your home screen", a.locked) { a.locked = it; a.save() }
                     SettingToggle(
                      stringResource(R.string.settings_edit_tray_labels),
                      stringResource(R.string.settings_edit_tray_labels_sub),
                      a.editTrayLabels
                     ) { a.editTrayLabels = it; a.save() }
-
+                    SettingsLayoutPreview(a, drawer = false)
     }
     SettingsPage.IMPORT->{ }
     SettingsPage.FEATURES -> LauncherFeaturesSettings(a) { destination ->
@@ -390,7 +409,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
      Spacer(Modifier.height(16.dp))
      PremiumButton(uiString(R.string.create_backup),{a.chooseBackupDestination()},enabled=!a.backupBusy)
      Spacer(Modifier.height(10.dp))
-     PremiumButton(uiString(R.string.restore_from_backup),{confirmBackupRestore=true},enabled=!a.backupBusy,secondary=true)
+     PremiumButton(uiString(R.string.restore_from_backup),{a.chooseBackupToRestore()},enabled=!a.backupBusy,secondary=true)
      if(a.backupBusy){
       Spacer(Modifier.height(16.dp))
       KabirLoadingOverlay(
@@ -398,61 +417,35 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
        status=a.backupStatus?:uiString(R.string.working),
        modifier=Modifier.fillMaxWidth().height(230.dp).clip(RoundedCornerShape(22.dp))
       )
-     }else a.backupStatus?.let{Text(uiText(it),fontSize=13.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=12.dp))}
+     }else a.backupStatus?.let{Text(uiText(it),fontSize=13.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=12.dp).semantics{liveRegion=LiveRegionMode.Polite})}
      Text(uiString(R.string.android_widgets_usage_access_and_hidden_app_lock_arent_inclu),fontSize=13.sp,lineHeight=18.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=16.dp))
-     if(confirmBackupRestore)AlertDialog(
-      onDismissRequest={confirmBackupRestore=false},
-      title={Text(uiString(R.string.restore_backup))},
-      text={Text(uiString(R.string.backup_replace_launcher_data))},
-      confirmButton={TextButton(onClick={confirmBackupRestore=false;a.chooseBackupToRestore()}){Text(uiString(R.string.choose_backup))}},
-      dismissButton={TextButton(onClick={confirmBackupRestore=false}){Text(uiString(R.string.cancel))}}
-     )
-    }
-    SettingsPage.TODAY->{
-     Column(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(12.dp)) {
-      FocusToggle(
-       title=uiString(R.string.settings_google_news),
-       value=a.isKabirUiModuleInstalled("today_page"),
-       description=uiString(R.string.settings_google_news_sub),
-       modifier=Modifier.testTag("settings_feature_toggle_today_page"),
-       enabled=!googleNewsDisabling
-      ) { enabled ->
-       if (enabled) {
-        runCatching { a.installKabirUiModule("today_page") }.onFailure {
-         a.message(a.getString(R.string.settings_feature_change_error, uiString(R.string.settings_google_news)))
+     a.backupReview?.let{review->
+      AlertDialog(
+       onDismissRequest=a::dismissBackupReview,title={Text(uiString(R.string.restore_backup))},
+       text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)){
+        Text(stringResource(R.string.backup_replaces_current))
+        Surface(shape=RoundedCornerShape(16.dp),color=colors.secondaryContainer){
+         Column(Modifier.fillMaxWidth().padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+          Text(stringResource(R.string.backup_in_file),fontWeight=FontWeight.SemiBold)
+          Text(review.modes.joinToString { it.name },style=MaterialTheme.typography.titleSmall)
+          Text(stringResource(R.string.backup_contents,review.schedules.size,review.modes.count{it.wallpaperAsset!=null},
+           review.modes.sumOf{it.icons.size},review.sharedSettings.size),style=MaterialTheme.typography.bodySmall)
+         }
         }
-       } else {
-        confirmGoogleNewsDisable = true
-       }
-      }
-      Box(Modifier.weight(1f)) {
-       GoogleNewsSetupContent(
-        topic=a.todayNewsTopic,
-        interestTopics=a.todayNewsInterests,
-        onTopic={a.saveGoogleNewsTopic(it)},
-        onInterestTopicsChange={a.saveGoogleNewsInterests(it)},
-        enabled=a.isKabirUiModuleInstalled("today_page")
-       )
-      }
+        Column(verticalArrangement=Arrangement.spacedBy(4.dp)){
+         Text(stringResource(R.string.backup_on_device),fontWeight=FontWeight.SemiBold)
+         Text(stringResource(R.string.backup_manual_items,review.widgetPlacementsSkipped),style=MaterialTheme.typography.bodySmall)
+        }
+       }},
+       confirmButton={PineGlassButton(onClick=a::restoreReviewedBackup){Text(uiString(R.string.restore_from_backup))}},
+       dismissButton={PineGlassSecondaryButton(onClick=a::dismissBackupReview){Text(uiString(R.string.cancel))}}
+      )
      }
-     if(confirmGoogleNewsDisable)AlertDialog(
-      onDismissRequest={if(!googleNewsDisabling)confirmGoogleNewsDisable=false},
-      title={Text(stringResource(R.string.settings_feature_turn_off,uiString(R.string.settings_google_news)))},
-      text={Text(stringResource(R.string.settings_feature_reset_news))},
-      confirmButton={TextButton(enabled=!googleNewsDisabling,onClick={
-       confirmGoogleNewsDisable=false
-       googleNewsDisabling=true
-       scope.launch {
-        try { a.uninstallKabirUiModule("today_page") }
-        catch (cancelled:CancellationException) { throw cancelled }
-        catch (_:Exception) { a.message(a.getString(R.string.settings_feature_change_error,uiString(R.string.settings_google_news))) }
-        finally { googleNewsDisabling=false }
-       }
-      }){Text(stringResource(R.string.turn_off))}},
-      dismissButton={TextButton(enabled=!googleNewsDisabling,onClick={confirmGoogleNewsDisable=false}){Text(stringResource(R.string.keep_enabled))}}
-     )
     }
-    SettingsPage.APP_DRAWER->{DrawerSettingsContent(a)}
+    SettingsPage.APP_DRAWER->{
+     SettingsLayoutPreview(a, drawer = true)
+     DrawerSettingsContent(a)
+    }
     SettingsPage.UNIVERSAL_FONT->{
      Text(uiString(R.string.applies_to_kabirui_screens_built_in_widgets_and_app_labels),fontSize=13.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(bottom=12.dp))
      kabirFontNames.forEachIndexed{index,name->SelectionCard(name,fontDraft==index,{fontDraft=index})}
@@ -465,18 +458,28 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
                     PremiumButton(if(a.hasUsageAccess())"Manage usage access"else"Enable usage access",{a.open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))},secondary=true)
                     Spacer(Modifier.height(16.dp))
 
-     Text(uiString(R.string.search_background),style=MaterialTheme.typography.titleMedium)
+     SettingsSectionHeading(uiString(R.string.search_background))
      Text(uiString(R.string.choose_how_the_background_looks_when_search_is_open),fontSize=13.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=4.dp,bottom=10.dp))
      SearchAppearancePreviews(a.searchFrosted){a.searchFrosted=it;a.save()}
      Spacer(Modifier.height(16.dp))
 
-     NavigationCard(uiString(R.string.result_types),"Choose what shows up in search"){page=SettingsPage.SEARCH_TYPES}
-     NavigationCard(uiString(R.string.recent_apps),"Number of recent apps and display style"){page=SettingsPage.RECENTS}
-     NavigationCard(uiString(R.string.files),"Folders included in file search"){page=SettingsPage.FILES}
+     SettingsTaskGroup("") {
+      SettingsHubRow(a, uiString(R.string.result_types), "Choose what shows up in search", SettingsNavIcon.SEARCH) { page=SettingsPage.SEARCH_TYPES }
+      SettingsRowDivider()
+      SettingsHubRow(a, uiString(R.string.recent_apps), "Number of recent apps and display style", SettingsNavIcon.DRAWER) { page=SettingsPage.RECENTS }
+      SettingsRowDivider()
+      SettingsHubRow(a, uiString(R.string.files), "Folders included in file search", SettingsNavIcon.FOLDER) { page=SettingsPage.FILES }
+     }
     }
     SettingsPage.SEARCH_TYPES->{
                     SettingToggle(uiString(R.string.apps), "Search installed and KabirUI apps", a.searchAppsEnabled) { a.searchAppsEnabled=it;a.save() }
-                    SettingToggle(uiString(R.string.web_suggestions), "Show Google search suggestions as you type", a.searchWebEnabled) { a.searchWebEnabled=it;a.save() }
+                    SettingToggle(uiString(R.string.web_search), uiString(R.string.web_search_result_description), a.searchWebEnabled) { a.searchWebEnabled=it;a.save() }
+                    if (a.searchWebEnabled) {
+                        SettingsChoice(uiString(R.string.web_search_engine), LauncherSearchEngine.entries.map { it.id to it.label }, a.webSearchEngine.id) {
+                            a.webSearchEngine = LauncherSearchEngine.fromId(it)
+                            a.save()
+                        }
+                    }
                     SettingToggle(uiString(R.string.contacts), "Find contacts to call or message", a.searchContactsEnabled) { a.searchContactsEnabled=it;a.save() }
                     if (a.searchContactsEnabled) {
                         val hasPermission = remember(a.accessVersion) {
@@ -511,7 +514,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
     }
     SettingsPage.FILES->{FileSearchSettings(a)}
     SettingsPage.GESTURES->{
-                    SettingsChoice("Double tap empty space",listOf("search" to "Quick search","drawer" to "App drawer","settings" to "Settings","lock" to uiString(R.string.gesture_lock_screen),"edit" to "Edit home","none" to "Off"),a.doubleTapAction){a.doubleTapAction=it;a.save()}
+                    SettingsChoice("Double tap empty space",listOf("search" to "Quick search","drawer" to "App drawer","settings" to "Settings","edit" to "Edit home","none" to "Off"),a.doubleTapAction){a.doubleTapAction=it;a.save()}
                     SettingsChoice("Swipe down on home",listOf("search" to "Quick search","drawer" to "App drawer"),a.swipeDownAction){a.swipeDownAction=it;a.save()}
                     SettingsChoice("Swipe up on home",listOf("drawer" to "App drawer","search" to "Quick search","none" to "Off"),a.swipeUpAction){a.swipeUpAction=it;a.save()}
                     Text(uiString(R.string.long_press_an_empty_area_on_the_home_screen_to_edit_it),fontSize=13.sp,color=colors.onSurfaceVariant,modifier=Modifier.padding(top=6.dp))
@@ -519,8 +522,11 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
     }
     SettingsPage.ACCESSIBILITY->{
                     Text("${stringResource(R.string.launcher_text_size)} · ${java.text.NumberFormat.getPercentInstance(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]).format(a.accessibilityTextScale.toDouble())}",style=MaterialTheme.typography.bodyLarge)
-                    LiquidGlassSlider(modifier=Modifier.semantics{contentDescription=uiString(R.string.launcher_text_size)},value=a.accessibilityTextScale,onValueChange={a.accessibilityTextScale=it},onValueChangeFinished={a.save()},valueRange=.85f..1.35f,steps=9)
+                    LauncherSlider(modifier=Modifier.semantics{contentDescription=uiString(R.string.launcher_text_size)},value=a.accessibilityTextScale,onValueChange={a.accessibilityTextScale=it},onValueChangeFinished={a.save()},valueRange=.85f..1.35f,steps=9)
                     SettingToggle(uiString(R.string.larger_touch_targets), "Increase button and row height", a.largeTouchTargets) { a.largeTouchTargets=it;a.save() }
+                    FocusToggle(stringResource(R.string.action_sounds), a.actionSounds.enabled,
+                        stringResource(R.string.action_sounds_description), Modifier.testTag("action_sounds"),
+                        onChange = a.actionSounds::change)
                     SettingToggle(uiString(R.string.higher_contrast), "Stronger borders and text contrast", a.highContrast) { a.highContrast=it;a.save() }
 
     }
@@ -529,8 +535,11 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
     SettingsPage.LAUNCHER->{
      PremiumButton(uiString(R.string.set_default_launcher),{a.open(Intent(Settings.ACTION_HOME_SETTINGS))})
      Spacer(Modifier.height(12.dp))
-     NavigationCard(uiString(R.string.run_home_setup),"Choose apps and arrange your home screen"){onSetup()}
-     NavigationCard(uiString(R.string.replay_intro),"View the welcome walkthrough again"){onIntro()}
+     SettingsTaskGroup("") {
+      SettingsHubRow(a, uiString(R.string.run_home_setup), "Choose apps and arrange your home screen", SettingsNavIcon.HOME, onSetup)
+      SettingsRowDivider()
+      SettingsHubRow(a, uiString(R.string.replay_intro), "View the welcome walkthrough again", SettingsNavIcon.LAUNCHER, onIntro)
+     }
      Text(kabirBrandStyledText("KabirUI ${KabirUIChangelog.displayVersion(a.launcherVersionName)}"),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)
     }
     SettingsPage.ABOUT->{
@@ -571,12 +580,12 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
    )
    if (report != null) {
     Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-     OutlinedButton(onClick={showDialog=true},modifier=Modifier.weight(1f).heightIn(min=44.dp)) { Text("View") }
-     OutlinedButton(onClick={
+     PineGlassSecondaryButton(onClick={showDialog=true},modifier=Modifier.weight(1f).heightIn(min=44.dp)) { Text("View") }
+     PineGlassSecondaryButton(onClick={
       clipboard.setText(androidx.compose.ui.text.AnnotatedString(report!!))
       a.message("Crash report copied")
      },modifier=Modifier.weight(1f).heightIn(min=44.dp)) { Text("Copy") }
-     OutlinedButton(onClick={
+     PineGlassSecondaryButton(onClick={
       val send=Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT,"KabirUI Crash Report").putExtra(Intent.EXTRA_TEXT,report)
       a.open(Intent.createChooser(send,"Share crash report"))
      },modifier=Modifier.weight(1f).heightIn(min=44.dp)) { Text("Share") }
@@ -594,7 +603,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
      Text(report!!,fontSize=11.sp,fontFamily=androidx.compose.ui.text.font.FontFamily.Monospace)
     }
    },
-   confirmButton={TextButton(onClick={showDialog=false}){Text(uiString(R.string.done))}}
+   confirmButton={PineGlassButton(onClick={showDialog=false}){Text(uiString(R.string.done))}}
   )
  }
 }

@@ -1,0 +1,5 @@
+<resources>
+    <string name="action_sounds">Sonidos de acciones</string>
+    <string name="action_sounds_description">Oye un clic suave al añadir o quitar aplicaciones de Inicio y un tono al terminar la configuración. Respeta los sonidos táctiles del sistema.</string>
+    <string name="home_app_removed">Aplicación eliminada de la pantalla de inicio.</string>
+</resources>
