@@ -336,7 +336,9 @@ class FocusedUiTest {
    compose.waitUntil(30000){a.homeModeRepository.modes().any{it.name=="Travel layout"}}
   }finally{file.delete()}
  }
- @Test fun qaCaptureOnboarding(){
+ @Test fun replayPreservesExistingHome() = runTour(includeEditor=false)
+ @Test fun qaCaptureOnboarding() = runTour(includeEditor=true)
+ private fun runTour(includeEditor:Boolean){
   val a=compose.activity
   val finished=mutableStateOf(false)
   show{HomeSetup(a,showIntro=true,onComplete={finished.value=true})}
@@ -368,9 +370,9 @@ class FocusedUiTest {
   // supported so the same harness can be applied to either QA branch.
   val comparisonAction=if(compose.onAllNodesWithText("See photos").fetchSemanticsNodes().isNotEmpty()) "See photos" else "Continue"
   click(comparisonAction);shot("intro-06-legal")
-  val legal=compose.onAllNodesWithText("I agree to the Privacy Policy",substring=true).fetchSemanticsNodes()
+  val legal=compose.onAllNodesWithContentDescription("Agree to the Privacy Policy").fetchSemanticsNodes()
   if(legal.isNotEmpty()){
-   click("I agree to the Privacy Policy");click("I agree to the Terms of Use");shot("intro-06-legal-enabled");click("Agree and continue")
+   compose.onNodeWithContentDescription("Agree to the Privacy Policy").performClick();compose.onNodeWithContentDescription("Agree to the Terms of Use").performClick();shot("intro-06-legal-enabled");click("Agree and continue")
   }
   fun checkGalleryPage(photo: String) {
    compose.onNodeWithTag("intro_photo_$photo").assertIsDisplayed()
@@ -407,6 +409,7 @@ class FocusedUiTest {
   Assert.assertEquals(originalIcons,a.iconConfig)
   Assert.assertEquals(originalLabels,a.labels)
 
+  if(!includeEditor)return
   // The optional Settings editor still offers the full set of controls.
   compose.runOnIdle{finished.value=false}
   show{HomeSetup(a,onComplete={finished.value=true})}
@@ -650,11 +653,14 @@ class FocusedUiTest {
   if (compose.onAllNodesWithText("Continue with ", substring=true).fetchSemanticsNodes().isNotEmpty()) {
    compose.onNodeWithText("Continue with ", substring=true).performClick()
   }
-  compose.onNodeWithContentDescription("Introducing KabirUI 6").assertIsDisplayed()
-  picture("onboarding-aurora")
+  compose.onNodeWithContentDescription("Introducing KabirUI 6.5").assertIsDisplayed()
+  picture("onboarding-introducing")
   compose.onNodeWithText("Next").performClick()
   compose.onNodeWithTag("intro_whats_new").assertIsDisplayed()
   compose.onNodeWithText("5.2.0").assertDoesNotExist()
+  compose.onAllNodesWithText("Continue").assertCountEquals(1)
+  repeat(3){ compose.onNodeWithTag("release_card_$it",useUnmergedTree=true).assertExists() }
+  picture("onboarding-cards")
   compose.onNodeWithText("Floating dock").assertIsDisplayed()
   compose.onNodeWithText("More room on Home").performScrollTo().assertIsDisplayed()
   compose.onNodeWithText("Simpler setup").performScrollTo().assertIsDisplayed()
@@ -668,8 +674,10 @@ class FocusedUiTest {
   picture("onboarding-photo")
   compose.onNodeWithText("Continue").performClick()
   compose.onNodeWithTag("intro_photo_drawer").assertIsDisplayed()
+  picture("onboarding-drawer")
   compose.onNodeWithText("Continue").performClick()
   compose.onNodeWithTag("intro_photo_search").assertIsDisplayed()
+  picture("onboarding-search")
   compose.onNodeWithText("Try gestures").assertDoesNotExist()
   compose.onNodeWithText("Start setup").performClick()
   compose.onNodeWithTag("setup_app_selection_list").assertIsDisplayed()
