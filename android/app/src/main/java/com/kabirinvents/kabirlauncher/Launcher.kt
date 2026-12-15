@@ -479,7 +479,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
         val showUpdateBanner = updateUiVisible && updateRelease != null && !a.updateBannerDismissed
         val showKofiCard = updateUiVisible && !showUpdateBanner && a.kofiReminderDue && !a.kofiCardDismissed
         val showWhatsNewBanner = updateUiVisible && !showUpdateBanner && !showKofiCard && !a.whatsNewBannerDismissed
-        val darkAppearance=androidx.compose.foundation.isSystemInDarkTheme()
+        val darkAppearance=androidx.compose.foundation.isSystemInDarkTheme() || !a.onboarded || screen==LauncherDestination.WELCOME
         val opaquePage=screen !in setOf(LauncherDestination.HOME,LauncherDestination.SEARCH) || !a.onboarded
         SideEffect {
             // Older Android versions retain the explicit navigation-bar background.

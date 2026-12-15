@@ -18,6 +18,8 @@ class PreviewFirstLaunchTest {
         compose.waitForIdle()
         val ui = InstrumentationRegistry.getInstrumentation().uiAutomation
         ui.waitForIdle(250, 5000)
+        // Compose can settle before the emulator compositor presents the final frame.
+        android.os.SystemClock.sleep(450)
         val shot = checkNotNull(ui.takeScreenshot())
         try {
             File(compose.activity.getExternalFilesDir(null), "preview-$name.png").outputStream().use {
@@ -78,6 +80,11 @@ class PreviewFirstLaunchTest {
             }
         }
         checkDock()
+        compose.onNodeWithTag("setup_all_set").assertDoesNotExist()
+        if (compose.onAllNodesWithTag("whats_new_dismiss").fetchSemanticsNodes().isNotEmpty()) {
+            compose.onNodeWithTag("whats_new_dismiss").performClick()
+        }
+        compose.onNodeWithTag("whats_new_banner").assertDoesNotExist()
         capture("09-home")
         compose.runOnIdle { a.setDockOutlineEnabled(true) }
         checkDock()
