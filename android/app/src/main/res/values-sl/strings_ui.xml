@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (sl) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Widget ni na voljo</string>
     <string name="settings_title">nastavitve</string>
     <string name="settings_language">Jezik</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Delite oceno ali prijavite napako, da pomagate izboljšati KabirUI 6.</string>
     <string name="feedback_rate_action">Ocenite in delite povratne informacije</string>
     <string name="feedback_bug_action">Prijavite napako</string>
-    <string name="feedback_rating_title">Ocenite KabirUI 6</string>
-    <string name="feedback_rating_prompt">Kako KabirUI 6 deluje pri vas?</string>
-    <string name="feedback_star_description">Ocenite KabirUI 6: %1$d zvezdic</string>
+    <string name="feedback_rating_title">Ocenite KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Kako KabirUI 6.5 deluje pri vas?</string>
+    <string name="feedback_star_description">Ocenite KabirUI 6.5: %1$d zvezdic</string>
     <string name="feedback_comment_label">Komentar (izbirno)</string>
     <string name="feedback_bug_title">Prijavite napako</string>
     <string name="feedback_bug_description_label">Kaj se je zgodilo?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Potrdite svojo identiteto za odklep te aplikacije.</string>
     <string name="app_lock_requires_security">Najprej v nastavitvah Androida nastavite zaklepanje zaslona (PIN ali prstni odtis).</string>
     <string name="intro_introducing">Predstavljamo</string>
-    <string name="intro_live_preview_title">Preizkusite KabirUI 6</string>
+    <string name="intro_live_preview_title">Preizkusite KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Domov</string>
     <string name="intro_preview_tab_drawer">Aplikacije</string>
     <string name="intro_preview_tab_search">Iskanje</string>

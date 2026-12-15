@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">شارك تقييمًا أو أبلغ عن خطأ للمساعدة في تحسين KabirUI 6.</string>
     <string name="feedback_rate_action">معدل وتبادل ردود الفعل</string>
     <string name="feedback_bug_action">الإبلاغ عن خطأ</string>
-    <string name="feedback_rating_title">تقييم KabirUI 6</string>
-    <string name="feedback_rating_prompt">كيف يعمل KabirUI 6 بالنسبة لك؟</string>
-    <string name="feedback_star_description">معدل KabirUI 6: %1$d النجوم</string>
+    <string name="feedback_rating_title">تقييم KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">كيف يعمل KabirUI 6.5 بالنسبة لك؟</string>
+    <string name="feedback_star_description">معدل KabirUI 6.5: %1$d النجوم</string>
     <string name="feedback_comment_label">تعليق (اختياري)</string>
     <string name="feedback_bug_title">الإبلاغ عن خطأ</string>
     <string name="feedback_bug_description_label">ماذا حدث؟</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">تأكد من هويتك لإلغاء قفل هذا التطبيق.</string>
     <string name="app_lock_requires_security">عيّن قفل الشاشة (رقم سري أو بصمة) في إعدادات Android أولاً.</string>
     <string name="intro_introducing">نقدّم لك</string>
-    <string name="intro_live_preview_title">جرّب KabirUI 6</string>
+    <string name="intro_live_preview_title">جرّب KabirUI 6.5</string>
     <string name="intro_preview_tab_home">الرئيسية</string>
     <string name="intro_preview_tab_drawer">التطبيقات</string>
     <string name="intro_preview_tab_search">بحث</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (hr) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Widget nije dostupan</string>
     <string name="settings_title">postavke</string>
     <string name="settings_language">Jezik</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Podijelite ocjenu ili prijavite grešku kako biste poboljšali KabirUI 6.</string>
     <string name="feedback_rate_action">Ocijenite i podijelite povratne informacije</string>
     <string name="feedback_bug_action">Prijavi grešku</string>
-    <string name="feedback_rating_title">Ocijenite KabirUI 6</string>
-    <string name="feedback_rating_prompt">Kako KabirUI 6 radi za vas?</string>
-    <string name="feedback_star_description">Ocijenite KabirUI 6: %1$d zvjezdica</string>
+    <string name="feedback_rating_title">Ocijenite KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Kako KabirUI 6.5 radi za vas?</string>
+    <string name="feedback_star_description">Ocijenite KabirUI 6.5: %1$d zvjezdica</string>
     <string name="feedback_comment_label">Komentar (neobavezno)</string>
     <string name="feedback_bug_title">Prijavi grešku</string>
     <string name="feedback_bug_description_label">Što se dogodilo?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Potvrdite da ste to vi za otključavanje ove aplikacije.</string>
     <string name="app_lock_requires_security">Prvo postavite zaključavanje zaslona (PIN ili otisak prsta) u postavkama Androida.</string>
     <string name="intro_introducing">Predstavljamo</string>
-    <string name="intro_live_preview_title">Isprobajte KabirUI 6</string>
+    <string name="intro_live_preview_title">Isprobajte KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Početna</string>
     <string name="intro_preview_tab_drawer">Aplikacije</string>
     <string name="intro_preview_tab_search">Pretraga</string>

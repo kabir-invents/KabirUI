@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (sw) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Wijeti haipatikani</string>
     <string name="settings_title">Mipangilio</string>
     <string name="settings_language">Lugha</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Shiriki ukadiriaji au uripoti hitilafu ili kusaidia kuboresha KabirUI 6.</string>
     <string name="feedback_rate_action">Kadiria na ushiriki maoni</string>
     <string name="feedback_bug_action">Ripoti hitilafu</string>
-    <string name="feedback_rating_title">Kadiria KabirUI 6</string>
-    <string name="feedback_rating_prompt">Je, KabirUI 6 inakufanyia kazi vipi?</string>
-    <string name="feedback_star_description">Kadiria KabirUI 6: nyota %1$d</string>
+    <string name="feedback_rating_title">Kadiria KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Je, KabirUI 6.5 inakufanyia kazi vipi?</string>
+    <string name="feedback_star_description">Kadiria KabirUI 6.5: nyota %1$d</string>
     <string name="feedback_comment_label">Maoni (si lazima)</string>
     <string name="feedback_bug_title">Ripoti hitilafu</string>
     <string name="feedback_bug_description_label">Nini kilitokea?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Thibitisha kuwa ni wewe ili kufungua programu hii.</string>
     <string name="app_lock_requires_security">Weka kufuli ya skrini (PIN au alama ya kidole) katika Mipangilio ya Android kwanza.</string>
     <string name="intro_introducing">Tunakuletea</string>
-    <string name="intro_live_preview_title">Jaribu KabirUI 6</string>
+    <string name="intro_live_preview_title">Jaribu KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Nyumbani</string>
     <string name="intro_preview_tab_drawer">Programu</string>
     <string name="intro_preview_tab_search">Tafuta</string>

@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">टाइप केलेल्या ॲपचे नाव आणि जुळणाऱ्या परिणामांसह द्रुत शोध पूर्वावलोकन</string>
     <string name="skip_intro">परिचय वगळा</string>
     <string name="feedback_section_title">अभिप्राय</string>
-    <string name="feedback_section_copy">KabirUI 6 सुधारण्यात मदत करण्यासाठी रेटिंग शेअर करा किंवा बग नोंदवा.</string>
+    <string name="feedback_section_copy">KabirUI 6.5 सुधारण्यात मदत करण्यासाठी रेटिंग शेअर करा किंवा बग नोंदवा.</string>
     <string name="feedback_rate_action">रेट करा आणि अभिप्राय शेअर करा</string>
     <string name="feedback_bug_action">बग नोंदवा</string>
     <string name="feedback_rating_title">कबीरयूआय 6 रेट करा</string>
     <string name="feedback_rating_prompt">कबीरयूआय 6 तुमच्यासाठी कसे काम करत आहे?</string>
-    <string name="feedback_star_description">KabirUI 6: %1$d तारे रेट करा</string>
+    <string name="feedback_star_description">KabirUI 6.5: %1$d तारे रेट करा</string>
     <string name="feedback_comment_label">टिप्पणी (पर्यायी)</string>
     <string name="feedback_bug_title">बग नोंदवा</string>
     <string name="feedback_bug_description_label">काय झालं?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">हे अॅप अनलॉक करण्यासाठी तुम्हीच आहात याची पुष्टी करा.</string>
     <string name="app_lock_requires_security">प्रथम Android सेटिंग्जमध्ये स्क्रीन लॉक (PIN किंवा फिंगरप्रिंट) सेट करा.</string>
     <string name="intro_introducing">सादर करत आहोत</string>
-    <string name="intro_live_preview_title">KabirUI 6 वापरून पहा</string>
+    <string name="intro_live_preview_title">KabirUI 6.5 वापरून पहा</string>
     <string name="intro_preview_tab_home">होम</string>
     <string name="intro_preview_tab_drawer">अॅप्स</string>
     <string name="intro_preview_tab_search">शोधा</string>

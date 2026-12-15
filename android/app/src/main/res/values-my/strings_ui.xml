@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (my) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">ဝစ်ဂျက် မရရှိနိုင်ပါ။</string>
     <string name="settings_title">ဆက်တင်များ</string>
     <string name="settings_language">ဘာသာစကား</string>
@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">ရိုက်ထည့်ထားသော အက်ပ်အမည်နှင့် ကိုက်ညီသောရလဒ်ဖြင့် အမြန်ရှာဖွေမှု အစမ်းကြည့်ရှုပါ။</string>
     <string name="skip_intro">မိတ်ဆက်ကို ကျော်ပါ။</string>
     <string name="feedback_section_title">တုံ့ပြန်ချက်</string>
-    <string name="feedback_section_copy">KabirUI 6 ပိုမိုကောင်းမွန်လာစေရန်အတွက် အဆင့်သတ်မှတ်ချက်တစ်ခု မျှဝေပါ သို့မဟုတ် အမှားအယွင်းတစ်ခုကို တိုင်ကြားပါ။</string>
+    <string name="feedback_section_copy">KabirUI 6.5 ပိုမိုကောင်းမွန်လာစေရန်အတွက် အဆင့်သတ်မှတ်ချက်တစ်ခု မျှဝေပါ သို့မဟုတ် အမှားအယွင်းတစ်ခုကို တိုင်ကြားပါ။</string>
     <string name="feedback_rate_action">အဆင့်သတ်မှတ်ပြီး တုံ့ပြန်ချက်မျှဝေပါ။</string>
     <string name="feedback_bug_action">ချွတ်ယွင်းချက်တစ်ခု သတင်းပို့ပါ။</string>
-    <string name="feedback_rating_title">KabirUI 6 ကို အဆင့်သတ်မှတ်ပါ။</string>
-    <string name="feedback_rating_prompt">KabirUI 6 သည် သင့်အတွက် မည်သို့အလုပ်လုပ်သနည်း။</string>
-    <string name="feedback_star_description">KabirUI 6 ကို အဆင့်သတ်မှတ်ပါ- %1$d ကြယ်ပွင့်များ</string>
+    <string name="feedback_rating_title">KabirUI 6.5 ကို အဆင့်သတ်မှတ်ပါ။</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 သည် သင့်အတွက် မည်သို့အလုပ်လုပ်သနည်း။</string>
+    <string name="feedback_star_description">KabirUI 6.5 ကို အဆင့်သတ်မှတ်ပါ- %1$d ကြယ်ပွင့်များ</string>
     <string name="feedback_comment_label">မှတ်ချက် (ချန်လှပ်ထားနိုင်သည်)</string>
     <string name="feedback_bug_title">ချွတ်ယွင်းချက်တစ်ခု သတင်းပို့ပါ။</string>
     <string name="feedback_bug_description_label">ဘာဖြစ်တာလဲ?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">ဤအက်ပ်ကို လော့ခ်ဖွင့်ရန် သင်ဖြစ်ကြောင်း အတည်ပြုပါ။</string>
     <string name="app_lock_requires_security">ဦးစွာ Android ဆက်တင်များတွင် မျက်နှာပြင်လော့ခ် (PIN သို့မဟုတ် လက်ဗွေ) သတ်မှတ်ပါ။</string>
     <string name="intro_introducing">မိတ်ဆက်</string>
-    <string name="intro_live_preview_title">KabirUI 6 ကို စမ်းသုံးပါ</string>
+    <string name="intro_live_preview_title">KabirUI 6.5 ကို စမ်းသုံးပါ</string>
     <string name="intro_preview_tab_home">ပင်မ</string>
     <string name="intro_preview_tab_drawer">အက်ပ်များ</string>
     <string name="intro_preview_tab_search">ရှာဖွေရန်</string>

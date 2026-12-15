@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">Voorskou van Vinnige soektog met ’n programnaam wat ingetik is en ’n ooreenstemmende resultaat</string>
     <string name="skip_intro">Slaan bekendstelling oor</string>
     <string name="feedback_section_title">Terugvoer</string>
-    <string name="feedback_section_copy">Deel \'n gradering of meld \'n fout aan om KabirUI 6 te help verbeter.</string>
+    <string name="feedback_section_copy">Deel \'n gradering of meld \'n fout aan om KabirUI 6.5 te help verbeter.</string>
     <string name="feedback_rate_action">Gradeer en deel terugvoer</string>
     <string name="feedback_bug_action">Meld \'n fout aan</string>
-    <string name="feedback_rating_title">Gradeer KabirUI 6</string>
-    <string name="feedback_rating_prompt">Hoe werk KabirUI 6 vir jou?</string>
-    <string name="feedback_star_description">Gradeer KabirUI 6: %1$d sterre</string>
+    <string name="feedback_rating_title">Gradeer KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Hoe werk KabirUI 6.5 vir jou?</string>
+    <string name="feedback_star_description">Gradeer KabirUI 6.5: %1$d sterre</string>
     <string name="feedback_comment_label">Opmerking (opsioneel)</string>
     <string name="feedback_bug_title">Meld \'n fout aan</string>
     <string name="feedback_bug_description_label">Wat het gebeur?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Bevestig dat dit jy is om hierdie toep te ontsluit.</string>
     <string name="app_lock_requires_security">Stel eers \'n skermslot (PIN of vingerafdruk) in Android-instellings.</string>
     <string name="intro_introducing">Stel bekend</string>
-    <string name="intro_live_preview_title">Probeer KabirUI 6</string>
+    <string name="intro_live_preview_title">Probeer KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Tuis</string>
     <string name="intro_preview_tab_drawer">Toeps</string>
     <string name="intro_preview_tab_search">Soek</string>

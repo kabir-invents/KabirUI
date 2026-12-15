@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (th) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">วิดเจ็ตไม่พร้อมใช้งาน</string>
     <string name="settings_title">การตั้งค่า</string>
     <string name="settings_language">ภาษา</string>
@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">ดูตัวอย่างการค้นหาด่วนพร้อมชื่อแอปที่พิมพ์และผลลัพธ์ที่ตรงกัน</string>
     <string name="skip_intro">ข้ามบทนำ</string>
     <string name="feedback_section_title">ข้อเสนอแนะ</string>
-    <string name="feedback_section_copy">แบ่งปันการให้คะแนนหรือรายงานข้อบกพร่องเพื่อช่วยปรับปรุง KabirUI 6</string>
+    <string name="feedback_section_copy">แบ่งปันการให้คะแนนหรือรายงานข้อบกพร่องเพื่อช่วยปรับปรุง KabirUI 6.5</string>
     <string name="feedback_rate_action">ให้คะแนนและแบ่งปันความคิดเห็น</string>
     <string name="feedback_bug_action">รายงานข้อผิดพลาด</string>
-    <string name="feedback_rating_title">ให้คะแนน KabirUI 6</string>
-    <string name="feedback_rating_prompt">KabirUI 6 ทำงานอย่างไรสำหรับคุณ?</string>
-    <string name="feedback_star_description">ให้คะแนน KabirUI 6: %1$d ดาว</string>
+    <string name="feedback_rating_title">ให้คะแนน KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 ทำงานอย่างไรสำหรับคุณ?</string>
+    <string name="feedback_star_description">ให้คะแนน KabirUI 6.5: %1$d ดาว</string>
     <string name="feedback_comment_label">ความคิดเห็น (ไม่บังคับ)</string>
     <string name="feedback_bug_title">รายงานข้อผิดพลาด</string>
     <string name="feedback_bug_description_label">เกิดอะไรขึ้น</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">ยืนยันตัวตนของคุณเพื่อปลดล็อกแอปนี้</string>
     <string name="app_lock_requires_security">ตั้งค่าการล็อกหน้าจอ (PIN หรือลายนิ้วมือ) ในการตั้งค่า Android ก่อน</string>
     <string name="intro_introducing">ขอแนะนำ</string>
-    <string name="intro_live_preview_title">ลองใช้ KabirUI 6</string>
+    <string name="intro_live_preview_title">ลองใช้ KabirUI 6.5</string>
     <string name="intro_preview_tab_home">หน้าแรก</string>
     <string name="intro_preview_tab_drawer">แอป</string>
     <string name="intro_preview_tab_search">ค้นหา</string>

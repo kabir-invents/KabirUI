@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Chia sẻ đánh giá hoặc báo lỗi để giúp cải thiện KabirUI 6.</string>
     <string name="feedback_rate_action">Đánh giá và gửi phản hồi</string>
     <string name="feedback_bug_action">Báo lỗi</string>
-    <string name="feedback_rating_title">Đánh giá KabirUI 6</string>
-    <string name="feedback_rating_prompt">KabirUI 6 hoạt động với bạn như thế nào?</string>
-    <string name="feedback_star_description">Đánh giá KabirUI 6: %1$d sao</string>
+    <string name="feedback_rating_title">Đánh giá KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 hoạt động với bạn như thế nào?</string>
+    <string name="feedback_star_description">Đánh giá KabirUI 6.5: %1$d sao</string>
     <string name="feedback_comment_label">Nhận xét (không bắt buộc)</string>
     <string name="feedback_bug_title">Báo lỗi</string>
     <string name="feedback_bug_description_label">Đã xảy ra chuyện gì?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Xác nhận danh tính của bạn để mở khóa ứng dụng này.</string>
     <string name="app_lock_requires_security">Trước tiên hãy đặt khóa màn hình (PIN hoặc vân tay) trong Cài đặt Android.</string>
     <string name="intro_introducing">Giới thiệu</string>
-    <string name="intro_live_preview_title">Trải nghiệm KabirUI 6</string>
+    <string name="intro_live_preview_title">Trải nghiệm KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Màn hình chính</string>
     <string name="intro_preview_tab_drawer">Ứng dụng</string>
     <string name="intro_preview_tab_search">Tìm kiếm</string>

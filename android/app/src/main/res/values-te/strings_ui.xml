@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">టైప్ చేసిన యాప్ పేరు మరియు సరిపోలే ఫలితంతో త్వరిత శోధన ప్రివ్యూ</string>
     <string name="skip_intro">పరిచయాన్ని దాటవేయి</string>
     <string name="feedback_section_title">అభిప్రాయం</string>
-    <string name="feedback_section_copy">KabirUI 6ని మెరుగుపరచడంలో సహాయపడటానికి రేటింగ్‌ను షేర్ చేయండి లేదా బగ్‌ను నివేదించండి.</string>
+    <string name="feedback_section_copy">KabirUI 6.5ని మెరుగుపరచడంలో సహాయపడటానికి రేటింగ్‌ను షేర్ చేయండి లేదా బగ్‌ను నివేదించండి.</string>
     <string name="feedback_rate_action">అభిప్రాయాన్ని రేట్ చేయండి మరియు భాగస్వామ్యం చేయండి</string>
     <string name="feedback_bug_action">బగ్‌ని నివేదించండి</string>
-    <string name="feedback_rating_title">KabirUI 6ని రేట్ చేయండి</string>
-    <string name="feedback_rating_prompt">KabirUI 6 మీ కోసం ఎలా పని చేస్తోంది?</string>
-    <string name="feedback_star_description">KabirUI 6ని రేట్ చేయండి: %1$d నక్షత్రాలు</string>
+    <string name="feedback_rating_title">KabirUI 6.5ని రేట్ చేయండి</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 మీ కోసం ఎలా పని చేస్తోంది?</string>
+    <string name="feedback_star_description">KabirUI 6.5ని రేట్ చేయండి: %1$d నక్షత్రాలు</string>
     <string name="feedback_comment_label">వ్యాఖ్య (ఐచ్ఛికం)</string>
     <string name="feedback_bug_title">బగ్‌ని నివేదించండి</string>
     <string name="feedback_bug_description_label">ఏం జరిగింది?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">ఈ యాప్‌ను అన్‌లాక్ చేయడానికి మీరేనని నిర్ధారించండి.</string>
     <string name="app_lock_requires_security">ముందుగా Android సెట్టింగ్‌లలో స్క్రీన్ లాక్ (PIN లేదా వేలిముద్ర) సెట్ చేయండి.</string>
     <string name="intro_introducing">పరిచయం చేస్తున్నాము</string>
-    <string name="intro_live_preview_title">KabirUI 6 ప్రయత్నించండి</string>
+    <string name="intro_live_preview_title">KabirUI 6.5 ప్రయత్నించండి</string>
     <string name="intro_preview_tab_home">హోమ్</string>
     <string name="intro_preview_tab_drawer">యాప్‌లు</string>
     <string name="intro_preview_tab_search">వెతకండి</string>

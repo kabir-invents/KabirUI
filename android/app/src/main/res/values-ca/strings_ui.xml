@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (ca) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">El widget no està disponible</string>
     <string name="settings_title">Configuració</string>
     <string name="settings_language">Llengua</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Comparteix una puntuació o informa d\'un error per ajudar a millorar KabirUI 6.</string>
     <string name="feedback_rate_action">Valoreu i compartiu comentaris</string>
     <string name="feedback_bug_action">Informar d\'un error</string>
-    <string name="feedback_rating_title">Valoreu KabirUI 6</string>
-    <string name="feedback_rating_prompt">Com funciona KabirUI 6 per a tu?</string>
-    <string name="feedback_star_description">Valora KabirUI 6: %1$d estrelles</string>
+    <string name="feedback_rating_title">Valoreu KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Com funciona KabirUI 6.5 per a tu?</string>
+    <string name="feedback_star_description">Valora KabirUI 6.5: %1$d estrelles</string>
     <string name="feedback_comment_label">Comentari (opcional)</string>
     <string name="feedback_bug_title">Informar d\'un error</string>
     <string name="feedback_bug_description_label">Què va passar?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Confirma que ets tu per desbloquejar aquesta aplicació.</string>
     <string name="app_lock_requires_security">Primer defineix un bloqueig de pantalla (PIN o empremta) a la configuració d\'Android.</string>
     <string name="intro_introducing">Us presentem</string>
-    <string name="intro_live_preview_title">Prova KabirUI 6</string>
+    <string name="intro_live_preview_title">Prova KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Inici</string>
     <string name="intro_preview_tab_drawer">Aplicacions</string>
     <string name="intro_preview_tab_search">Cerca</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (it) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Dispositivo non disponibile</string>
     <string name="settings_title">Impostazioni</string>
     <string name="settings_language">Lingua</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Condividi una valutazione o segnala un bug per contribuire a migliorare KabirUI 6.</string>
     <string name="feedback_rate_action">Valuta e condividi feedback</string>
     <string name="feedback_bug_action">Segnala un bug</string>
-    <string name="feedback_rating_title">Valuta KabirUI 6</string>
-    <string name="feedback_rating_prompt">Come funziona KabirUI 6 per te?</string>
-    <string name="feedback_star_description">Valuta KabirUI 6: %1$d stelle</string>
+    <string name="feedback_rating_title">Valuta KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Come funziona KabirUI 6.5 per te?</string>
+    <string name="feedback_star_description">Valuta KabirUI 6.5: %1$d stelle</string>
     <string name="feedback_comment_label">Commento (facoltativo)</string>
     <string name="feedback_bug_title">Segnala un bug</string>
     <string name="feedback_bug_description_label">Quello che è successo?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Conferma la tua identità per sbloccare questa app.</string>
     <string name="app_lock_requires_security">Imposta prima un blocco schermo (PIN o impronta) nelle Impostazioni Android.</string>
     <string name="intro_introducing">Ti presentiamo</string>
-    <string name="intro_live_preview_title">Prova KabirUI 6</string>
+    <string name="intro_live_preview_title">Prova KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Home</string>
     <string name="intro_preview_tab_drawer">App</string>
     <string name="intro_preview_tab_search">Cerca</string>

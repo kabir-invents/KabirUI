@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (fi) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Widget ei ole käytettävissä</string>
     <string name="settings_title">Asetukset</string>
     <string name="settings_language">Kieli</string>
@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">Pikahaun esikatselu kirjoitetulla sovelluksen nimellä ja vastaavalla tuloksella</string>
     <string name="skip_intro">Ohita esittely</string>
     <string name="feedback_section_title">Palaute</string>
-    <string name="feedback_section_copy">Jaa arvio tai ilmoita virheestä auttaaksesi parantamaan KabirUI 6:ta.</string>
+    <string name="feedback_section_copy">Jaa arvio tai ilmoita virheestä auttaaksesi parantamaan KabirUI 6.5:ta.</string>
     <string name="feedback_rate_action">Arvioi ja jaa palautetta</string>
     <string name="feedback_bug_action">Ilmoita virheestä</string>
-    <string name="feedback_rating_title">Arvioi KabirUI 6</string>
-    <string name="feedback_rating_prompt">Miten KabirUI 6 toimii sinulle?</string>
-    <string name="feedback_star_description">Arvioi KabirUI 6: %1$d tähteä</string>
+    <string name="feedback_rating_title">Arvioi KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Miten KabirUI 6.5 toimii sinulle?</string>
+    <string name="feedback_star_description">Arvioi KabirUI 6.5: %1$d tähteä</string>
     <string name="feedback_comment_label">Kommentoi (valinnainen)</string>
     <string name="feedback_bug_title">Ilmoita virheestä</string>
     <string name="feedback_bug_description_label">Mitä tapahtui?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Vahvista henkilöllisyytesi poistaaksesi tämän sovelluksen lukituksen.</string>
     <string name="app_lock_requires_security">Aseta ensin näytön lukitus (PIN tai sormenjälki) Android-asetuksissa.</string>
     <string name="intro_introducing">Esittelyssä</string>
-    <string name="intro_live_preview_title">Kokeile KabirUI 6:ta</string>
+    <string name="intro_live_preview_title">Kokeile KabirUI 6.5:ta</string>
     <string name="intro_preview_tab_home">Koti</string>
     <string name="intro_preview_tab_drawer">Sovellukset</string>
     <string name="intro_preview_tab_search">Haku</string>

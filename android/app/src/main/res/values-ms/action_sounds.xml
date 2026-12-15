@@ -1,0 +1,5 @@
+<resources>
+    <string name="action_sounds">Bunyi tindakan</string>
+    <string name="action_sounds_description">Dengar klik lembut apabila menambah atau membuang aplikasi di skrin utama dan nada apabila persediaan selesai. Mengikut tetapan bunyi sentuhan sistem.</string>
+    <string name="home_app_removed">Aplikasi dikeluarkan daripada skrin utama.</string>
+</resources>

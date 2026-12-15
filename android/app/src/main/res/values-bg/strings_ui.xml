@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (bg) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Приспособлението не е налично</string>
     <string name="settings_title">Настройки</string>
     <string name="settings_language">език</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Споделете оценка или докладвайте за грешка, за да помогнете за подобряването на KabirUI 6.</string>
     <string name="feedback_rate_action">Оценете и споделете отзиви</string>
     <string name="feedback_bug_action">Докладвайте грешка</string>
-    <string name="feedback_rating_title">Оценете KabirUI 6</string>
-    <string name="feedback_rating_prompt">Как KabirUI 6 работи за вас?</string>
-    <string name="feedback_star_description">Оценете KabirUI 6: %1$d звезди</string>
+    <string name="feedback_rating_title">Оценете KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Как KabirUI 6.5 работи за вас?</string>
+    <string name="feedback_star_description">Оценете KabirUI 6.5: %1$d звезди</string>
     <string name="feedback_comment_label">Коментар (по избор)</string>
     <string name="feedback_bug_title">Докладвайте грешка</string>
     <string name="feedback_bug_description_label">какво стана</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Потвърдете самоличността си, за да отключите това приложение.</string>
     <string name="app_lock_requires_security">Първо задайте заключване на екрана (PIN или пръстов отпечатък) в настройките на Android.</string>
     <string name="intro_introducing">Представяме</string>
-    <string name="intro_live_preview_title">Изпробвайте KabirUI 6</string>
+    <string name="intro_live_preview_title">Изпробвайте KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Начало</string>
     <string name="intro_preview_tab_drawer">Приложения</string>
     <string name="intro_preview_tab_search">Търсене</string>

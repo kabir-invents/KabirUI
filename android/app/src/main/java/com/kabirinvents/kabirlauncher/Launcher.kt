@@ -756,7 +756,7 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                                     }
                                                     .pointerInput(a.locked,a.doubleTapAction,editing) {
                                                     detectTapGestures(onLongPress = {
-                                                        if (!a.locked && page != 0) {
+                                                        if (!a.locked) {
                                                             editing = true
                                                             performLauncherHaptic(launcherHaptic, a, HapticFeedbackType.LongPress)
                                                         }
@@ -1431,6 +1431,11 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
                                     } // LocalHomeEditing
                                         }
 
+                                        if (screen == LauncherDestination.HOME && !drawerVisible && !searchVisible) {
+                                            HomeEditUndoHost(a, Modifier.align(Alignment.BottomCenter)
+                                                .navigationBarsPadding().padding(horizontal = 12.dp)
+                                                .padding(bottom = dockAreaHeight + if (editing) 76.dp else 28.dp))
+                                        }
                                         // Home notices float over the grid and never reserve layout space.
                                         if (screen == LauncherDestination.HOME && !editing &&
                                             !drawerVisible && !searchVisible && (showUpdateBanner || showKofiCard || showWhatsNewBanner)) {

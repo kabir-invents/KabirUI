@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">टाइप गरिएको एप नाम र मिल्दो परिणामको साथ द्रुत खोज पूर्वावलोकन</string>
     <string name="skip_intro">परिचय छोड्नुहोस्</string>
     <string name="feedback_section_title">प्रतिक्रिया</string>
-    <string name="feedback_section_copy">KabirUI 6 लाई सुधार्न मद्दत गर्नको लागि मूल्याङ्कन साझा गर्नुहोस् वा बग रिपोर्ट गर्नुहोस्।</string>
+    <string name="feedback_section_copy">KabirUI 6.5 लाई सुधार्न मद्दत गर्नको लागि मूल्याङ्कन साझा गर्नुहोस् वा बग रिपोर्ट गर्नुहोस्।</string>
     <string name="feedback_rate_action">मूल्याङ्कन गर्नुहोस् र प्रतिक्रिया साझा गर्नुहोस्</string>
     <string name="feedback_bug_action">बग रिपोर्ट गर्नुहोस्</string>
-    <string name="feedback_rating_title">KabirUI 6 मूल्याङ्कन गर्नुहोस्</string>
-    <string name="feedback_rating_prompt">KabirUI 6 ले तपाईको लागि कसरी काम गरिरहेको छ?</string>
-    <string name="feedback_star_description">KabirUI 6: %1$d ताराहरू मूल्याङ्कन गर्नुहोस्</string>
+    <string name="feedback_rating_title">KabirUI 6.5 मूल्याङ्कन गर्नुहोस्</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 ले तपाईको लागि कसरी काम गरिरहेको छ?</string>
+    <string name="feedback_star_description">KabirUI 6.5: %1$d ताराहरू मूल्याङ्कन गर्नुहोस्</string>
     <string name="feedback_comment_label">टिप्पणी (वैकल्पिक)</string>
     <string name="feedback_bug_title">बग रिपोर्ट गर्नुहोस्</string>
     <string name="feedback_bug_description_label">के भयो?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">यो एप अनलक गर्न तपाईं नै हो भनी पुष्टि गर्नुहोस्।</string>
     <string name="app_lock_requires_security">पहिले Android सेटिङहरूमा स्क्रिन लक (PIN वा फिंगरप्रिन्ट) सेट गर्नुहोस्।</string>
     <string name="intro_introducing">प्रस्तुत छ</string>
-    <string name="intro_live_preview_title">KabirUI 6 प्रयास गर्नुहोस्</string>
+    <string name="intro_live_preview_title">KabirUI 6.5 प्रयास गर्नुहोस्</string>
     <string name="intro_preview_tab_home">होम</string>
     <string name="intro_preview_tab_drawer">एपहरू</string>
     <string name="intro_preview_tab_search">खोज्नुहोस्</string>

@@ -340,6 +340,8 @@ class FocusedUiTest {
  @Test fun qaCaptureOnboarding() = runTour(includeEditor=true)
  private fun runTour(includeEditor:Boolean){
   val a=compose.activity
+  val cues=RecordedCues()
+  if(!includeEditor) compose.runOnIdle { a.actionSounds=cues.controller(true) }
   val finished=mutableStateOf(false)
   show{HomeSetup(a,showIntro=true,onComplete={finished.value=true})}
   fun shot(name:String){compose.waitForIdle();picture("qa-"+name)}
@@ -399,6 +401,12 @@ class FocusedUiTest {
   compose.onNodeWithText(otherMode).performScrollTo().performClick()
   click("Continue")
   compose.onNodeWithText("All set").assertIsDisplayed()
+  if(!includeEditor){
+   compose.onNodeWithTag("setup_completion_check",useUnmergedTree=true).assertIsDisplayed()
+   compose.runOnIdle { a.systemMotionDisabled=false; a.power=600 }
+   compose.waitForIdle()
+   Assert.assertEquals(listOf(ActionCue.ALL_SET),cues.played)
+  }
   compose.onNodeWithTag("all_set_continue").performClick()
   compose.waitUntil(10_000){finished.value}
   Assert.assertEquals(originalItems,a.items.toList())

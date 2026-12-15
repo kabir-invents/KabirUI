@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">ടൈപ്പ് ചെയ്‌ത ആപ്പ് പേരും പൊരുത്തപ്പെടുന്ന ഫലവുമുള്ള ദ്രുത തിരയൽ പ്രിവ്യൂ</string>
     <string name="skip_intro">ആമുഖം ഒഴിവാക്കുക</string>
     <string name="feedback_section_title">പ്രതികരണം</string>
-    <string name="feedback_section_copy">KabirUI 6 മെച്ചപ്പെടുത്താൻ സഹായിക്കുന്നതിന് ഒരു റേറ്റിംഗ് പങ്കിടുക അല്ലെങ്കിൽ ഒരു ബഗ് റിപ്പോർട്ട് ചെയ്യുക.</string>
+    <string name="feedback_section_copy">KabirUI 6.5 മെച്ചപ്പെടുത്താൻ സഹായിക്കുന്നതിന് ഒരു റേറ്റിംഗ് പങ്കിടുക അല്ലെങ്കിൽ ഒരു ബഗ് റിപ്പോർട്ട് ചെയ്യുക.</string>
     <string name="feedback_rate_action">ഫീഡ്ബാക്ക് റേറ്റുചെയ്ത് പങ്കിടുക</string>
     <string name="feedback_bug_action">ഒരു ബഗ് റിപ്പോർട്ട് ചെയ്യുക</string>
-    <string name="feedback_rating_title">KabirUI 6 റേറ്റ് ചെയ്യുക</string>
-    <string name="feedback_rating_prompt">KabirUI 6 നിങ്ങൾക്കായി എങ്ങനെ പ്രവർത്തിക്കുന്നു?</string>
-    <string name="feedback_star_description">KabirUI 6 റേറ്റ് ചെയ്യുക: %1$d നക്ഷത്രങ്ങൾ</string>
+    <string name="feedback_rating_title">KabirUI 6.5 റേറ്റ് ചെയ്യുക</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 നിങ്ങൾക്കായി എങ്ങനെ പ്രവർത്തിക്കുന്നു?</string>
+    <string name="feedback_star_description">KabirUI 6.5 റേറ്റ് ചെയ്യുക: %1$d നക്ഷത്രങ്ങൾ</string>
     <string name="feedback_comment_label">അഭിപ്രായം (ഓപ്ഷണൽ)</string>
     <string name="feedback_bug_title">ഒരു ബഗ് റിപ്പോർട്ട് ചെയ്യുക</string>
     <string name="feedback_bug_description_label">എന്ത് സംഭവിച്ചു?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">ഈ ആപ്പ് അൺലോക്ക് ചെയ്യാൻ നിങ്ങളാണെന്ന് സ്ഥിരീകരിക്കുക.</string>
     <string name="app_lock_requires_security">ആദ്യം Android ക്രമീകരണങ്ങളിൽ സ്ക്രീൻ ലോക്ക് (PIN അല്ലെങ്കിൽ വിരലടയാളം) സജ്ജമാക്കുക.</string>
     <string name="intro_introducing">അവതരിപ്പിക്കുന്നു</string>
-    <string name="intro_live_preview_title">KabirUI 6 പരീക്ഷിക്കൂ</string>
+    <string name="intro_live_preview_title">KabirUI 6.5 പരീക്ഷിക്കൂ</string>
     <string name="intro_preview_tab_home">ഹോം</string>
     <string name="intro_preview_tab_drawer">ആപ്പുകൾ</string>
     <string name="intro_preview_tab_search">തിരയുക</string>

@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">የመተግበሪያ ስም ተተይቦ እና ተዛማጅ ውጤት የሚታይበት የፈጣን ፍለጋ ቅድመ እይታ</string>
     <string name="skip_intro">መግቢያውን ዝለል</string>
     <string name="feedback_section_title">ግብረመልስ</string>
-    <string name="feedback_section_copy">KabirUI 6ን ለማሻሻል ደረጃ ይስጡ ወይም ስህተት ያሳውቁ።</string>
+    <string name="feedback_section_copy">KabirUI 6.5ን ለማሻሻል ደረጃ ይስጡ ወይም ስህተት ያሳውቁ።</string>
     <string name="feedback_rate_action">ደረጃ ይስጡ እና ግብረመልስ ያጋሩ</string>
     <string name="feedback_bug_action">ስህተት ያሳውቁ</string>
-    <string name="feedback_rating_title">ለ KabirUI 6 ደረጃ ይስጡ</string>
-    <string name="feedback_rating_prompt">KabirUI 6 ለእርስዎ እንዴት እየሰራ ነው?</string>
-    <string name="feedback_star_description">ለ KabirUI 6 ደረጃ ይስጡ፦ %1$d ኮከቦች</string>
+    <string name="feedback_rating_title">ለ KabirUI 6.5 ደረጃ ይስጡ</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 ለእርስዎ እንዴት እየሰራ ነው?</string>
+    <string name="feedback_star_description">ለ KabirUI 6.5 ደረጃ ይስጡ፦ %1$d ኮከቦች</string>
     <string name="feedback_comment_label">አስተያየት (አማራጭ)</string>
     <string name="feedback_bug_title">ስህተት ያሳውቁ</string>
     <string name="feedback_bug_description_label">ምን ተከሰተ?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">ይህን መተግበሪያ ለመክፈት እርስዎ መሆንዎን ያረጋግጡ።</string>
     <string name="app_lock_requires_security">በመጀመሪያ በAndroid ቅንብሮች ውስጥ የማያ ገጽ ቆልፍ (PIN ወይም የጣት አሻራ) ያዘጋጁ።</string>
     <string name="intro_introducing">በማስተዋወቅ ላይ</string>
-    <string name="intro_live_preview_title">KabirUI 6 ን ይሞክሩ</string>
+    <string name="intro_live_preview_title">KabirUI 6.5 ን ይሞክሩ</string>
     <string name="intro_preview_tab_home">መነሻ</string>
     <string name="intro_preview_tab_drawer">መተግበሪያዎች</string>
     <string name="intro_preview_tab_search">ፈልግ</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (hu) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">A modul nem érhető el</string>
     <string name="settings_title">Beállítások elemre</string>
     <string name="settings_language">Nyelv</string>
@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">Gyorskeresés előnézete beírt alkalmazásnévvel és egyező eredménnyel</string>
     <string name="skip_intro">Intro kihagyása</string>
     <string name="feedback_section_title">Visszacsatolás</string>
-    <string name="feedback_section_copy">Oszd meg az értékelést vagy jelents egy hibát a KabirUI 6 fejlesztése érdekében.</string>
+    <string name="feedback_section_copy">Oszd meg az értékelést vagy jelents egy hibát a KabirUI 6.5 fejlesztése érdekében.</string>
     <string name="feedback_rate_action">Értékelje és ossza meg visszajelzéseit</string>
     <string name="feedback_bug_action">Hiba bejelentése</string>
-    <string name="feedback_rating_title">Értékelje a KabirUI 6-ot</string>
-    <string name="feedback_rating_prompt">Hogyan működik nálad a KabirUI 6?</string>
-    <string name="feedback_star_description">A KabirUI 6 értékelése: %1$d csillag</string>
+    <string name="feedback_rating_title">Értékelje a KabirUI 6.5-ot</string>
+    <string name="feedback_rating_prompt">Hogyan működik nálad a KabirUI 6.5?</string>
+    <string name="feedback_star_description">A KabirUI 6.5 értékelése: %1$d csillag</string>
     <string name="feedback_comment_label">Megjegyzés (nem kötelező)</string>
     <string name="feedback_bug_title">Hiba bejelentése</string>
     <string name="feedback_bug_description_label">Mi történt?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Igazold, hogy te vagy az, az alkalmazás feloldásához.</string>
     <string name="app_lock_requires_security">Előbb állíts be képernyőzárat (PIN vagy ujjlenyomat) az Android beállításaiban.</string>
     <string name="intro_introducing">Bemutatjuk</string>
-    <string name="intro_live_preview_title">Próbáld ki a KabirUI 6-ot</string>
+    <string name="intro_live_preview_title">Próbáld ki a KabirUI 6.5-ot</string>
     <string name="intro_preview_tab_home">Főképernyő</string>
     <string name="intro_preview_tab_drawer">Appok</string>
     <string name="intro_preview_tab_search">Keresés</string>

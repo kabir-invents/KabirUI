@@ -1613,7 +1613,7 @@
     <string name="intro_search_preview_cd">ਇੱਕ ਟਾਈਪ ਕੀਤੇ ਐਪ ਨਾਮ ਅਤੇ ਮੇਲ ਖਾਂਦੇ ਨਤੀਜੇ ਦੇ ਨਾਲ ਤੁਰੰਤ ਖੋਜ ਪ੍ਰੀਵਿਊ</string>
     <string name="skip_intro">ਜਾਣ-ਪਛਾਣ ਛੱਡੋ</string>
     <string name="feedback_section_title">ਫੀਡਬੈਕ</string>
-    <string name="feedback_section_copy">KabirUI 6 ਨੂੰ ਬਿਹਤਰ ਬਣਾਉਣ ਵਿੱਚ ਮਦਦ ਕਰਨ ਲਈ ਇੱਕ ਰੇਟਿੰਗ ਸਾਂਝੀ ਕਰੋ ਜਾਂ ਬੱਗ ਦੀ ਰਿਪੋਰਟ ਕਰੋ।</string>
+    <string name="feedback_section_copy">KabirUI 6.5 ਨੂੰ ਬਿਹਤਰ ਬਣਾਉਣ ਵਿੱਚ ਮਦਦ ਕਰਨ ਲਈ ਇੱਕ ਰੇਟਿੰਗ ਸਾਂਝੀ ਕਰੋ ਜਾਂ ਬੱਗ ਦੀ ਰਿਪੋਰਟ ਕਰੋ।</string>
     <string name="feedback_rate_action">ਰੇਟ ਕਰੋ ਅਤੇ ਫੀਡਬੈਕ ਸਾਂਝਾ ਕਰੋ</string>
     <string name="feedback_bug_action">ਇੱਕ ਬੱਗ ਦੀ ਰਿਪੋਰਟ ਕਰੋ</string>
     <string name="feedback_rating_title">ਦਰਜਾ ਕਬੀਰਯੂਆਈ 6</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">ਇਸ ਐਪ ਨੂੰ ਅਨਲੌਕ ਕਰਨ ਲਈ ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਇਹ ਤੁਸੀਂ ਹੋ।</string>
     <string name="app_lock_requires_security">ਪਹਿਲਾਂ Android ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਸਕ੍ਰੀਨ ਲੌਕ (PIN ਜਾਂ ਫਿੰਗਰਪ੍ਰਿੰਟ) ਸੈੱਟ ਕਰੋ।</string>
     <string name="intro_introducing">ਪੇਸ਼ ਹੈ</string>
-    <string name="intro_live_preview_title">KabirUI 6 ਅਜ਼ਮਾਓ</string>
+    <string name="intro_live_preview_title">KabirUI 6.5 ਅਜ਼ਮਾਓ</string>
     <string name="intro_preview_tab_home">ਹੋਮ</string>
     <string name="intro_preview_tab_drawer">ਐਪਸ</string>
     <string name="intro_preview_tab_search">ਖੋਜੋ</string>

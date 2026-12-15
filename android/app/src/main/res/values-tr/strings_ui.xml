@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">Yazılmış uygulama adı ve eşleşen sonuçla Hızlı Arama önizlemesi</string>
     <string name="skip_intro">Tanıtımı atla</string>
     <string name="feedback_section_title">Geri bildirim</string>
-    <string name="feedback_section_copy">KabirUI 6\'yı geliştirmeye yardımcı olmak için puan verin veya hata bildirin.</string>
+    <string name="feedback_section_copy">KabirUI 6.5\'yı geliştirmeye yardımcı olmak için puan verin veya hata bildirin.</string>
     <string name="feedback_rate_action">Puan ver ve geri bildirim paylaş</string>
     <string name="feedback_bug_action">Hata bildir</string>
-    <string name="feedback_rating_title">KabirUI 6\'ya puan ver</string>
-    <string name="feedback_rating_prompt">KabirUI 6 sizin için nasıl çalışıyor?</string>
-    <string name="feedback_star_description">KabirUI 6\'yı puanla: %1$d yıldız</string>
+    <string name="feedback_rating_title">KabirUI 6.5\'ya puan ver</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 sizin için nasıl çalışıyor?</string>
+    <string name="feedback_star_description">KabirUI 6.5\'yı puanla: %1$d yıldız</string>
     <string name="feedback_comment_label">Yorum (isteğe bağlı)</string>
     <string name="feedback_bug_title">Hata bildir</string>
     <string name="feedback_bug_description_label">Ne oldu?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Bu uygulamanın kilidini açmak için siz olduğunuzu doğrulayın.</string>
     <string name="app_lock_requires_security">Önce Android Ayarlarından bir ekran kilidi (PIN veya parmak izi) ayarlayın.</string>
     <string name="intro_introducing">Karşınızda</string>
-    <string name="intro_live_preview_title">KabirUI 6\'yı Deneyin</string>
+    <string name="intro_live_preview_title">KabirUI 6.5\'yı Deneyin</string>
     <string name="intro_preview_tab_home">Ana Ekran</string>
     <string name="intro_preview_tab_drawer">Uygulamalar</string>
     <string name="intro_preview_tab_search">Ara</string>

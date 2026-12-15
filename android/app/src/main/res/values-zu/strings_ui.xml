@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (zu) — Android resource translations -->
-    <string name="app_name">I-KabirUI 6</string>
+    <string name="app_name">I-KabirUI 6.5</string>
     <string name="app_widget_unavailable">Iwijethi ayitholakali</string>
     <string name="settings_title">Izilungiselelo</string>
     <string name="settings_language">Ulimi</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Yabelana ngesilinganiso noma ubike isiphazamisi ukuze usize ukuthuthukisa i-KabirUI 6.</string>
     <string name="feedback_rate_action">Linganisa futhi wabelane ngempendulo</string>
     <string name="feedback_bug_action">Bika iphutha</string>
-    <string name="feedback_rating_title">Linganisa i-KabirUI 6</string>
-    <string name="feedback_rating_prompt">Isebenza kanjani i-KabirUI 6 kuwe?</string>
-    <string name="feedback_star_description">Linganisa i-KabirUI 6: %1$d izinkanyezi</string>
+    <string name="feedback_rating_title">Linganisa i-KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Isebenza kanjani i-KabirUI 6.5 kuwe?</string>
+    <string name="feedback_star_description">Linganisa i-KabirUI 6.5: %1$d izinkanyezi</string>
     <string name="feedback_comment_label">Amazwana (uyazikhethela)</string>
     <string name="feedback_bug_title">Bika iphutha</string>
     <string name="feedback_bug_description_label">Kwenzenjani?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Qinisekisa ukuthi nguwe ukuze uvule lolu hlelo lokusebenza.</string>
     <string name="app_lock_requires_security">Okokuqala setha ukukhiya isikrini (i-PIN noma izigxivizo zeminwe) Kuzilungiselelo ze-Android.</string>
     <string name="intro_introducing">Sethula</string>
-    <string name="intro_live_preview_title">Zama i-KabirUI 6</string>
+    <string name="intro_live_preview_title">Zama i-KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Ekhaya</string>
     <string name="intro_preview_tab_drawer">Izinhlelo</string>
     <string name="intro_preview_tab_search">Sesha</string>

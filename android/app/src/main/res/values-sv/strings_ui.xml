@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (sv) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Widget är inte tillgänglig</string>
     <string name="settings_title">Inställningar</string>
     <string name="settings_language">Språk</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Dela ett betyg eller rapportera ett fel för att förbättra KabirUI 6.</string>
     <string name="feedback_rate_action">Betygsätt och dela feedback</string>
     <string name="feedback_bug_action">Rapportera ett fel</string>
-    <string name="feedback_rating_title">Betygsätt KabirUI 6</string>
-    <string name="feedback_rating_prompt">Hur fungerar KabirUI 6 för dig?</string>
-    <string name="feedback_star_description">Betygsätt KabirUI 6: %1$d stjärnor</string>
+    <string name="feedback_rating_title">Betygsätt KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Hur fungerar KabirUI 6.5 för dig?</string>
+    <string name="feedback_star_description">Betygsätt KabirUI 6.5: %1$d stjärnor</string>
     <string name="feedback_comment_label">Kommentar (valfritt)</string>
     <string name="feedback_bug_title">Rapportera ett fel</string>
     <string name="feedback_bug_description_label">Vad hände?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Bekräfta att det är du för att låsa upp den här appen.</string>
     <string name="app_lock_requires_security">Ange först ett skärmlås (PIN eller fingeravtryck) i Android-inställningarna.</string>
     <string name="intro_introducing">Vi presenterar</string>
-    <string name="intro_live_preview_title">Testa KabirUI 6</string>
+    <string name="intro_live_preview_title">Testa KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Hem</string>
     <string name="intro_preview_tab_drawer">Appar</string>
     <string name="intro_preview_tab_search">Sök</string>

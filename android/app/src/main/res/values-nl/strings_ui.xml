@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (nl) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Widget niet beschikbaar</string>
     <string name="settings_title">Instellingen</string>
     <string name="settings_language">Taal</string>
@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">Snelzoekvoorbeeld met een getypte app-naam en overeenkomend resultaat</string>
     <string name="skip_intro">Intro overslaan</string>
     <string name="feedback_section_title">Feedback</string>
-    <string name="feedback_section_copy">Deel een beoordeling of rapporteer een bug om KabirUI 6 te helpen verbeteren.</string>
+    <string name="feedback_section_copy">Deel een beoordeling of rapporteer een bug om KabirUI 6.5 te helpen verbeteren.</string>
     <string name="feedback_rate_action">Beoordeel en deel feedback</string>
     <string name="feedback_bug_action">Rapporteer een bug</string>
-    <string name="feedback_rating_title">Beoordeel KabirUI 6</string>
-    <string name="feedback_rating_prompt">Hoe werkt KabirUI 6 voor u?</string>
-    <string name="feedback_star_description">Beoordeel KabirUI 6: %1$d sterren</string>
+    <string name="feedback_rating_title">Beoordeel KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Hoe werkt KabirUI 6.5 voor u?</string>
+    <string name="feedback_star_description">Beoordeel KabirUI 6.5: %1$d sterren</string>
     <string name="feedback_comment_label">Opmerking (optioneel)</string>
     <string name="feedback_bug_title">Rapporteer een bug</string>
     <string name="feedback_bug_description_label">Wat is er gebeurd?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Bevestig dat jij het bent om deze app te ontgrendelen.</string>
     <string name="app_lock_requires_security">Stel eerst een schermvergrendeling (pincode of vingerafdruk) in bij Android-instellingen.</string>
     <string name="intro_introducing">Maak kennis met</string>
-    <string name="intro_live_preview_title">Probeer KabirUI 6</string>
+    <string name="intro_live_preview_title">Probeer KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Start</string>
     <string name="intro_preview_tab_drawer">Apps</string>
     <string name="intro_preview_tab_search">Zoeken</string>

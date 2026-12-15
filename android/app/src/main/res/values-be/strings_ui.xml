@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (be) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Віджэт недаступны</string>
     <string name="settings_title">Налады</string>
     <string name="settings_language">мова</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Падзяліцеся ацэнкай або паведаміце пра памылку, каб дапамагчы палепшыць KabirUI 6.</string>
     <string name="feedback_rate_action">Ацаніце і падзяліцеся водгукамі</string>
     <string name="feedback_bug_action">Паведаміць аб памылцы</string>
-    <string name="feedback_rating_title">Ацаніце KabirUI 6</string>
-    <string name="feedback_rating_prompt">Як KabirUI 6 працуе для вас?</string>
-    <string name="feedback_star_description">Ацаніце KabirUI 6: %1$d зорак</string>
+    <string name="feedback_rating_title">Ацаніце KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Як KabirUI 6.5 працуе для вас?</string>
+    <string name="feedback_star_description">Ацаніце KabirUI 6.5: %1$d зорак</string>
     <string name="feedback_comment_label">Каментарый (неабавязкова)</string>
     <string name="feedback_bug_title">Паведаміць аб памылцы</string>
     <string name="feedback_bug_description_label">што здарылася</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Пацвердзіце, што гэта вы, каб разблакіраваць гэту праграму.</string>
     <string name="app_lock_requires_security">Спачатку задайце блакіроўку экрана (PIN або адбітак) у наладах Android.</string>
     <string name="intro_introducing">Прадстаўляем</string>
-    <string name="intro_live_preview_title">Паспрабуйце KabirUI 6</string>
+    <string name="intro_live_preview_title">Паспрабуйце KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Галоўная</string>
     <string name="intro_preview_tab_drawer">Праграмы</string>
     <string name="intro_preview_tab_search">Пошук</string>

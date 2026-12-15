@@ -33,6 +33,7 @@ private const val REQUEST_EDIT_APP_WIDGET = 0x4B11
 
 class MainActivity: AppCompatActivity() {
  private val prefs by lazy { PrivateModePreferences(getSharedPreferences("launcher", MODE_PRIVATE)) }
+ internal lateinit var actionSounds: ActionSounds
  internal val homeModeRepository by lazy { HomeModeRepository(this) }
  internal val homeModes get() = homeModeRepository.modes()
  internal val homeModeSchedules get() = homeModeRepository.schedules()
@@ -136,6 +137,11 @@ class MainActivity: AppCompatActivity() {
  private val undoWidgetIds=mutableSetOf<Int>()
  internal var homeUndoRevision by mutableIntStateOf(0)
  internal val canUndoHomeEdit get()=homeEditHistory.isNotEmpty()
+ internal var pinConfirmation by mutableStateOf<PinConfirmation?>(null)
+ private fun confirmHomeApp(message:String) {
+  pinConfirmation = PinConfirmation(homeUndoRevision, message)
+  actionSounds.play(ActionCue.CLICK)
+ }
  var freePlacementEnabled by mutableStateOf(false)
  var locked by mutableStateOf(false)
  internal val deviceProfile by lazy { DeviceProfile.read(this) }
@@ -354,6 +360,11 @@ class MainActivity: AppCompatActivity() {
   swipeUpAction=prefs.getString("swipe_up_action","drawer")?.takeIf{it in homeSwipeActions}?:"drawer"
   accessibilityTextScale=prefs.getFloat("accessibility_text_scale",1f).coerceIn(.85f,1.35f)
   universalFontIndex=prefs.getInt("universal_font",KABIR_DEFAULT_FONT_INDEX).coerceIn(0,kabirFontNames.lastIndex)
+  actionSounds = ActionSounds(
+   prefs.getBoolean(ACTION_SOUNDS_KEY,false),
+   { prefs.edit().putBoolean(ACTION_SOUNDS_KEY,it).apply() },
+   { permitsActionSounds() }, AndroidCueOutput()
+  )
   largeTouchTargets=prefs.getBoolean("large_touch_targets",false);highContrast=prefs.getBoolean("high_contrast",false)
   iconConfig=runCatching{IconConfig.fromJson(JSONObject(prefs.getString("icon_config","{}")?:"{}"))}.getOrDefault(IconConfig())
   runCatching{val custom=JSONArray(prefs.getString("app_customizations","[]"));repeat(custom.length()){val item=custom.getJSONObject(it);val key=item.optString("key");if(key.isNotBlank())appCustomizations[key]=AppCustomization(item.optString("label"),item.optBoolean("showLabel",true),item.optString("iconUri"),item.optInt("shape",-1).coerceIn(-1,5),item.optDouble("scale",1.0).toFloat().coerceIn(.75f,1.25f))}}
@@ -617,6 +628,7 @@ class MainActivity: AppCompatActivity() {
 
  override fun onResume() {
   super.onResume()
+  actionSounds.foreground(true)
   resumeChecks?.cancel()
   resumeChecks=lifecycleScope.launch {
    // Prioritize the first home frames; refresh non-visual data after the return settles.
@@ -669,7 +681,7 @@ class MainActivity: AppCompatActivity() {
    }
   }
  }
- override fun onPause(){resumeChecks?.cancel();super.onPause()}
+ override fun onPause(){pinConfirmation=null;actionSounds.foreground(false);resumeChecks?.cancel();super.onPause()}
   override fun onStart(){super.onStart();widgetHost.startListening();}
   override fun onStop(){widgetHost.stopListening();super.onStop()}
  override fun onDestroy(){dismissBackupReview();unregisterReceiver(receiver);unregisterReceiver(clockReceiver);unregisterReceiver(homeModeReceiver);super.onDestroy()}
@@ -912,7 +924,12 @@ class MainActivity: AppCompatActivity() {
   val intent=if(android.os.Build.VERSION.SDK_INT>=29){val roles=getSystemService(android.app.role.RoleManager::class.java);if(roles?.isRoleAvailable(android.app.role.RoleManager.ROLE_HOME)==true)roles.createRequestRoleIntent(android.app.role.RoleManager.ROLE_HOME)else Intent(android.provider.Settings.ACTION_HOME_SETTINGS)}else Intent(android.provider.Settings.ACTION_HOME_SETTINGS)
   runCatching{requestHomeRole.launch(intent)}.onFailure{defaultLauncherMessage="Android could not open the Home app chooser. Open your phone's Default apps settings and choose KabirUI."}
  }
- fun addApp(app:DeviceApp,page:Int){place(HomeItem(UUID.randomUUID().toString(),"app",app.key,page=page),page)}
+ fun addApp(app:DeviceApp,page:Int){
+  if(locked){message(uiString(R.string.unlock_your_home_screen_to_make_changes));return}
+  val item = HomeItem(UUID.randomUUID().toString(),"app",app.key,page=page)
+  place(item,page)
+  if(items.any { it.id == item.id }) confirmHomeApp(uiFormat(R.string.shortcut_added_to_home,"name" to appLabel(app)))
+ }
  private fun vacantForLayout(item:HomeItem,page:Int):HomeItem?=if(freePlacementEnabled)FreeWorkspace.place(item,items,columns,rows,page)else WorkspaceGrid.vacant(item,items,columns,rows,page)
  fun addBuiltInWidget(kind:String,w:Int,h:Int,page:Int,style:Int=0):Boolean{if(kind in KabirUiFeatureModules.retiredWidgetKinds)return false;val settings=when(kind){"clock"->ClockWidgetSettings(clockConfig,weatherSource,weatherPlace).toJson().toString();"weather"->WeatherWidgetSettings(weatherPlace,clockConfig.fahrenheit,source=weatherSource).toJson().toString();else->""};val slot=vacantForLayout(HomeItem(UUID.randomUUID().toString(),kind,w=w,h=h,page=page,style=WidgetStyleCatalog.normalize(kind,style),settingsJson=settings),page);if(slot!=null){val before=captureHomeEdit();items.add(slot);save();recordHomeEdit(before);message(uiString(R.string.widget_added));return true};message(uiString(R.string.there_s_no_room_for_that_move_or_remove_something_first));return false}
  internal fun addOptimizedWidget(kind:String,w:Int,h:Int):HomeItem?{
@@ -1154,7 +1171,14 @@ class MainActivity: AppCompatActivity() {
   save();recordHomeEdit(before)
   return true
  }
- fun remove(id:String){if(items.none{it.id==id})return;val before=captureHomeEdit();items.removeAll{it.id==id};save();recordHomeEdit(before)}
+ fun remove(id:String){
+  val item = items.firstOrNull { it.id==id } ?: return
+  val before=captureHomeEdit()
+  items.removeAll{it.id==id}
+  save()
+  recordHomeEdit(before)
+  if(item.kind=="app") confirmHomeApp(uiString(R.string.home_app_removed))
+ }
  internal fun setItemPositionLocked(id:String,positionLocked:Boolean){val index=items.indexOfFirst{it.id==id};if(index<0||items[index].positionLocked==positionLocked)return;val before=captureHomeEdit();items[index]=items[index].copy(positionLocked=positionLocked);save();recordHomeEdit(before)}
  private var launchTouchTime = -1000L
  private var launchTouchX = 0

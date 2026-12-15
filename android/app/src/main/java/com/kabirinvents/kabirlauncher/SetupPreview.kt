@@ -240,24 +240,32 @@ internal fun setupPreviewWeatherReading():WeatherReading{
 /** A one-time setup reward: a small filled tile and a check that draws into place. */
 @Composable private fun SetupCompletionMark(a: MainActivity, ink: Color) {
  val reduced=a.reducedMotion
+ var cueHandled by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
  val draw=remember(reduced){Animatable(if(reduced)1f else 0f)}
  val haptic=LocalHapticFeedback.current
  LaunchedEffect(draw){
+  if(!reduced) delay(a.motionDuration(125).toLong())
+  if(!cueHandled) {
+   cueHandled = true
+   a.actionSounds.play(ActionCue.ALL_SET)
+  }
   if(!reduced) {
-   delay(a.motionDuration(125).toLong())
    draw.animateTo(1f,tween(a.motionDuration(320),easing=FastOutSlowInEasing))
    performLauncherHaptic(haptic,a,HapticFeedbackType.TextHandleMove)
   }
  }
  Canvas(Modifier.size(30.dp).testTag("setup_completion_check")){
+  drawCompletionCheck(ink, draw.value, 3.dp.toPx())
+ }
+}
+
+internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCompletionCheck(ink:Color, t:Float, stroke:Float) {
   val start=Offset(size.width*.18f,size.height*.52f)
   val middle=Offset(size.width*.43f,size.height*.74f)
   val end=Offset(size.width*.83f,size.height*.28f)
   fun between(from:Offset,to:Offset,f:Float)=from+(to-from)*f.coerceIn(0f,1f)
-  val t=draw.value
-  if(t>0f)drawLine(ink,start,between(start,middle,t/.40f),3.dp.toPx(),StrokeCap.Round)
-  if(t>.40f)drawLine(ink,middle,between(middle,end,(t-.40f)/.60f),3.dp.toPx(),StrokeCap.Round)
- }
+  if(t>0f)drawLine(ink,start,between(start,middle,t/.40f),stroke,StrokeCap.Round)
+  if(t>.40f)drawLine(ink,middle,between(middle,end,(t-.40f)/.60f),stroke,StrokeCap.Round)
 }
 
 @Composable internal fun DefaultLauncherGate(a:MainActivity){

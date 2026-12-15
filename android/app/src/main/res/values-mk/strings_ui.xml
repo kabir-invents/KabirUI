@@ -1616,8 +1616,8 @@
     <string name="feedback_section_copy">Споделете рејтинг или пријавете грешка за да помогнете во подобрувањето на KabirUI 6.</string>
     <string name="feedback_rate_action">Оценете и споделувајте повратни информации</string>
     <string name="feedback_bug_action">Пријавете грешка</string>
-    <string name="feedback_rating_title">Оцени KabirUI 6</string>
-    <string name="feedback_rating_prompt">Како работи KabirUI 6 за вас?</string>
+    <string name="feedback_rating_title">Оцени KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Како работи KabirUI 6.5 за вас?</string>
     <string name="feedback_star_description">Оцени го KabirUI со 6: %1$d ѕвезди</string>
     <string name="feedback_comment_label">Коментар (изборно)</string>
     <string name="feedback_bug_title">Пријавете грешка</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Потврдете дека сте вие за да ја отклучите оваа апликација.</string>
     <string name="app_lock_requires_security">Прво поставете заклучување на екранот (PIN или отпечаток) во поставките на Android.</string>
     <string name="intro_introducing">Ви претставуваме</string>
-    <string name="intro_live_preview_title">Пробајте го KabirUI 6</string>
+    <string name="intro_live_preview_title">Пробајте го KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Почетна</string>
     <string name="intro_preview_tab_drawer">Апликации</string>
     <string name="intro_preview_tab_search">Пребарај</string>

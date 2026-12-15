@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (si) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Widget නොමැත</string>
     <string name="settings_title">සැකසීම්</string>
     <string name="settings_language">භාෂාව</string>
@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">ටයිප් කළ යෙදුම් නමක් සහ ගැළපෙන ප්‍රතිඵලයක් සහිත ඉක්මන් සෙවුම් පෙරදසුන</string>
     <string name="skip_intro">හැඳින්වීම මඟ හරින්න</string>
     <string name="feedback_section_title">ප්රතිපෝෂණ</string>
-    <string name="feedback_section_copy">KabirUI 6 වැඩිදියුණු කිරීම සඳහා ශ්‍රේණිගත කිරීමක් බෙදා ගන්න හෝ දෝෂයක් වාර්තා කරන්න.</string>
+    <string name="feedback_section_copy">KabirUI 6.5 වැඩිදියුණු කිරීම සඳහා ශ්‍රේණිගත කිරීමක් බෙදා ගන්න හෝ දෝෂයක් වාර්තා කරන්න.</string>
     <string name="feedback_rate_action">ප්‍රතිපෝෂණ අගයන්න සහ බෙදා ගන්න</string>
     <string name="feedback_bug_action">දෝෂයක් වාර්තා කරන්න</string>
-    <string name="feedback_rating_title">KabirUI 6 අගයන්න</string>
-    <string name="feedback_rating_prompt">KabirUI 6 ඔබ වෙනුවෙන් ක්‍රියා කරන්නේ කෙසේද?</string>
-    <string name="feedback_star_description">KabirUI 6 අගය: %1$d තරු</string>
+    <string name="feedback_rating_title">KabirUI 6.5 අගයන්න</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 ඔබ වෙනුවෙන් ක්‍රියා කරන්නේ කෙසේද?</string>
+    <string name="feedback_star_description">KabirUI 6.5 අගය: %1$d තරු</string>
     <string name="feedback_comment_label">අදහස් දැක්වීම (විකල්ප)</string>
     <string name="feedback_bug_title">දෝෂයක් වාර්තා කරන්න</string>
     <string name="feedback_bug_description_label">සිදුවුයේ කුමක් ද?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">මෙම යෙදුම අගුළු හැරීමට ඔබ බව තහවුරු කරන්න.</string>
     <string name="app_lock_requires_security">පළමුව Android සැකසීම් තුළ තිර අගුළක් (PIN හෝ ඇඟිලි සලකුණ) සකසන්න.</string>
     <string name="intro_introducing">හඳුන්වා දෙන්නෙමු</string>
-    <string name="intro_live_preview_title">KabirUI 6 අත්හදා බලන්න</string>
+    <string name="intro_live_preview_title">KabirUI 6.5 අත්හදා බලන්න</string>
     <string name="intro_preview_tab_home">මුල් පිටුව</string>
     <string name="intro_preview_tab_drawer">යෙදුම්</string>
     <string name="intro_preview_tab_search">සොයන්න</string>

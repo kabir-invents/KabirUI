@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">ಟೈಪ್ ಮಾಡಿದ ಅಪ್ಲಿಕೇಶನ್ ಹೆಸರು ಮತ್ತು ಹೊಂದಾಣಿಕೆಯ ಫಲಿತಾಂಶದೊಂದಿಗೆ ತ್ವರಿತ ಹುಡುಕಾಟ ಪೂರ್ವವೀಕ್ಷಣೆ</string>
     <string name="skip_intro">ಪರಿಚಯವನ್ನು ಬಿಟ್ಟುಬಿಡಿ</string>
     <string name="feedback_section_title">ಪ್ರತಿಕ್ರಿಯೆ</string>
-    <string name="feedback_section_copy">KabirUI 6 ಅನ್ನು ಸುಧಾರಿಸಲು ಸಹಾಯ ಮಾಡಲು ರೇಟಿಂಗ್ ಅನ್ನು ಹಂಚಿಕೊಳ್ಳಿ ಅಥವಾ ದೋಷವನ್ನು ವರದಿ ಮಾಡಿ.</string>
+    <string name="feedback_section_copy">KabirUI 6.5 ಅನ್ನು ಸುಧಾರಿಸಲು ಸಹಾಯ ಮಾಡಲು ರೇಟಿಂಗ್ ಅನ್ನು ಹಂಚಿಕೊಳ್ಳಿ ಅಥವಾ ದೋಷವನ್ನು ವರದಿ ಮಾಡಿ.</string>
     <string name="feedback_rate_action">ರೇಟ್ ಮಾಡಿ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳಿ</string>
     <string name="feedback_bug_action">ದೋಷವನ್ನು ವರದಿ ಮಾಡಿ</string>
-    <string name="feedback_rating_title">KabirUI 6 ಅನ್ನು ರೇಟ್ ಮಾಡಿ</string>
-    <string name="feedback_rating_prompt">KabirUI 6 ನಿಮಗಾಗಿ ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದೆ?</string>
-    <string name="feedback_star_description">KabirUI 6 ರೇಟ್ ಮಾಡಿ: %1$d ನಕ್ಷತ್ರಗಳು</string>
+    <string name="feedback_rating_title">KabirUI 6.5 ಅನ್ನು ರೇಟ್ ಮಾಡಿ</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 ನಿಮಗಾಗಿ ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದೆ?</string>
+    <string name="feedback_star_description">KabirUI 6.5 ರೇಟ್ ಮಾಡಿ: %1$d ನಕ್ಷತ್ರಗಳು</string>
     <string name="feedback_comment_label">ಕಾಮೆಂಟ್ (ಐಚ್ಛಿಕ)</string>
     <string name="feedback_bug_title">ದೋಷವನ್ನು ವರದಿ ಮಾಡಿ</string>
     <string name="feedback_bug_description_label">ಏನಾಯಿತು?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">ಈ ಆ್ಯಪ್ ಅನ್‌ಲಾಕ್ ಮಾಡಲು ನೀವೇ ಎಂದು ಖಚಿತಪಡಿಸಿ.</string>
     <string name="app_lock_requires_security">ಮೊದಲು Android ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಸ್ಕ್ರೀನ್ ಲಾಕ್ (PIN ಅಥವಾ ಫಿಂಗರ್‌ಪ್ರಿಂಟ್) ಹೊಂದಿಸಿ.</string>
     <string name="intro_introducing">ಪರಿಚಯಿಸುತ್ತಿದ್ದೇವೆ</string>
-    <string name="intro_live_preview_title">KabirUI 6 ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="intro_live_preview_title">KabirUI 6.5 ಪ್ರಯತ್ನಿಸಿ</string>
     <string name="intro_preview_tab_home">ಹೋಮ್</string>
     <string name="intro_preview_tab_drawer">ಆ್ಯಪ್‌ಗಳು</string>
     <string name="intro_preview_tab_search">ಹುಡುಕಿ</string>

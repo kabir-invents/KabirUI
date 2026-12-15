@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (ro) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Widget indisponibil</string>
     <string name="settings_title">Setări</string>
     <string name="settings_language">Limbă</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Distribuiți o evaluare sau raportați o eroare pentru a ajuta la îmbunătățirea KabirUI 6.</string>
     <string name="feedback_rate_action">Evaluează și distribuie feedback</string>
     <string name="feedback_bug_action">Raportați o eroare</string>
-    <string name="feedback_rating_title">Evaluează KabirUI 6</string>
-    <string name="feedback_rating_prompt">Cum funcționează KabirUI 6 pentru tine?</string>
-    <string name="feedback_star_description">Evaluează KabirUI 6: %1$d stele</string>
+    <string name="feedback_rating_title">Evaluează KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Cum funcționează KabirUI 6.5 pentru tine?</string>
+    <string name="feedback_star_description">Evaluează KabirUI 6.5: %1$d stele</string>
     <string name="feedback_comment_label">Comentariu (opțional)</string>
     <string name="feedback_bug_title">Raportați o eroare</string>
     <string name="feedback_bug_description_label">Ce s-a întâmplat?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Confirmă că ești tu pentru a debloca această aplicație.</string>
     <string name="app_lock_requires_security">Setează mai întâi o blocare a ecranului (PIN sau amprentă) în setările Android.</string>
     <string name="intro_introducing">Vă prezentăm</string>
-    <string name="intro_live_preview_title">Încearcă KabirUI 6</string>
+    <string name="intro_live_preview_title">Încearcă KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Acasă</string>
     <string name="intro_preview_tab_drawer">Aplicații</string>
     <string name="intro_preview_tab_search">Caută</string>

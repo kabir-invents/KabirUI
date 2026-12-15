@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">தட்டச்சு செய்யப்பட்ட பயன்பாட்டின் பெயர் மற்றும் பொருத்தமான முடிவுடன் கூடிய விரைவான தேடல் முன்னோட்டம்</string>
     <string name="skip_intro">அறிமுகத்தைத் தவிர்க்கவும்</string>
     <string name="feedback_section_title">பின்னூட்டம்</string>
-    <string name="feedback_section_copy">KabirUI 6 ஐ மேம்படுத்த, மதிப்பீட்டைப் பகிரவும் அல்லது பிழையைப் புகாரளிக்கவும்.</string>
+    <string name="feedback_section_copy">KabirUI 6.5 ஐ மேம்படுத்த, மதிப்பீட்டைப் பகிரவும் அல்லது பிழையைப் புகாரளிக்கவும்.</string>
     <string name="feedback_rate_action">மதிப்பிட்டு கருத்துக்களைப் பகிரவும்</string>
     <string name="feedback_bug_action">பிழையைப் புகாரளிக்கவும்</string>
-    <string name="feedback_rating_title">KabirUI 6ஐ மதிப்பிடவும்</string>
-    <string name="feedback_rating_prompt">KabirUI 6 உங்களுக்கு எப்படி வேலை செய்கிறது?</string>
-    <string name="feedback_star_description">KabirUI 6: %1$d நட்சத்திரங்களை மதிப்பிடவும்</string>
+    <string name="feedback_rating_title">KabirUI 6.5ஐ மதிப்பிடவும்</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 உங்களுக்கு எப்படி வேலை செய்கிறது?</string>
+    <string name="feedback_star_description">KabirUI 6.5: %1$d நட்சத்திரங்களை மதிப்பிடவும்</string>
     <string name="feedback_comment_label">கருத்து (விரும்பினால்)</string>
     <string name="feedback_bug_title">பிழையைப் புகாரளிக்கவும்</string>
     <string name="feedback_bug_description_label">என்ன நடந்தது?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">இந்தப் பயன்பாட்டைத் திறக்க நீங்கள்தான் என்பதை உறுதிப்படுத்தவும்.</string>
     <string name="app_lock_requires_security">முதலில் Android அமைப்புகளில் திரைப் பூட்டை (PIN அல்லது கைரேகை) அமைக்கவும்.</string>
     <string name="intro_introducing">அறிமுகம்</string>
-    <string name="intro_live_preview_title">KabirUI 6-ஐ முயற்சிக்கவும்</string>
+    <string name="intro_live_preview_title">KabirUI 6.5-ஐ முயற்சிக்கவும்</string>
     <string name="intro_preview_tab_home">முகப்பு</string>
     <string name="intro_preview_tab_drawer">பயன்பாடுகள்</string>
     <string name="intro_preview_tab_search">தேடு</string>

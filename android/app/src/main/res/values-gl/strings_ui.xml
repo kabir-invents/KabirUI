@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (gl) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Widget non dispoñible</string>
     <string name="settings_title">Configuración</string>
     <string name="settings_language">Linguaxe</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Comparte unha valoración ou informa dun erro para axudar a mellorar KabirUI 6.</string>
     <string name="feedback_rate_action">Valora e comparte comentarios</string>
     <string name="feedback_bug_action">Informar dun erro</string>
-    <string name="feedback_rating_title">Valora KabirUI 6</string>
-    <string name="feedback_rating_prompt">Como funciona KabirUI 6 para ti?</string>
-    <string name="feedback_star_description">Valora KabirUI 6: %1$d estrelas</string>
+    <string name="feedback_rating_title">Valora KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Como funciona KabirUI 6.5 para ti?</string>
+    <string name="feedback_star_description">Valora KabirUI 6.5: %1$d estrelas</string>
     <string name="feedback_comment_label">Comentario (opcional)</string>
     <string name="feedback_bug_title">Informar dun erro</string>
     <string name="feedback_bug_description_label">Que pasou?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Confirma que es ti para desbloquear esta aplicación.</string>
     <string name="app_lock_requires_security">Configura primeiro un bloqueo de pantalla (PIN ou pegada) nos axustes de Android.</string>
     <string name="intro_introducing">Presentamos</string>
-    <string name="intro_live_preview_title">Proba KabirUI 6</string>
+    <string name="intro_live_preview_title">Proba KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Inicio</string>
     <string name="intro_preview_tab_drawer">Apps</string>
     <string name="intro_preview_tab_search">Buscar</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (eu) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Widget ez dago erabilgarri</string>
     <string name="settings_title">Ezarpenak</string>
     <string name="settings_language">Hizkuntza</string>
@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">Bilaketa azkarraren aurrebista idatzitako aplikazioaren izenarekin eta bat datorren emaitzarekin</string>
     <string name="skip_intro">Saltatu sarrera</string>
     <string name="feedback_section_title">Iritzia</string>
-    <string name="feedback_section_copy">Partekatu balorazio bat edo jakinarazi akatsen bat KabirUI 6 hobetzen laguntzeko.</string>
+    <string name="feedback_section_copy">Partekatu balorazio bat edo jakinarazi akatsen bat KabirUI 6.5 hobetzen laguntzeko.</string>
     <string name="feedback_rate_action">Baloratu eta partekatu iritzia</string>
     <string name="feedback_bug_action">Akats baten berri eman</string>
-    <string name="feedback_rating_title">Baloratu KabirUI 6</string>
-    <string name="feedback_rating_prompt">Nola funtzionatzen dizu KabirUI 6?</string>
-    <string name="feedback_star_description">Baloratu KabirUI 6: %1$d izarrak</string>
+    <string name="feedback_rating_title">Baloratu KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Nola funtzionatzen dizu KabirUI 6.5?</string>
+    <string name="feedback_star_description">Baloratu KabirUI 6.5: %1$d izarrak</string>
     <string name="feedback_comment_label">Iruzkina (aukerakoa)</string>
     <string name="feedback_bug_title">Akats baten berri eman</string>
     <string name="feedback_bug_description_label">Zer gertatu da?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Berretsi zu zarela aplikazio hau desblokeatzeko.</string>
     <string name="app_lock_requires_security">Ezarri lehenik pantaila-blokeoa (PINa edo hatz-marka) Android ezarpenetan.</string>
     <string name="intro_introducing">Aurkezten</string>
-    <string name="intro_live_preview_title">Probatu KabirUI 6</string>
+    <string name="intro_live_preview_title">Probatu KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Hasiera</string>
     <string name="intro_preview_tab_drawer">Aplikazioak</string>
     <string name="intro_preview_tab_search">Bilatu</string>

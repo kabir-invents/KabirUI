@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (fa) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">ویجت در دسترس نیست</string>
     <string name="settings_title">تنظیمات</string>
     <string name="settings_language">زبان</string>
@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">پیش نمایش جستجوی سریع با نام برنامه تایپ شده و نتیجه منطبق</string>
     <string name="skip_intro">رد شدن از مقدمه</string>
     <string name="feedback_section_title">بازخورد</string>
-    <string name="feedback_section_copy">برای کمک به بهبود KabirUI 6، رتبه‌بندی را به اشتراک بگذارید یا اشکالی را گزارش کنید.</string>
+    <string name="feedback_section_copy">برای کمک به بهبود KabirUI 6.5، رتبه‌بندی را به اشتراک بگذارید یا اشکالی را گزارش کنید.</string>
     <string name="feedback_rate_action">امتیاز دهید و بازخورد را به اشتراک بگذارید</string>
     <string name="feedback_bug_action">گزارش یک اشکال</string>
-    <string name="feedback_rating_title">به KabirUI 6 امتیاز دهید</string>
-    <string name="feedback_rating_prompt">KabirUI 6 چگونه برای شما کار می کند؟</string>
-    <string name="feedback_star_description">به KabirUI 6 امتیاز دهید: %1$d ستاره</string>
+    <string name="feedback_rating_title">به KabirUI 6.5 امتیاز دهید</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 چگونه برای شما کار می کند؟</string>
+    <string name="feedback_star_description">به KabirUI 6.5 امتیاز دهید: %1$d ستاره</string>
     <string name="feedback_comment_label">نظر (اختیاری)</string>
     <string name="feedback_bug_title">گزارش یک اشکال</string>
     <string name="feedback_bug_description_label">چه اتفاقی افتاد؟</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">برای باز کردن قفل این برنامه هویت خود را تأیید کنید.</string>
     <string name="app_lock_requires_security">ابتدا در تنظیمات Android یک قفل صفحه (پین یا اثر انگشت) تنظیم کنید.</string>
     <string name="intro_introducing">معرفی می‌کنیم</string>
-    <string name="intro_live_preview_title">تجربه KabirUI 6</string>
+    <string name="intro_live_preview_title">تجربه KabirUI 6.5</string>
     <string name="intro_preview_tab_home">خانه</string>
     <string name="intro_preview_tab_drawer">برنامه‌ها</string>
     <string name="intro_preview_tab_search">جستجو</string>
