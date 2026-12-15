@@ -11,6 +11,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
@@ -194,9 +197,9 @@ internal fun setupPreviewWeatherReading():WeatherReading{
      horizontalAlignment=Alignment.CenterHorizontally
     ){
      Box(
-      Modifier.size(if(compact)52.dp else 64.dp).clip(RoundedCornerShape(20.dp)).background(Color(0xFF25282A)),
+      Modifier.size(if(compact)52.dp else 64.dp).clip(RoundedCornerShape(20.dp)).background(Color(0xFF30463D)),
       contentAlignment=Alignment.Center
-     ){CheckmarkIcon(ink,size=28.dp)}
+     ){SetupCompletionMark(a, ink)}
      Spacer(Modifier.height(if(compact)16.dp else 24.dp))
      Text(uiString(R.string.all_set),fontSize=36.sp,lineHeight=43.sp,fontWeight=FontWeight.Bold,color=ink,
       modifier=Modifier.semantics{heading()},textAlign=TextAlign.Center)
@@ -227,6 +230,29 @@ internal fun setupPreviewWeatherReading():WeatherReading{
     }
    }
   }
+ }
+}
+
+/** A one-time setup reward: a small filled tile and a check that draws into place. */
+@Composable private fun SetupCompletionMark(a: MainActivity, ink: Color) {
+ val reduced=a.reducedMotion
+ val draw=remember(reduced){Animatable(if(reduced)1f else 0f)}
+ val haptic=LocalHapticFeedback.current
+ LaunchedEffect(draw){
+  if(!reduced) {
+   delay(a.motionDuration(125).toLong())
+   draw.animateTo(1f,tween(a.motionDuration(320),easing=FastOutSlowInEasing))
+   performLauncherHaptic(haptic,a,HapticFeedbackType.TextHandleMove)
+  }
+ }
+ Canvas(Modifier.size(30.dp).testTag("setup_completion_check")){
+  val start=Offset(size.width*.18f,size.height*.52f)
+  val middle=Offset(size.width*.43f,size.height*.74f)
+  val end=Offset(size.width*.83f,size.height*.28f)
+  fun between(from:Offset,to:Offset,f:Float)=from+(to-from)*f.coerceIn(0f,1f)
+  val t=draw.value
+  if(t>0f)drawLine(ink,start,between(start,middle,t/.40f),3.dp.toPx(),StrokeCap.Round)
+  if(t>.40f)drawLine(ink,middle,between(middle,end,(t-.40f)/.60f),3.dp.toPx(),StrokeCap.Round)
  }
 }
 
