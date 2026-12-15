@@ -1,21 +1,21 @@
 <div align="center">
-  <img src="assets/og-image.png" alt="KabirUI 6.0.0 — Free Privacy-First Android Launcher" width="100%" />
+  <img src="assets/favicon-180.png" alt="" width="84" />
 
-  <h1>KabirUI 6.0.0</h1>
+  <h1>KabirUI 6.5 · Staging preview</h1>
   <p>
     <strong>A free, privacy-first Android launcher built with Jetpack Compose.</strong><br />
     No ads. No trackers. Just your home screen.
   </p>
 
   <p>
-    <a href="https://play.google.com/store/apps/details?id=com.kabirinvents.kabirlauncher"><strong>Get it on Google Play</strong></a> ·
+    <a href="https://play.google.com/store/apps/details?id=com.kabirinvents.kabirlauncher"><strong>Live 6.0 on Google Play</strong></a> ·
     <a href="https://kabirui.kabirinvents.com"><strong>Website</strong></a> ·
     <a href="https://kabirinvents.com"><strong>KabirInvents</strong></a> ·
     <a href="https://ko-fi.com/Q6L6265ON7"><strong>Support on Ko-fi</strong></a>
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Version-6.0.0%20(Staging)-0A0F0D?style=flat-square&logo=android&logoColor=D5E8BE" alt="KabirUI 6.0.0 Staging" />
+    <img src="https://img.shields.io/badge/Website-6.5%20(Preview)-0A0F0D?style=flat-square&logo=android&logoColor=D5E8BE" alt="KabirUI 6.5 website preview" />
     <img src="https://img.shields.io/badge/Built%20with-Jetpack%20Compose-0A0F0D?style=flat-square&logo=jetpackcompose&logoColor=BCDFF2" alt="Jetpack Compose" />
     <img src="https://img.shields.io/badge/License-Apache%202.0-0A0F0D?style=flat-square" alt="Apache 2.0 License" />
     <img src="https://img.shields.io/badge/Ads%20%26%20Trackers-None-0A0F0D?style=flat-square" alt="No Ads or Trackers" />
@@ -28,7 +28,7 @@
 
 ---
 
-**KabirUI 6.0.0** is an individual open-source Android launcher by **Kabir Gagneja** ([kabirinvents.com](https://kabirinvents.com)). This `staging` branch hosts the **KabirUI 6.0.0** Android project (`android/`) and pre-release updates before they ship to `main`.
+**KabirUI** is an individual open-source Android launcher by **Kabir Gagneja** ([kabirinvents.com](https://kabirinvents.com)). The [6.5 preview notes](changelog.html) describe the website preview on `staging`. Downloads for 6.5 are temporarily unavailable. The Android source below is still 6.0.0.
 
 ## Highlights
 
@@ -45,7 +45,7 @@
 | Path / Branch | Purpose |
 | --- | --- |
 | `main` branch | Live website (`kabirui.kabirinvents.com`), API, wallpaper catalog, and `version.json` (`5.2.0` live). |
-| `staging` branch | `6.0.0` Android app (`android/`) + website and API (target this branch for PRs). |
+| `staging` branch | `6.0.0` Android app (`android/`) + 6.5 website preview and existing API (target this branch for PRs). |
 | [`android/`](android/) | Full Android Studio / Gradle project (Jetpack Compose). |
 | [`wallpapers/`](wallpapers/) & [`wallpapers.json`](wallpapers.json) | Wallpaper WebP assets and catalog metadata. |
 | [`version.json`](version.json) | Live release metadata served at `/api/version`. |

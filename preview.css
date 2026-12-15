@@ -1,0 +1,157 @@
+@font-face {
+  font-family: Inter;
+  src: url("assets/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: JetBrains;
+  src: url("assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --paper: #111114;
+  --ink: #f5f4ef;
+  --soft: #b7b6c0;
+  --line: #313136;
+  --accent: #bbaeff;
+  --mono: JetBrains, monospace;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.6 Inter, system-ui, sans-serif;
+  letter-spacing: -.012em;
+  overflow-wrap: anywhere;
+}
+a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px }
+a:hover { color: var(--accent) }
+:focus-visible, input:focus-visible ~ figcaption label {
+  outline: 3px solid #e2ffac;
+  outline-offset: 5px;
+}
+::selection { background: var(--accent); color: #15111f }
+.skip { position: absolute; left: 1rem; top: -10rem; background: var(--paper); padding: .8rem }
+.skip:focus { top: 1rem; z-index: 2 }
+.wrap { width: min(86%, 1180px); margin-inline: auto }
+header { border-bottom: 1px solid var(--line) }
+.bar, nav, .brand, .actions, figcaption, label, .status, .jump {
+  display: flex;
+  align-items: center;
+}
+.bar { min-height: 84px; justify-content: space-between }
+.brand { width: fit-content; color: var(--ink); gap: .6rem; font-size: 1.26rem; font-weight: 660; letter-spacing: -.055em }
+.brand svg, em, .highlights svg, .reading a, aside a { color: var(--accent) }
+em { font-style: normal }
+nav { gap: clamp(22px, 3vw, 46px); color: var(--soft); font-size: .91rem; font-weight: 500 }
+nav a { padding-block: .75rem }
+nav a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .65rem }
+.bar a, .actions a, .foot a { text-decoration: none }
+h1,h2,h3,p,figure { margin: 0 }
+h1,h2,h3 { line-height: 1.12; text-wrap: balance; font-weight: 560 }
+h1 { letter-spacing: -.072em; word-spacing: .06em; font-size: clamp(3rem, 6.9vw, 6rem) }
+h2 { font-size: clamp(2rem, 3.3vw, 3rem); letter-spacing: -.055em }
+h3 { font-size: 1.35rem; letter-spacing: -.04em }
+p { color: var(--soft) }
+.hero {
+  display: grid;
+  grid-template-columns: 49fr 51fr;
+  align-items: center;
+  padding-block: clamp(2.5rem, 4vw, 4rem) clamp(3rem, 5vw, 5rem);
+}
+.status, figcaption, .reading > span, .foot h2 {
+  font: 500 .76rem/1.5 var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.status { gap: .8rem; color: var(--accent); margin-bottom: 1.3rem }
+.status::before { content: ""; width: .5rem; height: .5rem; background: currentColor; border-radius: 50% }
+.lead { margin: 1.4rem 0 2.25rem; font-size: clamp(1.08rem, 1.43vw, 1.28rem); max-width: 24em; line-height: 1.55; text-wrap: pretty; letter-spacing: -.023em }
+.actions { flex-wrap: wrap; gap: 1rem 1.8rem; font-weight: 540; font-size: .96rem }
+.actions a { padding-block: .85rem }
+.button {
+  display: inline-flex;
+  gap: 1.2rem;
+  align-items: center;
+  background: var(--accent);
+  color: #17141f;
+  padding-inline: 1.3rem;
+  border-radius: .7rem;
+  font-weight: 620;
+}
+.button span { font-size: 1.4rem; line-height: 1 }
+.button:hover { background: #d3caff; color: #111 }
+.study { position: relative; min-width: 0 }
+.art { display: block; width: 100% }
+figcaption { justify-content: center; color: #aaa9b3; font-size: .69rem; gap: 1.2rem; margin-top: .4rem }
+label { gap: .65rem; cursor: pointer; min-height: 44px; color: var(--ink); letter-spacing: .02em; text-transform: none; font-size: .81rem }
+label::before { content: ""; height: 1rem; width: 1px; background: #4c4b56; margin-right: .55rem }
+#outline { position: absolute; bottom: 1.2rem; left: 55%; opacity: 0; width: 1px; height: 1px; margin: 0; scroll-margin: 60vh }
+.switch { background: #47464f; border: 1px solid #94939e; padding: 3px; width: 36px; border-radius: 14px }
+.switch::before { content: ""; display: block; width: 13px; height: 13px; border-radius: 50%; background: white }
+.on,.off { width: 4ch; white-space: nowrap; color: var(--soft) }
+.on, :checked ~ figcaption .off { display: none }
+:checked ~ figcaption .on { display: inline }
+:checked ~ figcaption .switch { background: var(--accent) }
+:checked ~ figcaption .switch::before { margin-left: auto; background: var(--paper) }
+:checked ~ .art .rim { stroke: #fff; stroke-opacity: 1; stroke-width: 4.5 }
+#whats-new, aside, footer, .reading section { border-top: 1px solid var(--line) }
+#whats-new, aside { padding-block: clamp(3rem, 5vw, 5rem) }
+.highlights, .foot { display: grid; gap: 5%; grid-template-columns: repeat(3, 1fr) }
+.highlights { margin-top: 3rem }
+.highlights svg { width: 32px; height: 32px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; display: block; margin-bottom: 1.4rem }
+.highlights p, aside p { margin-top: .9rem; max-width: 54ch }
+aside h2 { font-size: 1.6rem }
+.foot { padding-block: 3.5rem; font-size: .91rem; color: var(--soft); grid-template-columns: 1.4fr repeat(3, 1fr) }
+.foot h2 { margin: .5rem 0 1rem; color: var(--ink) }
+.foot a:not(.brand) { display: inline-block; padding-block: .42rem }
+.foot div > a:not(.brand) { display: block; width: fit-content }
+.foot a:hover { text-decoration: underline }
+.reading { margin: auto; max-width: 44rem; padding-block: clamp(3rem, 6vw, 6rem); font-size: 1.07rem; line-height: 1.75 }
+.reading h1 { font-size: clamp(2.55rem, 7vw, 4.7rem); letter-spacing: -.065em; margin: .6rem 0 1.8rem }
+.reading h2 { font-size: 1.85rem; margin-top: 2.8rem }
+.reading h3 { margin-top: 2.2rem }
+.reading p { margin: .9rem 0; color: #c9c8d2 }
+.reading p.status, .reading > span { color: var(--accent) }
+.reading .notice { padding: 0 0 1.25rem; border-bottom: 1px solid var(--line); margin: 0 0 2rem; font-size: .92rem }
+.reading a:hover, aside a:hover { color: white }
+.jump { gap: 1.5rem; flex-wrap: wrap }
+.reading section { margin-top: 2.5rem; padding-top: .1rem }
+@media (max-width: 960px) {
+  .wrap { width: 91% }
+  .actions { gap: .5rem 1rem; font-size: .88rem }
+  .button { gap: .6rem; padding-inline: 1rem }
+  .lead { max-width: 95% }
+  .foot { gap: 3rem 1.5rem; grid-template-columns: repeat(2,1fr) }
+}
+@media (max-width: 760px) {
+  .wrap { width: min(88%, 560px) }
+  .bar { min-height: 72px }
+  .brand { font-size: 1.07rem; gap: .35rem }
+  .brand svg { width: 21px }
+  nav { gap: 1rem; font-size: .83rem }
+  .hero { grid-template-columns: 100%; gap: 1.5rem; padding-block: 3.75rem 2rem }
+  h1 { font-size: clamp(2.75rem, 14.8vw, 5rem) }
+  .lead { max-width: 26em; margin: 1rem 0 1.5rem }
+  .status { margin-bottom: 1rem }
+  .study { width: 100%; max-width: 460px; margin-inline: auto }
+  .highlights { grid-template-columns: 1fr; gap: 2.35rem; margin-top: 2.25rem }
+  .highlights svg { margin-bottom: 1rem }
+  .highlights p { margin-top: .65rem }
+  .foot { font-size: .86rem }
+}
+@media (max-width: 490px) {
+  .bar { flex-wrap: wrap; gap: 0 1rem; padding-block: .8rem }
+  nav a:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  nav a:first-child:focus { width: auto; height: auto; clip-path: none; background: var(--paper); left: 6% }
+  .hero { padding-top: 2.6rem }
+  .foot { gap: 2rem 1rem }
+}
+@media (forced-colors: active) {
+  .switch::before { background: CanvasText }
+  :checked ~ figcaption .switch::before { background: Highlight }
+  .button { border: 1px solid }
+}
