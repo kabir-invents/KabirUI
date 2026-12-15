@@ -5,10 +5,13 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.provider.Settings
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.*
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -25,7 +28,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed as gridItemsIndexed
 import androidx.compose.foundation.lazy.items
@@ -35,9 +37,13 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -66,11 +72,15 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -81,6 +91,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -89,7 +100,19 @@ import java.util.Locale
 import java.util.UUID
 import kotlin.math.roundToInt
 
-internal enum class DrawerViewMode { GRID, LIST }
+private val drawerGridGutter = 16.dp
+private val drawerGridVerticalInset = 4.dp
+private val drawerGridColumnGap = 6.dp
+private val drawerGridComfortableRowGap = 8.dp
+
+@Composable
+private fun drawerGridRowGap(compactHeight: Boolean, largeTouchTargets: Boolean) =
+    if (compactHeight || largeTouchTargets || LocalDensity.current.fontScale >= 1.5f) 6.dp
+    else drawerGridComfortableRowGap
+
+internal enum class DrawerViewMode(val labelRes: Int) {
+    GRID(R.string.grid), LIST(R.string.list), LIBRARY(R.string.app_library)
+}
 internal enum class DrawerDensity { COMPACT, COMFORTABLE, LARGE }
 internal enum class DrawerSortMode { CUSTOM, NAME, MOST_USED, NEWEST }
 
@@ -128,6 +151,90 @@ internal fun DrawerCategory.localizedTitle(): String = when (id) {
     "utilities" -> uiString(R.string.utilities).replaceFirstChar { it.titlecase() }
     "hidden" -> uiString(R.string.hidden)
     else -> if (builtIn) uiText(title) else title
+}
+
+private fun drawerCategoryIcon(id: String): Int? = when (id) {
+    "all" -> R.drawable.drawer_category_all
+    "communication" -> R.drawable.drawer_category_communication
+    "media" -> R.drawable.drawer_category_media
+    "games" -> R.drawable.drawer_category_games
+    "utilities" -> R.drawable.drawer_category_utilities
+    else -> null
+}
+
+@Composable
+private fun DrawerCategoryStrip(
+    categories: List<DrawerCategory>,
+    activeIndex: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val builtInCount = categories.count { it.builtIn && it.id != "hidden" }.coerceAtLeast(1)
+    val shape = RoundedCornerShape(24.dp)
+    BoxWithConstraints(
+        modifier
+            .clip(shape)
+            .opticalChrome(shape, Color(0xE6202227))
+            .selectableGroup()
+            .testTag("drawer_category_strip"),
+    ) {
+        val iconWidth = (maxWidth / builtInCount).coerceIn(48.dp, 68.dp)
+        Row(
+            Modifier.horizontalScroll(rememberScrollState()).widthIn(min = maxWidth),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            categories.forEachIndexed { index, category ->
+                if (category.id == "hidden") return@forEachIndexed
+                key(category.id) {
+                    val active = activeIndex == index
+                    val label = category.localizedTitle()
+                    val drawable = drawerCategoryIcon(category.id)
+                    val requester = remember { BringIntoViewRequester() }
+                    LaunchedEffect(active) {
+                        if (active) requester.bringIntoView()
+                    }
+                    Box(
+                        Modifier
+                            .size(width = if (drawable == null) 88.dp else iconWidth, height = 48.dp)
+                            .bringIntoViewRequester(requester)
+                            .selectable(selected = active, role = Role.Tab, onClick = { onSelect(index) })
+                            .then(if (drawable != null) Modifier.semantics { contentDescription = label } else Modifier)
+                            .testTag("drawer_category_${category.id}"),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        val tint = Color.White.copy(alpha = if (active) 1f else .76f)
+                        if (drawable != null) {
+                            Icon(
+                                painter = painterResource(drawable),
+                                contentDescription = null,
+                                modifier = Modifier.size(24.dp),
+                                tint = tint
+                            )
+                        } else {
+                            Text(
+                                label,
+                                modifier = Modifier.padding(horizontal = 6.dp),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = tint,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        if (active) {
+                            Box(
+                                Modifier
+                                    .align(Alignment.BottomCenter)
+                                    .padding(bottom = 2.dp)
+                                    .size(width = 26.dp, height = 2.dp)
+                                    .background(Color(0xFF86B7FF), CircleShape)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 internal object AppDrawerStore {
@@ -374,6 +481,26 @@ internal suspend fun MainActivity.drawerForegroundTimes(appSnapshot: List<Device
     }.getOrDefault(emptyMap())
 }
 
+internal fun drawerAlphabetLetter(label: String): Char =
+    label.trimStart().firstOrNull()?.uppercaseChar()?.takeIf(Char::isLetter) ?: '#'
+
+internal fun drawerAlphabetTargets(entries: Sequence<Pair<String, Int>>): Map<Char, Int> =
+    buildMap<Char, Int> {
+        entries.forEach { (label, target) -> putIfAbsent(drawerAlphabetLetter(label), target) }
+    }.toSortedMap(compareBy { if (it == '#') Int.MAX_VALUE else it.code })
+
+private data class DrawerAlphabetIndex(
+    val letters: List<Char>,
+    val currentLetter: Char?,
+    val onSelect: (Char) -> Unit
+)
+
+private data class DrawerListLetterJump(
+    val letter: Char,
+    val firstVisibleIndex: Int,
+    val scrollOffset: Int
+)
+
 private data class DrawerUnifiedPage(
     val category: DrawerCategory,
     val categoryIndex: Int,
@@ -397,19 +524,25 @@ internal fun Drawer(
     onDrawerDragEnd: () -> Unit,
     kabirApps: List<DeviceApp> = emptyList(),
     onKabirApp: (DeviceApp) -> Unit = onLaunch,
-    onKabirHold: (DeviceApp) -> Unit = onHold
+    onKabirHold: (DeviceApp) -> Unit = onHold,
+    installedApps: List<DeviceApp> = a.apps
 ) {
     val config = a.drawerConfig
     val compactDrawerText = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 450 || androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.6f
     val kabirDrawerApps = kabirApps
     val kabirDrawerKeys = remember(kabirDrawerApps) { kabirDrawerApps.mapTo(hashSetOf()) { it.key } }
-    val allApps = a.apps.filter { it.key !in a.hiddenApps && it.key !in kabirDrawerKeys }
+    val allApps = installedApps.filter { it.key !in a.hiddenApps && it.key !in kabirDrawerKeys }
+    val customizations = a.appCustomizations.toMap()
+    val labels: (DeviceApp) -> String = remember(a, customizations) {
+        { app -> a.appLabel(app) }
+    }
     val categoryRows = remember(config.customCategories, config.pageOrder) {
         AppDrawerStore.categories(config) + DrawerCategory("hidden", "Hidden", false)
     }
     val scope = rememberCoroutineScope()
     var search by rememberSaveable { mutableStateOf("") }
     var searchFocused by remember { mutableStateOf(false) }
+    var libraryFolderId by rememberSaveable { mutableStateOf<String?>(null) }
     var showCategoryManager by rememberSaveable { mutableStateOf(false) }
     var drawerActionsExpanded by remember { mutableStateOf(false) }
     var selecting by rememberSaveable { mutableStateOf(false) }
@@ -423,17 +556,67 @@ internal fun Drawer(
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
 
+    LaunchedEffect(isOpen, a.accessVersion, installedApps, config.showMostUsed) {
+        if (!isOpen) return@LaunchedEffect
+        val snapshot = installedApps.toList()
+        installTimes = withContext(Dispatchers.IO) { a.drawerInstalledTimes(snapshot) }
+        usageReady = false
+        usageTimes = if (config.showMostUsed && a.hasUsageAccess()) a.drawerForegroundTimes(snapshot) else emptyMap()
+        usageReady = true
+    }
+    if (!isOpen) {
+        LaunchedEffect(Unit) {
+            hiddenUnlocked = !a.canAuthenticateHiddenApps()
+            search = ""
+            searchFocused = false
+            libraryFolderId = null
+            selecting = false
+            selectedApps = emptySet()
+            showCategoryManager = false
+            drawerActionsExpanded = false
+            categoryPicker = false
+        }
+        // End the pager and its per-category list positions with the visible session.
+        return
+    }
+
+    val useLibrary = config.viewMode == DrawerViewMode.LIBRARY && !selecting
+    val libraryScroll = rememberLazyGridState()
+    val visibleKabir = kabirDrawerApps.filterNot { it.key in a.hiddenApps }
+    val usageSuggestions = remember(allApps, usageTimes, config.showMostUsed) {
+        if (config.showMostUsed) AppDrawerStore.mostUsed(allApps, usageTimes, limit = 7).map { it.key } else emptyList()
+    }
+    val suggestionKeys = usageSuggestions + a.recentApps.toList() + a.dock.toList() +
+        a.items.filter { it.kind == "app" }.map { it.key }
+    val folders = remember(useLibrary, allApps, visibleKabir, suggestionKeys, config, installTimes, usageTimes, customizations) {
+        if (useLibrary) appLibraryFolders(allApps + visibleKabir, emptySet(), config, a::appLabel, suggestionKeys, installTimes, usageTimes)
+        else emptyList()
+    }
+    val hiddenApps = if (useLibrary && libraryFolderId == LIBRARY_HIDDEN && hiddenUnlocked) {
+        (installedApps + kabirDrawerApps).filter { it.key in a.hiddenApps }.distinctBy { it.key }
+    } else emptyList()
+    LaunchedEffect(useLibrary, folders, libraryFolderId) {
+        if (libraryFolderId != LIBRARY_HIDDEN && folders.none { it.id == libraryFolderId }) libraryFolderId = null
+    }
+    fun closeLibraryFolder() {
+        libraryFolderId = null
+        if (hiddenBioRequired) hiddenUnlocked = false
+    }
+    BackHandler(enabled = useLibrary && libraryFolderId != null && !searchFocused && !showCategoryManager && !categoryPicker) {
+        closeLibraryFolder()
+    }
     val columns = 4
     val compactHeight = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 450
     val rows = if (compactHeight) 3 else 5
+    val gridRowGap = drawerGridRowGap(compactHeight, a.largeTouchTargets)
     val pageSize = columns * rows
-    val iconSize = when (config.density) { DrawerDensity.COMPACT -> 42.dp; DrawerDensity.COMFORTABLE -> 50.dp; DrawerDensity.LARGE -> 56.dp }
+    val iconSize = when (config.density) { DrawerDensity.COMPACT -> 42.dp; DrawerDensity.COMFORTABLE -> 54.dp; DrawerDensity.LARGE -> 58.dp }
 
     val unifiedPages = remember(
-        categoryRows, allApps, a.apps, a.hiddenApps, kabirDrawerApps, kabirDrawerKeys,
-        config, installTimes, usageTimes, hiddenUnlocked, selecting, pageSize
+        categoryRows, allApps, installedApps, a.hiddenApps.toList(), kabirDrawerApps, kabirDrawerKeys,
+        config, installTimes, usageTimes, hiddenUnlocked, selecting, pageSize, useLibrary, labels
     ) {
-        buildList {
+        if (useLibrary) emptyList() else buildList {
             categoryRows.forEachIndexed { catIdx, category ->
                 when {
                     category.id == "hidden" && hiddenBioRequired && !hiddenUnlocked -> {
@@ -443,7 +626,7 @@ internal fun Drawer(
                         add(DrawerUnifiedPage(category, catIdx, 0, isListMode = true))
                     }
                     category.id == "hidden" -> {
-                        val hiddenRegular = a.apps.filter { it.key in a.hiddenApps && it.key !in kabirDrawerKeys }
+                        val hiddenRegular = installedApps.filter { it.key in a.hiddenApps && it.key !in kabirDrawerKeys }
                         val hiddenKabir = kabirDrawerApps.filter { it.key in a.hiddenApps }
                         val sortedHidden = AppDrawerStore.sortApps(hiddenRegular, config.sortMode, a::appLabel, installTimes, usageTimes, config.customOrder)
                         val combined = hiddenKabir.map { it to true } + sortedHidden.map { it to false }
@@ -477,23 +660,27 @@ internal fun Drawer(
         }
     }
     val pager = rememberPagerState(initialPage = 0, pageCount = { unifiedPages.size.coerceAtLeast(1) })
-    val activeCategoryIndex = unifiedPages.getOrNull(pager.currentPage)?.categoryIndex ?: 0
-
-    LaunchedEffect(isOpen) {
-        if (!isOpen) {
-            hiddenUnlocked = !a.canAuthenticateHiddenApps()
-            if (unifiedPages.getOrNull(pager.currentPage)?.category?.id == "hidden") {
-                pager.scrollToPage(0)
-            }
-            search = ""
-            searchFocused = false
-            selecting = false
-            selectedApps = emptySet()
-            showCategoryManager = false
-            drawerActionsExpanded = false
-            categoryPicker = false
-        } else {
-            pager.scrollToPage(categoryStartPage["all"] ?: 0)
+    val activeDrawerPage = unifiedPages.getOrNull(pager.currentPage)
+    val activeCategoryId = activeDrawerPage?.category?.id
+    val activeCategoryIndex = activeDrawerPage?.categoryIndex ?: 0
+    val query = search.trim()
+    val listAlphabetIndex = remember(activeCategoryId, config.viewMode, query.isBlank(), selecting) {
+        mutableStateOf<DrawerAlphabetIndex?>(null)
+    }
+    val gridAlphabetTargets = remember(unifiedPages, activeCategoryId, labels) {
+        drawerAlphabetTargets(
+            unifiedPages.asSequence().withIndex()
+                .filter { it.value.category.id == activeCategoryId }
+                .flatMap { (page, group) ->
+                    group.items.asSequence().filterNot { it.second }.map { (app, _) -> labels(app) to page }
+                }
+        )
+    }
+    var gridLetterJump by remember(activeCategoryId) { mutableStateOf<Pair<Int, Char>?>(null) }
+    LaunchedEffect(pager.settledPage, gridAlphabetTargets) {
+        val (page, letter) = gridLetterJump ?: return@LaunchedEffect
+        if (page != pager.settledPage || gridAlphabetTargets[letter] != page) {
+            gridLetterJump = null
         }
     }
 
@@ -509,23 +696,10 @@ internal fun Drawer(
             if (unifiedPages.getOrNull(pager.currentPage)?.category?.id == "hidden") pager.scrollToPage(0)
         } else hiddenUnlocked = true
     }
-    LaunchedEffect(a.accessVersion, a.apps, config.showMostUsed) {
-        val snapshot = a.apps.toList()
-        installTimes = withContext(Dispatchers.IO) { a.drawerInstalledTimes(snapshot) }
-        usageReady = false
-        usageTimes = if (config.showMostUsed && a.hasUsageAccess()) a.drawerForegroundTimes(snapshot) else emptyMap()
-        usageReady = true
-    }
     LaunchedEffect(unifiedPages.size) {
         if (pager.currentPage >= unifiedPages.size) pager.scrollToPage((unifiedPages.size - 1).coerceAtLeast(0))
     }
 
-    val query = search.trim()
-    val searchWidthFraction by animateFloatAsState(
-        targetValue = if (searchFocused || query.isNotEmpty()) 0.96f else 0.90f,
-        animationSpec = if (a.reducedMotion) snap() else spring(dampingRatio = 0.78f, stiffness = 520f),
-        label = "drawer_search_expand"
-    )
     fun submitSearch() {
         if (query.isBlank()) return
         keyboard?.hide()
@@ -534,6 +708,11 @@ internal fun Drawer(
     }
     val mostUsedApps = remember(allApps, usageTimes) { if (config.showMostUsed && a.hasUsageAccess()) AppDrawerStore.mostUsed(allApps, usageTimes) else emptyList() }
 
+    fun goToCategoryPage(targetPage: Int) {
+        if (a.reducedMotion) pager.requestScrollToPage(targetPage)
+        else scope.launch { pager.animateScrollToPage(targetPage) }
+    }
+
     fun selectCategoryPage(categoryIndex: Int) {
         val row = categoryRows.getOrNull(categoryIndex) ?: return
         val targetPage = categoryStartPage[row.id] ?: 0
@@ -541,21 +720,152 @@ internal fun Drawer(
             a.authenticateHiddenApps { success ->
                 if (success) {
                     hiddenUnlocked = true
-                    scope.launch {
-                        if (a.reducedMotion) pager.scrollToPage(targetPage) else pager.animateScrollToPage(targetPage)
-                    }
+                    goToCategoryPage(targetPage)
                 } else a.message(uiString(R.string.hidden_apps_stayed_locked))
             }
         } else {
-            scope.launch {
-                if (a.reducedMotion) pager.scrollToPage(targetPage) else pager.animateScrollToPage(targetPage)
-            }
+            goToCategoryPage(targetPage)
         }
     }
 
-    Column(
-        Modifier.fillMaxSize().systemBarsPadding().imePadding().padding(top = 4.dp, bottom = 6.dp)
+    val actions: @Composable () -> Unit = {
+        Box {
+            IconButton(
+                onClick = { drawerActionsExpanded = true },
+                modifier = Modifier.size(48.dp).testTag("drawer_actions")
+                    .semantics { contentDescription = uiString(R.string.app_drawer_actions) },
+            ) { MoreVertGlyph(color = Color.White, size = 20.dp) }
+            GlassDropdownMenu(expanded = drawerActionsExpanded, onDismissRequest = { drawerActionsExpanded = false }) {
+                DrawerViewMode.entries.forEach { mode ->
+                    val current = mode == config.viewMode
+                    DropdownMenuItem(
+                        text = { Text(uiString(mode.labelRes), fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal) },
+                        modifier = Modifier.semantics { selected = current }.testTag("drawer_layout_${mode.name.lowercase(Locale.ROOT)}"),
+                        onClick = {
+                            drawerActionsExpanded = false
+                            search = ""
+                            closeLibraryFolder()
+                            a.drawerConfigChanged { it.copy(viewMode = mode) }
+                        }
+                    )
+                }
+                HorizontalDivider()
+                if (useLibrary) DropdownMenuItem(
+                    text = { Text(uiString(R.string.hidden_apps)) },
+                    onClick = { drawerActionsExpanded = false; libraryFolderId = LIBRARY_HIDDEN }
+                )
+                DropdownMenuItem(
+                    text = { Text(if (config.sortMode == DrawerSortMode.NEWEST) uiString(R.string.sort_a_to_z) else uiString(R.string.sort_recently_added_first)) },
+                    onClick = {
+                        drawerActionsExpanded = false
+                        a.drawerConfigChanged { it.copy(sortMode = if (it.sortMode == DrawerSortMode.NEWEST) DrawerSortMode.NAME else DrawerSortMode.NEWEST) }
+                    }
+                )
+                DropdownMenuItem(text = { Text(uiString(R.string.organize_categories)) }, onClick = { drawerActionsExpanded = false; showCategoryManager = true })
+                DropdownMenuItem(text = { Text(uiString(R.string.select_apps)) }, onClick = { drawerActionsExpanded = false; selecting = true; selectedApps = emptySet() })
+                DropdownMenuItem(text = { Text(uiString(R.string.app_drawer_settings)) }, onClick = { drawerActionsExpanded = false; onOpenSettings() })
+            }
+        }
+    }
+    val searchField: @Composable () -> Unit = {
+        val libraryPrompt = useLibrary && !searchFocused && search.isEmpty()
+        BasicTextField(
+            value = search,
+            onValueChange = { search = it },
+            modifier = Modifier
+                .launcherSearchPill(useLibrary || searchFocused || search.isNotEmpty(), searchFocused, a.highContrast, a.reducedMotion)
+                .heightIn(min = 58.dp)
+                .onFocusChanged { searchFocused = it.isFocused }
+                .semantics { contentDescription = uiString(R.string.search_apps) }
+                .testTag("drawer_search"),
+            singleLine = true,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(color = Color.White),
+            cursorBrush = SolidColor(KabirDesign.chromeAccent),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions(onSearch = { submitSearch() }),
+            decorationBox = { innerTextField ->
+                Row(
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 58.dp).padding(start = 18.dp, end = 5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    if (libraryPrompt) {
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                            Box(Modifier.matchParentSize(), contentAlignment = Alignment.CenterStart) { innerTextField() }
+                            Row(horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
+                                IconSearch(color = Color.White.copy(alpha = .88f))
+                                Text(uiString(R.string.app_library), modifier = Modifier.clearAndSetSemantics { },
+                                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
+                                    color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                        }
+                    } else {
+                        IconSearch(color = Color.White.copy(alpha = 0.78f))
+                        Box(
+                            modifier = Modifier.weight(1f),
+                            contentAlignment = Alignment.CenterStart
+                        ) {
+                            if (search.isEmpty()) {
+                                Text(
+                                    uiString(R.string.search),
+                                    modifier = Modifier.clearAndSetSemantics {},
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = Color.White.copy(alpha = 0.72f),
+                                    maxLines = 1
+                                )
+                            }
+                            innerTextField()
+                        }
+                        if (query.isNotEmpty()) {
+                            val clear = Modifier.size(48.dp).testTag("drawer_search_clear")
+                                .semantics { contentDescription = uiString(R.string.clear_app_search) }
+                            if (useLibrary) {
+                                // Keep Clear inside the field without a second glass ring.
+                                androidx.compose.material3.IconButton(onClick = { search = "" }, modifier = clear) {
+                                    CloseGlyph(color = Color.White.copy(alpha = .87f), size = 16.dp)
+                                }
+                            } else PineGlassIconButton(onClick = { search = "" }, modifier = clear) {
+                                CloseGlyph(color = Color.White.copy(alpha = .85f), size = 14.dp)
+                            }
+                        }
+                    }
+                }
+            }
+        )
+    }
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        if (useLibrary) AppLibraryBackdrop()
+        Column(
+        Modifier.then(if (useLibrary) Modifier.widthIn(max = 540.dp) else Modifier)
+            .fillMaxSize().systemBarsPadding().imePadding().padding(top = 4.dp, bottom = 6.dp)
     ) {
+        if (useLibrary) {
+            Row(
+                Modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp)
+            ) {
+                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { searchField() }
+                if (query.isBlank() && !searchFocused && libraryFolderId == null) actions()
+                else PineGlassIconButton(
+                    onClick = {
+                        if (searchFocused || search.isNotBlank()) {
+                            keyboard?.hide()
+                            focusManager.clearFocus()
+                            search = ""
+                        } else closeLibraryFolder()
+                    },
+                    modifier = Modifier.size(48.dp).semantics {
+                        contentDescription = uiString(R.string.back)
+                    }.testTag("app_library_close")
+                ) {
+                    Chevron(
+                        back = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Ltr,
+                        color = Color.White
+                    )
+                }
+            }
+        }
         if (selecting) {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 4.dp),
@@ -573,7 +883,43 @@ internal fun Drawer(
             }
         }
 
-        if (query.isNotBlank()) {
+        if (!useLibrary && !selecting && query.isBlank()) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (config.showCategoryButtons && categoryRows.count { it.id != "hidden" } > 1) {
+                    DrawerCategoryStrip(
+                        categories = categoryRows,
+                        activeIndex = activeCategoryIndex,
+                        onSelect = ::selectCategoryPage,
+                        modifier = Modifier.weight(1f)
+                    )
+                } else Spacer(Modifier.weight(1f))
+                val alphabetIndex = if (activeDrawerPage?.isListMode == true) listAlphabetIndex.value else {
+                    val visibleLetter = activeDrawerPage?.items?.firstOrNull { !it.second }
+                        ?.let { drawerAlphabetLetter(labels(it.first)) }
+                    DrawerAlphabetIndex(
+                        letters = gridAlphabetTargets.keys.toList(),
+                        currentLetter = gridLetterJump?.takeIf { (page, letter) ->
+                            page == pager.currentPage && page == gridAlphabetTargets[letter]
+                        }?.second ?: visibleLetter,
+                        onSelect = { letter ->
+                            gridAlphabetTargets[letter]?.let { target ->
+                                gridLetterJump = target to letter
+                                goToCategoryPage(target)
+                            }
+                        }
+                    )
+                }
+                if (!searchFocused && alphabetIndex != null && alphabetIndex.letters.size > 1) {
+                    key(activeCategoryId, config.viewMode) { DrawerAlphabetNavigator(alphabetIndex) }
+                }
+                actions()
+            }
+        }
+
+        if (query.isNotBlank() || (useLibrary && searchFocused)) {
             Box(Modifier.weight(1f).fillMaxWidth().testTag("drawer_pages")) {
                 DrawerAppList(
                     apps = sortedAppsForCategory("all", query, allApps, config, installTimes, usageTimes, a),
@@ -581,7 +927,7 @@ internal fun Drawer(
                         it.key !in a.hiddenApps && (a.appLabel(it).contains(query, true) || "KabirUI".contains(query, true))
                     } else emptyList(),
                     onKabirLaunch = onKabirApp,
-                    config = config,
+                    config = if (useLibrary) config.copy(viewMode = DrawerViewMode.LIST, sortMode = DrawerSortMode.NAME) else config,
                     labels = a::appLabel,
                     installTimes = installTimes,
                     usageTimes = usageTimes,
@@ -603,6 +949,56 @@ internal fun Drawer(
                     onDrawerDragEnd = onDrawerDragEnd
                 )
             }
+        } else if (useLibrary) {
+            AnimatedContent(
+                targetState = libraryFolderId,
+                modifier = Modifier.weight(1f).fillMaxWidth().testTag("drawer_pages"),
+                transitionSpec = {
+                    if (a.reducedMotion) fadeIn(snap()) togetherWith fadeOut(snap())
+                    else (fadeIn(tween(180)) + scaleIn(tween(215, easing = FastOutSlowInEasing), initialScale = .96f)) togetherWith
+                        (fadeOut(tween(115)) + scaleOut(tween(155), targetScale = .98f))
+                },
+                label = "app library folder",
+            ) { target ->
+                val folder = folders.firstOrNull { it.id == target }
+                if (target == null) {
+                    AppLibraryFolders(a, folders, libraryScroll,
+                        modifier = Modifier.fillMaxSize(),
+                        onOpen = { libraryFolderId = it.id },
+                        onLaunch = { if (it.key in kabirDrawerKeys) onKabirApp(it) else onLaunch(it) },
+                        onHold = { if (it.key in kabirDrawerKeys) onKabirHold(it) else onHold(it) })
+                } else if (target == LIBRARY_HIDDEN && hiddenBioRequired && !hiddenUnlocked) {
+                    HiddenAppsLocked(onUnlock = {
+                        a.authenticateHiddenApps { success ->
+                            if (success && libraryFolderId == LIBRARY_HIDDEN) hiddenUnlocked = true
+                            else if (!success) a.message(uiString(R.string.hidden_apps_stayed_locked))
+                        }
+                    })
+                } else if (folder != null || target == LIBRARY_HIDDEN) {
+                    Column(Modifier.fillMaxSize().testTag("app_library_open_folder")) {
+                        val title = folder?.localizedLibraryTitle() ?: uiString(R.string.hidden_apps)
+                        Text(title, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+                            style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold,
+                            color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        val entries = folder?.apps ?: hiddenApps
+                        DrawerAppList(
+                            apps = entries.filterNot { it.key in kabirDrawerKeys },
+                            kabirApps = entries.filter { it.key in kabirDrawerKeys },
+                            onKabirLaunch = onKabirApp, onKabirHold = onKabirHold,
+                            config = when (target) {
+                                LIBRARY_SUGGESTIONS -> config.copy(sortMode = DrawerSortMode.CUSTOM, customOrder = entries.map { it.key })
+                                LIBRARY_RECENT_INSTALLS -> config.copy(sortMode = DrawerSortMode.NEWEST)
+                                else -> config
+                            },
+                            labels = a::appLabel, installTimes = installTimes, usageTimes = usageTimes,
+                            title = "", emptyText = if (target == LIBRARY_HIDDEN) "No hidden apps." else "No apps in this category yet.",
+                            showShelves = false, showKabirHeading = false,
+                            selecting = false, selectedApps = emptySet(), onToggleSelection = {},
+                            onLaunch = onLaunch, onHold = onHold, isSearching = true, isOpen = true, reducedMotion = a.reducedMotion
+                        )
+                    }
+                }
+            }
         } else {
             HorizontalPager(
                 state = pager,
@@ -623,7 +1019,7 @@ internal fun Drawer(
                         }
                     })
                     pageData.isListMode -> DrawerAppList(
-                        apps = if (pageData.category.id == "hidden") a.apps.filter { it.key in a.hiddenApps && it.key !in kabirDrawerKeys }
+                        apps = if (pageData.category.id == "hidden") installedApps.filter { it.key in a.hiddenApps && it.key !in kabirDrawerKeys }
                         else sortedAppsForCategory(pageData.category.id, "", allApps, config, installTimes, usageTimes, a),
                         kabirApps = if (pageData.category.id == "hidden") kabirDrawerApps.filter { it.key in a.hiddenApps }
                         else if (!selecting) kabirDrawerApps.filter { it.key !in a.hiddenApps && (pageData.category.id == "all" || AppDrawerStore.categoryIdFor(config, it) == pageData.category.id) }
@@ -631,7 +1027,7 @@ internal fun Drawer(
                         onKabirLaunch = onKabirApp,
                         onKabirHold = onKabirHold,
                         config = config,
-                        labels = a::appLabel,
+                        labels = labels,
                         installTimes = installTimes,
                         usageTimes = usageTimes,
                         title = if (pageData.category.id == "hidden") (if (compactDrawerText) "Hidden apps" else "Hidden apps stay out of your regular app list.") else "",
@@ -652,6 +1048,7 @@ internal fun Drawer(
                         isSearching = false,
                         isActivePage = page == pager.currentPage,
                         isOpen = isOpen,
+                        onAlphabetIndex = if (!selecting) { index -> listAlphabetIndex.value = index } else null,
                         reducedMotion = a.reducedMotion,
                         onDrawerDrag = onDrawerDrag,
                         onDrawerDragEnd = onDrawerDragEnd
@@ -686,20 +1083,20 @@ internal fun Drawer(
                         ) {
                             if (pageData.items.isEmpty()) {
                                 Box(
-                                    Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 4.dp),
+                                    Modifier.fillMaxSize().padding(horizontal = drawerGridGutter, vertical = drawerGridVerticalInset),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     DrawerEmptyState(if (pageData.category.id == "hidden") "No hidden apps." else "No apps in this category yet.")
                                 }
                             } else {
                                 Column(
-                                    Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 4.dp),
-                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                    Modifier.fillMaxSize().padding(horizontal = drawerGridGutter, vertical = drawerGridVerticalInset),
+                                    verticalArrangement = Arrangement.spacedBy(gridRowGap)
                                 ) {
                                     repeat(rows) { row ->
                                         Row(
                                             Modifier.weight(1f).fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                            horizontalArrangement = Arrangement.spacedBy(drawerGridColumnGap)
                                         ) {
                                             repeat(columns) { col ->
                                                 val entry = pageData.items.getOrNull(row * columns + col)
@@ -740,15 +1137,15 @@ internal fun Drawer(
 
         if (selecting) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { categoryPicker = true }, enabled = selectedApps.isNotEmpty(), modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(uiString(R.string.move_to_category)) }
-                OutlinedButton(onClick = {
+                PineGlassButton(onClick = { categoryPicker = true }, enabled = selectedApps.isNotEmpty(), modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(uiString(R.string.move_to_category)) }
+                PineGlassSecondaryButton(onClick = {
                     a.hiddenApps.addAll(selectedApps.filterNot { it in a.hiddenApps }); a.save()
                     selectedApps = emptySet(); selecting = false
                     a.message(uiString(R.string.selected_apps_hidden))
                 }, enabled = selectedApps.isNotEmpty(), modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(uiString(R.string.hide_selected)) }
             }
         } else {
-            if (query.isBlank()) {
+            if (!useLibrary && query.isBlank() && !searchFocused) {
                 val visiblePageCount = unifiedPages.count { it.category.id != "hidden" }.coerceAtLeast(1)
                 val isHiddenPage = unifiedPages.getOrNull(pager.currentPage)?.category?.id == "hidden"
                 KabirPageIndicators(
@@ -761,142 +1158,26 @@ internal fun Drawer(
                         }
                     },
                     reducedMotion = a.reducedMotion,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 4.dp, bottom = 2.dp).testTag("drawer_page_indicators")
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 8.dp, bottom = 4.dp).testTag("drawer_page_indicators"),
+                    roundDots = true
                 )
             }
 
             if (query.isNotBlank()) {
-                OutlinedButton(
+                PineGlassSecondaryButton(
                     onClick = ::submitSearch,
-                    modifier = Modifier.align(Alignment.End).padding(horizontal = 16.dp).padding(bottom = 4.dp).heightIn(min = 44.dp).testTag("drawer_search_everything")
-                ) { Text(uiString(R.string.search_everything)) }
+                    modifier = Modifier.align(Alignment.End).padding(horizontal = 16.dp).padding(bottom = 4.dp)
+                        .heightIn(min = 48.dp).testTag("drawer_search_everything")
+                ) { Text(uiString(R.string.search_everything), fontWeight = FontWeight.Medium) }
             }
 
-            Box(
-                modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 4.dp),
+            if (!useLibrary) Box(
+                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 10.dp),
                 contentAlignment = Alignment.Center
-            ) {
-                BasicTextField(
-                    value = search,
-                    onValueChange = { search = it },
-                    modifier = Modifier
-                        .fillMaxWidth(searchWidthFraction)
-                        .heightIn(min = 58.dp)
-                        .clip(RoundedCornerShape(22.dp))
-                        .background(KabirDesign.chromeRaised.copy(alpha = 0.96f))
-                        .border(1.dp, Color.White.copy(alpha = 0.22f), RoundedCornerShape(22.dp))
-                        .onFocusChanged { searchFocused = it.isFocused }
-                        .testTag("drawer_search"),
-                    singleLine = true,
-                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = Color.White),
-                    cursorBrush = SolidColor(KabirDesign.chromeAccent),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    keyboardActions = KeyboardActions(onSearch = { submitSearch() }),
-                    decorationBox = { innerTextField ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 58.dp).padding(start = 18.dp, end = 5.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            IconSearch(color = Color.White.copy(alpha = 0.78f))
-                            Box(
-                                modifier = Modifier.weight(1f),
-                                contentAlignment = Alignment.CenterStart
-                            ) {
-                                if (search.isEmpty()) {
-                                    Text(
-                                        uiString(R.string.search_apps),
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        color = Color.White.copy(alpha = 0.72f),
-                                        maxLines = 1
-                                    )
-                                }
-                                innerTextField()
-                            }
-                            if (query.isNotEmpty()) {
-                                IconButton(
-                                    onClick = { search = "" },
-                                    modifier = Modifier
-                                        .size(48.dp)
-                                        .semantics { contentDescription = uiString(R.string.clear_app_search) }
-                                ) {
-                                    CloseGlyph(color = Color.White.copy(alpha = 0.85f), size = 14.dp)
-                                }
-                            } else {
-                                Box {
-                                    IconButton(
-                                        onClick = { drawerActionsExpanded = true },
-                                        modifier = Modifier
-                                            .size(48.dp)
-                                            .semantics { contentDescription = uiString(R.string.app_drawer_actions) }
-                                    ) {
-                                        MoreVertGlyph(color = Color.White.copy(alpha = 0.85f), size = 18.dp)
-                                    }
-                                    DropdownMenu(expanded = drawerActionsExpanded, onDismissRequest = { drawerActionsExpanded = false }) {
-                                        DropdownMenuItem(
-                                            text = {
-                                                Column {
-                                                    Text("Move apps")
-                                                    Text(
-                                                        "Moving apps is coming soon",
-                                                        style = MaterialTheme.typography.bodySmall,
-                                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                                    )
-                                                }
-                                            },
-                                            onClick = {
-                                                drawerActionsExpanded = false
-                                                a.message("Moving apps is coming soon")
-                                            }
-                                        )
-                                        DropdownMenuItem(
-                                            text = { Text(if (config.sortMode == DrawerSortMode.NEWEST) uiString(R.string.sort_a_to_z) else uiString(R.string.sort_recently_added_first)) },
-                                            onClick = {
-                                                drawerActionsExpanded = false
-                                                a.drawerConfigChanged { it.copy(sortMode = if (it.sortMode == DrawerSortMode.NEWEST) DrawerSortMode.NAME else DrawerSortMode.NEWEST) }
-                                            }
-                                        )
-                                        DropdownMenuItem(text = { Text(uiString(R.string.organize_categories)) }, onClick = { drawerActionsExpanded = false; showCategoryManager = true })
-                                        DropdownMenuItem(text = { Text(uiString(R.string.select_apps)) }, onClick = { drawerActionsExpanded = false; selecting = true; selectedApps = emptySet() })
-                                        DropdownMenuItem(text = { Text(uiString(R.string.app_drawer_settings)) }, onClick = { drawerActionsExpanded = false; onOpenSettings() })
-                                    }
-                                }
-                            }
-                        }
-                    }
-                )
-            }
-
-            if (config.showCategoryButtons && categoryRows.count { it.id != "hidden" } > 1) {
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp, vertical = 2.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    categoryRows.forEachIndexed { index, row ->
-                        if (row.id == "hidden") return@forEachIndexed
-                        val isSelected = activeCategoryIndex == index
-                        Text(
-                            row.localizedTitle(),
-                            maxLines = 1,
-                            fontSize = 11.sp,
-                            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                            color = if (isSelected) Color.White.copy(alpha = 0.92f) else Color.White.copy(alpha = 0.36f),
-                            modifier = Modifier
-                                .clickable(
-                                    interactionSource = remember { MutableInteractionSource() },
-                                    indication = null
-                                ) { selectCategoryPage(index) }
-                                .semantics { this.selected = isSelected }
-                                .testTag("drawer_category_${row.id}")
-                        )
-                    }
-                }
-            }
+            ) { searchField() }
         }
+    }
+
     }
 
     if (categoryPicker) {
@@ -919,7 +1200,7 @@ internal fun Drawer(
                     }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(uiString(R.string.automatic_category), modifier = Modifier.fillMaxWidth()) }
                 }
             },
-            confirmButton = { TextButton(onClick = { categoryPicker = false }) { Text(uiString(R.string.cancel)) } }
+            confirmButton = { PineGlassButton(onClick = { categoryPicker = false }) { Text(uiString(R.string.cancel)) } }
         )
     }
     if (showCategoryManager) DrawerCategoryManager(a, onClose = { showCategoryManager = false })
@@ -975,10 +1256,10 @@ private fun DrawerAppList(
     reducedMotion: Boolean = false,
     onDrawerDrag: (Float) -> Unit = {},
     onDrawerDragEnd: () -> Unit = {},
+    onAlphabetIndex: ((DrawerAlphabetIndex) -> Unit)? = null,
     onPagedStateChanged: (currentPage: Int, pageCount: Int, onSelectPage: (Int) -> Unit) -> Unit = { _, _, _ -> }
 ) {
-    val largeIndex=androidx.compose.ui.platform.LocalDensity.current.fontScale>=1.5f
-    val indexWidth=if(largeIndex)48.dp else 28.dp
+    val largeTouchTargets = (androidx.activity.compose.LocalActivity.current as? MainActivity)?.largeTouchTargets == true
     val gridState = rememberLazyGridState()
     val listState = rememberLazyListState()
     val iconSize = when (config.density) { DrawerDensity.COMPACT -> 42.dp; DrawerDensity.COMFORTABLE -> 50.dp; DrawerDensity.LARGE -> 56.dp }
@@ -986,29 +1267,62 @@ private fun DrawerAppList(
     val sorted = remember(apps, config.sortMode, config.customOrder, labels, installTimes, usageTimes) {
         AppDrawerStore.sortApps(apps, config.sortMode, labels, installTimes, usageTimes, config.customOrder)
     }
-    val letters = remember(sorted, labels) {
-        sorted.map { labels(it).trim().firstOrNull()?.uppercaseChar()?.takeIf(Char::isLetter) ?: '#' }
-            .distinct().sortedWith(compareBy { if (it == '#') Int.MAX_VALUE else it.code })
-    }
+
     val kabirHeadingVisible = showKabirHeading && kabirApps.isNotEmpty()
     val kabirItemsBeforeRegular = if (showKabirAfterRegular) 0 else kabirApps.size + (if (kabirHeadingVisible) 1 else 0)
     val firstAppIndex = (if (showShelves && usageEnabled) 1 else 0) + kabirItemsBeforeRegular +
         (if (title.isNotBlank()) 1 else 0)
     val scope = rememberCoroutineScope()
-    var activeLetter by remember { mutableStateOf<Char?>(null) }
-    var draggingScroller by remember { mutableStateOf(false) }
-    fun jumpTo(letter: Char) {
-        val match = sorted.indexOfFirst { (labels(it).trim().firstOrNull()?.uppercaseChar()?.takeIf(Char::isLetter) ?: '#') == letter }
-        if (match < 0) return
-        activeLetter = letter
-        scope.launch {
-            listState.animateScrollToItem(firstAppIndex + match)
-        }
-    }
 
     if (isList) {
-        Box(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
-            LazyColumn(state = listState, modifier = Modifier.fillMaxSize().padding(end = if (letters.isNotEmpty()) indexWidth else 0.dp).testTag("drawer_list"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (onAlphabetIndex != null && !isSearching && isActivePage && isOpen) {
+            val targets = remember(sorted, labels, firstAppIndex) {
+                drawerAlphabetTargets(sorted.asSequence().mapIndexed { index, app -> labels(app) to (firstAppIndex + index) })
+            }
+            val letters = remember(targets) { targets.keys.toList() }
+            var lastJump by remember(targets) { mutableStateOf<DrawerListLetterJump?>(null) }
+            val visibleLetter by remember(sorted, labels, targets, firstAppIndex) {
+                derivedStateOf {
+                    val firstVisibleIndex = listState.firstVisibleItemIndex
+                    lastJump?.takeIf {
+                        firstVisibleIndex == it.firstVisibleIndex && listState.firstVisibleItemScrollOffset == it.scrollOffset
+                    }?.letter ?: sorted.getOrNull((firstVisibleIndex - firstAppIndex).coerceAtLeast(0))
+                        ?.let { drawerAlphabetLetter(labels(it)) }
+                }
+            }
+            LaunchedEffect(lastJump) {
+                val jump = lastJump ?: return@LaunchedEffect
+                snapshotFlow {
+                    listState.firstVisibleItemIndex != jump.firstVisibleIndex ||
+                        listState.firstVisibleItemScrollOffset != jump.scrollOffset
+                }.first { moved -> moved }
+                if (lastJump === jump) lastJump = null
+            }
+            val onSelect: (Char) -> Unit = key(targets, reducedMotion) {
+                val jumpScope = rememberCoroutineScope()
+                remember {
+                    { letter: Char ->
+                        targets[letter]?.let { target ->
+                            lastJump = null
+                            jumpScope.launch {
+                                if (reducedMotion) listState.scrollToItem(target)
+                                else listState.animateScrollToItem(target)
+                                // The last few rows can be visible without reaching the top.
+                                lastJump = DrawerListLetterJump(
+                                    letter, listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+            val alphabetIndex = DrawerAlphabetIndex(letters, visibleLetter, onSelect)
+            SideEffect {
+                onAlphabetIndex(alphabetIndex)
+            }
+        }
+        Box(Modifier.fillMaxSize().padding(horizontal = drawerGridGutter)) {
+            LazyColumn(state = listState, modifier = Modifier.fillMaxSize().testTag("drawer_list"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (showShelves && usageEnabled) item(key = "shelf_used") {
                     if (!usageAccess) DrawerUsagePrompt(onEnableUsage)
                     else if (!usageReady) DrawerShelfLoading("Most used apps")
@@ -1028,26 +1342,14 @@ private fun DrawerAppList(
                 }
                 if (showKabirAfterRegular) kabirSection()
             }
-            if (letters.size > 1) {
-                AlphabetScroller(
-                    letters = letters,
-                    activeLetter = activeLetter,
-                    modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().width(indexWidth),
-                    onSelect = ::jumpTo,
-                    onDragActiveChange = { draggingScroller = it }
-                )
-                if (draggingScroller && activeLetter != null) {
-                    AlphabetPreviewBubble(activeLetter!!, Modifier.align(Alignment.Center))
-                }
-            }
         }
     } else if (isSearching) {
         LazyVerticalGrid(
             columns = GridCells.Fixed(4),
             state = gridState,
-            verticalArrangement = Arrangement.spacedBy(9.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp).testTag("drawer_grid")
+            verticalArrangement = Arrangement.spacedBy(drawerGridComfortableRowGap),
+            horizontalArrangement = Arrangement.spacedBy(drawerGridColumnGap),
+            modifier = Modifier.fillMaxSize().padding(horizontal = drawerGridGutter).testTag("drawer_grid")
         ) {
             if (kabirHeadingVisible) item(key = "kabirui_apps_heading", span = { GridItemSpan(maxLineSpan) }) { DrawerSectionHeading(uiString(R.string.kabirui_apps_2)) }
             gridItemsIndexed(kabirApps, key = { _, app -> "kabirui_${app.key}" }, contentType = { _, _ -> "drawer-app" }) { _, app ->
@@ -1063,6 +1365,7 @@ private fun DrawerAppList(
         val columns = 4
         val compactHeight = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 450
         val rows = if (compactHeight) 3 else 5
+        val gridRowGap = drawerGridRowGap(compactHeight, largeTouchTargets)
         val pageSize = columns * rows
         val baseItems = remember(kabirApps, sorted, config.sortMode, config.customOrder) {
             val combined = kabirApps.map { it to true } + sorted.map { it to false }
@@ -1088,15 +1391,19 @@ private fun DrawerAppList(
         var edgeFlipJob by remember { mutableStateOf<Job?>(null) }
         var edgeDir by remember { mutableIntStateOf(0) }
 
+        val padX = with(density) { drawerGridGutter.toPx() }
+        val padY = with(density) { drawerGridVerticalInset.toPx() }
+        val gapX = with(density) { drawerGridColumnGap.toPx() }
+        val gapY = with(density) { gridRowGap.toPx() }
+        val cellStrideX = ((pagerSize.width - padX * 2f + gapX) / columns).coerceAtLeast(1f)
+        val cellStrideY = ((pagerSize.height - padY * 2f + gapY) / rows).coerceAtLeast(1f)
+
         fun moveDraggedTo(pointerInPager: Offset) {
             val active = draggedEntry ?: return
             if (pagerSize.width <= 0 || pagerSize.height <= 0 || workingItems.isEmpty()) return
-            val padX = with(density) { 14.dp.toPx() }
-            val padY = with(density) { 4.dp.toPx() }
-            val cellW = ((pagerSize.width - padX * 2f) / columns).coerceAtLeast(1f)
-            val cellH = ((pagerSize.height - padY * 2f) / rows).coerceAtLeast(1f)
-            val col = ((pointerInPager.x - padX) / cellW).toInt().coerceIn(0, columns - 1)
-            val row = ((pointerInPager.y - padY) / cellH).toInt().coerceIn(0, rows - 1)
+            // Split the gutters in half so drag reorder follows the cells the user sees.
+            val col = ((pointerInPager.x - padX + gapX / 2f) / cellStrideX).toInt().coerceIn(0, columns - 1)
+            val row = ((pointerInPager.y - padY + gapY / 2f) / cellStrideY).toInt().coerceIn(0, rows - 1)
             val targetIdx = (appPager.currentPage * pageSize + row * columns + col).coerceIn(0, workingItems.size - 1)
             val currentIdx = workingItems.indexOfFirst { it.first.key == active.first.key }
             if (currentIdx >= 0 && currentIdx != targetIdx) {
@@ -1207,38 +1514,35 @@ private fun DrawerAppList(
                     val pageItems = pages.getOrElse(pageIndex) { emptyList() }
                     if (pageItems.isEmpty()) {
                         Box(
-                            Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 4.dp),
+                            Modifier.fillMaxSize().padding(horizontal = drawerGridGutter, vertical = drawerGridVerticalInset),
                             contentAlignment = Alignment.Center
                         ) {
                             DrawerEmptyState(emptyText)
                         }
                     } else {
                         Column(
-                            Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 4.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                            Modifier.fillMaxSize().padding(horizontal = drawerGridGutter, vertical = drawerGridVerticalInset),
+                            verticalArrangement = Arrangement.spacedBy(gridRowGap)
                         ) {
                             repeat(rows) { row ->
                                 Row(
                                     Modifier.weight(1f).fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(drawerGridColumnGap)
                                 ) {
                                     repeat(columns) { col ->
                                         val entry = pageItems.getOrNull(row * columns + col)
                                         if (entry != null) {
                                             val (app, isKabir) = entry
                                             val isBeingDragged = draggedEntry?.first?.key == app.key
-                                            val padX = with(density) { 14.dp.toPx() }
-                                            val padY = with(density) { 4.dp.toPx() }
-                                            val cellW = ((pagerSize.width - padX * 2f) / columns).coerceAtLeast(1f)
-                                            val cellH = ((pagerSize.height - padY * 2f) / rows).coerceAtLeast(1f)
+
                                             val dragMod = if (reordering) {
-                                                Modifier.pointerInput(app.key, reordering, pagerSize) {
+                                                Modifier.pointerInput(app.key, reordering, pagerSize, gridRowGap) {
                                                     detectDragGestures(
                                                         onDragStart = { localOffset ->
                                                             draggedEntry = entry
                                                             dragPointer = Offset(
-                                                                padX + col * cellW + localOffset.x,
-                                                                padY + row * cellH + localOffset.y
+                                                                padX + col * cellStrideX + localOffset.x,
+                                                                padY + row * cellStrideY + localOffset.y
                                                             )
                                                             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                                         },
@@ -1344,26 +1648,6 @@ private fun DrawerSectionHeading(title: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun AlphabetPreviewBubble(letter: Char, modifier: Modifier = Modifier) {
-    Surface(
-        modifier = modifier.size(68.dp),
-        shape = KabirDesign.shape(KabirDesign.Radii.md),
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.32f)),
-        shadowElevation = 2.dp
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Text(
-                letter.toString(),
-                style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.primary
-            )
-        }
-    }
-}
-
-@Composable
 private fun DrawerAppTile(
     app: DeviceApp,
     label: String,
@@ -1381,6 +1665,7 @@ private fun DrawerAppTile(
 ) {
     val a = androidx.activity.compose.LocalActivity.current as? MainActivity
     var anchor by remember { mutableStateOf(Rect.Zero) }
+    val iconAnchor = remember(app.key) { LaunchIconAnchor() }
     val labelScale = (a?.iconConfig?.textScale ?: 1f).coerceIn(0.85f, 1.3f)
     val cellSizing = if (fillCell) Modifier else Modifier.fillMaxWidth().heightIn(min = if (KabirUiFeatureModules.isVirtualAppKey(app.key)) 86.dp else if (a?.largeTouchTargets == true) 96.dp else 86.dp)
 
@@ -1414,7 +1699,7 @@ private fun DrawerAppTile(
             }
             .onGloballyPositioned { anchor = it.boundsInWindow() }
             .combinedClickable(
-                onClick = onLaunch,
+                onClick = { if(!selecting && !reordering)iconAnchor.capture(a);onLaunch() },
                 onLongClickLabel = if (KabirUiFeatureModules.isVirtualAppKey(app.key)) uiFormat(R.string.manage_label, "label" to label) else uiFormat(R.string.app_options_for_label, "label" to label),
                 onLongClick = { a?.appMenuAnchor = anchor; onHold() }
             )
@@ -1432,7 +1717,7 @@ private fun DrawerAppTile(
         verticalArrangement = Arrangement.Center
     ) {
         Box(contentAlignment = Alignment.TopEnd) {
-            AppIcon(app, a?.round ?: true, Modifier.size(iconSize))
+            AppIcon(app, a?.round ?: true, Modifier.size(iconSize).onGloballyPositioned{iconAnchor.coordinates=it})
             if (selecting) {
                 Surface(
                     Modifier.size(19.dp),
@@ -1448,7 +1733,7 @@ private fun DrawerAppTile(
         }
         Text(
             label,
-            maxLines = 2,
+            maxLines = if (LocalDensity.current.fontScale >= 1.5f) 2 else 1,
             overflow = TextOverflow.Ellipsis,
             lineHeight = (15f * labelScale).sp,
             fontSize = (12f * labelScale).sp,
@@ -1474,6 +1759,7 @@ private fun DrawerAppRow(
 ) {
     val a = androidx.activity.compose.LocalActivity.current as? MainActivity
     var anchor by remember { mutableStateOf(Rect.Zero) }
+    val iconAnchor = remember(app.key) { LaunchIconAnchor() }
 
     val animProgress = remember { Animatable(if (reducedMotion || !isOpen) 1f else 0f) }
     LaunchedEffect(isOpen) {
@@ -1502,14 +1788,14 @@ private fun DrawerAppRow(
                 }
             }
             .onGloballyPositioned { anchor = it.boundsInWindow() }
-            .combinedClickable(onClick = onLaunch, onLongClick = { a?.appMenuAnchor = anchor; onHold() })
+            .combinedClickable(onClick = { if(!selecting)iconAnchor.capture(a);onLaunch() }, onLongClick = { a?.appMenuAnchor = anchor; onHold() })
             .semantics { contentDescription = label; if (selecting) this.selected = selected; role = Role.Button }
             .testTag("drawer_app_${app.key}"),
         shape = KabirDesign.shape(KabirDesign.Radii.md),
         color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (a?.highContrast == true) .08f else .04f)
     ) {
         Row(Modifier.padding(horizontal = 10.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
-            AppIcon(app, a?.round ?: true, Modifier.size(iconSize))
+            AppIcon(app, a?.round ?: true, Modifier.size(iconSize).onGloballyPositioned{iconAnchor.coordinates=it})
             Column(Modifier.weight(1f).padding(start = 12.dp)) {
                 Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface)
             }
@@ -1526,17 +1812,18 @@ private fun DrawerShelf(title: String, apps: List<DeviceApp>, labels: (DeviceApp
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
             apps.forEach { app ->
                 var anchor by remember(app.key) { mutableStateOf(Rect.Zero) }
+                val iconAnchor=remember(app.key){LaunchIconAnchor()}
                 Column(
                     Modifier.width(70.dp).heightIn(min = 72.dp)
                         .onGloballyPositioned { anchor = it.boundsInWindow() }
                         .combinedClickable(
-                            onClick = { if (selecting) onToggleSelection(app.key) else onLaunch(app) },
+                            onClick = { if (selecting) onToggleSelection(app.key) else { iconAnchor.capture(a);onLaunch(app) } },
                             onLongClick = { if (selecting) onToggleSelection(app.key) else { a?.appMenuAnchor = anchor; onHold(app) } }
                         ),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    AppIcon(app, true, Modifier.size(iconSize.coerceAtMost(46.dp)))
+                    AppIcon(app, true, Modifier.size(iconSize.coerceAtMost(46.dp)).onGloballyPositioned{iconAnchor.coordinates=it})
                     Text(labels(app), fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface.copy(alpha = .9f), modifier = Modifier.padding(top = 4.dp))
                 }
             }
@@ -1575,65 +1862,94 @@ private fun DrawerEmptyState(text: String) {
 }
 
 @Composable
-private fun AlphabetScroller(
-    letters: List<Char>,
-    activeLetter: Char?,
-    modifier: Modifier,
-    onSelect: (Char) -> Unit,
-    onDragActiveChange: (Boolean) -> Unit = {}
-) {
-    val largeText=androidx.compose.ui.platform.LocalDensity.current.fontScale>=1.5f
-    if(largeText){
-        var expanded by remember{mutableStateOf(false)}
-        Box(modifier,contentAlignment=Alignment.TopEnd){
-            TextButton(onClick={expanded=true},modifier=Modifier.size(48.dp).semantics{contentDescription=uiString(R.string.jump_to_letter)},contentPadding=PaddingValues(0.dp)){Text(uiString(R.string.a_z),fontSize=11.sp,maxLines=1)}
-            DropdownMenu(expanded=expanded,onDismissRequest={expanded=false}){letters.forEach{letter->DropdownMenuItem(
-                text={Text(letter.toString())},
-                onClick={expanded=false;onSelect(letter)},
-                modifier=Modifier.semantics {
-                    contentDescription = alphabetJumpAccessibilityLabel(uiString(R.string.jump_to_letter_apps), letter)
-                    role = Role.Button
-                    selected = letter == activeLetter
-                }
-            )}}
-        }
-        return
-    }
-    val haptic = LocalHapticFeedback.current
-    var last by remember(letters) { mutableStateOf<Char?>(null) }
-    Column(
-        modifier.background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = .95f), KabirDesign.shape(KabirDesign.Radii.sm)).pointerInput(letters) {
-            fun choose(y: Float) {
-                if (letters.isEmpty()) return
-                val index = (y / size.height.coerceAtLeast(1) * letters.size).toInt().coerceIn(0, letters.lastIndex)
-                val letter = letters[index]
-                if (last != letter) { last = letter; haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); onSelect(letter) }
-            }
-            detectVerticalDragGestures(
-                onDragStart = { onDragActiveChange(true); choose(it.y) },
-                onVerticalDrag = { change, _ -> change.consume(); choose(change.position.y) },
-                onDragEnd = { last = null; onDragActiveChange(false) },
-                onDragCancel = { last = null; onDragActiveChange(false) }
-            )
-        }.semantics { contentDescription = uiString(R.string.alphabetical_app_index) },
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceEvenly
+private fun DrawerAlphabetNavigator(index: DrawerAlphabetIndex) {
+    var expanded by remember { mutableStateOf(false) }
+    val colors = MaterialTheme.colorScheme
+    val current = index.currentLetter
+    TextButton(
+        onClick = { expanded = true },
+        modifier = Modifier.sizeIn(minWidth = 48.dp, maxWidth = 136.dp, minHeight = 48.dp)
+            .testTag("drawer_alphabet")
+            .semantics {
+                contentDescription = uiString(R.string.jump_to_letter)
+                if (current != null) stateDescription = current.toString()
+            },
+        colors = ButtonDefaults.textButtonColors(contentColor = colors.onSurface),
+        contentPadding = PaddingValues(horizontal = 8.dp)
     ) {
-        letters.forEach { letter ->
-            val isHighlighted = letter == activeLetter
+        Row(
+            modifier = Modifier.clip(CircleShape).background(colors.surfaceVariant)
+                .padding(horizontal = 8.dp, vertical = 4.dp)
+                .clearAndSetSemantics {},
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Text(
-                letter.toString(),
-                fontSize = 11.sp, lineHeight=13.sp,
-                fontWeight = if (isHighlighted) FontWeight.Bold else FontWeight.Normal,
-                color = if (isHighlighted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = .9f),
-                modifier = Modifier.weight(1f).fillMaxWidth().clickable(role = Role.Button) { onSelect(letter) }
-                    .semantics {
-                        contentDescription = alphabetJumpAccessibilityLabel(uiString(R.string.jump_to_letter_apps), letter)
-                        role = Role.Button
-                        selected = isHighlighted
-                    }
+                uiString(R.string.a_z),
+                modifier = Modifier.weight(1f, fill = false),
+                style = MaterialTheme.typography.labelMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
+            if (current != null) {
+                Box(
+                    Modifier.sizeIn(minWidth = 22.dp, minHeight = 22.dp)
+                        .clip(CircleShape).background(colors.primaryContainer).padding(horizontal = 5.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(current.toString(), style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold, color = colors.onPrimaryContainer, maxLines = 1)
+                }
+            }
         }
+    }
+    if (expanded) {
+        val largeText = LocalDensity.current.fontScale >= 1.5f
+        AlertDialog(
+            onDismissRequest = { expanded = false },
+            title = { Text(uiString(R.string.jump_to_letter), Modifier.semantics { heading() }) },
+            text = {
+                LazyVerticalGrid(
+                    columns = GridCells.Adaptive(if (largeText) 60.dp else 48.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 285.dp).testTag("drawer_alphabet_choices"),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    gridItemsIndexed(index.letters, key = { _, letter -> letter.toString() }) { _, letter ->
+                        val selectedLetter = letter == current
+                        Box(
+                            Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(if (selectedLetter) colors.primaryContainer else colors.surfaceVariant)
+                                .selectable(
+                                    selected = selectedLetter,
+                                    role = Role.Button,
+                                    onClick = {
+                                        expanded = false
+                                        index.onSelect(letter)
+                                    }
+                                )
+                                .semantics {
+                                    contentDescription = alphabetJumpAccessibilityLabel(uiString(R.string.jump_to_letter_apps), letter)
+                                }
+                                .testTag("drawer_alphabet_letter_$letter"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(letter.toString(), modifier = Modifier.clearAndSetSemantics {},
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = if (selectedLetter) FontWeight.Bold else FontWeight.Medium,
+                                color = if (selectedLetter) colors.onPrimaryContainer else colors.onSurfaceVariant,
+                                maxLines = 1)
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { expanded = false }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(uiString(R.string.close))
+                }
+            }
+        )
     }
 }
 
@@ -1644,13 +1960,13 @@ private fun HiddenAppsLocked(onUnlock: () -> Unit) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(uiString(R.string.hidden_apps_are_locked), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             Text(uiString(R.string.unlock_to_view), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Button(onClick = onUnlock, modifier = Modifier.heightIn(min = 40.dp).testTag("unlock_hidden_apps"), contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)) { Text(uiString(R.string.unlock_hidden_apps), fontSize = 12.sp) }
+            PineGlassButton(onClick = onUnlock, modifier = Modifier.heightIn(min = 40.dp).testTag("unlock_hidden_apps"), contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)) { Text(uiString(R.string.unlock_hidden_apps), fontSize = 12.sp) }
         }
     } else {
         Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
             Text(uiString(R.string.hidden_apps_are_locked), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             Text(uiString(R.string.unlock_to_view_hidden_apps_in_kabirui), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp, bottom = 16.dp))
-            Button(onClick = onUnlock, modifier = Modifier.heightIn(min = 48.dp).testTag("unlock_hidden_apps")) { Text(uiString(R.string.unlock_hidden_apps)) }
+            PineGlassButton(onClick = onUnlock, modifier = Modifier.heightIn(min = 48.dp).testTag("unlock_hidden_apps")) { Text(uiString(R.string.unlock_hidden_apps)) }
         }
     }
 }
@@ -1702,27 +2018,27 @@ internal fun DrawerCategoryManager(a: MainActivity, onClose: () -> Unit) {
                     AppDrawerStore.categories(config).drop(1).forEachIndexed { index, row ->
                         Row(Modifier.fillMaxWidth().heightIn(min = 50.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(row.localizedTitle(), Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            IconButton(onClick = { a.drawerConfigChanged { AppDrawerStore.moveCategory(it, row.id, index - 1) } }, enabled = index > 0, modifier = Modifier.semantics { contentDescription = uiFormat(R.string.move_named_category_earlier, "name" to row.localizedTitle()) }) {
+                            PineGlassIconButton(onClick = { a.drawerConfigChanged { AppDrawerStore.moveCategory(it, row.id, index - 1) } }, enabled = index > 0, modifier = Modifier.semantics { contentDescription = uiFormat(R.string.move_named_category_earlier, "name" to row.localizedTitle()) }) {
                                 ArrowGlyph(up = true, color = if (index > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f))
                             }
                             val canMoveLater = index < AppDrawerStore.categories(config).size - 2
-                            IconButton(onClick = { a.drawerConfigChanged { AppDrawerStore.moveCategory(it, row.id, index + 1) } }, enabled = canMoveLater, modifier = Modifier.semantics { contentDescription = uiFormat(R.string.move_named_category_later, "name" to row.localizedTitle()) }) {
+                            PineGlassIconButton(onClick = { a.drawerConfigChanged { AppDrawerStore.moveCategory(it, row.id, index + 1) } }, enabled = canMoveLater, modifier = Modifier.semantics { contentDescription = uiFormat(R.string.move_named_category_later, "name" to row.localizedTitle()) }) {
                                 ArrowGlyph(up = false, color = if (canMoveLater) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f))
                             }
                             if (!row.builtIn) {
-                                IconButton(onClick = {
+                                PineGlassIconButton(onClick = {
                                     val category = config.customCategories.firstOrNull { it.id == row.id }
                                     if (category != null) { categoryName = category.name; editingId = category.id }
                                 }, modifier = Modifier.semantics { contentDescription = uiFormat(R.string.rename_named_category, "name" to row.localizedTitle()) }) {
                                     EditGlyph(color = MaterialTheme.colorScheme.onSurface)
                                 }
-                            IconButton(onClick = { deletingId = row.id }, modifier = Modifier.semantics { contentDescription = uiFormat(R.string.delete_named_category, "name" to row.localizedTitle()) }) {
+                            PineGlassIconButton(onClick = { deletingId = row.id }, modifier = Modifier.semantics { contentDescription = uiFormat(R.string.delete_named_category, "name" to row.localizedTitle()) }) {
                                     CloseGlyph(color = MaterialTheme.colorScheme.onSurface, size = 14.dp)
                                 }
                             }
                         }
                     }
-                    OutlinedButton(
+                    PineGlassSecondaryButton(
                         onClick = { categoryName = ""; creating = true },
                         enabled = config.customCategories.size < AppDrawerStore.MAX_CUSTOM_CATEGORIES,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(top = 8.dp)
@@ -1766,16 +2082,9 @@ internal fun DrawerSettingsContent(a: MainActivity) {
     Column(Modifier.fillMaxWidth().padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(uiString(R.string.drawer_layout_and_categories_description), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(uiString(R.string.layout), style = MaterialTheme.typography.titleMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(config.viewMode == DrawerViewMode.GRID, { a.drawerConfigChanged { it.copy(viewMode = DrawerViewMode.GRID) } }, label = { Text(uiString(R.string.grid)) })
-            FilterChip(config.viewMode == DrawerViewMode.LIST, { a.drawerConfigChanged { it.copy(viewMode = DrawerViewMode.LIST) } }, label = { Text(uiString(R.string.list)) })
-        }
+        DrawerLayoutOptions(config.viewMode) { mode -> a.drawerConfigChanged { it.copy(viewMode = mode) } }
         Text(uiString(R.string.icon_size), style = MaterialTheme.typography.bodyLarge)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(DrawerDensity.COMPACT to "Compact", DrawerDensity.COMFORTABLE to "Comfortable", DrawerDensity.LARGE to "Large").forEach { (density, label) ->
-                FilterChip(config.density == density, { a.drawerConfigChanged { it.copy(density = density) } }, label = { Text(label) })
-            }
-        }
+        DrawerIconSizeOptions(config.density) { density -> a.drawerConfigChanged { it.copy(density = density) } }
         Text(uiString(R.string.sort_apps), style = MaterialTheme.typography.bodyLarge)
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             DrawerRadio("Custom order", config.sortMode == DrawerSortMode.CUSTOM) { a.drawerConfigChanged { it.copy(sortMode = DrawerSortMode.CUSTOM) } }
@@ -1786,12 +2095,44 @@ internal fun DrawerSettingsContent(a: MainActivity) {
         DrawerToggleRow("Most used row", "Show your most used apps from the past week. Data stays on your device.", config.showMostUsed) { enabled ->
             a.drawerConfigChanged { it.copy(showMostUsed = enabled, sortMode = if (!enabled && it.sortMode == DrawerSortMode.MOST_USED) DrawerSortMode.NAME else it.sortMode) }
         }
-        DrawerToggleRow(uiString(R.string.drawer_category_buttons), uiString(R.string.drawer_category_buttons_sub), config.showCategoryButtons) { enabled ->
+        DrawerToggleRow(
+            uiString(if (config.viewMode == DrawerViewMode.LIBRARY) R.string.app_library_categories else R.string.drawer_category_buttons),
+            uiString(if (config.viewMode == DrawerViewMode.LIBRARY) R.string.app_library_categories_description else R.string.drawer_category_buttons_sub),
+            config.showCategoryButtons,
+        ) { enabled ->
             a.drawerConfigChanged { it.copy(showCategoryButtons = enabled) }
         }
         if (config.showMostUsed) {
             Text(if (usageAccess) uiString(R.string.usage_access_is_active) else uiString(R.string.enable_usage_access_in_android_settings_to_show_40436ffe), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            OutlinedButton(onClick = { a.open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(if (usageAccess) uiString(R.string.manage_usage_access) else uiString(R.string.enable_usage_access)) }
+            PineGlassSecondaryButton(onClick = { a.open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(if (usageAccess) uiString(R.string.manage_usage_access) else uiString(R.string.enable_usage_access)) }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun DrawerLayoutOptions(selected: DrawerViewMode, onSelect: (DrawerViewMode) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        DrawerViewMode.entries.forEach { mode ->
+            FilterChip(selected == mode, { onSelect(mode) }, label = { Text(uiString(mode.labelRes)) })
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun DrawerIconSizeOptions(selected: DrawerDensity, onSelect: (DrawerDensity) -> Unit) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        listOf(
+            DrawerDensity.COMPACT to R.string.compact,
+            DrawerDensity.COMFORTABLE to R.string.comfortable,
+            DrawerDensity.LARGE to R.string.large,
+        ).forEach { (density, label) ->
+            FilterChip(selected = selected == density, onClick = { onSelect(density) }, label = { Text(uiString(label)) })
         }
     }
 }

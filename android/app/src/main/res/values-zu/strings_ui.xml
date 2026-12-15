@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (zu) — Android resource translations -->
     <string name="app_name">I-KabirUI 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Usayizi wegridi, ukubekwa kwamahhala, ukuphimisela, nokukhiya</string>
     <string name="settings_edit_tray_labels">Hlela amalebula amabha</string>
     <string name="settings_edit_tray_labels_sub">Bonisa iphepha lodonga, amawijethi, umbhalo wezinhlelo zokusebenza ngaphansi kwesithonjana ngasinye. Valiwe kugcina izithonjana kuphela.</string>
-    <string name="settings_google_news">Izindaba ze-Google</string>
-    <string name="settings_google_news_sub">Ikhasi lezihlokwana eduze kwekhaya</string>
     <string name="settings_adaptive_home">Ikhaya Eliguquguqukayo</string>
     <string name="settings_adaptive_home_sub">Manje uchungechunge lwezinhlelo zokusebenza eziphakanyisiwe — hhayi amaphrofayela asekhaya</string>
     <string name="settings_home_modes">Amamodi Asekhaya</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Vula noma uvale izici zesiqalisi ozikhethela zona</string>
     <string name="settings_feature_open">Vula %1$s</string>
     <string name="settings_feature_turn_off">Vala %1$s?</string>
-    <string name="settings_feature_reset_news">Isihloko sakho esilondoloziwe sezindaba ze-Google sizosethwa kabusha.</string>
     <string name="settings_feature_remove_modes">Izikrini zakho zasekhaya zihlala zilondoloziwe. Amashejuli akho aqala futhi lapho uvula futhi Amamodi Asekhaya.</string>
     <string name="settings_feature_keep_font">Ifonti oyikhethile ihlala isebenza uze ukhethe enye kokuthi Izilungiselelo.</string>
     <string name="settings_feature_change_error">Ayikwazanga ukubuyekeza %1$s. Zama futhi.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Hlela ifolda</string>
     <string name="enable">Nika amandla</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Nika amandla izici noma engeza izinqamuleli noma nini lapho ufuna. Vula i-KabirUI Market ngokuhamba kwesikhathi kusukela kuzinhlelo zokusebenza ze-KabirUI ekhabetheni lohlelo lwakho lokusebenza.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Nika amandla Izindaba ze-Google Emakethe ye-KabirUI ukuze uthole izihloko ezihamba phambili eduze kwekhaya.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Nika amandla ukufinyelela kwesaziso ukuze ubonise futhi ulawule ukudlalwa.</string>
     <string name="enter_a_city">Ngena edolobheni</string>
     <string name="example_content">Isibonelo sokuqukethwe</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Ukubekwa kwamahhala</string>
     <string name="gesture_profiles">AMAPROFAYELA OKUTHIMBA</string>
     <string name="get_started">Qalisa â</string>
-    <string name="google_news">Izindaba ze-Google</string>
     <string name="got_it">Ngiyitholile</string>
     <string name="grid">Igridi yesakhiwo</string>
-    <string name="headlines_beside_home">Izihloko zezindaba eduze kwekhaya</string>
     <string name="hidden_apps_are_locked">Izinhlelo zokusebenza ezifihliwe zikhiyiwe</string>
     <string name="hidden_apps_stayed_locked">Izinhlelo zokusebenza ezifihliwe zihlale zivaliwe.</string>
     <string name="hide">Fihla</string>
@@ -376,17 +370,6 @@
     <string name="name">Igama</string>
     <string name="new_home_mode">Imodi yasekhaya entsha</string>
     <string name="new_mode">Imodi entsha</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Izindaba ezivela ku-Google News. Thepha indaba ukuze uyifunde.</string>
-    <string name="news_for_you_topics">Khetha izihloko</string>
-    <string name="news_for_you_local_feed_note">Le yingxube ye-KabirUI yezihloko zakho ezikhethiwe ze-RSS kule divayisi, hhayi okuphakelayo okukleliswe ku-akhawunti ye-Google.</string>
-    <string name="news_for_you_general_feed_note">Azikho izihloko ezikhethiwe. Ibonisa izihloko zezindaba ezijwayelekile ze-Google.</string>
-    <string name="news_open_google_news">Vula Izindaba ze-Google</string>
-    <string name="news_topic_for_you">Kwakho</string>
-    <string name="news_topic_technology">Ubuchwepheshe</string>
-    <string name="news_topic_world">Umhlaba</string>
-    <string name="news_topic_business">Ibhizinisi</string>
-    <string name="news_topic_science">Isayensi</string>
-    <string name="news_topic_entertainment">Ezokuzijabulisa</string>
     <string name="no_kabirui_widgets_saved_here_yet">Awekho amawijethi e-KabirUI alondolozwe lapha okwamanje.</string>
     <string name="no_matches">Akukho okufanayo</string>
     <string name="no_music_apps_found">Azikho izinhlelo zokusebenza zomculo ezitholiwe.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Vula izilungiselelo</string>
     <string name="open_wallpaper_market">Vula i-Wallpaper Market</string>
     <string name="opening_the_app_drawer">Ivula ikhabethe lohlelo lokusebenza</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Ivula kulesi sihloko uma uswayiphela Ezindabeni ze-Google.</string>
     <string name="organize_categories">Hlela izigaba</string>
     <string name="pause_every_routine_at_once">Misa isikhashana yonke inqubo ngesikhathi esisodwa</string>
     <string name="performance">Ukusebenza</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Qala ukulalela</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Qala ngokuthi Okufakiwe · phequlula Konke uma ufuna bonke ubuso</string>
     <string name="stays_on_your_phone">Ihlala ocingweni lwakho</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Izindaba zivuliwe esipheqululini sakho. Okuqukethwe kuvela ku-RSS Yezindaba ze-Google.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Ama-Studios agcina okusethiwe futhi adlulise. Izilawuli zansuku zonke ziphila ngaphansi kokuthi Ikhaya Nokusetshenziswa.</string>
     <string name="study_session">â Isikhathi sokufunda</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Ijubane elizolile elinokunyakaza okuvinjelwe.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Ikhaya elijwayelekile elingu-4 × 6 elinombala ofaniswe nephephadonga.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Indandatho eyingilazi yefoni yakho, iwashi, nama-earbud</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Okuphakelayo kwezindaba ze-Google okukwesokunxele kwekhaya okunama-chips esihloko. Thepha noma iyiphi indaba ukuze uyivule kusiphequluli sakho.</string>
     <string name="a_list_for_your_next_shop">Uhlu lwesitolo sakho esilandelayo</string>
     <string name="a_little_fresh_air">Umoya ohlanzekile omncane</string>
     <string name="a_little_space_for_focused_work">Isikhala esincane somsebenzi ogxilile.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Nika amandla Ukufinyelela Kokusetshenziswa kuzilungiselelo ze-Android ukuze ubonise izinhlelo zokusebenza ezisetshenziswa kakhulu.</string>
     <string name="enabled">Inikwe amandla</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Inika amandla amaphrofayela asekhaya ahlukene ongawashintsha noma uwahlele. Ikhabethe lihlala labiwe.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Inika amandla ikhasi Lezindaba ze-Google kwesokunxele sekhaya. Khetha isihloko esizenzakalelayo noma nini kulesi sici.</string>
     <string name="energy_beads">Ubuhlalu bamandla</string>
     <string name="enter_a_name_for_this_category">Faka igama lalesi sigaba.</string>
     <string name="enter_a_valid_web_address">Faka ikheli lewebhu elivumelekile.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Ama-chips engilazi</string>
     <string name="go_for_a_walk">Hamba uyohamba ngezinyawo</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Izindaba ze-Google eceleni kwekhaya</string>
-    <string name="google_news_today_headlines_topics_swipe">google izindaba namuhla izihloko zezindaba swayipha</string>
     <string name="google_search_suggestion">Isiphakamiso sosesho lwe-Google</string>
     <string name="group_several_apps_in_one_app_open_routine">Hlanganisa izinhlelo zokusebenza ezimbalwa ohlelweni olulodwa lokuvula uhlelo lokusebenza</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Qoqa izinhlelo zokusebenza ozisebenzisela isikole, umsebenzi, noma iphrojekthi.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Iseli Leaf</string>
     <string name="left">kwesokunxele</string>
     <string name="link_board">Ibhodi Lesixhumanisi</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Izixhumanisi ezisuka kuSesho nasezindabeni ze-Google zivuleka kusiphequluli sakho sesistimu. Izikhonkwane zekhabethe lesiphequluli elidala ziyasulwa.</string>
     <string name="liquid_core">I-Liquid Core</string>
     <string name="liquid_wave">I-Liquid Wave</string>
     <string name="loading_weather">Ilayisha isimo sezulu…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Akukho mnyakazo; izinguquko zivela khona manjalo.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Azikho izimvume zokucupha umcimbi. Uhlelo lokusebenza, i-headphone, ukuvula, isikrini, i-Wi-Fi, ibhethri, nezinguquko zamandla ziyahlolwa ngenkathi i-KabirUI isebenza. Imizila yesikhathi ingasebenza ngemuva. Amagama e-Wi-Fi awafundiwe.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Azikho izimvume ezidingekayo. Amafonti akhelwe ku-KabirUI.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Azikho izimvume ezidingekayo. Izindaba zilayisha ezindabeni ze-Google nge-inthanethi.</string>
     <string name="no_widgets_match_your_search">Awekho amawijethi afana nosesho lwakho.</string>
     <string name="none">akukho</string>
     <string name="notes_that_stay_close">Amanothi ahlala eseduze</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">I-Sunrise Arc</string>
     <string name="sunset_arc">I-Sunset Arc</string>
     <string name="swipe_down_on_home">Swayiphela phansi ekhaya</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Swayiphela kwesokudla usuka ekhaya ukuze uthole izihloko zezindaba ze-Google. Khetha isihloko bese uvula izindaba esipheqululini sakho.</string>
     <string name="swipe_up_on_home">Swayiphela phezulu ekhaya</string>
     <string name="switch_between_grid_and_list">Shintsha phakathi kwegridi nohlu</string>
     <string name="switch_by_hand_or_on_a_schedule">Shintsha ngesandla noma ngeshejuli</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Ungadala kufikela kokungu-$MAX_CUSTOM_CATEGORIES izigaba zangokwezifiso.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Ungagcina kufika kumaphrofayela angu-$MAX_PROFILES_PER_APP lapha.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Izilungiselelo zakho zesiqalisi esisebenzayo namaphrofayili alondoloziwe ahlala kule foni.</string>
-    <string name="your_default_google_news_topic_preference">Okuthandwayo kwakho kwesihloko sesihloko sezindaba ze-Google.</string>
     <string name="your_recent_apps_are_already_shown_above">Izinhlelo zakho zokusebenza zakamuva sezivele zibonisiwe ngenhla.</string>
     <string name="your_reusable_text_shelf">Ishalofu lakho lombhalo elisebenziseka kabusha</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Izindlela zakho zihlala zilondoloziwe futhi ziyaqhubeka nokusebenza.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Khetha izinhlelo zokusebenza ozifunayo lapha. Ungahlela isikrini sasekhaya kamuva.</string>
     <string name="no_installed_apps_available">Azikho izinhlelo zokusebenza ezifakiwe ezitholakalayo.</string>
     <string name="home_modes_limit_reached">Ubuningi bezindlela ze-$count bufinyelelwe</string>
-    <string name="google_news_settings_hint">Nika amandla Izindaba Ze-Google kokuthi Izilungiselelo ukuze ubonise izihloko zezindaba eduze Kwasekhaya.</string>
     <string name="open_features">Vula Izici</string>
     <string name="clock_line_spacing_value">Isikhala somugqa: $value</string>
     <string name="app_widget_count">Amawijethi e-$count</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">I-Geist Sans, izindawo ezimnyama, nezilawuli ezimhlophe kunikeza isiqalisi ukubukeka okufanayo.</string>
     <string name="glacier">Iqhwa</string>
     <string name="gold">Igolide</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">izindaba ze-google namuhla izihloko zezindaba swayipha isici ozikhethela</string>
     <string name="groups_camera_photo_music_and_video_apps">Ihlanganisa ikhamera, isithombe, umculo, nezinhlelo zokusebenza zevidiyo.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Vala</string>
     <string name="drawer_category_buttons">Izinkinobho zesigaba zezansi</string>
     <string name="drawer_category_buttons_sub">Bonisa izinkinobho zesigaba ezansi kwe-app drawer</string>
-    <string name="gesture_lock_screen">Khiya isikrini</string>
-    <string name="enable_lock_accessibility_service">Nika amandla i-KabirUI Thepha kabili ukuze ukhiye kuzilungiselelo Zokufinyeleleka.</string>
     <string name="lock_app">Khiya uhlelo lokusebenza</string>
     <string name="unlock_app">Vula uhlelo lokusebenza</string>
     <string name="app_lock_prompt_title">Uhlelo lokusebenza lukhiyiwe</string>

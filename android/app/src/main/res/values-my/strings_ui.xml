@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (my) — Android resource translations -->
     <string name="app_name">KabirUI 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">ဇယားကွက်အရွယ်အစား၊ အခမဲ့နေရာချထားမှု၊ လေယူလေသိမ်းနှင့် လော့ခ်ချခြင်း။</string>
     <string name="settings_edit_tray_labels">ဘားအညွှန်းများကို တည်းဖြတ်ပါ။</string>
     <string name="settings_edit_tray_labels_sub">အိုင်ကွန်တစ်ခုစီအောက်ရှိ နောက်ခံပုံ၊ ဝစ်ဂျက်များ၊ အက်ပ်များ စာသားကို ပြပါ။ Off သည် အိုင်ကွန်များကိုသာ သိမ်းဆည်းထားသည်။</string>
-    <string name="settings_google_news">Google သတင်း</string>
-    <string name="settings_google_news_sub">အိမ်ဘေးရှိ ခေါင်းစီးစာမျက်နှာ</string>
     <string name="settings_adaptive_home">အလိုက်သင့်ပင်</string>
     <string name="settings_adaptive_home_sub">ယခု အကြံပြုထားသောအက်ပ်များကို ဖယ်ရှားလိုက်ပါ — အိမ်ပရိုဖိုင်များ မဟုတ်ပါ။</string>
     <string name="settings_home_modes">ပင်မမုဒ်များ</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">ရွေးချယ်နိုင်သော launcher ဝန်ဆောင်မှုများကို အဖွင့် သို့မဟုတ် ပိတ်ပါ။</string>
     <string name="settings_feature_open">%1$s ဖွင့်ပါ</string>
     <string name="settings_feature_turn_off">%1$s ကို ပိတ်မလား။</string>
-    <string name="settings_feature_reset_news">သင်သိမ်းဆည်းထားသော Google News ခေါင်းစဉ်ကို ပြန်လည်သတ်မှတ်ပါမည်။</string>
     <string name="settings_feature_remove_modes">သင့်ပင်မစခရင်များကို သိမ်းဆည်းထားပါ။ ပင်မမုဒ်များကို ပြန်ဖွင့်သည့်အခါ သင်၏အချိန်ဇယားများ ပြန်လည်စတင်ပါသည်။</string>
     <string name="settings_feature_keep_font">သင်ရွေးချယ်ထားသော ဖောင့်သည် ဆက်တင်များထဲတွင် အခြားတစ်ခုကို ရွေးချယ်သည်အထိ တက်ကြွနေပါသည်။</string>
     <string name="settings_feature_change_error">%1$s အပ်ဒိတ်လုပ်၍မရပါ။ ထပ်ကြိုးစားပါ။</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">ဖိုင်တွဲကို တည်းဖြတ်ပါ။</string>
     <string name="enable">ဖွင့်ပါ။</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">ဝန်ဆောင်မှုများကိုဖွင့်ပါ သို့မဟုတ် သင်အလိုရှိတိုင်း ဖြတ်လမ်းများထည့်ပါ။ သင့်အက်ပ်အံဆွဲရှိ KabirUI အက်ပ်များမှ နောက်ပိုင်းတွင် KabirUI Market ကိုဖွင့်ပါ။</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">အိမ်ဘေးရှိ ခေါင်းစီးသတင်းများအတွက် KabirUI စျေးကွက်တွင် Google News ကိုဖွင့်ပါ။</string>
     <string name="enable_notification_access_to_show_and_control_playback">ပြသရန်နှင့် ထိန်းချုပ်ရန် အကြောင်းကြားချက်ဝင်ရောက်ခွင့်ကို ဖွင့်ပါ။</string>
     <string name="enter_a_city">မြို့ကိုဝင်ပါ။</string>
     <string name="example_content">ဥပမာ အကြောင်းအရာ</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">အခမဲ့ နေရာချထားပေးခြင်း</string>
     <string name="gesture_profiles">လက်ဟန်ခြေဟန် ကိုယ်ရေးအကျဉ်းများ</string>
     <string name="get_started">စတင်လိုက်ပါ။</string>
-    <string name="google_news">Google သတင်း</string>
     <string name="got_it">နားလည်ပြီ</string>
     <string name="grid">အပြင်အဆင် ဇယားကွက်</string>
-    <string name="headlines_beside_home">အိမ်ဘေးမှာ ခေါင်းကြီးပိုင်းတွေ</string>
     <string name="hidden_apps_are_locked">ဝှက်ထားသောအက်ပ်များကို လော့ခ်ချထားသည်။</string>
     <string name="hidden_apps_stayed_locked">ဝှက်ထားသောအက်ပ်များကို လော့ခ်ချထားသည်။</string>
     <string name="hide">ဖျောက်ပါ။</string>
@@ -376,17 +370,6 @@
     <string name="name">နာမည်</string>
     <string name="new_home_mode">အိမ်မုဒ်အသစ်</string>
     <string name="new_mode">မုဒ်အသစ်</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Google News မှ သတင်းများ ဖတ်ရန် ဇာတ်လမ်းကို တို့ပါ။</string>
-    <string name="news_for_you_topics">အကြောင်းအရာများကို ရွေးချယ်ပါ။</string>
-    <string name="news_for_you_local_feed_note">ဤစက်ပစ္စည်းတွင် သင်ရွေးချယ်ထားသော RSS ခေါင်းစဉ်များ၏ KabirUI ပေါင်းစပ်မှုဖြစ်ပြီး Google အကောင့်အဆင့်သတ်မှတ်ထားသော ဖိဒ်တစ်ခုမဟုတ်ပါ။</string>
-    <string name="news_for_you_general_feed_note">မည်သည့်အကြောင်းအရာကိုမျှ ရွေးထားခြင်းမရှိပါ။ အထွေထွေ Google သတင်း ခေါင်းစီးများကို ပြသထားသည်။</string>
-    <string name="news_open_google_news">Google News ကိုဖွင့်ပါ။</string>
-    <string name="news_topic_for_you">သင့်အတွက်</string>
-    <string name="news_topic_technology">နည်းပညာ</string>
-    <string name="news_topic_world">ကမ္ဘာ</string>
-    <string name="news_topic_business">စီးပွားရေး</string>
-    <string name="news_topic_science">သိပ္ပံ</string>
-    <string name="news_topic_entertainment">ဖျော်ဖြေရေး</string>
     <string name="no_kabirui_widgets_saved_here_yet">KabirUI ဝစ်ဂျက်များကို ဤနေရာတွင် မသိမ်းဆည်းရသေးပါ။</string>
     <string name="no_matches">ကိုက်ညီမှုမရှိပါ။</string>
     <string name="no_music_apps_found">တေးဂီတအက်ပ်များ မတွေ့ပါ။</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">ဆက်တင်များကိုဖွင့်ပါ။</string>
     <string name="open_wallpaper_market">Wallpaper Market ကိုဖွင့်ပါ။</string>
     <string name="opening_the_app_drawer">အက်ပ်အံဆွဲကိုဖွင့်ခြင်း။</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Google News သို့ ပွတ်ဆွဲသောအခါ ဤအကြောင်းအရာကို ဖွင့်သည်။</string>
     <string name="organize_categories">အမျိုးအစားများကို စုစည်းပါ။</string>
     <string name="pause_every_routine_at_once">လုပ်ရိုးလုပ်စဉ်တိုင်းကို တစ်ခါတည်း ခေတ္တရပ်ပါ။</string>
     <string name="performance">စွမ်းဆောင်ရည်</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">စတင်နားထောင်ပါ။</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">အထူးအသားပေးဖြင့် စတင်ပါ · မျက်နှာတိုင်းကို လိုချင်ပါက အားလုံးကို ရှာဖွေပါ။</string>
     <string name="stays_on_your_phone">သင့်ဖုန်းတွင် ဆက်နေပါ။</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">သင့်ဘရောက်ဆာတွင် ဇာတ်လမ်းများဖွင့်ထားသည်။ အကြောင်းအရာသည် Google News RSS မှလာသည်။</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">စတူဒီယိုများသည် ကြိုတင်သတ်မှတ်မှုများကို သိမ်းဆည်းထားပြီး လွှဲပြောင်းပါ။ အိမ်နှင့် အသုံးပြုမှုအောက်တွင် နေ့စဉ်ထိန်းချုပ်မှုများ။</string>
     <string name="study_session">â လေ့လာချိန်</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">တည်ငြိမ်သော အရှိန်အဟုန်ဖြင့် ထိန်းမနိုင်သိမ်းမရ လှုပ်ရှားနေသည်။</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">နောက်ခံနှင့်လိုက်ဖက်သောအရောင်ရှိသော 4×6 အိမ်။</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">သင့်ဖုန်း၊ နာရီ၊ နှင့် နားကြပ်များအတွက် ဖန်သားလက်စွပ်</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">ခေါင်းစဉ်ချစ်ပ်များပါရှိသော အိမ်၏ဘယ်ဘက်ရှိ Google News ဖိဒ်။ သင့်ဘရောက်ဆာတွင် ၎င်းကိုဖွင့်ရန် မည်သည့်ဇာတ်လမ်းကိုမဆိုနှိပ်ပါ။</string>
     <string name="a_list_for_your_next_shop">သင့်နောက်ထပ်ဆိုင်အတွက် စာရင်းတစ်ခု</string>
     <string name="a_little_fresh_air">လေကောင်းလေသန့်လေးပါ။</string>
     <string name="a_little_space_for_focused_work">အာရုံစူးစိုက်လုပ်ကိုင်ရန် နေရာအနည်းငယ်ရှိသည်။</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">အသုံးအများဆုံးအက်ပ်များကိုပြသရန် Android ဆက်တင်များတွင် အသုံးပြုခွင့်ကို ဖွင့်ပါ။</string>
     <string name="enabled">ဖွင့်ထားသည်။</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">သင်ပြောင်းရန် သို့မဟုတ် အချိန်ဇယားဆွဲနိုင်သော သီးခြားအိမ်ပရိုဖိုင်များကို ဖွင့်ပါ။ Drawer များကို မျှဝေထားပါသည်။</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">အိမ်၏ဘယ်ဘက်ရှိ Google News စာမျက်နှာကို ဖွင့်ပါ။ ဤအင်္ဂါရပ်မှ မူရင်းအကြောင်းအရာကို အချိန်မရွေး ရွေးချယ်ပါ။</string>
     <string name="energy_beads">စွမ်းအင်ပုတီးစေ့</string>
     <string name="enter_a_name_for_this_category">ဤအမျိုးအစားအတွက် အမည်တစ်ခုထည့်ပါ။</string>
     <string name="enter_a_valid_web_address">မှန်ကန်သော ဝဘ်လိပ်စာကို ထည့်ပါ။</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">ဖန်သားကြော်များ</string>
     <string name="go_for_a_walk">လမ်းလျှောက်သွားပါ။</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">အိမ်ဘေးရှိ Google News</string>
-    <string name="google_news_today_headlines_topics_swipe">ယနေ့ google news ခေါင်းစီးအကြောင်းအရာများကို ပွတ်ဆွဲပါ။</string>
     <string name="google_search_suggestion">Google ရှာဖွေမှု အကြံပြုချက်</string>
     <string name="group_several_apps_in_one_app_open_routine">အက်ပ်ဖွင့်သည့် ပုံမှန်အစီအစဉ်တစ်ခုတွင် အက်ပ်များစွာကို အုပ်စုဖွဲ့ပါ။</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">ကျောင်း၊ အလုပ် သို့မဟုတ် ပရောဂျက်တစ်ခုအတွက် သင်အသုံးပြုသည့်အက်ပ်များကို အုပ်စုဖွဲ့ပါ။</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">အရွက်ဆဲလ်</string>
     <string name="left">ဝဲ</string>
     <string name="link_board">လင့်ဘုတ်</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Search နှင့် Google News တို့မှ လင့်ခ်များကို သင့်စနစ်ဘရောက်ဆာတွင် ဖွင့်ထားသည်။ ဘရောင်ဇာအံဆွဲ pin အဟောင်းများကို ရှင်းထားသည်။</string>
     <string name="liquid_core">Liquid Core</string>
     <string name="liquid_wave">အရည်လှိုင်း</string>
     <string name="loading_weather">ရာသီဥတုကို ဖွင့်နေသည်…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">လှုပ်ရှားမှုမရှိ; အပြောင်းအလဲများ ချက်ချင်းပေါ်လာသည်။</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">ပွဲအစပျိုးခြင်းအတွက် ခွင့်ပြုချက်အမှာစာမရှိပါ။ KabirUI လုပ်ဆောင်နေချိန်တွင် အက်ပ်၊ နားကြပ်၊ လော့ခ်ဖွင့်ခြင်း၊ မျက်နှာပြင်၊ Wi-Fi၊ ဘက်ထရီနှင့် ပါဝါပြောင်းလဲမှုများကို စစ်ဆေးထားသည်။ အချိန်လုပ်ရိုးလုပ်စဉ်များကို နောက်ခံတွင် လုပ်ဆောင်နိုင်သည်။ Wi-Fi အမည်များကို ဘယ်တော့မှ မဖတ်ပါ။</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">ခွင့်ပြုချက်မလိုအပ်ပါ။ ဖောင့်များကို KabirUI တွင်တည်ဆောက်ထားသည်။</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">ခွင့်ပြုချက်မလိုအပ်ပါ။ အင်တာနက်ပေါ်ရှိ Google News မှ ဇာတ်လမ်းများ တင်ပေးသည်။</string>
     <string name="no_widgets_match_your_search">သင့်ရှာဖွေမှုနှင့် ကိုက်ညီသည့် ဝစ်ဂျက်များမရှိပါ။</string>
     <string name="none">မရှိ</string>
     <string name="notes_that_stay_close">နီးနီးကပ်ကပ်ရှိနေစေသော မှတ်ချက်များ</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">နေထွက် Arc</string>
     <string name="sunset_arc">နေဝင်ချိန် Arc</string>
     <string name="swipe_down_on_home">အိမ်ပေါ်မှ အောက်သို့ ပွတ်ဆွဲပါ။</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Google News ခေါင်းစီးများအတွက် အိမ်မှညာဘက်သို့ ပွတ်ဆွဲပါ။ အကြောင်းအရာတစ်ခုကို ရွေးပြီး သင့်ဘရောက်ဆာတွင် ဇာတ်လမ်းများကို ဖွင့်ပါ။</string>
     <string name="swipe_up_on_home">အိမ်ပေါ်တွင် အပေါ်သို့ ပွတ်ဆွဲပါ။</string>
     <string name="switch_between_grid_and_list">ဇယားကွက်နှင့် စာရင်းအကြား ပြောင်းပါ။</string>
     <string name="switch_by_hand_or_on_a_schedule">လက်ဖြင့် သို့မဟုတ် အချိန်ဇယားအတိုင်း ပြောင်းပါ။</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">သင်သည် $MAX_CUSTOM_CATEGORIES စိတ်ကြိုက်အမျိုးအစားများအထိ ဖန်တီးနိုင်သည်။</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">သင်သည် ဤနေရာတွင် $MAX_PROFILES_PER_APP ပရိုဖိုင်များအထိ သိမ်းဆည်းနိုင်ပါသည်။</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">သင်၏ လက်ရှိ အသုံးပြုနေသော launcher ဆက်တင်များနှင့် သိမ်းဆည်းထားသော ပရိုဖိုင်များသည် ဤဖုန်းပေါ်တွင် ရှိနေပါသည်။</string>
-    <string name="your_default_google_news_topic_preference">သင်၏ မူရင်း Google News ခေါင်းစဉ် ဦးစားပေး</string>
     <string name="your_recent_apps_are_already_shown_above">သင်၏ လတ်တလောအက်ပ်များကို အထက်တွင်ပြသထားပြီးဖြစ်သည်။</string>
     <string name="your_reusable_text_shelf">သင်၏ ပြန်သုံးနိုင်သော စာသားစင်</string>
     <string name="your_routines_stay_saved_and_continue_to_run">သင်၏လုပ်ရိုးလုပ်စဉ်များကို သိမ်းဆည်းထားပြီး ဆက်လက်လုပ်ဆောင်ပါ။</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">ဤနေရာတွင် သင်အလိုရှိသော အက်ပ်များကို ရွေးပါ။ ပင်မစခရင်ကို နောက်မှ စီစဉ်နိုင်သည်။</string>
     <string name="no_installed_apps_available">ထည့်သွင်းထားသည့်အက်ပ်များကို မရနိုင်ပါ။</string>
     <string name="home_modes_limit_reached">အများဆုံး $count မုဒ်များ ရောက်ပါပြီ။</string>
-    <string name="google_news_settings_hint">Home ဘေးရှိ ခေါင်းစီးများကိုပြသရန် ဆက်တင်များတွင် Google News ကိုဖွင့်ပါ။</string>
     <string name="open_features">အင်္ဂါရပ်များကို ဖွင့်ပါ။</string>
     <string name="clock_line_spacing_value">လိုင်းအကွာ- $value</string>
     <string name="app_widget_count">$count ဝိဂျက်များ</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans၊ အနက်ရောင်မျက်နှာပြင်များနှင့် အဖြူရောင်ထိန်းချုပ်မှုများသည် launcher ကို တစ်သမတ်တည်းဖြစ်စေသည်။</string>
     <string name="glacier">ရေခဲမြစ်</string>
     <string name="gold">ရွှေ</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">Google News ဒီနေ့ ခေါင်းစီးများ အကြောင်းအရာများ ပွတ်ဆွဲပါ ရွေးချယ်နိုင်သောအင်္ဂါရပ်</string>
     <string name="groups_camera_photo_music_and_video_apps">ကင်မရာ၊ ဓာတ်ပုံ၊ သီချင်းနှင့် ဗီဒီယိုအက်ပ်များကို အုပ်စုဖွဲ့ပါ။</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">ပိတ်ပါ</string>
     <string name="drawer_category_buttons">အောက်ခြေ အမျိုးအစား ခလုတ်များ</string>
     <string name="drawer_category_buttons_sub">အက်ပ်အံဆွဲ၏ အောက်ခြေတွင် အမျိုးအစားခလုတ်များကို ပြသပါ</string>
-    <string name="gesture_lock_screen">မျက်နှာပြင်ကို လော့ခ်ချပါ</string>
-    <string name="enable_lock_accessibility_service">သုံးစွဲနိုင်မှု ဆက်တင်များတွင် KabirUI နှစ်ချက်ထိ၍ လော့ခ်ချခြင်းကို ဖွင့်ပါ။</string>
     <string name="lock_app">အက်ပ်ကို လော့ခ်ချပါ</string>
     <string name="unlock_app">အက်ပ်ကို လော့ခ်ဖွင့်ပါ</string>
     <string name="app_lock_prompt_title">အက်ပ်ကို လော့ခ်ချထားသည်</string>

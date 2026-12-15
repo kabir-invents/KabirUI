@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_search">Web search</string>
+    <string name="search_with_engine">Search $engine</string>
+    <string name="web_search_engine">Search engine</string>
+    <string name="web_search_result_description">Show a shortcut to search the web</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_dock_outline">Garis luar dok</string>
+    <string name="settings_dock_outline_sub">Tambah garis di sekeliling apl yang disematkan. Apl kekal kelihatan apabila dimatikan.</string>
+</resources>

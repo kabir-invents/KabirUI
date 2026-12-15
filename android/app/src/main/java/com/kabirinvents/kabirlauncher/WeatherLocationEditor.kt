@@ -40,7 +40,8 @@ import kotlin.math.round
  place:WeatherPlace?=a.weatherPlace,
  onSelection:(String,WeatherPlace?)->Unit={mode,city->a.updateWeatherSelection(mode,city)},
  refreshMinutes:Int=a.weatherRefreshMinutes,
- onRefresh:(Int)->Unit={a.updateWeatherRefresh(it)}
+ onRefresh:(Int)->Unit={a.updateWeatherRefresh(it)},
+ cityOnly:Boolean=false
 ) {
  val scope=rememberCoroutineScope()
  val keyboard=LocalSoftwareKeyboardController.current
@@ -106,10 +107,11 @@ import kotlin.math.round
    else requestLocation.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION))
  }
  Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-  FilterChip(auto,onClick={if(!auto)useLocation()},enabled=!busy&&!locating,label={Text(uiString(R.string.weather_location_auto))})
+  FilterChip(auto,onClick={if(!auto){if(cityOnly)selectPlace("auto",place) else useLocation()}},enabled=!busy&&!locating,label={Text(uiString(R.string.weather_location_auto))})
   FilterChip(!auto,onClick={if(auto){selectPlace("manual",place);locationError=null}},enabled=!locating,label={Text(uiString(R.string.weather_location_manual))})
  }
  Text(uiString(R.string.weather_device_location_details),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(top=4.dp,bottom=8.dp))
+ if(!cityOnly){
  if(auto||locating)PremiumButton(
   uiString(if(locating)R.string.weather_finding_device_location else R.string.weather_retry_location),
   {useLocation()},enabled=!locating,secondary=true
@@ -123,6 +125,7 @@ import kotlin.math.round
    })
   }
  }
+ }
  if(!auto){
  OutlinedTextField(
   value=query,
@@ -131,7 +134,7 @@ import kotlin.math.round
   label={Text(uiString(R.string.enter_a_city))},
   keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),
   keyboardActions=KeyboardActions(onSearch={runSearch()}),
-  trailingIcon={if(query.isNotBlank())IconButton(onClick={query="";error=null},modifier=Modifier.semantics{contentDescription=uiString(R.string.clear_city_search)}){CloseGlyph(color=MaterialTheme.colorScheme.onSurfaceVariant,size=13.dp)}},
+  trailingIcon={if(query.isNotBlank())PineGlassIconButton(onClick={query="";error=null},modifier=Modifier.semantics{contentDescription=uiString(R.string.clear_city_search)}){CloseGlyph(color=MaterialTheme.colorScheme.onSurfaceVariant,size=13.dp)}},
   modifier=Modifier.fillMaxWidth().padding(vertical=8.dp)
  )
  PremiumButton(if(busy)"Searching…"else"Search cities",{runSearch()},enabled=query.trim().length>=2&&!busy&&!locating)

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (hy) — Android resource translations -->
     <string name="app_name">KabirUI 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Ցանցի չափս, ազատ տեղակայում, շեշտադրում և կողպեք</string>
     <string name="settings_edit_tray_labels">Խմբագրել բարերի պիտակները</string>
     <string name="settings_edit_tray_labels_sub">Ցուցադրել Պաստառը, Վիջեթները, Ծրագրերի տեքստը յուրաքանչյուր պատկերակի տակ: Անջատված պահում է միայն պատկերակները:</string>
-    <string name="settings_google_news">Google News</string>
-    <string name="settings_google_news_sub">Վերնագրերի էջը տան կողքին</string>
     <string name="settings_adaptive_home">Հարմարվողական տուն</string>
     <string name="settings_adaptive_home_sub">Այժմ առաջարկվող հավելվածների շերտ, այլ ոչ թե տնային պրոֆիլներ</string>
     <string name="settings_home_modes">Տնային ռեժիմներ</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Միացրեք կամ անջատեք գործարկիչի կամընտիր գործառույթները</string>
     <string name="settings_feature_open">Բացել %1$s</string>
     <string name="settings_feature_turn_off">Անջատե՞լ %1$s:</string>
-    <string name="settings_feature_reset_news">Ձեր պահպանված Google News թեման կվերակայվի:</string>
     <string name="settings_feature_remove_modes">Ձեր հիմնական էկրանները պահպանվում են: Ձեր ժամանակացույցերը նորից սկսվում են, երբ նորից միացնեք «Տնային» ռեժիմները:</string>
     <string name="settings_feature_keep_font">Ձեր ընտրած տառատեսակը մնում է ակտիվ, քանի դեռ չեք ընտրել մեկ այլ տառատեսակ Կարգավորումներում:</string>
     <string name="settings_feature_change_error">Չհաջողվեց թարմացնել %1$s: Նորից փորձեք:</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Խմբագրել թղթապանակը</string>
     <string name="enable">Միացնել</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Միացրեք գործառույթները կամ ավելացրեք դյուրանցումներ, երբ ցանկանում եք: Ավելի ուշ բացեք KabirUI Market-ը ձեր հավելվածների դարակում գտնվող KabirUI հավելվածներից:</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Միացրեք Google News-ը KabirUI Market-ում տան կողքին վերնագրերի համար:</string>
     <string name="enable_notification_access_to_show_and_control_playback">Միացնել ծանուցումների հասանելիությունը՝ նվագարկումը ցուցադրելու և կառավարելու համար:</string>
     <string name="enter_a_city">Մուտքագրեք քաղաք</string>
     <string name="example_content">Օրինակ բովանդակություն</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Անվճար տեղաբաշխում</string>
     <string name="gesture_profiles">Ժեստերի Պրոֆիլներ</string>
     <string name="get_started">Սկսեք â</string>
-    <string name="google_news">Google News</string>
     <string name="got_it">Հասկացա</string>
     <string name="grid">Դասավորության ցանց</string>
-    <string name="headlines_beside_home">Վերնագրեր տան կողքին</string>
     <string name="hidden_apps_are_locked">Թաքնված հավելվածները կողպված են</string>
     <string name="hidden_apps_stayed_locked">Թաքնված հավելվածները մնացել են կողպված:</string>
     <string name="hide">Թաքցնել</string>
@@ -376,17 +370,6 @@
     <string name="name">Անուն</string>
     <string name="new_home_mode">Նոր տնային ռեժիմ</string>
     <string name="new_mode">Նոր ռեժիմ</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Նորություններ Google News-ից: Կարդալու համար հպեք պատմվածքին:</string>
-    <string name="news_for_you_topics">Ընտրեք թեմաներ</string>
-    <string name="news_for_you_local_feed_note">Սա KabirUI-ի ձեր ընտրած RSS թեմաների խառնուրդն է այս սարքում, այլ ոչ թե Google հաշվի դասակարգված հոսք:</string>
-    <string name="news_for_you_general_feed_note">Ընտրված թեմաներ չկան: Ցուցադրվում են Google News-ի ընդհանուր վերնագրերը:</string>
-    <string name="news_open_google_news">Բացեք Google News-ը</string>
-    <string name="news_topic_for_you">Քեզ համար</string>
-    <string name="news_topic_technology">Տեխնոլոգիա</string>
-    <string name="news_topic_world">Աշխարհ</string>
-    <string name="news_topic_business">Բիզնես</string>
-    <string name="news_topic_science">Գիտություն</string>
-    <string name="news_topic_entertainment">Ժամանց</string>
     <string name="no_kabirui_widgets_saved_here_yet">KabirUI-ի վիջեթներ դեռ չեն պահպանվել այստեղ:</string>
     <string name="no_matches">Համընկնումներ չկան</string>
     <string name="no_music_apps_found">Երաժշտական ​​հավելվածներ չեն գտնվել:</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Բացեք կարգավորումները</string>
     <string name="open_wallpaper_market">Բացեք Պաստառների շուկան</string>
     <string name="opening_the_app_drawer">Հավելվածի դարակի բացում</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Բացվում է այս թեմայի շուրջ, երբ սահեցնեք դեպի Google News:</string>
     <string name="organize_categories">Կազմակերպել կատեգորիաներ</string>
     <string name="pause_every_routine_at_once">Միանգամից դադարեցրեք յուրաքանչյուր առօրյան</string>
     <string name="performance">Կատարում</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Սկսեք լսել</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Սկսեք «Առաջարկվածներից» · թերթեք Բոլորը, եթե ցանկանում եք յուրաքանչյուր դեմք</string>
     <string name="stays_on_your_phone">Մնում է ձեր հեռախոսում</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Պատմությունները բացվում են ձեր դիտարկիչում: Բովանդակությունը գալիս է Google News RSS-ից:</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Ստուդիաները պահպանում են նախադրյալները և փոխանցում: Ամենօրյա կառավարները գործում են «Տուն և Օգտագործում» բաժնում:</string>
     <string name="study_session">Ուսումնական նիստ</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Հանգիստ տեմպ՝ զուսպ շարժումով։</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Ծանոթ 4 × 6 տուն՝ պաստառների հետ համապատասխան գույներով:</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Ապակե օղակ ձեր հեռախոսի, ժամացույցի և ականջակալների համար</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Տանից ձախ Google News հոսք՝ թեմատիկ չիպերով: Հպեք ցանկացած պատմության՝ այն ձեր բրաուզերում բացելու համար:</string>
     <string name="a_list_for_your_next_shop">Ցանկ ձեր հաջորդ խանութի համար</string>
     <string name="a_little_fresh_air">Մի քիչ մաքուր օդ</string>
     <string name="a_little_space_for_focused_work">Մի փոքր տարածք կենտրոնացված աշխատանքի համար:</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Միացրեք «Օգտագործման հասանելիությունը» Android-ի կարգավորումներում՝ ամենաշատ օգտագործվող հավելվածները ցուցադրելու համար:</string>
     <string name="enabled">Միացված է</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Միացնում է առանձին տնային պրոֆիլներ, որոնք կարող եք փոխել կամ պլանավորել: Գզրոցը մնում է ընդհանուր:</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Միացնում է Google News էջը տան ձախ կողմում: Ընտրեք լռելյայն թեմա այս գործառույթից ցանկացած ժամանակ:</string>
     <string name="energy_beads">Էներգետիկ ուլունքներ</string>
     <string name="enter_a_name_for_this_category">Մուտքագրեք անուն այս կատեգորիայի համար:</string>
     <string name="enter_a_valid_web_address">Մուտքագրեք վավեր վեբ հասցե:</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Ապակի չիպսեր</string>
     <string name="go_for_a_walk">Գնացեք զբոսնելու</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Google News տան կողքին</string>
-    <string name="google_news_today_headlines_topics_swipe">google news այսօր վերնագրերի թեմաները սահեցրեք</string>
     <string name="google_search_suggestion">Google որոնման առաջարկ</string>
     <string name="group_several_apps_in_one_app_open_routine">Խմբավորել մի քանի հավելվածներ մեկ հավելվածի բաց ռեժիմում</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Խմբավորեք այն հավելվածները, որոնք օգտագործում եք դպրոցի, աշխատանքի կամ նախագծի համար:</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Տերեւային բջիջ</string>
     <string name="left">ձախ</string>
     <string name="link_board">Կապի տախտակ</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Որոնման և Google News-ի հղումները բացվում են ձեր համակարգի դիտարկիչում: Բրաուզերի գզրոցների հին քորոցները մաքրված են:</string>
     <string name="liquid_core">Հեղուկ միջուկ</string>
     <string name="liquid_wave">Հեղուկ ալիք</string>
     <string name="loading_weather">Եղանակի բեռնում…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Ոչ մի շարժում; փոփոխություններն անմիջապես հայտնվում են.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Միջոցառումների գործարկիչների թույլտվության հուշումներ չկան: Հավելվածի, ականջակալների, ապակողպման, էկրանի, Wi-Fi-ի, մարտկոցի և հոսանքի փոփոխությունները ստուգվում են, երբ KabirUI-ն աշխատում է: Ժամանակի ռեժիմները կարող են աշխատել հետին պլանում: Wi-Fi-ի անունները երբեք չեն կարդացվում:</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Թույլտվությունների կարիք չկա: Տառատեսակները ներկառուցված են KabirUI-ում:</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Թույլտվությունների կարիք չկա: Պատմությունները բեռնվում են Google News-ից ինտերնետով:</string>
     <string name="no_widgets_match_your_search">Ոչ մի վիջեթ չի համապատասխանում ձեր որոնմանը:</string>
     <string name="none">ոչ մեկը</string>
     <string name="notes_that_stay_close">Նշումներ, որոնք մոտ են մնում</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Sunrise Arc</string>
     <string name="sunset_arc">Sunset Arc</string>
     <string name="swipe_down_on_home">Սահեցրեք ներքև՝ տան վրա</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Google News-ի վերնագրերի համար սահեցրեք տնից աջ: Ընտրեք թեմա և բացեք պատմությունները ձեր բրաուզերում:</string>
     <string name="swipe_up_on_home">Սահեցրեք վերև՝ տուն</string>
     <string name="switch_between_grid_and_list">Անցում ցանցի և ցուցակի միջև</string>
     <string name="switch_by_hand_or_on_a_schedule">Անցեք ձեռքով կամ ժամանակացույցով</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Դուք կարող եք ստեղծել մինչև $MAX_CUSTOM_CATEGORIES հատուկ կատեգորիաներ:</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Այստեղ կարող եք պահպանել մինչև $MAX_PROFILES_PER_APP պրոֆիլներ:</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Ձեր ակտիվ գործարկիչի կարգավորումները և պահպանված պրոֆիլները մնում են այս հեռախոսում:</string>
-    <string name="your_default_google_news_topic_preference">Ձեր կանխադրված Google News թեմայի նախապատվությունը:</string>
     <string name="your_recent_apps_are_already_shown_above">Ձեր վերջին հավելվածներն արդեն ցուցադրված են վերևում:</string>
     <string name="your_reusable_text_shelf">Ձեր բազմակի օգտագործման տեքստային դարակը</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Ձեր առօրյան պահպանված է և շարունակում է գործել:</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Ընտրեք այն հավելվածները, որոնք ցանկանում եք այստեղ: Դուք կարող եք ավելի ուշ կազմակերպել հիմնական էկրանը:</string>
     <string name="no_installed_apps_available">Տեղադրված հավելվածներ չկան:</string>
     <string name="home_modes_limit_reached">$count ռեժիմների առավելագույն քանակը հասել է</string>
-    <string name="google_news_settings_hint">Միացրեք Google News-ը Կարգավորումներում՝ Գլխավոր էջից վերնագրերը ցուցադրելու համար:</string>
     <string name="open_features">Բացեք Հատկություններ</string>
     <string name="clock_line_spacing_value">Տողերի տարածություն՝ $value</string>
     <string name="app_widget_count">$count վիջեթներ</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans-ը, սև մակերևույթները և սպիտակ կառավարումը գործարկիչին տալիս են հետևողական տեսք:</string>
     <string name="glacier">Սառցադաշտ</string>
     <string name="gold">Ոսկի</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google news today վերնագրերը թեմաներ սահեցրեք կամընտիր գործառույթ</string>
     <string name="groups_camera_photo_music_and_video_apps">Խմբավորում է տեսախցիկ, լուսանկար, երաժշտություն և վիդեո հավելվածներ:</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Փակել</string>
     <string name="drawer_category_buttons">Ստորին կատեգորիաների կոճակներ</string>
     <string name="drawer_category_buttons_sub">Ցուցադրել կատեգորիաների կոճակները հավելվածների դարակի ներքևում</string>
-    <string name="gesture_lock_screen">Կողպել էկրանը</string>
-    <string name="enable_lock_accessibility_service">Միացրեք KabirUI-ի կրկնակի հպումով կողպումը Մատչելիության կարգավորումներում։</string>
     <string name="lock_app">Կողպել հավելվածը</string>
     <string name="unlock_app">Ապակողպել հավելվածը</string>
     <string name="app_lock_prompt_title">Հավելվածը կողպված է</string>

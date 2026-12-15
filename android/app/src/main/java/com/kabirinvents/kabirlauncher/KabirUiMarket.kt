@@ -37,7 +37,6 @@ internal data class KabirFeatureEntry(
 
 internal object KabirUiFeatureCatalog {
     private val defaults = listOf(
-        KabirFeatureEntry("today_page", "Google News", "Headlines beside home", "A left-of-home Google News feed with topic chips. Tap any story to open it in your browser."),
         KabirFeatureEntry("universal_font", "Universal Font", "Custom font across KabirUI", "Apply one font across KabirUI screens, built-in widgets, and app labels."),
     )
     /** Definitions used by the built-in feature settings and profile studios. */
@@ -68,11 +67,11 @@ internal object KabirUiFeatureModules {
     const val SETTINGS_KEY = "${KEY_PREFIX}settings"
     /** Always-present drawer shortcuts. */
     val coreAppIds = listOf(SETTINGS_ID, WALLPAPER_MARKET_ID)
-    val optionalFeatureIds = listOf("today_page", "universal_font")
+    val optionalFeatureIds = listOf("universal_font")
     val nativeSettingsIds = setOf("layout_studio", "drawer_studio", "icon_studio", "search_studio", "gesture_studio", "accessibility_kit", "motion_studio")
     val retiredCollectionWidgetKinds = setOf("habit_tracker", "shopping_list", "daily_checkin", "countdown_board", "focus_sessions", "text_snippets", "quick_notes", "link_board", "app_stacks")
     val retiredWidgetKinds = retiredCollectionWidgetKinds + setOf("battery_trio", "quick_apps", "search_bar", "timer", "countdown", "quick_note", "music")
-    val retiredAppIds = nativeSettingsIds + retiredWidgetKinds + setOf(MARKET_ID, "automation_studio", "widget_studio", "power_pulse", "launcher_setup", "backup_vault", "optimized_widgets", "kabir_connect", "app_pairs", "adaptive_home", "charging_screen_saver", "browser", "home_modes")
+    val retiredAppIds = nativeSettingsIds + retiredWidgetKinds + setOf(MARKET_ID, "automation_studio", "widget_studio", "power_pulse", "launcher_setup", "backup_vault", "optimized_widgets", "kabir_connect", "app_pairs", "adaptive_home", "charging_screen_saver", "browser", "home_modes", "today_page")
     val drawerShortcutIds = emptyList<String>()
     val ids = optionalFeatureIds + drawerShortcutIds
     val nativeIds = drawerShortcutIds.toSet() + nativeSettingsIds
@@ -115,7 +114,7 @@ internal object KabirUiFeatureModules {
     }.getOrNull() ?: url.take(24)
     fun featureFor(id: String): KabirFeatureEntry? = KabirUiFeatureCatalog.appEntries().firstOrNull { it.id == id }
     /** Put the distinctive, everyday features first and leave the general collection tools after them. */
-    val featuredDrawerIds = listOf("today_page", "universal_font")
+    val featuredDrawerIds = listOf("universal_font")
     val everydayDrawerIds = emptyList<String>()
     fun drawerApps(installed: Set<String>): List<DeviceApp> {
         val entries = KabirUiFeatureCatalog.appEntries().filter { it.id in installed }.associateBy { it.id }
@@ -129,7 +128,6 @@ internal object KabirUiFeatureModules {
     }
 
     fun settingsPageFor(id: String): SettingsPage? = when (id) {
-        "today_page" -> SettingsPage.TODAY
         "universal_font" -> SettingsPage.UNIVERSAL_FONT
         "layout_studio" -> SettingsPage.HOME
         "drawer_studio" -> SettingsPage.APP_DRAWER
@@ -151,7 +149,6 @@ internal object KabirUiFeatureModules {
     }
 
     fun introSummary(id: String): String = uiText(when (id) {
-        "today_page" -> "Swipe right from home for Google News headlines. Pick a topic and open stories in your browser."
         "universal_font" -> "Use one font across KabirUI screens, built-in widgets, and app labels."
         "layout_studio" -> "Choose a home layout, tune the details, and save, copy, export, or import named styles."
         "drawer_studio" -> "Build app-library layouts from grid, list, density, and sorting styles. Save and transfer setups."
@@ -165,7 +162,6 @@ internal object KabirUiFeatureModules {
     })
 
     fun optInDetails(id: String): String = uiText(when (id) {
-        "today_page" -> "Enables the Google News page to the left of home. Choose a default topic anytime from this feature."
         "universal_font" -> "Opens Universal Font for this feature. Your selected font stays unchanged until you pick another."
         "layout_studio", "drawer_studio", "icon_studio", "search_studio", "gesture_studio", "accessibility_kit", "motion_studio" ->
             "Built into Settings under Look. Open it to apply presets or save profiles on this phone."
@@ -174,14 +170,12 @@ internal object KabirUiFeatureModules {
     })
 
     fun permissionDetails(id: String): String = uiText(when (id) {
-        "today_page" -> "No permissions needed. Stories load from Google News over the internet."
         "universal_font" -> "No permissions needed. Fonts are built into KabirUI."
         "automation_studio" -> "No permission prompts for event triggers. App, headphone, unlock, screen, Wi-Fi, battery, and power changes are checked while KabirUI is running. Time routines can run in the background. Wi-Fi names are never read."
         else -> "Permissions are only requested when you use a feature that needs them."
     })
 
     fun dataSummary(id: String): String = uiText(when (id) {
-        "today_page" -> "Your default Google News topic preference."
         "universal_font" -> "Your selected font stays active for KabirUI."
         "motion_studio" -> "Your selected motion preset and tuning stay active in Settings."
         "automation_studio" -> "Your routines stay saved and continue to run."
@@ -230,60 +224,6 @@ internal fun KabirFeatureLogo(id: String, modifier: Modifier = Modifier) {
                     drawLine(ink, Offset(cx - s * .22f, cy + s * .14f), Offset(cx - s * .04f, cy - s * .04f), stroke, StrokeCap.Round)
                     drawLine(ink, Offset(cx - s * .04f, cy - s * .04f), Offset(cx + s * .08f, cy + s * .08f), stroke, StrokeCap.Round)
                     drawLine(ink, Offset(cx + s * .08f, cy + s * .08f), Offset(cx + s * .22f, cy - s * .02f), stroke, StrokeCap.Round)
-                }
-                "today_page" -> {
-                    // Layered newspaper front page with masthead bar, photo block, and headline lines
-                    val backR = androidx.compose.ui.geometry.CornerRadius(stroke * 1.1f)
-                    drawRoundRect(
-                        ink.copy(alpha = .28f),
-                        Offset(cx - s * .22f, cy - s * .32f),
-                        Sz(s * .52f, s * .60f),
-                        backR,
-                        style = Stroke(stroke * .85f)
-                    )
-                    val cardLeft = cx - s * .30f
-                    val cardTop = cy - s * .24f
-                    val cardW = s * .56f
-                    val cardH = s * .56f
-                    drawRoundRect(KabirDesign.chromeRaised, Offset(cardLeft, cardTop), Sz(cardW, cardH), r)
-                    drawRoundRect(ink, Offset(cardLeft, cardTop), Sz(cardW, cardH), r, style = Stroke(stroke))
-                    // Masthead bar
-                    drawRoundRect(
-                        accent,
-                        Offset(cardLeft + s * .08f, cardTop + s * .09f),
-                        Sz(cardW - s * .16f, stroke * 1.15f),
-                        androidx.compose.ui.geometry.CornerRadius(stroke * .5f)
-                    )
-                    // Photo thumbnail on left
-                    drawRoundRect(
-                        ink.copy(alpha = .82f),
-                        Offset(cardLeft + s * .08f, cardTop + s * .23f),
-                        Sz(s * .17f, s * .15f),
-                        androidx.compose.ui.geometry.CornerRadius(stroke * .45f)
-                    )
-                    // Headline lines next to photo
-                    drawLine(
-                        ink.copy(alpha = .85f),
-                        Offset(cardLeft + s * .30f, cardTop + s * .26f),
-                        Offset(cardLeft + cardW - s * .08f, cardTop + s * .26f),
-                        stroke * .75f,
-                        StrokeCap.Round
-                    )
-                    drawLine(
-                        ink.copy(alpha = .55f),
-                        Offset(cardLeft + s * .30f, cardTop + s * .35f),
-                        Offset(cardLeft + cardW - s * .11f, cardTop + s * .35f),
-                        stroke * .75f,
-                        StrokeCap.Round
-                    )
-                    // Bottom summary line
-                    drawLine(
-                        ink.copy(alpha = .50f),
-                        Offset(cardLeft + s * .08f, cardTop + s * .46f),
-                        Offset(cardLeft + cardW - s * .08f, cardTop + s * .46f),
-                        stroke * .75f,
-                        StrokeCap.Round
-                    )
                 }
                 "home_modes" -> {
                     drawRoundRect(ink.copy(alpha = .4f), Offset(cx - s * .30f, cy - s * .18f), Sz(s * .42f, s * .48f), r)
@@ -377,14 +317,3 @@ internal fun KabirFeatureLogo(id: String, modifier: Modifier = Modifier) {
         }
     }
 }
-
-@Composable
-internal fun TodayModuleUnavailable(onFeatures: () -> Unit) {
-    Column(Modifier.fillMaxSize().padding(horizontal = 26.dp, vertical = 32.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-        KabirFeatureLogo("today_page", Modifier.size(64.dp))
-        Text(uiString(R.string.google_news), fontSize = 20.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 16.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-        Text(uiString(R.string.google_news_settings_hint), fontSize = 13.sp, lineHeight = 19.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 7.dp, bottom = 16.dp))
-        PremiumButton(uiString(R.string.open_features), onFeatures, modifier = Modifier.widthIn(max = 260.dp))
-    }
-}
-

@@ -11,6 +11,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -34,12 +37,14 @@ internal fun BuiltInWidgetSettings(
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     WidgetSettingsPreview {
-                        WeatherWidget(
-                            a.widgetWeather[widget.id],
-                            settings.copy(place = if (settings.source == "auto") a.deviceWeatherPlace ?: settings.place else settings.place),
-                            a.widgetWeatherError[widget.id] ?: false,
-                            a.reducedMotion
-                        )
+                        WidgetSpanPreview(widget.w, widget.h, a.columns, a.rows) {
+                            WeatherWidget(
+                                a.widgetWeather[widget.id],
+                                settings.copy(place = if (settings.source == "auto") a.deviceWeatherPlace ?: settings.place else settings.place),
+                                a.widgetWeatherError[widget.id] ?: false,
+                                a.reducedMotion
+                            )
+                        }
                     }
                     SettingsSectionCard(uiString(R.string.temperature)) {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -111,25 +116,27 @@ internal fun BuiltInWidgetSettings(
 
     val preview: @Composable () -> Unit = {
         WidgetSettingsPreview {
-            if (clock) {
-                Clock(
-                    style,
-                    clockSettings?.config,
-                    a.widgetWeather[widget.id],
-                    clockSettings?.place,
-                    a.widgetWeatherError[widget.id] ?: false,
-                    true
-                )
-            } else {
-                BatteryWidget(
-                    a.reducedMotion,
-                    style,
-                    accent = batterySettings.accent,
-                    showPercentage = batterySettings.showPercentage,
-                    showStatus = batterySettings.showStatus,
-                    showChargingIndicator = batterySettings.showChargingIndicator,
-                    surfaceAlpha = batterySettings.surfaceAlpha
-                )
+            WidgetSpanPreview(widget.w, widget.h, a.columns, a.rows) {
+                if (clock) {
+                    Clock(
+                        style,
+                        clockSettings?.config,
+                        a.widgetWeather[widget.id],
+                        if (clockSettings?.source == "auto") a.deviceWeatherPlace ?: clockSettings.place else clockSettings?.place,
+                        a.widgetWeatherError[widget.id] ?: false,
+                        true
+                    )
+                } else {
+                    BatteryWidget(
+                        a.reducedMotion,
+                        style,
+                        accent = batterySettings.accent,
+                        showPercentage = batterySettings.showPercentage,
+                        showStatus = batterySettings.showStatus,
+                        showChargingIndicator = batterySettings.showChargingIndicator,
+                        surfaceAlpha = batterySettings.surfaceAlpha
+                    )
+                }
             }
         }
     }
@@ -271,6 +278,29 @@ private fun BatteryDisplayOptions(
                     if (index == 0) "Changes with battery level and charging" else ""
                 )
             }
+        }
+    }
+}
+
+/** Render at a Home slot's proportions, then fit the result into the available preview area. */
+@Composable
+internal fun WidgetSpanPreview(
+    widthCells: Int, heightCells: Int, columns: Int, rows: Int,
+    content: @Composable () -> Unit
+) {
+    val screen = LocalConfiguration.current
+    val cellW = (screen.screenWidthDp.dp - 24.dp) / columns.coerceAtLeast(1)
+    val cellH = (screen.screenHeightDp.dp - 76.dp) / rows.coerceAtLeast(1)
+    val naturalW = (cellW * widthCells.coerceAtLeast(1) - 8.dp).coerceAtLeast(32.dp)
+    val naturalH = (cellH * heightCells.coerceAtLeast(1) - 8.dp).coerceAtLeast(32.dp)
+    BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        val scale = minOf(1f, maxWidth / naturalW, maxHeight / naturalH).coerceAtLeast(.01f)
+        Box(Modifier.size(naturalW * scale, naturalH * scale).testTag("widget_span_preview"),
+            contentAlignment = Alignment.Center) {
+            Box(Modifier.requiredSize(naturalW, naturalH).graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }) { content() }
         }
     }
 }

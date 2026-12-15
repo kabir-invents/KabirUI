@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (el) — Android resource translations -->
     <string name="app_name">KabirUI 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Μέγεθος πλέγματος, ελεύθερη τοποθέτηση, έμφαση και κλείδωμα</string>
     <string name="settings_edit_tray_labels">Επεξεργασία ετικετών ράβδων</string>
     <string name="settings_edit_tray_labels_sub">Εμφάνιση ταπετσαρίας, γραφικών στοιχείων, κειμένου εφαρμογών κάτω από κάθε εικονίδιο. Το Off διατηρεί μόνο τα εικονίδια.</string>
-    <string name="settings_google_news">Ειδήσεις Google</string>
-    <string name="settings_google_news_sub">Σελίδα με τίτλους δίπλα στο σπίτι</string>
     <string name="settings_adaptive_home">Προσαρμοστικό Σπίτι</string>
     <string name="settings_adaptive_home_sub">Τώρα αφαιρέστε τις προτεινόμενες εφαρμογές — όχι οικιακά προφίλ</string>
     <string name="settings_home_modes">Λειτουργίες σπιτιού</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Ενεργοποιήστε ή απενεργοποιήστε τις προαιρετικές λειτουργίες εκκίνησης</string>
     <string name="settings_feature_open">Άνοιγμα %1$s</string>
     <string name="settings_feature_turn_off">Απενεργοποίηση %1$s;</string>
-    <string name="settings_feature_reset_news">Το αποθηκευμένο θέμα των Ειδήσεων Google θα γίνει επαναφορά.</string>
     <string name="settings_feature_remove_modes">Οι αρχικές σας οθόνες παραμένουν αποθηκευμένες. Τα προγράμματά σας ξεκινούν ξανά όταν ενεργοποιήσετε ξανά τις Αρχικές λειτουργίες.</string>
     <string name="settings_feature_keep_font">Η επιλεγμένη γραμματοσειρά σας παραμένει ενεργή μέχρι να επιλέξετε άλλη στις Ρυθμίσεις.</string>
     <string name="settings_feature_change_error">Δεν ήταν δυνατή η ενημέρωση %1$s. Προσπαθήστε ξανά.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Επεξεργασία φακέλου</string>
     <string name="enable">Καθιστώ ικανό</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Ενεργοποιήστε λειτουργίες ή προσθέστε συντομεύσεις όποτε θέλετε. Ανοίξτε το KabirUI Market αργότερα από τις εφαρμογές KabirUI στο συρτάρι εφαρμογών σας.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Ενεργοποιήστε τις Ειδήσεις Google στο KabirUI Market για πρωτοσέλιδα δίπλα στο σπίτι.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Ενεργοποιήστε την πρόσβαση στις ειδοποιήσεις για εμφάνιση και έλεγχο της αναπαραγωγής.</string>
     <string name="enter_a_city">Εισαγάγετε μια πόλη</string>
     <string name="example_content">Παράδειγμα περιεχομένου</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Δωρεάν τοποθέτηση</string>
     <string name="gesture_profiles">ΠΡΟΦΙΛ ΚΙΝΗΤΩΝ</string>
     <string name="get_started">Ξεκινήστε â</string>
-    <string name="google_news">Ειδήσεις Google</string>
     <string name="got_it">Κατάλαβα</string>
     <string name="grid">Πλέγμα διάταξης</string>
-    <string name="headlines_beside_home">Οι τίτλοι των εφημερίδων δίπλα στο σπίτι</string>
     <string name="hidden_apps_are_locked">Οι κρυφές εφαρμογές είναι κλειδωμένες</string>
     <string name="hidden_apps_stayed_locked">Οι κρυφές εφαρμογές παρέμειναν κλειδωμένες.</string>
     <string name="hide">Κρύβω</string>
@@ -376,17 +370,6 @@
     <string name="name">Ονομα</string>
     <string name="new_home_mode">Νέα λειτουργία σπιτιού</string>
     <string name="new_mode">Νέα λειτουργία</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Ειδήσεις από τις Ειδήσεις Google. Πατήστε μια ιστορία για να διαβάσετε.</string>
-    <string name="news_for_you_topics">Επιλέξτε θέματα</string>
-    <string name="news_for_you_local_feed_note">Αυτός είναι ένας συνδυασμός KabirUI των επιλεγμένων θεμάτων RSS σε αυτήν τη συσκευή, όχι μια ροή με κατάταξη λογαριασμού Google.</string>
-    <string name="news_for_you_general_feed_note">Δεν επιλέχθηκαν θέματα. Εμφάνιση γενικών επικεφαλίδων των Ειδήσεων Google.</string>
-    <string name="news_open_google_news">Ανοίξτε τις Ειδήσεις Google</string>
-    <string name="news_topic_for_you">Για σένα</string>
-    <string name="news_topic_technology">Τεχνολογία</string>
-    <string name="news_topic_world">Κόσμος</string>
-    <string name="news_topic_business">Επιχείρηση</string>
-    <string name="news_topic_science">Επιστήμη</string>
-    <string name="news_topic_entertainment">Ψυχαγωγία</string>
     <string name="no_kabirui_widgets_saved_here_yet">Δεν υπάρχουν ακόμα γραφικά στοιχεία KabirUI αποθηκευμένα εδώ.</string>
     <string name="no_matches">Χωρίς αγώνες</string>
     <string name="no_music_apps_found">Δεν βρέθηκαν εφαρμογές μουσικής.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Ανοίξτε τις ρυθμίσεις</string>
     <string name="open_wallpaper_market">Ανοίξτε την αγορά ταπετσαριών</string>
     <string name="opening_the_app_drawer">Άνοιγμα του συρταριού εφαρμογών</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Ανοίγει σε αυτό το θέμα όταν σύρετε στις Ειδήσεις Google.</string>
     <string name="organize_categories">Οργάνωση κατηγοριών</string>
     <string name="pause_every_routine_at_once">Παύση κάθε ρουτίνας ταυτόχρονα</string>
     <string name="performance">Εκτέλεση</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Αρχίστε να ακούτε</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Ξεκινήστε με Προτεινόμενα · περιηγηθείτε σε Όλα αν θέλετε κάθε πρόσωπο</string>
     <string name="stays_on_your_phone">Παραμένει στο τηλέφωνό σας</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Οι ιστορίες ανοίγουν στο πρόγραμμα περιήγησής σας. Το περιεχόμενο προέρχεται από τις Ειδήσεις Google RSS.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Τα στούντιο διατηρούν προεπιλογές και μεταφέρουν. Τα καθημερινά στοιχεία ελέγχου βρίσκονται στην ενότητα Οικία και χρήση.</string>
     <string name="study_session">â Συνεδρία μελέτης</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Ήρεμος ρυθμός με συγκρατημένη κίνηση.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Ένα οικείο σπίτι 4 × 6 με χρώμα ταιριαστό με ταπετσαρία.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Ένα γυάλινο δαχτυλίδι για το τηλέφωνο, το ρολόι και τα ακουστικά σας</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Μια ροή Ειδήσεων Google αριστερά από το σπίτι με τσιπ θέματος. Πατήστε οποιαδήποτε ιστορία για να την ανοίξετε στο πρόγραμμα περιήγησής σας.</string>
     <string name="a_list_for_your_next_shop">Μια λίστα για το επόμενο μαγαζί σας</string>
     <string name="a_little_fresh_air">Λίγο καθαρός αέρας</string>
     <string name="a_little_space_for_focused_work">Λίγος χώρος για εστιασμένη εργασία.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Ενεργοποιήστε την πρόσβαση χρήσης στις ρυθμίσεις Android για να εμφανίσετε τις εφαρμογές που χρησιμοποιούνται περισσότερο.</string>
     <string name="enabled">Ενεργοποιημένο</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Ενεργοποιεί ξεχωριστά οικιακά προφίλ που μπορείτε να αλλάξετε ή να προγραμματίσετε. Το συρτάρι παραμένει κοινόχρηστο.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Ενεργοποιεί τη σελίδα Ειδήσεις Google στα αριστερά του σπιτιού. Επιλέξτε ένα προεπιλεγμένο θέμα ανά πάσα στιγμή από αυτήν τη δυνατότητα.</string>
     <string name="energy_beads">Ενεργειακές Χάντρες</string>
     <string name="enter_a_name_for_this_category">Εισαγάγετε ένα όνομα για αυτήν την κατηγορία.</string>
     <string name="enter_a_valid_web_address">Εισαγάγετε μια έγκυρη διεύθυνση ιστού.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Τσιπς γυαλιού</string>
     <string name="go_for_a_walk">Πήγαινε μια βόλτα</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Ειδήσεις Google δίπλα στο σπίτι</string>
-    <string name="google_news_today_headlines_topics_swipe">google news σήμερα σύρετε τους τίτλους των θεμάτων</string>
     <string name="google_search_suggestion">Πρόταση αναζήτησης Google</string>
     <string name="group_several_apps_in_one_app_open_routine">Ομαδοποιήστε πολλές εφαρμογές σε μια ρουτίνα ανοιχτής εφαρμογής</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Ομαδοποιήστε τις εφαρμογές που χρησιμοποιείτε για το σχολείο, την εργασία ή ένα έργο.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Κύτταρο Φύλλων</string>
     <string name="left">αριστερά</string>
     <string name="link_board">Πίνακας συνδέσεων</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Οι σύνδεσμοι από την Αναζήτηση και τις Ειδήσεις Google ανοίγουν στο πρόγραμμα περιήγησης του συστήματός σας. Οι παλιές ακίδες του συρταριού του προγράμματος περιήγησης διαγράφονται.</string>
     <string name="liquid_core">Υγρός Πυρήνας</string>
     <string name="liquid_wave">Υγρό Κύμα</string>
     <string name="loading_weather">Φόρτωση καιρού…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Καμία κίνηση. οι αλλαγές εμφανίζονται αμέσως.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Δεν υπάρχουν ζητήματα αδειών για ενεργοποιήσεις συμβάντων. Οι αλλαγές εφαρμογής, ακουστικών, ξεκλειδώματος, οθόνης, Wi-Fi, μπαταρίας και τροφοδοσίας ελέγχονται ενώ εκτελείται το KabirUI. Οι ρουτίνες χρόνου μπορούν να εκτελούνται στο παρασκήνιο. Τα ονόματα Wi-Fi δεν διαβάζονται ποτέ.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Δεν χρειάζονται άδειες. Οι γραμματοσειρές είναι ενσωματωμένες στο KabirUI.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Δεν χρειάζονται άδειες. Οι ιστορίες φορτώνονται από τις Ειδήσεις Google μέσω του διαδικτύου.</string>
     <string name="no_widgets_match_your_search">Δεν υπάρχουν γραφικά στοιχεία που να αντιστοιχούν στην αναζήτησή σας.</string>
     <string name="none">κανένας</string>
     <string name="notes_that_stay_close">Σημειώσεις που μένουν κοντά</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Sunrise Arc</string>
     <string name="sunset_arc">Ηλιοβασίλεμα Arc</string>
     <string name="swipe_down_on_home">Σύρετε προς τα κάτω στο σπίτι</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Σύρετε προς τα δεξιά από το σπίτι για τους τίτλους των Ειδήσεων Google. Επιλέξτε ένα θέμα και ανοίξτε τις ιστορίες στο πρόγραμμα περιήγησής σας.</string>
     <string name="swipe_up_on_home">Σύρετε προς τα πάνω στο σπίτι</string>
     <string name="switch_between_grid_and_list">Εναλλαγή μεταξύ πλέγματος και λίστας</string>
     <string name="switch_by_hand_or_on_a_schedule">Αλλαγή με το χέρι ή βάσει προγράμματος</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Μπορείτε να δημιουργήσετε έως και $MAX_CUSTOM_CATEGORIES προσαρμοσμένες κατηγορίες.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Μπορείτε να αποθηκεύσετε έως και $MAX_PROFILES_PER_APP προφίλ εδώ.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Οι ρυθμίσεις ενεργού προγράμματος εκκίνησης και τα αποθηκευμένα προφίλ σας παραμένουν σε αυτό το τηλέφωνο.</string>
-    <string name="your_default_google_news_topic_preference">Η προεπιλεγμένη προτίμησή σας για το θέμα των Ειδήσεων Google.</string>
     <string name="your_recent_apps_are_already_shown_above">Οι πρόσφατες εφαρμογές σας εμφανίζονται ήδη παραπάνω.</string>
     <string name="your_reusable_text_shelf">Το επαναχρησιμοποιήσιμο ράφι κειμένου σας</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Οι ρουτίνες σας παραμένουν αποθηκευμένες και συνεχίζουν να εκτελούνται.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Επιλέξτε τις εφαρμογές που θέλετε εδώ. Μπορείτε να κανονίσετε την αρχική οθόνη αργότερα.</string>
     <string name="no_installed_apps_available">Δεν υπάρχουν διαθέσιμες εγκατεστημένες εφαρμογές.</string>
     <string name="home_modes_limit_reached">Συμπληρώθηκε ο μέγιστος αριθμός λειτουργιών $count</string>
-    <string name="google_news_settings_hint">Ενεργοποιήστε τις Ειδήσεις Google στις Ρυθμίσεις για να εμφανίζονται οι τίτλοι δίπλα στην Αρχική σελίδα.</string>
     <string name="open_features">Ανοίξτε τις λειτουργίες</string>
     <string name="clock_line_spacing_value">Διάστιχο: $value</string>
     <string name="app_widget_count">Γραφικά στοιχεία $count</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Το Geist Sans, οι μαύρες επιφάνειες και τα λευκά χειριστήρια δίνουν στον εκτοξευτή μια συνεπή εμφάνιση.</string>
     <string name="glacier">Παγετώνας</string>
     <string name="gold">Χρυσός</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">προαιρετική δυνατότητα σάρωσης θεμάτων ειδήσεων σήμερα</string>
     <string name="groups_camera_photo_music_and_video_apps">Ομαδοποιεί εφαρμογές κάμερας, φωτογραφίας, μουσικής και βίντεο.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Απόρριψη</string>
     <string name="drawer_category_buttons">Κάτω κουμπιά κατηγοριών</string>
     <string name="drawer_category_buttons_sub">Εμφάνιση κουμπιών κατηγοριών στο κάτω μέρος του συρταριού εφαρμογών</string>
-    <string name="gesture_lock_screen">Κλείδωμα οθόνης</string>
-    <string name="enable_lock_accessibility_service">Ενεργοποιήστε το διπλό πάτημα KabirUI για κλείδωμα στις ρυθμίσεις Προσβασιμότητας.</string>
     <string name="lock_app">Κλείδωμα εφαρμογής</string>
     <string name="unlock_app">Ξεκλείδωμα εφαρμογής</string>
     <string name="app_lock_prompt_title">Κλειδωμένη εφαρμογή</string>

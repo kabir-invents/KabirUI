@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (mk) — Android resource translations -->
     <string name="app_name">КабирУИ 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Големина на решетка, слободно поставување, акцент и заклучување</string>
     <string name="settings_edit_tray_labels">Уредете ги етикетите на лентата</string>
     <string name="settings_edit_tray_labels_sub">Прикажи тапет, виџети, текст на апликации под секоја икона. Исклучено ги задржува само иконите.</string>
-    <string name="settings_google_news">Вести на Google</string>
-    <string name="settings_google_news_sub">Страница со наслови покрај домот</string>
     <string name="settings_adaptive_home">Адаптивен дом</string>
     <string name="settings_adaptive_home_sub">Сега лента од предложени апликации - не домашни профили</string>
     <string name="settings_home_modes">Домашни режими</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Вклучете или исклучете ги опционалните функции на стартерот</string>
     <string name="settings_feature_open">Отвори %1$s</string>
     <string name="settings_feature_turn_off">Да се ​​исклучи %1$s?</string>
-    <string name="settings_feature_reset_news">Вашата зачувана тема на Google News ќе се ресетира.</string>
     <string name="settings_feature_remove_modes">Вашите почетни екрани остануваат зачувани. Вашите распореди започнуваат повторно кога повторно ќе ги вклучите Домашните режими.</string>
     <string name="settings_feature_keep_font">Избраниот фонт останува активен додека не изберете друг во Поставки.</string>
     <string name="settings_feature_change_error">Не може да се ажурира %1$s. Обидете се повторно.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Уредете ја папката</string>
     <string name="enable">Овозможи</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Овозможете функции или додавајте кратенки кога сакате. Отворете го KabirUI Market подоцна од апликациите KabirUI во вашата фиока за апликации.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Овозможете Google News во KabirUI Market за наслови покрај домот.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Овозможете пристап до известувањата за прикажување и контрола на репродукцијата.</string>
     <string name="enter_a_city">Внесете град</string>
     <string name="example_content">Пример содржина</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Бесплатен пласман</string>
     <string name="gesture_profiles">ПРОФИЛИ НА ГЕСТИ</string>
     <string name="get_started">Започнете â</string>
-    <string name="google_news">Вести на Google</string>
     <string name="got_it">Го разбрав</string>
     <string name="grid">Решетка за распоред</string>
-    <string name="headlines_beside_home">Наслови покрај дома</string>
     <string name="hidden_apps_are_locked">Скриените апликации се заклучени</string>
     <string name="hidden_apps_stayed_locked">Скриените апликации останаа заклучени.</string>
     <string name="hide">Скриј</string>
@@ -376,17 +370,6 @@
     <string name="name">Име</string>
     <string name="new_home_mode">Нов домашен режим</string>
     <string name="new_mode">Нов режим</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Вести од Google News. Допрете приказна за читање.</string>
-    <string name="news_for_you_topics">Изберете теми</string>
-    <string name="news_for_you_local_feed_note">Ова е мешавина на KabirUI од вашите избрани RSS теми на овој уред, а не напојување рангирана според сметката на Google.</string>
-    <string name="news_for_you_general_feed_note">Нема избрани теми. Се прикажуваат општи наслови на Google News.</string>
-    <string name="news_open_google_news">Отворете Google News</string>
-    <string name="news_topic_for_you">За тебе</string>
-    <string name="news_topic_technology">Технологија</string>
-    <string name="news_topic_world">Светот</string>
-    <string name="news_topic_business">Бизнис</string>
-    <string name="news_topic_science">Науката</string>
-    <string name="news_topic_entertainment">Забава</string>
     <string name="no_kabirui_widgets_saved_here_yet">Сè уште нема зачувани додатоци на KabirUI овде.</string>
     <string name="no_matches">Нема совпаѓања</string>
     <string name="no_music_apps_found">Не се пронајдени музички апликации.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Отворете ги поставките</string>
     <string name="open_wallpaper_market">Отворете го пазарот за тапети</string>
     <string name="opening_the_app_drawer">Отворање на фиоката за апликации</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Се отвора на оваа тема кога ќе поминете до Google News.</string>
     <string name="organize_categories">Организирајте категории</string>
     <string name="pause_every_routine_at_once">Паузирајте ја секоја рутина одеднаш</string>
     <string name="performance">Изведба</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Почнете да слушате</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Започнете со Избрано · прелистајте ги сите ако сакате секое лице</string>
     <string name="stays_on_your_phone">Останува на вашиот телефон</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Приказните се отвораат во вашиот прелистувач. Содржината доаѓа од Google News RSS.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Студиата чуваат претходно поставени поставки и пренесуваат. Секојдневните контроли живеат под Дома и употреба.</string>
     <string name="study_session">â Студиска сесија</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Мирно темпо со воздржано движење.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Познат дом 4 × 6 со боја што одговара на тапетите.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Стаклен прстен за вашиот телефон, часовник и слушалки</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Активност на Google News лево од дома со чипови за теми. Допрете која било приказна за да ја отворите во вашиот прелистувач.</string>
     <string name="a_list_for_your_next_shop">Список за вашата следна продавница</string>
     <string name="a_little_fresh_air">Малку свеж воздух</string>
     <string name="a_little_space_for_focused_work">Малку простор за фокусирана работа.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Овозможете пристап до користење во поставките за Android за да се прикажат најчесто користените апликации.</string>
     <string name="enabled">Овозможено</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Овозможува посебни домашни профили што можете да ги префрлите или закажете. Фиоката останува споделена.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Ја овозможува страницата Вести на Google лево од домот. Изберете стандардна тема во секое време од оваа функција.</string>
     <string name="energy_beads">Енергетски мониста</string>
     <string name="enter_a_name_for_this_category">Внесете име за оваа категорија.</string>
     <string name="enter_a_valid_web_address">Внесете валидна веб-адреса.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Стаклени чипови</string>
     <string name="go_for_a_walk">Одете на прошетка</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Вести на Google покрај дома</string>
-    <string name="google_news_today_headlines_topics_swipe">гугл вести денес наслови теми помине</string>
     <string name="google_search_suggestion">Предлог за пребарување на Google</string>
     <string name="group_several_apps_in_one_app_open_routine">Групирајте неколку апликации во една рутина за отворена апликација</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Групирајте ги апликациите што ги користите за училиште, работа или проект.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Лист клетка</string>
     <string name="left">лево</string>
     <string name="link_board">Врска одбор</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Врските од „Пребарување“ и „Вести на Google“ се отвораат во вашиот системски прелистувач. Старите пинови на фиоката на прелистувачот се бришат.</string>
     <string name="liquid_core">Течно јадро</string>
     <string name="liquid_wave">Течен бран</string>
     <string name="loading_weather">Времето се вчитува…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Нема движење; промените се појавуваат веднаш.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Нема барања за дозволи за предизвикувачи на настани. Промените на апликацијата, слушалките, отклучувањето, екранот, Wi-Fi, батеријата и напојувањето се проверуваат додека работи KabirUI. Временските рутини може да работат во заднина. Имињата на Wi-Fi никогаш не се читаат.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Не се потребни дозволи. Фонтовите се вградени во KabirUI.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Не се потребни дозволи. Приказните се вчитуваат од Google News преку интернет.</string>
     <string name="no_widgets_match_your_search">Нема виџети кои одговараат на вашето пребарување.</string>
     <string name="none">ниеден</string>
     <string name="notes_that_stay_close">Белешки кои остануваат блиску</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Лак на изгрејсонце</string>
     <string name="sunset_arc">Лак на зајдисонце</string>
     <string name="swipe_down_on_home">Повлечете надолу на почеток</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Повлечете надесно од дома за наслови на Google News. Изберете тема и отворете приказни во вашиот прелистувач.</string>
     <string name="swipe_up_on_home">Повлечете нагоре на почеток</string>
     <string name="switch_between_grid_and_list">Префрлете се помеѓу мрежа и листа</string>
     <string name="switch_by_hand_or_on_a_schedule">Префрлете се рачно или според распоред</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Може да креирате до $MAX_CUSTOM_CATEGORIES сопствени категории.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Овде можете да зачувате до $MAX_PROFILES_PER_APP профили.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Вашите поставки за активниот стартер и зачуваните профили остануваат на овој телефон.</string>
-    <string name="your_default_google_news_topic_preference">Вашата стандардна претпочитана тема на Google News.</string>
     <string name="your_recent_apps_are_already_shown_above">Вашите неодамнешни апликации се веќе прикажани погоре.</string>
     <string name="your_reusable_text_shelf">Вашата полица за текст за повеќекратна употреба</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Вашите рутини остануваат зачувани и продолжуваат да работат.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Изберете ги апликациите што ги сакате овде. Можете да го организирате почетниот екран подоцна.</string>
     <string name="no_installed_apps_available">Не се достапни инсталирани апликации.</string>
     <string name="home_modes_limit_reached">Достигнат е максимум $count режими</string>
-    <string name="google_news_settings_hint">Овозможете „Вести на Google“ во „Поставки“ за да се прикажуваат наслови покрај „Почетна страница“.</string>
     <string name="open_features">Отворете ги карактеристиките</string>
     <string name="clock_line_spacing_value">Растојание на линиите: $value</string>
     <string name="app_widget_count">$count виџети</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, црните површини и белите контроли му даваат постојан изглед на фрлачот.</string>
     <string name="glacier">Глечер</string>
     <string name="gold">Злато</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google news денес наслови теми за повлекување изборна функција</string>
     <string name="groups_camera_photo_music_and_video_apps">Групи апликации за камера, фотографии, музика и видео.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Затвори</string>
     <string name="drawer_category_buttons">Долни копчиња за категории</string>
     <string name="drawer_category_buttons_sub">Прикажи копчиња за категории на дното на фиоката за апликации</string>
-    <string name="gesture_lock_screen">Заклучи екран</string>
-    <string name="enable_lock_accessibility_service">Овозможете KabirUI двоен допир за заклучување во поставките за Пристапност.</string>
     <string name="lock_app">Заклучи апликација</string>
     <string name="unlock_app">Отклучи апликација</string>
     <string name="app_lock_prompt_title">Апликацијата е заклучена</string>

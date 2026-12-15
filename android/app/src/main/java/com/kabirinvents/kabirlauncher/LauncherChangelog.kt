@@ -5,6 +5,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.Column
@@ -18,19 +19,21 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -39,23 +42,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.util.Locale
 
-internal val whatsNewBannerSurface = Color(0xF01C1C1C)
+internal val whatsNewBannerSurface = Color(0xFF1C1C1C)
 internal val whatsNewReadForeground = Color(0xFFF5F5F5)
 
 internal data class ReleaseChange(val title: String, val detail: String)
 
 internal object KabirUIChangelog {
-    const val VERSION_CODE = 25
-    const val VERSION_NAME = "6.0.0"
+    const val VERSION_CODE = 28
+    const val VERSION_NAME = "6.5.0"
 
     val currentChanges = listOf(
-        ReleaseChange("A new look for KabirUI", "Geist Sans, black surfaces, and white controls give the launcher a consistent look."),
-        ReleaseChange("App drawer and widget picker", "Browse apps and widgets in more compact layouts. Hold an app or widget to see its actions."),
-        ReleaseChange("Feedback and bug reports", "Leave a star rating or report a problem from this screen."),
-        ReleaseChange(
-            "Phone preview and performance slider",
-            "Adjust the performance score beside a phone preview. One slider controls motion, glass, and blur, and your choice is saved.",
-        ),
+        ReleaseChange("Floating dock", "Pinned apps stay visible. The dock outline is off by default; turn it on if you prefer a border."),
+        ReleaseChange("More room on Home", "App icons have more space between them. Menus use solid backgrounds."),
+        ReleaseChange("Simpler setup", "The introduction walks you through Home, the app drawer, and search one screen at a time."),
     )
 
     fun localizedChanges(changes: List<ReleaseChange> = currentChanges): List<ReleaseChange> =
@@ -75,7 +74,7 @@ internal object KabirUIChangelog {
     }
 
     fun displayVersion(versionName: String): String = versionName.trim().ifBlank { VERSION_NAME }
-        .let { if (it == VERSION_NAME) "6" else it }
+        .let { when (it) { VERSION_NAME -> "6.5"; "6.0.0" -> "6"; else -> it } }
         .replace("-beta", " Beta", ignoreCase = true)
         .replace("-", " ")
 
@@ -123,13 +122,12 @@ internal fun WhatsNewBanner(versionName: String, summary:String, onOpen: () -> U
     Surface(
         modifier = Modifier.fillMaxWidth().testTag("whats_new_banner"),
         shape = KabirDesign.shape(KabirDesign.Radii.md),
-        color = KabirDesign.glassFill,
+        color = whatsNewBannerSurface,
         contentColor = KabirDesign.cream,
-        border = KabirDesign.glassStrokeSoft,
+        border = null,
         shadowElevation = 2.dp
     ) {
         Box {
-            Box(Modifier.matchParentSize().background(KabirDesign.glassSheen))
             Row(
                 Modifier.padding(start = 16.dp, top = 12.dp, bottom = 10.dp, end = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -146,12 +144,11 @@ internal fun WhatsNewBanner(versionName: String, summary:String, onOpen: () -> U
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                     colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = whatsNewReadForeground)
                 ) { Text(uiString(R.string.read)) }
-                Box(
-                    Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button, onClick = onDismiss)
-                        .semantics { contentDescription = uiString(R.string.dismiss_release_notes) }
+                IconButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.semantics { contentDescription = uiString(R.string.dismiss_release_notes) }
                         .testTag("whats_new_dismiss"),
-                    contentAlignment = Alignment.Center
-                ) { CloseGlyph(color = KabirDesign.secondary, size = 14.dp) }
+                ) { CloseGlyph(color = androidx.compose.material3.LocalContentColor.current, size = 14.dp) }
             }
         }
     }
@@ -168,14 +165,14 @@ internal fun KofiHomeBanner(onOpen: () -> Unit, onDismiss: () -> Unit) {
         shadowElevation = 2.dp
     ) {
         Row(
-            Modifier.padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 12.dp),
+            Modifier.padding(start = 12.dp, top = 5.dp, bottom = 5.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Surface(
                 shape = RoundedCornerShape(10.dp),
                 color = Color.White.copy(alpha = 0.12f),
-                modifier = Modifier.size(36.dp)
+                modifier = Modifier.size(32.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     HeartGlyph(color = Color.White, size = 16.dp)
@@ -199,32 +196,19 @@ internal fun KofiHomeBanner(onOpen: () -> Unit, onDismiss: () -> Unit) {
                     modifier = Modifier.padding(top = 2.dp)
                 )
             }
-            Surface(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(999.dp))
-                    .clickable(role = Role.Button, onClick = onOpen)
-                    .testTag("kofi_home_open"),
+            Button(
+                onClick = onOpen,
+                modifier = Modifier.testTag("kofi_home_open"),
                 shape = RoundedCornerShape(999.dp),
-                color = Color.White,
-                contentColor = Color.Black
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
             ) {
-                Text(
-                    uiString(R.string.settings_about_open),
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color.Black,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                )
+                Text(uiString(R.string.settings_about_open), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             }
-            Box(
-                Modifier
-                    .size(34.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .clickable(role = Role.Button, onClick = onDismiss)
-                    .semantics { contentDescription = uiString(R.string.kofi_dismiss) }
+            IconButton(
+                onClick = onDismiss,
+                modifier = Modifier.semantics { contentDescription = uiString(R.string.kofi_dismiss) }
                     .testTag("kofi_home_dismiss"),
-                contentAlignment = Alignment.Center
-            ) { CloseGlyph(color = Color.White.copy(alpha = 0.72f), size = 14.dp) }
+            ) { CloseGlyph(color = androidx.compose.material3.LocalContentColor.current, size = 14.dp) }
         }
     }
 }
@@ -233,45 +217,67 @@ internal fun KofiHomeBanner(onOpen: () -> Unit, onDismiss: () -> Unit) {
 internal fun WhatsNewWidget(
     versionName: String = KabirUIChangelog.VERSION_NAME,
     modifier: Modifier = Modifier,
+    interactive: Boolean = true,
     onClick: () -> Unit = {}
 ) {
-    Box(
-        modifier
-            .fillMaxSize()
-            .clip(RoundedCornerShape(26.dp))
-            .clickable(onClick = onClick)
+    val version = KabirUIChangelog.displayVersion(versionName)
+    val label = uiString(R.string.release_notes)
+    WidgetFaceFrame(
+        modifier.then(if (interactive) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+            .semantics { contentDescription = "KabirUI $version. $label" }
             .testTag("whats_new_widget")
     ) {
-        WidgetFrame(glass = true, glassAlpha = 0.56f) {
-            Row(
-                Modifier.fillMaxSize(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+        val w = maxWidth
+        val h = maxHeight
+        val mode = widgetFaceShape(w.value, h.value)
+        val inset = minOf(w * .11f, 24.dp)
+        @Composable fun Mark(side: androidx.compose.ui.unit.Dp) {
+            Image(painterResource(R.drawable.kabirui_submark), contentDescription = null,
+                contentScale = ContentScale.Fit, modifier = Modifier.size(side))
+        }
+        @Composable fun Copy(size: Float) {
+            WidgetFaceText("KabirUI $version", size, weight = FontWeight.SemiBold)
+            WidgetFaceText(label, (size * .61f).coerceIn(9f, 16f), color = widgetFaceSecondary)
+        }
+        when (mode) {
+            WidgetFaceShape.MINI -> Column(
+                Modifier.fillMaxSize().padding(horizontal = 5.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
             ) {
-                Image(
-                    painter = androidx.compose.ui.res.painterResource(R.drawable.kabirui_submark),
-                    contentDescription = "KabirUI",
-                    contentScale = androidx.compose.ui.layout.ContentScale.Fit,
-                    modifier = Modifier.size(34.dp)
-                )
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        kabirBrandStyledText("KabirUI ${KabirUIChangelog.displayVersion(versionName)}"),
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = Color.White,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        uiString(R.string.view_release_notes),
-                        fontSize = 12.sp,
-                        color = Color.White.copy(alpha = 0.72f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
+                Mark(minOf(w * .46f, h * .43f, 36.dp))
+                WidgetFaceText(label, minOf(10f, w.value * .12f), align = androidx.compose.ui.text.style.TextAlign.Center,
+                    color = widgetFaceSecondary, lines = 2)
+            }
+            WidgetFaceShape.WIDE -> Row(
+                Modifier.fillMaxSize().padding(horizontal = inset),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(9.dp)
+            ) {
+                Mark(minOf(40.dp, w * .22f, h * .55f))
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Copy(minOf(w.value * .11f, h.value * .29f, 26f))
                 }
-                Chevron()
+            }
+            else -> Column(
+                Modifier.fillMaxSize().padding(horizontal = inset),
+                verticalArrangement = Arrangement.spacedBy(minOf(9.dp, h * .045f), Alignment.CenterVertically)
+            ) {
+                Mark(minOf(63.dp, w * .42f, h * .26f))
+                val headline = minOf(w.value * .155f, h.value * .21f, 38f)
+                if (mode != WidgetFaceShape.DETAIL) Copy(headline)
+                else {
+                    WidgetFaceText("KabirUI $version", headline, weight = FontWeight.SemiBold)
+                    if (versionName == KabirUIChangelog.VERSION_NAME) {
+                        WidgetFaceText(uiString(R.string.release65_dock), 15f, weight = FontWeight.Medium)
+                        WidgetFaceText(uiString(R.string.release65_layout), 14f, color = widgetFaceSecondary)
+                    }
+                    HorizontalDivider(color = widgetFaceLine)
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.weight(1f)) { WidgetFaceText(label, 15f, weight = FontWeight.Medium) }
+                        Chevron()
+                    }
+                }
             }
         }
     }
@@ -296,7 +302,7 @@ internal fun ChangeLogContent(
         ) {
             Column(
                 Modifier.fillMaxWidth()
-                    .background(Brush.verticalGradient(listOf(chrome.copy(alpha = .13f), chrome.copy(alpha = .025f))))
+                    .background(colors.surface)
                     .padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(9.dp)
             ) {
@@ -392,3 +398,7 @@ internal fun ChangeLogScreen(a: MainActivity, onBack: () -> Unit) {
         }
     }
 }
+
+internal const val KOFI_REMINDER_DELAY_MILLIS = 3L * 24 * 60 * 60 * 1000
+internal fun isKofiReminderDue(startedAt: Long, now: Long): Boolean =
+    startedAt > 0L && now >= startedAt && now - startedAt >= KOFI_REMINDER_DELAY_MILLIS

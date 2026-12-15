@@ -26,7 +26,8 @@ import org.junit.runner.RunWith
    compose.activity.completeOnboarding()
    compose.activity.initialize();compose.activity.dismissWhatsNewBanner()
   }
-  compose.waitUntil(20000){compose.activity.apps.isNotEmpty()}
+  compose.waitUntil(20000){compose.activity.apps.isNotEmpty() &&
+   compose.onAllNodesWithTag("startup_loading_screen",useUnmergedTree=true).fetchSemanticsNodes().isEmpty()}
   compose.runOnIdle {
    val a=compose.activity
    a.legalConsentAccepted=true
@@ -38,6 +39,138 @@ import org.junit.runner.RunWith
    a.dock.addAll(a.apps.take(4).map{it.key})
    a.onboarded=true;a.save()
   }
+ }
+ @Test fun setupDoesNotAddGoogleWidgetWithoutASelection(){
+  val a=compose.activity
+  val shell=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation
+  shell.adoptShellPermissionIdentity("android.permission.BIND_APPWIDGET")
+  try {
+   compose.runOnIdle {
+    val before=a.items.toList()
+    a.queueSetupWidgets(emptyList())
+    Assert.assertEquals(before,a.items.toList())
+   }
+  } finally { shell.dropShellPermissionIdentity() }
+ }
+
+ @Test fun clockDefaultsUpdateExistingClocksWithoutReplacingCustomFields(){
+  val a=compose.activity
+  compose.runOnIdle {
+   val previous=a.clockConfig
+   val itemsBefore=a.items.toList()
+   try {
+    val standard=ClockConfig()
+    a.clockConfig=standard
+    a.items.clear()
+    a.items.add(HomeItem("default-clock","clock",settingsJson=ClockWidgetSettings(standard).toJson().toString()))
+    a.items.add(HomeItem("custom-clock","clock",settingsJson=ClockWidgetSettings(standard.copy(alignment=2,showSeconds=true)).toJson().toString()))
+    a.updateClock(standard.copy(alignment=0,showDate=false))
+    val first=a.clockWidgetSettings(a.items[0]).config
+    val second=a.clockWidgetSettings(a.items[1]).config
+    Assert.assertEquals(0,first.alignment)
+    Assert.assertFalse(first.showDate)
+    Assert.assertEquals(2,second.alignment)
+    Assert.assertTrue(second.showSeconds)
+    Assert.assertFalse(second.showDate)
+   } finally {
+    a.clockConfig=previous
+    a.items.clear();a.items.addAll(itemsBefore);a.save()
+   }
+  }
+ }
+
+ @Test fun defaultGoogleSearchDoesNotDisplaceAFilledHome(){
+  val a=compose.activity
+  compose.runOnIdle {
+   a.items.clear()
+   a.items.addAll((0 until a.rows).map{y->HomeItem("existing-$y","app",x=0,y=y)})
+   val original=a.items.toList()
+   a.queueSetupWidgets(emptyList(),addDefaultGoogleSearch=true)
+   Assert.assertEquals(original,a.items.toList())
+  }
+ }
+
+ @Test fun defaultGoogleSearchBindsWhenAvailableAndKeepsExistingItems(){
+  val a=compose.activity
+  val manager=android.appwidget.AppWidgetManager.getInstance(a)
+  val provider=a.providers().firstOrNull{
+   GoogleSearchWidget.matches(it.provider.packageName,it.provider.className,it.label.orEmpty())
+  }
+  Assume.assumeNotNull(provider)
+  val info=requireNotNull(provider)
+  Assume.assumeTrue("Google widget requires interactive provider configuration",info.configure==null)
+  // Exercise the real host and provider in CI, without depending on OEM consent dialog copy.
+  val probe=bindWidgetForTest(info)
+  a.widgetHost.deleteAppWidgetId(probe)
+  val automation=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation
+  automation.adoptShellPermissionIdentity("android.permission.BIND_APPWIDGET")
+  try{
+   compose.runOnIdle {
+    a.items.clear()
+    val original=HomeItem("keep-clock","clock",w=a.columns,h=2)
+    a.items.add(original)
+    a.queueSetupWidgets(emptyList(),addDefaultGoogleSearch=true)
+    val widget=a.items.single{it.kind=="widget"}
+    Assert.assertEquals(info.provider,manager.getAppWidgetInfo(widget.widgetId)?.provider)
+    Assert.assertEquals(0,widget.page)
+    Assert.assertEquals(a.columns,widget.w)
+    Assert.assertEquals(a.rows-widget.h,widget.y)
+    Assert.assertEquals(original,a.items.single{it.kind=="clock"})
+    a.queueSetupWidgets(emptyList(),addDefaultGoogleSearch=true)
+    Assert.assertEquals(1,a.items.count{it.kind=="widget"})
+   }
+  }finally{
+   automation.dropShellPermissionIdentity()
+   compose.runOnIdle{
+    a.items.filter{it.kind=="widget"}.forEach{a.widgetHost.deleteAppWidgetId(it.widgetId)}
+    a.items.removeAll{it.kind=="widget"}
+    a.save()
+   }
+  }
+ }
+
+ @Test fun defaultLauncherDoLaterDismissesPromptWithoutChangingHomeApp(){
+  val a=compose.activity
+  val prefs=a.getSharedPreferences("launcher",0)
+  val wasDefault=a.isDefaultHome()
+  compose.runOnIdle {
+   a.defaultLauncherGatePending=true
+   prefs.edit().putBoolean("default_launcher_pending",true).apply()
+  }
+  compose.runOnIdle { a.setupCelebration=true }
+  compose.onNodeWithText("Set KabirUI as default").assertIsDisplayed()
+  compose.onNodeWithText("All set").assertDoesNotExist()
+  compose.onNodeWithTag("home_item_test-clock",useUnmergedTree=true).assertDoesNotExist()
+  compose.onNodeWithText("Do later").performScrollTo().assertIsDisplayed().performClick()
+  compose.onNodeWithText("Set KabirUI as default").assertDoesNotExist()
+  compose.onNodeWithText("All set").assertIsDisplayed()
+  compose.onNodeWithTag("all_set_kofi").assertDoesNotExist()
+  compose.onNodeWithTag("all_set_continue").performClick()
+  compose.onNodeWithTag("home_item_test-clock",useUnmergedTree=true).assertIsDisplayed()
+  compose.runOnIdle {
+   Assert.assertTrue(a.onboarded)
+   Assert.assertFalse(prefs.getBoolean("default_launcher_pending",true))
+   Assert.assertEquals(wasDefault,a.isDefaultHome())
+  }
+ }
+ @Test fun returningFromAnAppShowsHomeWithoutReopeningDrawer(){
+  val a=compose.activity
+  val settings=compose.runOnIdle{a.apps.first{it.key.startsWith("com.android.settings/")}}
+  swipeUpToDrawer()
+  compose.onNodeWithTag("app_drawer").assertIsDisplayed()
+  val search=compose.onNodeWithTag("drawer_search",useUnmergedTree=true)
+  search.performClick()
+  search.performTextReplacement(settings.label)
+  val ui=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation
+  compose.onNodeWithTag("drawer_app_${settings.key}",useUnmergedTree=true).performTouchInput{click()}
+  try{
+   val deadline=android.os.SystemClock.uptimeMillis()+10000L
+   while(ui.rootInActiveWindow?.packageName?.toString()!="com.android.settings" &&
+    android.os.SystemClock.uptimeMillis()<deadline)android.os.SystemClock.sleep(50)
+   Assert.assertEquals("com.android.settings",ui.rootInActiveWindow?.packageName?.toString())
+  }finally{ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)}
+  compose.onNodeWithTag("app_drawer").assertDoesNotExist()
+  compose.onNodeWithTag("home_item_test-clock",useUnmergedTree=true).assertIsDisplayed()
  }
  @Test fun homeDockGrowsWithIconSizeAndKeepsItsSlotsSpaced(){
   val dock=compose.onNodeWithTag("home_dock",useUnmergedTree=true)
@@ -62,21 +195,138 @@ import org.junit.runner.RunWith
   Assert.assertTrue("Keep padding on both sides", slots.first().left>full.left && slots.last().right<full.right)
   Assert.assertTrue("Keep gaps between all app slots", slots.zipWithNext().all{(left,right)->left.right<right.left})
   slots.forEach{Assert.assertTrue("Keep vertical padding", it.top>full.top && it.bottom<full.bottom)}
+  val gaps=slots.zipWithNext{left,right->right.left-left.right}
+  Assert.assertTrue("Keep icon slot spacing even", gaps.maxOrNull()!!-gaps.minOrNull()!!<=2f)
+ }
+ @Test fun floatingDockKeepsClickableAppsInHighContrast(){
+  val a=compose.activity
+  val previousContrast=compose.runOnIdle{a.highContrast.also{a.highContrast=true}}
+  try {
+   repeat(4){ index ->
+    val inSlot=hasAnyAncestor(hasTestTag("home_dock_slot_$index"))
+    compose.onNode(inSlot and hasClickAction(),useUnmergedTree=true).assertIsDisplayed()
+   }
+  } finally {
+   compose.runOnIdle{a.highContrast=previousContrast}
+  }
+ }
+ @Test fun optionalDockOutlineDoesNotHideOrRepositionApps(){
+  val a=compose.activity
+  val old=compose.runOnIdle{a.dockOutlineEnabled}
+  fun bounds()=(0..3).map{index->compose.onNodeWithTag("home_dock_slot_$index",useUnmergedTree=true).fetchSemanticsNode().boundsInRoot}
+  try {
+   compose.runOnIdle{a.setDockOutlineEnabled(false)}
+   val floating=bounds()
+   compose.runOnIdle{a.setDockOutlineEnabled(true)}
+   Assert.assertEquals(floating,bounds())
+   compose.runOnIdle{a.setDockOutlineEnabled(false)}
+   Assert.assertEquals(floating,bounds())
+  } finally {
+   compose.runOnIdle{a.setDockOutlineEnabled(old)}
+  }
  }
  @Test fun drawerOpensOnAllAppsAndResetsAfterBrowsingACategory(){
-  compose.runOnIdle { compose.activity.drawerConfigChanged { it.copy(showCategoryButtons=true,viewMode=DrawerViewMode.GRID,sortMode=DrawerSortMode.NAME) } }
-  swipeUpToDrawer()
+  val a=compose.activity
+  val previous=compose.runOnIdle { a.drawerConfig }
   val all=compose.onNodeWithTag("drawer_category_all")
   val communication=compose.onNodeWithTag("drawer_category_communication")
-  all.assertIsSelected()
-  val visibleApp=AppDrawerStore.sortApps(compose.activity.apps.filter{it.key !in compose.activity.hiddenApps},DrawerSortMode.NAME,compose.activity::appLabel).first()
-  compose.onNodeWithTag("drawer_app_${visibleApp.key}",useUnmergedTree=true).assertIsDisplayed()
-  communication.performClick().assertIsSelected()
-  all.performClick().assertIsSelected()
-  communication.performClick().assertIsSelected()
-  androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
-  compose.onNodeWithTag("app_drawer").assertDoesNotExist()
+  fun reopen(){
+   androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
+   compose.onNodeWithTag("app_drawer").assertDoesNotExist()
+   swipeUpToDrawer()
+  }
+  try {
+   compose.runOnIdle { a.drawerConfigChanged { it.copy(showCategoryButtons=true,viewMode=DrawerViewMode.GRID,sortMode=DrawerSortMode.NAME) } }
+   // The startup overlay owns pointer input until its exit transition completes.
+   compose.waitUntil(10_000) {
+    compose.onAllNodesWithTag("startup_loading_screen",useUnmergedTree=true).fetchSemanticsNodes().isEmpty()
+   }
+   swipeUpToDrawer()
+   all.assert(isSelected()) { "Initial drawer page" }
+   val apps=compose.runOnIdle { AppDrawerStore.sortApps(a.apps.filter{it.key !in a.hiddenApps && !KabirUiFeatureModules.isVirtualAppKey(it.key)},DrawerSortMode.NAME,a::appLabel) }
+   val first=compose.onNodeWithTag("drawer_app_${apps.first().key}",useUnmergedTree=true)
+   first.assertIsDisplayed()
+   communication.performClick().assert(isSelected()) { "Tap Communication from All Apps" }
+   all.performClick().assert(isSelected()) { "Tap All Apps from Communication" }
+   communication.performClick().assert(isSelected()) { "Tap Communication a second time" }
+   reopen()
+   all.assert(isSelected()) { "Reopen drawer after browsing Communication" }
+   first.assertIsDisplayed()
+
+   compose.runOnIdle { a.drawerConfigChanged { it.copy(viewMode=DrawerViewMode.LIST) } }
+   // The pager can precompose a neighboring category with its own list.
+   val center=compose.onNodeWithTag("app_drawer").fetchSemanticsNode().boundsInRoot.center
+   val visibleList=hasTestTag("drawer_list") and SemanticsMatcher("covers drawer center") { it.boundsInRoot.contains(center) }
+   val lastApp=hasTestTag("drawer_app_${apps.last().key}")
+   compose.onNode(visibleList).performScrollToNode(lastApp)
+   compose.onNode(lastApp and hasAnyAncestor(visibleList),useUnmergedTree=true).assertIsDisplayed()
+   reopen()
+   all.assert(isSelected()) { "Reopen drawer after scrolling the list" }
+   compose.onNode(hasTestTag("drawer_app_${apps.first().key}") and hasAnyAncestor(visibleList),useUnmergedTree=true).assertIsDisplayed()
+  } finally {
+   compose.runOnIdle { a.drawerConfigChanged { previous } }
+  }
+ }
+ @Test fun dismissibleSupportBannerDoesNotMoveHomeItems(){
+  val a=compose.activity
+  val originalDismissed=compose.runOnIdle { a.kofiCardDismissed }
+  val originalDue=compose.runOnIdle { a.kofiReminderDue }
+  val originalUpdateDismissed=compose.runOnIdle { a.updateBannerDismissed }
+  val prefs=a.getSharedPreferences("launcher",0)
+  val originalPreference=prefs.getBoolean("kofi_home_card_dismissed",false)
+  val hadPreference=prefs.contains("kofi_home_card_dismissed")
+  try {
+   fun bounds(tag:String)=compose.onNodeWithTag(tag,useUnmergedTree=true).fetchSemanticsNode().boundsInRoot
+   compose.runOnIdle { a.kofiCardDismissed=true; a.updateBannerDismissed=true }
+   val homeBounds=listOf("home_item_test-clock","home_item_test-app-0","home_dock").associateWith(::bounds)
+   compose.runOnIdle { a.kofiCardDismissed=false; a.kofiReminderDue=false }
+   compose.onNodeWithTag("kofi_home_card",useUnmergedTree=true).assertDoesNotExist()
+   compose.runOnIdle { a.kofiReminderDue=true }
+   compose.onNodeWithTag("kofi_home_card",useUnmergedTree=true).assertIsDisplayed()
+   homeBounds.forEach { (tag,before) -> Assert.assertEquals("$tag must not move when the notice appears",before,bounds(tag)) }
+   compose.onNodeWithTag("kofi_home_dismiss",useUnmergedTree=true).performClick()
+   compose.onNodeWithTag("kofi_home_card",useUnmergedTree=true).assertDoesNotExist()
+   Assert.assertTrue(prefs.getBoolean("kofi_home_card_dismissed",false))
+   homeBounds.forEach { (tag,before) -> Assert.assertEquals("$tag must not move when the notice is dismissed",before,bounds(tag)) }
+  } finally {
+   compose.runOnIdle {
+    a.kofiCardDismissed=originalDismissed
+    a.kofiReminderDue=originalDue
+    a.updateBannerDismissed=originalUpdateDismissed
+    val editor=prefs.edit()
+    if(hadPreference)editor.putBoolean("kofi_home_card_dismissed",originalPreference) else editor.remove("kofi_home_card_dismissed")
+    editor.apply()
+   }
+  }
+ }
+ @Test fun categoryTabsHaveTouchTargetsAndHideDuringGlobalSearch(){
+  compose.runOnIdle { compose.activity.drawerConfigChanged { it.copy(showCategoryButtons=true) } }
   swipeUpToDrawer()
+  val all=compose.onNodeWithTag("drawer_category_all",useUnmergedTree=true)
+  val communication=compose.onNodeWithTag("drawer_category_communication",useUnmergedTree=true)
+  all.assertIsSelected()
+  all.assertContentDescriptionEquals(compose.activity.getString(R.string.all_apps_2))
+  communication.assertContentDescriptionEquals(compose.activity.getString(R.string.communication).replaceFirstChar{it.titlecase()})
+  val minTarget=48 * compose.activity.resources.displayMetrics.density
+  for(tab in listOf(all,communication)){
+   val bounds=tab.fetchSemanticsNode().boundsInRoot
+   Assert.assertTrue(bounds.height >= minTarget-1)
+   Assert.assertTrue(bounds.width >= minTarget-1)
+  }
+  val search=compose.onNodeWithTag("drawer_search",useUnmergedTree=true)
+  val strip=compose.onNodeWithTag("drawer_category_strip",useUnmergedTree=true)
+  val drawer=compose.onNodeWithTag("app_drawer",useUnmergedTree=true)
+  val density=compose.activity.resources.displayMetrics.density
+  val searchBounds=search.fetchSemanticsNode().boundsInRoot
+  Assert.assertTrue("Search has its own row beneath the categories",searchBounds.top-strip.fetchSemanticsNode().boundsInRoot.bottom >= 8f*density-1f)
+  val drawerWidth=drawer.fetchSemanticsNode().boundsInRoot.width
+  Assert.assertTrue("Idle app search is a compact pill",searchBounds.width < drawerWidth*.8f)
+  search.performClick().assertIsFocused()
+  Assert.assertTrue("Focused app search fills the drawer within margins",search.fetchSemanticsNode().boundsInRoot.width >= drawerWidth-32f*density-1f)
+  search.performTextReplacement("Calendar")
+  all.assertDoesNotExist()
+  compose.onNodeWithTag("drawer_search_everything").assertIsDisplayed()
+  search.performTextReplacement("")
   all.assertIsSelected()
  }
  private fun swipeUpToDrawer(release:Boolean=true){
@@ -124,7 +374,9 @@ import org.junit.runner.RunWith
  }
  private fun openQuickSearch(){
   compose.onRoot().performTouchInput{swipe(androidx.compose.ui.geometry.Offset(width*.1f,height*.4f),androidx.compose.ui.geometry.Offset(width*.1f,height*.7f),300)}
-  compose.waitForIdle();compose.onNodeWithTag("search_input").assertIsFocused()
+  compose.waitForIdle()
+  val input=compose.onNodeWithTag("search_input")
+  input.assertIsFocused()
  }
  private fun dismissFrom(tag:String){
   val height=compose.onRoot().fetchSemanticsNode().boundsInRoot.height
@@ -134,12 +386,116 @@ import org.junit.runner.RunWith
   }
   compose.waitForIdle();compose.onNodeWithTag("quick_search").assertDoesNotExist()
  }
- @Test fun searchDismissesFromInputResultsAndEmptySpace(){
-  openQuickSearch();dismissFrom("search_input")
-  openQuickSearch();compose.onNodeWithTag("search_input").performTextInput("zzzz-no-match")
-  compose.onNodeWithTag("search_results").performScrollToNode(hasTestTag("search_google"))
-  dismissFrom("search_google")
-  openQuickSearch();dismissFrom("search_results")
+ @Test fun quickSearchPhoneWithKeyboard(){
+  val a=compose.activity
+  val automation=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation
+  fun shell(command:String)=android.os.ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command)).bufferedReader().use{it.readText().trim()}
+  val keyboardPref=shell("settings get secure show_ime_with_hard_keyboard")
+  val original=listOf(a.searchAppsEnabled,a.searchWebEnabled,a.searchPlayStoreEnabled,a.webFirst)
+  val originalItems=compose.runOnIdle{a.items.toList()}
+  fun capture(state:String){
+   compose.onNodeWithTag("search_input").assertIsFocused()
+   compose.waitUntil(10000){compose.runOnIdle{
+    androidx.core.view.ViewCompat.getRootWindowInsets(a.window.decorView)?.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())==true
+   }}
+   compose.waitForIdle()
+   // UiAutomation captures the display, which can lag the Compose semantics after input.
+   android.os.SystemClock.sleep(250)
+   val bitmap=checkNotNull(automation.takeScreenshot())
+   try{java.io.File(a.getExternalFilesDir(null),"redesign-qa-phone-search-$state.png").outputStream().use{
+    check(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))
+   }}finally{bitmap.recycle()}
+  }
+  try{
+   shell("settings put secure show_ime_with_hard_keyboard 1")
+   compose.runOnIdle{
+    a.searchAppsEnabled=true;a.searchWebEnabled=true;a.searchPlayStoreEnabled=true;a.webFirst=false
+    a.items.clear()
+    a.items.add(HomeItem("qa-home-search","search_bar",x=0,y=2,w=a.columns,h=1))
+   }
+   compose.waitUntil(20000){
+    compose.onAllNodesWithTag("startup_loading_screen",useUnmergedTree=true).fetchSemanticsNodes().isEmpty() &&
+     compose.onAllNodesWithTag("home_quick_search").fetchSemanticsNodes().isNotEmpty()
+   }
+   compose.waitUntil(10000){
+    automation.dismissPixelLauncherAnr()
+    automation.rootInActiveWindow?.packageName?.toString()==a.packageName
+   }
+   compose.onNodeWithTag("home_quick_search").assertIsDisplayed().performClick()
+   compose.waitUntil(10000){compose.onAllNodes(hasTestTag("search_input") and isFocused()).fetchSemanticsNodes().isNotEmpty()}
+   val input=compose.onNodeWithTag("search_input")
+   capture("01-idle")
+   val target=a.apps.firstOrNull{it.label=="Settings" && it.key !in a.hiddenApps}?:a.apps.first{it.label.length>1 && it.key !in a.hiddenApps}
+   input.performTextInput(target.label.take(1))
+   capture("02-typing")
+   input.performTextReplacement(target.label)
+   compose.onNodeWithTag("search_results").performScrollToNode(hasTestTag("search_app_${target.key}"))
+   compose.onNodeWithTag("search_app_${target.key}").assertIsDisplayed()
+   capture("03-matches")
+   input.performTextReplacement("lunar atlas")
+   compose.onNodeWithTag("search_apps").assertDoesNotExist()
+   compose.onNodeWithTag("search_google").assertIsDisplayed()
+   compose.onNodeWithTag("search_play_store").assertIsDisplayed()
+   capture("04-no-local-match")
+  }finally{
+   compose.runOnIdle{a.searchAppsEnabled=original[0];a.searchWebEnabled=original[1];a.searchPlayStoreEnabled=original[2];a.webFirst=original[3];a.items.clear();a.items.addAll(originalItems)}
+   shell(if(keyboardPref=="null")"settings delete secure show_ime_with_hard_keyboard" else "settings put secure show_ime_with_hard_keyboard $keyboardPref")
+  }
+ }
+ @Test fun blankQuickSearchDoesNotLaunchAnApp(){
+  openQuickSearch()
+  val input=compose.onNodeWithTag("search_input")
+  val before=compose.activity.homeSignal
+  input.performImeAction()
+  input.assertIsFocused()
+  Assert.assertEquals(before,compose.activity.homeSignal)
+ }
+ @Test fun quickSearchAppSuggestionsRespectTheToggle(){
+  val a=compose.activity
+  val old=compose.runOnIdle{a.smartSuggestions}
+  try{
+   compose.runOnIdle{a.smartSuggestions=true}
+   openQuickSearch()
+   compose.onNodeWithTag("smart_icons").assertExists()
+   compose.runOnIdle{a.smartSuggestions=false}
+   compose.onNodeWithTag("smart_icons").assertDoesNotExist()
+  }finally{compose.runOnIdle{a.smartSuggestions=old}}
+ }
+ @Test fun searchPillDismissesButResultsCanScroll() {
+  openQuickSearch()
+  val input=compose.onNodeWithTag("search_input")
+  val results=compose.onNodeWithTag("search_results")
+  compose.onNodeWithTag("search_show_more").assertIsDisplayed().performClick()
+  compose.onNodeWithText("All apps").assertIsDisplayed()
+  results.performTouchInput { swipeUp() }
+  compose.onNodeWithTag("quick_search").assertExists()
+  input.performTextReplacement("zzzz-no-match")
+  results.performScrollToNode(hasTestTag("search_play_store"))
+  val last=compose.onNodeWithTag("search_play_store").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+  val pill=input.fetchSemanticsNode().boundsInRoot
+  Assert.assertTrue(last.bottom <= pill.top + 1f)
+  dismissFrom("search_input")
+ }
+ @Test fun quickSearchKeepsInputBelowResultsAndBothFieldsCanClear(){
+  val density=compose.activity.resources.displayMetrics.density
+  openQuickSearch()
+  val quickInput=compose.onNodeWithTag("search_input")
+  val quickResults=compose.onNodeWithTag("search_results")
+  Assert.assertTrue(quickResults.fetchSemanticsNode().boundsInRoot.bottom <= quickInput.fetchSemanticsNode().boundsInRoot.top + 1f)
+  Assert.assertTrue(quickInput.fetchSemanticsNode().boundsInRoot.height >= 58f*density-1f)
+  quickInput.performTextReplacement("zzzz-no-matching-app")
+  quickInput.assertTextEquals("zzzz-no-matching-app")
+  compose.onNodeWithContentDescription(compose.activity.getString(R.string.clear_search)).performClick()
+  quickInput.assertIsFocused()
+  compose.onNodeWithContentDescription(compose.activity.getString(R.string.close_search)).performClick()
+  compose.onNodeWithTag("quick_search").assertDoesNotExist()
+  swipeUpToDrawer()
+  val drawer=compose.onNodeWithTag("drawer_search",useUnmergedTree=true)
+  Assert.assertTrue(drawer.fetchSemanticsNode().boundsInRoot.height >= 58f*density-1f)
+  drawer.performTextReplacement("zzzz-no-matching-app")
+  compose.onNodeWithTag("drawer_search_everything").assertExists()
+  compose.onNodeWithContentDescription(compose.activity.getString(R.string.clear_app_search)).performClick()
+  compose.onNodeWithTag("drawer_search_everything").assertDoesNotExist()
  }
  @Test fun searchResultGroupsAndRecentAppPreferencesPersist(){
   val oldCount=compose.activity.recentAppCount;val oldIcons=compose.activity.recentAppsAsIcons;val oldRecents=compose.activity.recentApps.toList()
@@ -259,18 +615,27 @@ import org.junit.runner.RunWith
   compose.onRoot().performTouchInput{
    down(androidx.compose.ui.geometry.Offset(width*.1f,height*.4f))
    moveBy(androidx.compose.ui.geometry.Offset(0f,dragStep));advanceEventTime(50)
+  }
+  val overlay=compose.onNodeWithTag("quick_search")
+  compose.onNodeWithTag("search_input").assertIsNotFocused()
+  val idleWidth=compose.onNodeWithTag("search_input").fetchSemanticsNode().boundsInRoot.width
+  fun progress()=overlay.fetchSemanticsNode().config[QuickSearchGestureProgress]
+  val first=progress()
+  compose.onRoot().performTouchInput{
    moveBy(androidx.compose.ui.geometry.Offset(0f,dragStep));advanceEventTime(50)
   }
-  val bounds=compose.onNodeWithTag("quick_search").fetchSemanticsNode().boundsInRoot
-  Assert.assertTrue("Search must move into view before release",bounds.bottom>0f && bounds.bottom<height)
+  val second=progress()
+  Assert.assertTrue("Search must follow both drag steps before release",first > 0f && second > first && second < 1f)
   compose.onRoot().performTouchInput{up()};compose.waitForIdle()
-  compose.onNode(hasSetTextAction()).assertIsFocused().performTextInput("zzzz-no-matching-app")
+  val input=compose.onNodeWithTag("search_input")
+  input.assertIsFocused()
+  Assert.assertTrue("Quick Search expands on open without a second tap",input.fetchSemanticsNode().boundsInRoot.width > idleWidth*1.3f)
+  input.performTextInput("zzzz-no-matching-app")
   compose.runOnIdle{val a=compose.activity;androidx.core.view.WindowCompat.getInsetsController(a.window,a.window.decorView).hide(androidx.core.view.WindowInsetsCompat.Type.ime())}
   compose.waitForIdle()
   compose.onNodeWithTag("search_results").performScrollToNode(hasTestTag("search_google"))
   compose.onNodeWithTag("search_google").assertExists()
-  // The current compact search surface has no separate drag handle. Dismissal
-  // intentionally works from the input itself and the parent observes the drag.
+  // Dismissal belongs to the pill, leaving upward list swipes for scrolling.
   compose.onNodeWithTag("search_input").performTouchInput{
    down(center);moveBy(androidx.compose.ui.geometry.Offset(0f,-height*.35f));advanceEventTime(50)
    moveBy(androidx.compose.ui.geometry.Offset(0f,-height*.35f));advanceEventTime(50);up()
@@ -278,6 +643,7 @@ import org.junit.runner.RunWith
   compose.waitForIdle();compose.onNodeWithTag("quick_search").assertDoesNotExist()
  }
  @Test fun drawerShowsAllApps(){
+  compose.runOnIdle { compose.activity.drawerConfigChanged { AppDrawerConfig() } }
   swipeUpToDrawer()
   compose.onNodeWithTag("drawer_pages").assertIsDisplayed()
   compose.onNodeWithTag("drawer_search",useUnmergedTree=true).assertIsDisplayed()
@@ -301,18 +667,28 @@ import org.junit.runner.RunWith
   compose.waitForIdle()
  }
  @Test fun swipeOpensBeforeReleaseAndGridSwipeCloses(){
-  compose.onRoot().performTouchInput{
-   down(androidx.compose.ui.geometry.Offset(width*.1f,height*.7f))
-   moveBy(androidx.compose.ui.geometry.Offset(0f,-150f));advanceEventTime(50)
-   moveBy(androidx.compose.ui.geometry.Offset(0f,-150f));advanceEventTime(50)
+  val originalMode = compose.runOnIdle {
+   compose.activity.drawerConfig.viewMode.also {
+    compose.activity.drawerConfigChanged { config -> config.copy(viewMode=DrawerViewMode.GRID) }
+   }
   }
-  val bounds=compose.onNodeWithTag("app_drawer").fetchSemanticsNode().boundsInRoot
-  val screenHeight=compose.onRoot().fetchSemanticsNode().boundsInRoot.height
-  Assert.assertTrue("Drawer must appear during upward swipe",bounds.top>=0f && bounds.top<screenHeight)
-  compose.onRoot().performTouchInput{up()};compose.waitForIdle()
-  compose.onNodeWithTag("drawer_pages").assertIsDisplayed()
-  compose.onAllNodesWithTag("drawer_grid",useUnmergedTree=true).onFirst().performTouchInput{swipeDown()}
-  compose.waitForIdle();compose.onNodeWithTag("app_drawer").assertDoesNotExist()
+  try {
+   swipeUpToDrawer(release=false)
+   val bounds=compose.onNodeWithTag("app_drawer").fetchSemanticsNode().boundsInRoot
+   val screenHeight=compose.onRoot().fetchSemanticsNode().boundsInRoot.height
+   Assert.assertTrue("Drawer must appear during upward swipe",bounds.top>=0f && bounds.top<screenHeight)
+   compose.onRoot().performTouchInput{up()}
+   compose.waitForIdle()
+   compose.onNodeWithTag("drawer_pages").assertIsDisplayed()
+   val grids=compose.onAllNodesWithTag("drawer_grid",useUnmergedTree=true)
+   compose.waitUntil(5000) { grids.fetchSemanticsNodes().indices.any { grids[it].isDisplayed() } }
+   val visibleGridIndex=grids.fetchSemanticsNodes().indices.first { grids[it].isDisplayed() }
+   grids[visibleGridIndex].performTouchInput{swipeDown()}
+   compose.waitForIdle()
+   compose.onNodeWithTag("app_drawer").assertDoesNotExist()
+  } finally {
+   compose.runOnIdle { compose.activity.drawerConfigChanged { config -> config.copy(viewMode=originalMode) } }
+  }
  }
  @Test fun dockIconsHaveVisibleSize(){
   compose.runOnIdle{if(compose.activity.dock.isEmpty()){compose.activity.dock.add(compose.activity.apps.first().key)}}
@@ -381,22 +757,55 @@ import org.junit.runner.RunWith
   }
  }
  @Test fun placementAndAppearancePersist(){var id="";compose.runOnIdle{val a=compose.activity;a.addApp(a.apps.first(),1);val item=a.items.last();id=item.id;a.move(id,2,2,2);a.round=false;a.save()};repeat(2){compose.activityRule.scenario.recreate();compose.waitForIdle();Assert.assertEquals(2,compose.activity.items.first{it.id==id}.page);Assert.assertEquals(2,compose.activity.items.first{it.id==id}.x);Assert.assertFalse(compose.activity.round)}}
- @Test fun retiredHomeModesKeepTheCurrentLayoutOnUpgrade(){
-  val a=compose.activity
-  val current=a.activeHomeModeId
-  val workspace=a.items.toList()
-  val dock=a.dock.toList()
-  compose.runOnIdle{
-   val p=a.getSharedPreferences("launcher",0)
-   p.edit().putString(KabirUiFeatureModules.PREF_KEY,"[\"home_modes\",\"today_page\"]").commit()
+ @Test fun retiredNewsIsNotAWorkspacePageAndOtherPagesStayReachable(){
+  val retiredShortcut = KabirUiFeatureModules.appKey("today_page")
+  compose.runOnIdle {
+   val a = compose.activity
+   a.homePageCount = 2
+   a.items.add(HomeItem("second-page-app", "app", key = a.apps.first().key, page = 1, x = 0, y = 0))
+   a.save()
+   val prefs = a.getSharedPreferences("launcher", 0)
+   prefs.edit().putString(KabirUiFeatureModules.PREF_KEY, "[\"today_page\",\"universal_font\"]")
+    .putString("today_news_topic", "Science")
+    .putStringSet("today_news_interests", setOf("Science"))
+    .putString("recent_apps", org.json.JSONArray(listOf(retiredShortcut)).toString()).commit()
    NativeSettingsMigration.apply(a)
-   Assert.assertEquals(setOf("today_page"),KabirUiFeatureModules.decode(p.getString(KabirUiFeatureModules.PREF_KEY,null)))
+   Assert.assertEquals(setOf("universal_font"), KabirUiFeatureModules.decode(prefs.getString(KabirUiFeatureModules.PREF_KEY, null)))
+   Assert.assertFalse(prefs.contains("today_news_topic"))
+   Assert.assertFalse(prefs.contains("today_news_interests"))
+   Assert.assertEquals("[]", prefs.getString("recent_apps", null))
+   Assert.assertFalse(a.isKabirUiModuleInstalled("today_page"))
+  }
+  compose.onNodeWithTag("home_workspace").performTouchInput { swipeRight() }
+  compose.onNodeWithTag("home_page_0").assertIsDisplayed()
+  compose.onNodeWithTag("today_page").assertDoesNotExist()
+  compose.onNodeWithTag("home_workspace").performTouchInput { swipeLeft() }
+  compose.onNodeWithTag("home_page_1").assertIsDisplayed()
+ }
+ @Test fun retiredHomeModesKeepTheCurrentLayoutOnUpgrade(){
+  val clock=ClockWidgetSettings(config=ClockConfig(time24=true,showDate=false,showBattery=true,scale=1.15f))
+  val (current,workspace,dock)=compose.runOnIdle{
+   val a=compose.activity
+   a.updateClockWidgetSettings("test-clock",clock)
+   val position=a.items.toList()
+   Assert.assertEquals(clock,a.clockWidgetSettings(position.single{it.id=="test-clock"}))
+   val p=a.getSharedPreferences("launcher",0)
+   p.edit().putString(KabirUiFeatureModules.PREF_KEY,"[\"home_modes\",\"universal_font\"]").commit()
+   NativeSettingsMigration.apply(a)
+   Assert.assertEquals(setOf("universal_font"),KabirUiFeatureModules.decode(p.getString(KabirUiFeatureModules.PREF_KEY,null)))
+   Triple(a.activeHomeModeId,position,a.dock.toList())
   }
   compose.activityRule.scenario.recreate()
-  compose.waitForIdle()
-  Assert.assertEquals(current,compose.activity.activeHomeModeId)
-  Assert.assertEquals(workspace,compose.activity.items.toList())
-  Assert.assertEquals(dock,compose.activity.dock.toList())
+  compose.runOnIdle{
+   val restored=compose.activity
+   val restoredItems=restored.items.toList()
+   // A clock's serialized JSON may be normalized on load; compare the parsed configuration as well as its placement.
+   fun layout(items:List<HomeItem>)=items.map{if(it.id=="test-clock")it.copy(settingsJson="") else it}
+   Assert.assertEquals(current,restored.activeHomeModeId)
+   Assert.assertEquals(layout(workspace),layout(restoredItems))
+   Assert.assertEquals(clock,restored.clockWidgetSettings(restoredItems.single{it.id=="test-clock"}))
+   Assert.assertEquals(dock,restored.dock.toList())
+  }
   Assert.assertNull(KabirUiFeatureModules.settingsPageFor("home_modes"))
   Assert.assertTrue(NativeSettingsMigration.isRetiredShortcut("kabirui://home_modes"))
   Assert.assertFalse(KabirUiFeatureModules.drawerApps(setOf("home_modes")).any{it.key=="kabirui://home_modes"})

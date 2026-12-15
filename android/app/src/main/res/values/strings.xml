@@ -29,8 +29,6 @@
     <string name="settings_home_layout_sub">Grid size, free placement, accent, and lock</string>
     <string name="settings_edit_tray_labels">Edit bar labels</string>
     <string name="settings_edit_tray_labels_sub">Show Wallpaper, Widgets, Apps text under each icon. Off keeps icons only.</string>
-    <string name="settings_google_news">Google News</string>
-    <string name="settings_google_news_sub">Headlines page beside home</string>
     <string name="settings_adaptive_home">Adaptive Home</string>
     <string name="settings_adaptive_home_sub">Now strip of suggested apps — not home profiles</string>
     <string name="settings_home_modes">Home Modes</string>
@@ -56,7 +54,7 @@
     <string name="settings_backup">Backup &amp; transfer</string>
     <string name="settings_backup_sub">Copy your setup to a file, or restore one</string>
     <string name="settings_performance">Visual effects</string>
-    <string name="settings_performance_sub">Adjust motion and blur</string>
+    <string name="settings_performance_sub">Adjust motion and effects</string>
     <string name="settings_whats_new">What’s new</string>
     <string name="settings_whats_new_sub">This version’s changes</string>
     <string name="settings_launcher">Default home app</string>
@@ -73,7 +71,6 @@
     <string name="settings_features_sub">Turn optional launcher features on or off</string>
     <string name="settings_feature_open">Open %1$s</string>
     <string name="settings_feature_turn_off">Turn off %1$s?</string>
-    <string name="settings_feature_reset_news">Your saved Google News topic will reset.</string>
     <string name="settings_feature_remove_modes">Your home screens stay saved. Your schedules start again when you turn Home Modes back on.</string>
     <string name="settings_feature_keep_font">Your selected font stays active until you choose another one in Settings.</string>
     <string name="settings_feature_change_error">Could not update %1$s. Try again.</string>
@@ -85,7 +82,7 @@
     <string name="settings_preset_icons">Icons</string>
     <string name="settings_preset_icons_sub">Shape, scale, labels, and badges</string>
     <string name="settings_preset_search">Quick search</string>
-    <string name="settings_preset_search_sub">Sources, frosted panel, web-first order</string>
+    <string name="settings_preset_search_sub">Sources, backdrop and web results</string>
     <string name="settings_preset_gestures">Gestures</string>
     <string name="settings_preset_gestures_sub">Double-tap, swipe down, swipe up</string>
     <string name="settings_preset_accessibility">Accessibility</string>
@@ -209,7 +206,7 @@
     <string name="check_your_connection_and_try_again">Check your connection and try again.</string>
     <string name="choose_a_city">Choose a city</string>
     <string name="choose_a_city_in_widget_settings">Choose a city in widget settings</string>
-    <string name="choose_a_clear_or_frosted_background_when_search_is_open_you">Choose a clear or frosted background when search is open. You can change this anytime in Settings.</string>
+    <string name="choose_a_clear_or_frosted_background_when_search_is_open_you">Choose a lighter or darker backdrop when search is open. You can change this anytime in Settings.</string>
     <string name="choose_a_future_time">Choose a future time.</string>
     <string name="choose_a_layout">Choose a home</string>
     <string name="choose_a_photo_to_preview">Choose a photo to preview</string>
@@ -291,7 +288,6 @@
     <string name="edit_folder">Edit folder</string>
     <string name="enable">Enable</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Enable features or add shortcuts whenever you want. Open KabirUI Market later from KabirUI apps in your app drawer.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Enable Google News in KabirUI Market for headlines beside home.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Enable notification access to show and control playback.</string>
     <string name="enter_a_city">Enter a city</string>
     <string name="example_content">Example content</string>
@@ -317,10 +313,8 @@
     <string name="free_placement">Free placement</string>
     <string name="gesture_profiles">GESTURE PROFILES</string>
     <string name="get_started">Get started â</string>
-    <string name="google_news">Google News</string>
     <string name="got_it">Got it</string>
     <string name="grid">Grid</string>
-    <string name="headlines_beside_home">Headlines beside home</string>
     <string name="hidden_apps_are_locked">Hidden apps are locked</string>
     <string name="hidden_apps_stayed_locked">Hidden apps stayed locked.</string>
     <string name="hide">Hide</string>
@@ -396,17 +390,6 @@
     <string name="name">Name</string>
     <string name="new_home_mode">New home mode</string>
     <string name="new_mode">New mode</string>
-    <string name="news_from_google_news_tap_a_story_to_read">News from Google News. Tap a story to read.</string>
-    <string name="news_for_you_topics">Choose topics</string>
-    <string name="news_for_you_local_feed_note">This is a KabirUI mix of your selected RSS topics on this device, not a Google account-ranked feed.</string>
-    <string name="news_for_you_general_feed_note">No topics selected. Showing general Google News headlines.</string>
-    <string name="news_open_google_news">Open Google News</string>
-    <string name="news_topic_for_you">For you</string>
-    <string name="news_topic_technology">Technology</string>
-    <string name="news_topic_world">World</string>
-    <string name="news_topic_business">Business</string>
-    <string name="news_topic_science">Science</string>
-    <string name="news_topic_entertainment">Entertainment</string>
     <string name="no_kabirui_widgets_saved_here_yet">No KabirUI widgets saved here yet.</string>
     <string name="no_matches">No matches</string>
     <string name="no_music_apps_found">No music apps found.</string>
@@ -435,7 +418,6 @@
     <string name="open_settings">Open settings</string>
     <string name="open_wallpaper_market">Open Wallpaper Market</string>
     <string name="opening_the_app_drawer">Opening the app drawer</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Opens on this topic when you swipe to Google News.</string>
     <string name="organize_categories">Organize categories</string>
     <string name="pause_every_routine_at_once">Pause every routine at once</string>
     <string name="performance">Performance</string>
@@ -539,6 +521,8 @@
     <string name="session_length">Session length</string>
     <string name="set_default_launcher">Set default launcher</string>
     <string name="set_kabirui_as_default">Set KabirUI as default</string>
+    <string name="do_later">Do later</string>
+    <string name="default_home_unchanged">Your default Home app hasn’t changed.</string>
     <string name="set_up">Set up</string>
     <string name="set_up_a_fingerprint_or_screen_lock_in_android_settings_firs">Set up a fingerprint or screen lock in Android settings first.</string>
     <string name="set_up_music_access">Set up music access</string>
@@ -575,7 +559,6 @@
     <string name="start_listening">Start listening</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Start with Featured · browse All if you want every face</string>
     <string name="stays_on_your_phone">Stays on your phone</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Stories open in your browser. Content comes from Google News RSS.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Studios keep presets and transfer. Everyday controls live under Home and Use.</string>
     <string name="study_session">â  Study session</string>
@@ -760,7 +743,6 @@
     <string name="a_calm_pace_with_restrained_movement">A calm pace with restrained movement.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">A familiar 4 × 6 home with wallpaper-matched color.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">A glassy ring for your phone, watch, and earbuds</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">A left-of-home Google News feed with topic chips. Tap any story to open it in your browser.</string>
     <string name="a_list_for_your_next_shop">A list for your next shop</string>
     <string name="a_little_fresh_air">A little fresh air</string>
     <string name="a_little_space_for_focused_work">A little space for focused work.</string>
@@ -1022,7 +1004,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Enable Usage Access in Android settings to show most used apps.</string>
     <string name="enabled">Enabled</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Enables separate home profiles you can switch or schedule. Drawer stays shared.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Enables the Google News page to the left of home. Choose a default topic anytime from this feature.</string>
     <string name="energy_beads">Energy Beads</string>
     <string name="enter_a_name_for_this_category">Enter a name for this category.</string>
     <string name="enter_a_valid_web_address">Enter a valid web address.</string>
@@ -1079,8 +1060,6 @@
     <string name="glass_chips">Glass Chips</string>
     <string name="go_for_a_walk">Go for a walk</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Google News beside home</string>
-    <string name="google_news_today_headlines_topics_swipe">google news today headlines topics swipe</string>
     <string name="google_search_suggestion">Google search suggestion</string>
     <string name="group_several_apps_in_one_app_open_routine">Group several apps in one app-open routine</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Group the apps you use for school, work, or a project.</string>
@@ -1174,7 +1153,6 @@
     <string name="leaf_cell">Leaf Cell</string>
     <string name="left">left</string>
     <string name="link_board">Link Board</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Links from Search and Google News open in your system browser. Old browser drawer pins are cleared.</string>
     <string name="liquid_core">Liquid Core</string>
     <string name="liquid_wave">Liquid Wave</string>
     <string name="loading_weather">Loading weather…</string>
@@ -1247,7 +1225,6 @@
     <string name="no_movement_changes_appear_instantly">No movement; changes appear instantly.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">No permission prompts for event triggers. App, headphone, unlock, screen, Wi-Fi, battery, and power changes are checked while KabirUI is running. Time routines can run in the background. Wi-Fi names are never read.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">No permissions needed. Fonts are built into KabirUI.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">No permissions needed. Stories load from Google News over the internet.</string>
     <string name="no_widgets_match_your_search">No widgets match your search.</string>
     <string name="none">none</string>
     <string name="notes_that_stay_close">Notes that stay close</string>
@@ -1517,7 +1494,6 @@
     <string name="sunrise_arc">Sunrise Arc</string>
     <string name="sunset_arc">Sunset Arc</string>
     <string name="swipe_down_on_home">Swipe down on home</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Swipe right from home for Google News headlines. Pick a topic and open stories in your browser.</string>
     <string name="swipe_up_on_home">Swipe up on home</string>
     <string name="switch_between_grid_and_list">Switch between grid and list</string>
     <string name="switch_by_hand_or_on_a_schedule">Switch by hand or on a schedule</string>
@@ -1643,7 +1619,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">You can create up to $MAX_CUSTOM_CATEGORIES custom categories.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">You can save up to $MAX_PROFILES_PER_APP profiles here.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Your active launcher settings and saved profiles stay on this phone.</string>
-    <string name="your_default_google_news_topic_preference">Your default Google News topic preference.</string>
     <string name="your_recent_apps_are_already_shown_above">Your recent apps are already shown above.</string>
     <string name="your_reusable_text_shelf">Your reusable text shelf</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Your routines stay saved and continue to run.</string>
@@ -1695,7 +1670,7 @@
     <string name="mode_schedule_needs_two">Add a second home screen to use schedules</string>
     <string name="effects_less">Less</string>
     <string name="effects_more">More</string>
-    <string name="effects_description">Adjust how much motion and blur you see.</string>
+    <string name="effects_description">Adjust how much motion you see.</string>
     <string name="choose_mode_apps_limit">Choose up to 14 apps.</string>
     <string name="mode_selected_count">%1$d of 14 selected</string>
     <string name="contact_access_action">Allow access to find contacts by name</string>
@@ -1724,9 +1699,9 @@
     <string name="battery_status_low">Low battery</string>
     <string name="battery_status_ready">Ready</string>
     <string name="battery_status_unknown">Status unavailable</string>
-    <string name="frosted_label">Frosted</string>
-    <string name="blurred_background_description">Blurred background.</string>
-    <string name="transparent_background_description">Transparent background.</string>
+    <string name="frosted_label">Dim</string>
+    <string name="blurred_background_description">Darker backdrop.</string>
+    <string name="transparent_background_description">Lighter backdrop.</string>
     <string name="new_folder_title">New folder</string>
     <string name="folder_app_count">Apps: $count</string>
     <string name="current_home_mode_accessibility">Current home mode: $name. Choose a home mode.</string>
@@ -1750,7 +1725,7 @@
     <string name="wallpaper_search_empty">No wallpapers match “$query”.</string>
     <string name="files_indexed_count">$count files indexed</string>
     <string name="update_available_version">Update available: v</string>
-    <string name="motion_score_description">Score $score/1000 caps motion, glass, and blur. Android’s reduced-motion setting and Quiet preset still take priority.</string>
+    <string name="motion_score_description">Score $score/1000 limits motion. Reduced motion and the Quiet preset still take priority.</string>
     <string name="pocket_item_empty_prompt">Tap Edit to add $content.</string>
     <string name="pocket_search_named">Search $name</string>
     <string name="pocket_up_to_item_count">Up to $count items</string>
@@ -1787,7 +1762,6 @@
     <string name="create_new_home_help">Choose a name and installed apps with the guided setup.</string>
     <string name="no_installed_apps_available">No installed apps are available.</string>
     <string name="home_modes_limit_reached">Maximum of $count modes reached</string>
-    <string name="google_news_settings_hint">Enable Google News in Settings to show headlines beside Home.</string>
     <string name="open_features">Open Features</string>
     <string name="clock_line_spacing_value">Line spacing: $value</string>
     <string name="app_widget_count">$count widgets</string>
@@ -1923,7 +1897,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, black surfaces, and white controls give the launcher a consistent look.</string>
     <string name="glacier">Glacier</string>
     <string name="gold">Gold</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google news today headlines topics swipe optional feature</string>
     <string name="groups_camera_photo_music_and_video_apps">Groups camera, photo, music, and video apps.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2082,11 +2055,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2419,8 +2387,6 @@
     <string name="kofi_dismiss">Dismiss</string>
     <string name="drawer_category_buttons">Bottom category buttons</string>
     <string name="drawer_category_buttons_sub">Show category buttons at the bottom of the app drawer</string>
-    <string name="gesture_lock_screen">Lock screen</string>
-    <string name="enable_lock_accessibility_service">Enable KabirUI Double-tap to lock in Accessibility settings.</string>
     <string name="lock_app">Lock app</string>
     <string name="unlock_app">Unlock app</string>
     <string name="app_lock_prompt_title">App locked</string>
@@ -2448,4 +2414,45 @@
     <string name="backup_restored_launcher_data">Backup restored. Your home layout and settings are ready.</string>
     <string name="setup_optional_choose_layout">Optional: Choose a layout</string>
     <string name="setup_pick_apps_or_layout">Pick spots for your apps or choose a preset layout.</string>
+    <string name="changelog_at_a_glance">At a glance</string>
+    <string name="changelog_visual_battery">Three battery styles</string>
+    <string name="changelog_visual_battery_sub">Choose a ring, a dial, or a horizontal bar.</string>
+    <string name="changelog_pine_glass">Pine Glass</string>
+    <string name="changelog_classic_bar">Classic Bar</string>
+    <string name="changelog_visual_drawer_sub">Open All Apps and search from the bottom bar.</string>
+    <string name="changelog_visual_look">A new look</string>
+    <string name="changelog_visual_look_sub">Squircle icons, a cleaner dock, and more room for your wallpaper.</string>
+    <string name="settings_show_home_dock">Show dock</string>
+    <string name="settings_show_home_dock_sub">Keep a row of favorite apps at the bottom. Turning it off keeps your choices.</string>
+    <string name="google_search_home_widget">Google Search</string>
+    <string name="setup_make_changes">Make changes</string>
+    <string name="quick_installed_apps">Installed apps</string>
+    <string name="backup_reading">Reading backup…</string>
+    <string name="backup_replaces_current">This will replace your current home layouts and launcher settings.</string>
+    <string name="backup_in_file">Restore from this file</string>
+    <string name="backup_contents">Schedules: %1$d · Saved wallpapers: %2$d · Custom icon images: %3$d · Shared settings: %4$d</string>
+    <string name="backup_on_device">Set up on this device</string>
+    <string name="backup_manual_items">Android widget placements to add again: %1$d. Grant any required permissions and Usage Access in Android. Enable the hidden app lock again if you use it.</string>
+    <string name="quick_no_apps">No matching apps</string>
+    <string name="wallpaper_hub_title">Wallpaper Hub</string>
+    <string name="wallpaper_collection_sample">Collection sample</string>
+    <string name="wallpaper_browse_collection">Browse collection</string>
+    <string name="wallpaper_from_collection">From the collection</string>
+    <string name="widget_picker_add">Add</string>
+    <string name="motion_studio_title">Motion Studio</string>
+    <string name="motion_studio_presets">Presets</string>
+    <string name="motion_studio_fine_tune">Fine-tune</string>
+    <string name="motion_tuning_expanded">Expanded</string>
+    <string name="motion_tuning_collapsed">Collapsed</string>
+    <string name="wallpaper_aurora_preview">Aurora preview</string>
+    <string name="app_library">App Library</string>
+    <string name="app_library_suggestions">Suggestions</string>
+    <string name="quick_show_more">Show more</string>
+    <string name="quick_show_less">Show less</string>
+    <string name="app_library_social">Social</string>
+    <string name="app_library_creativity">Creativity</string>
+    <string name="app_library_entertainment">Entertainment</string>
+    <string name="app_library_open_folder">Open folder</string>
+    <string name="app_library_categories">Category folders</string>
+    <string name="app_library_categories_description">Group apps into folders. Turn off to show one All Apps folder instead.</string>
 </resources>

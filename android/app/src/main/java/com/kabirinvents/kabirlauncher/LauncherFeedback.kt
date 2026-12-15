@@ -21,13 +21,10 @@ import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -264,25 +261,25 @@ internal fun LauncherFeedbackSection(versionName: String) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(4.dp))
-        OutlinedButton(
+        PineGlassSecondaryButton(
             onClick = { activeKind = ContactEmailKind.SUPPORT },
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("contact_email_support"),
         ) {
             Text(uiString(R.string.contact_email_support))
         }
-        OutlinedButton(
+        PineGlassSecondaryButton(
             onClick = { activeKind = ContactEmailKind.BUG },
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("contact_email_bug"),
         ) {
             Text(uiString(R.string.contact_email_bug))
         }
-        OutlinedButton(
+        PineGlassSecondaryButton(
             onClick = { activeKind = ContactEmailKind.FEEDBACK },
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("contact_email_feedback"),
         ) {
             Text(uiString(R.string.contact_email_feedback))
         }
-        OutlinedButton(
+        PineGlassSecondaryButton(
             onClick = {
                 val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://github.com/kabir-invents/KabirUI/issues/new/choose"))
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -320,7 +317,7 @@ internal fun LauncherFeedbackSection(versionName: String) {
                 )
             },
             confirmButton = {
-                Button(
+                PineGlassButton(
                     onClick = {
                         copyDraftToClipboard(context, draft)
                         fallbackDraft = null
@@ -331,7 +328,7 @@ internal fun LauncherFeedbackSection(versionName: String) {
                 }
             },
             dismissButton = {
-                TextButton(onClick = { fallbackDraft = null }) {
+                PineGlassSecondaryButton(onClick = { fallbackDraft = null }) {
                     Text(uiString(R.string.cancel))
                 }
             },
@@ -491,7 +488,7 @@ private fun ContactEmailComposerDialog(
             }
         },
         confirmButton = {
-            Button(
+            PineGlassButton(
                 onClick = ::composeAndOpen,
                 modifier = Modifier.testTag("feedback_submit"),
             ) {
@@ -499,7 +496,7 @@ private fun ContactEmailComposerDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            PineGlassSecondaryButton(onClick = onDismiss) {
                 Text(uiString(R.string.cancel))
             }
         },

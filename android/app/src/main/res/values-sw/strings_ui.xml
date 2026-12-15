@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (sw) — Android resource translations -->
     <string name="app_name">KabirUI 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Ukubwa wa gridi, uwekaji bila malipo, lafudhi na kufuli</string>
     <string name="settings_edit_tray_labels">Badilisha lebo za upau</string>
     <string name="settings_edit_tray_labels_sub">Onyesha Mandhari, Wijeti, maandishi ya Programu chini ya kila ikoni. Imezimwa huhifadhi aikoni pekee.</string>
-    <string name="settings_google_news">Google News</string>
-    <string name="settings_google_news_sub">Ukurasa wa vichwa vya habari kando ya nyumbani</string>
     <string name="settings_adaptive_home">Nyumba ya Kubadilika</string>
     <string name="settings_adaptive_home_sub">Sasa sehemu ya programu zilizopendekezwa - sio wasifu wa nyumbani</string>
     <string name="settings_home_modes">Njia za Nyumbani</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Washa au uzime vipengele vya hiari vya kizindua</string>
     <string name="settings_feature_open">Fungua %1$s</string>
     <string name="settings_feature_turn_off">Ungependa kuzima %1$s?</string>
-    <string name="settings_feature_reset_news">Mada uliyohifadhi ya Google News itawekwa upya.</string>
     <string name="settings_feature_remove_modes">Skrini zako za nyumbani zitasalia zimehifadhiwa. Ratiba zako huanza tena unapowasha Hali ya Nyumbani tena.</string>
     <string name="settings_feature_keep_font">Fonti uliyochagua itaendelea kutumika hadi uchague nyingine katika Mipangilio.</string>
     <string name="settings_feature_change_error">Haikuweza kusasisha %1$s. Jaribu tena.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Badilisha folda</string>
     <string name="enable">Wezesha</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Washa vipengele au ongeza njia za mkato wakati wowote unapotaka. Fungua Soko la KabirUI baadaye kutoka kwa programu za KabirUI kwenye droo ya programu yako.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Washa Google News katika Soko la KabirUI kwa vichwa vya habari kando ya nyumbani.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Washa ufikiaji wa arifa ili kuonyesha na kudhibiti uchezaji.</string>
     <string name="enter_a_city">Ingiza jiji</string>
     <string name="example_content">Mfano wa maudhui</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Uwekaji wa bure</string>
     <string name="gesture_profiles">WASIFU WA GESTI</string>
     <string name="get_started">Anza â</string>
-    <string name="google_news">Google News</string>
     <string name="got_it">Nimeipata</string>
     <string name="grid">Gridi ya mpangilio</string>
-    <string name="headlines_beside_home">Vichwa vya habari kando ya nyumbani</string>
     <string name="hidden_apps_are_locked">Programu zilizofichwa zimefungwa</string>
     <string name="hidden_apps_stayed_locked">Programu zilizofichwa zilibaki zimefungwa.</string>
     <string name="hide">Ficha</string>
@@ -376,17 +370,6 @@
     <string name="name">Jina</string>
     <string name="new_home_mode">Hali mpya ya nyumbani</string>
     <string name="new_mode">Hali mpya</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Habari kutoka Google News. Gonga hadithi ili kusoma.</string>
-    <string name="news_for_you_topics">Chagua mada</string>
-    <string name="news_for_you_local_feed_note">Huu ni mseto wa KabirUI wa mada ulizochagua za RSS kwenye kifaa hiki, si mpasho uliowekwa nafasi ya akaunti ya Google.</string>
-    <string name="news_for_you_general_feed_note">Hakuna mada zilizochaguliwa. Inaonyesha vichwa vya habari vya jumla vya Google News.</string>
-    <string name="news_open_google_news">Fungua Google News</string>
-    <string name="news_topic_for_you">Kwa ajili yako</string>
-    <string name="news_topic_technology">Teknolojia</string>
-    <string name="news_topic_world">Ulimwengu</string>
-    <string name="news_topic_business">Biashara</string>
-    <string name="news_topic_science">Sayansi</string>
-    <string name="news_topic_entertainment">Burudani</string>
     <string name="no_kabirui_widgets_saved_here_yet">Bado hakuna wijeti za KabirUI zilizohifadhiwa hapa.</string>
     <string name="no_matches">Hakuna zinazolingana</string>
     <string name="no_music_apps_found">Hakuna programu za muziki zilizopatikana.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Fungua mipangilio</string>
     <string name="open_wallpaper_market">Fungua Soko la Karatasi</string>
     <string name="opening_the_app_drawer">Kufungua droo ya programu</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Hufungua kuhusu mada hii unapotelezesha kidole hadi kwenye Google News.</string>
     <string name="organize_categories">Panga kategoria</string>
     <string name="pause_every_routine_at_once">Sitisha kila utaratibu mara moja</string>
     <string name="performance">Utendaji</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Anza kusikiliza</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Anza na Iliyoangaziwa · vinjari Zote ikiwa unataka kila uso</string>
     <string name="stays_on_your_phone">Hukaa kwenye simu yako</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Hadithi hufunguliwa kwenye kivinjari chako. Maudhui yanatoka kwenye Google News RSS.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Studio huweka mipangilio ya awali na kuhamisha. Vidhibiti vya kila siku vinaishi chini ya Nyumbani na Matumizi.</string>
     <string name="study_session">â Kipindi cha masomo</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Mwendo wa utulivu na harakati zilizozuiliwa.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Nyumba ya 4 × 6 inayojulikana yenye rangi inayolingana na mandhari.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Mlio wa kioo kwa simu yako, saa na vifaa vya masikioni</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Mlisho wa kushoto wa nyumbani wa Google News wenye chips mada. Gonga hadithi yoyote ili kuifungua kwenye kivinjari chako.</string>
     <string name="a_list_for_your_next_shop">Orodha ya duka lako linalofuata</string>
     <string name="a_little_fresh_air">Hewa safi kidogo</string>
     <string name="a_little_space_for_focused_work">Nafasi kidogo ya kazi iliyoelekezwa.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Washa Ufikiaji wa Matumizi katika mipangilio ya Android ili kuonyesha programu nyingi zinazotumiwa.</string>
     <string name="enabled">Imewashwa</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Huwasha wasifu tofauti wa nyumbani unaweza kubadilisha au kuratibu. Droo inakaa pamoja.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Huwasha ukurasa wa Google News ulio upande wa kushoto wa nyumbani. Chagua mada chaguo-msingi wakati wowote kutoka kwa kipengele hiki.</string>
     <string name="energy_beads">Shanga za Nishati</string>
     <string name="enter_a_name_for_this_category">Weka jina la aina hii.</string>
     <string name="enter_a_valid_web_address">Weka anwani sahihi ya wavuti.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Chips za kioo</string>
     <string name="go_for_a_walk">Nenda kwa matembezi</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Google News kando ya nyumbani</string>
-    <string name="google_news_today_headlines_topics_swipe">google news leo vichwa vya habari mada swipe</string>
     <string name="google_search_suggestion">Pendekezo la utafutaji wa Google</string>
     <string name="group_several_apps_in_one_app_open_routine">Panga programu kadhaa katika utaratibu mmoja wa kufungua programu</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Panga programu unazotumia shuleni, kazini au mradi fulani.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Kiini cha Majani</string>
     <string name="left">kushoto</string>
     <string name="link_board">Bodi ya Kiungo</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Viungo kutoka huduma ya Tafuta na Google na Google News hufunguliwa katika kivinjari chako cha mfumo. Pini za droo za zamani za kivinjari zimefutwa.</string>
     <string name="liquid_core">Msingi wa Kioevu</string>
     <string name="liquid_wave">Wimbi la Kioevu</string>
     <string name="loading_weather">Inapakia hali ya hewa…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Hakuna harakati; mabadiliko yanaonekana mara moja.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Hakuna vidokezo vya ruhusa kwa vichochezi vya hafla. Mabadiliko ya programu, vipokea sauti vinavyobanwa kichwani, kufungua, skrini, Wi-Fi, betri na nishati huangaliwa KabirUI inapofanya kazi. Ratiba za saa zinaweza kukimbia chinichini. Majina ya Wi-Fi hayasomwi kamwe.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Hakuna ruhusa zinazohitajika. Fonti zimejengwa ndani ya KabirUI.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Hakuna ruhusa zinazohitajika. Hadithi hupakia kutoka Google News kwenye mtandao.</string>
     <string name="no_widgets_match_your_search">Hakuna wijeti zinazolingana na utafutaji wako.</string>
     <string name="none">hakuna</string>
     <string name="notes_that_stay_close">Vidokezo vinavyokaa karibu</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Safu ya Jua</string>
     <string name="sunset_arc">Tao la machweo</string>
     <string name="swipe_down_on_home">Telezesha kidole chini nyumbani</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Telezesha kidole kulia kutoka nyumbani kwa vichwa vya habari vya Google News. Chagua mada na ufungue hadithi katika kivinjari chako.</string>
     <string name="swipe_up_on_home">Telezesha kidole juu nyumbani</string>
     <string name="switch_between_grid_and_list">Badilisha kati ya gridi na orodha</string>
     <string name="switch_by_hand_or_on_a_schedule">Badili kwa mkono au kwa ratiba</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Unaweza kuunda hadi aina maalum $MAX_CUSTOM_CATEGORIES.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Unaweza kuhifadhi hadi wasifu $MAX_PROFILES_PER_APP hapa.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Mipangilio yako ya kizindua inayotumika na wasifu uliohifadhiwa husalia kwenye simu hii.</string>
-    <string name="your_default_google_news_topic_preference">Upendeleo wako chaguomsingi wa mada ya Google News.</string>
     <string name="your_recent_apps_are_already_shown_above">Programu zako za hivi majuzi tayari zimeonyeshwa hapo juu.</string>
     <string name="your_reusable_text_shelf">Rafu yako ya maandishi inayoweza kutumika tena</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Ratiba zako zitaendelea kuhifadhiwa na uendelee kufanya kazi.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Chagua programu unazotaka hapa. Unaweza kupanga skrini ya nyumbani baadaye.</string>
     <string name="no_installed_apps_available">Hakuna programu zilizosakinishwa zinazopatikana.</string>
     <string name="home_modes_limit_reached">Upeo wa aina za $count umefikiwa</string>
-    <string name="google_news_settings_hint">Washa Google News katika Mipangilio ili kuonyesha vichwa vya habari kando ya Nyumbani.</string>
     <string name="open_features">Fungua Vipengele</string>
     <string name="clock_line_spacing_value">Nafasi ya mstari: $value</string>
     <string name="app_widget_count">Wijeti za $count</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, nyuso nyeusi na vidhibiti vyeupe hupa kizindua mwonekano thabiti.</string>
     <string name="glacier">Barafu</string>
     <string name="gold">Dhahabu</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google news leo vichwa vya habari mada telezesha kipengele cha hiari</string>
     <string name="groups_camera_photo_music_and_video_apps">Hujumuisha programu za kamera, picha, muziki na video.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Funga</string>
     <string name="drawer_category_buttons">Vitufe vya kategoria chini</string>
     <string name="drawer_category_buttons_sub">Onyesha vitufe vya kategoria chini ya droo ya programu</string>
-    <string name="gesture_lock_screen">Funga skrini</string>
-    <string name="enable_lock_accessibility_service">Washa Kugusa mara mbili kufunga ya KabirUI katika mipangilio ya Ufikiaji.</string>
     <string name="lock_app">Funga programu</string>
     <string name="unlock_app">Fungua programu</string>
     <string name="app_lock_prompt_title">Programu imefungwa</string>

@@ -106,7 +106,7 @@ internal fun WidgetStylePicker(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    TextButton(onClick = onClose) {
+                    PineGlassSecondaryButton(onClick = onClose) {
                         Text(uiString(R.string.cancel))
                     }
                     PremiumButton(
@@ -166,13 +166,9 @@ internal fun WidgetStyleGrid(
                 if (clock) {
                     ClockStyleFace(index, previewTime, 72)
                 } else {
-                    BatteryStyleFace(
-                        index, 72, false, { .72f }, { batteryWidgetColor(batterySettings?.accent ?: 0, 72, false) },
-                        showPercentage = batterySettings?.showPercentage ?: true,
-                        showStatus = batterySettings?.showStatus ?: true,
-                        showChargingIndicator = batterySettings?.showChargingIndicator ?: true,
-                        surfaceAlpha = batterySettings?.surfaceAlpha ?: 1f
-                    )
+                    Box(Modifier.fillMaxWidth().aspectRatio(1.76f)) {
+                        BatteryChoicePreview(index, batterySettings)
+                    }
                 }
             }
         }

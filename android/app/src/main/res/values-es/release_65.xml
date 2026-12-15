@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="release65_heading">Novedades de la versión 6.5</string>
+    <string name="release65_dock">Dock flotante</string>
+    <string name="release65_dock_detail">Tus aplicaciones fijadas siguen visibles. El contorno del dock está desactivado de forma predeterminada; actívalo si prefieres un borde.</string>
+    <string name="release65_layout">Más espacio en Inicio</string>
+    <string name="release65_layout_detail">Los iconos tienen más espacio entre sí. Los menús tienen fondos opacos.</string>
+    <string name="release65_intro">Configuración más sencilla</string>
+    <string name="release65_intro_detail">La introducción te muestra Inicio, el cajón de aplicaciones y la búsqueda, una pantalla a la vez.</string>
+</resources>

@@ -220,14 +220,17 @@ def main() -> int:
             xml = dump_ui()
             tap_if_present(xml, "Agree and continue")
             continue
-        if "Pick your most-used apps" in xml:
+        if "Weather city" in xml and "Do later" in xml:
+            tap_if_present(xml, "Do later")
+            continue
+        if "Pick your most-used apps" in xml and "Choose myself" in xml:
             tap_if_present(xml, "Choose myself")
             continue
-        if "Pick your apps" in xml:
+        if "Pick your apps" in xml or "Pick your most-used apps" in xml:
             for app_name in ("Calendar", "Camera", "Chrome", "Clock"):
                 tap_if_present(xml, app_name)
                 xml = dump_ui()
-            tap_if_present(xml, "Arrange apps")
+            tap_if_present(xml, "Continue", "Arrange apps")
             continue
         if "Wallpaper Market" in xml and not picked_aurora:
             if tap_if_present(xml, "Nature"):
@@ -240,7 +243,6 @@ def main() -> int:
             "Set wallpaper",
             "Finish setup",
             "Use this home mode",
-            "See photos",
             "Start setup",
             "Continue with KabirUI",
             "Get started",

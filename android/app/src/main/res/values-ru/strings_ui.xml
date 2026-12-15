@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (ru) — Android resource translations -->
     <string name="app_name">Кабируи</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Размер сетки, свободное размещение, акцент и замок</string>
     <string name="settings_edit_tray_labels">Сократить этикетки в барах</string>
     <string name="settings_edit_tray_labels_sub">Покажите текст на обои, виджеты, приложения под каждой иконой.</string>
-    <string name="settings_google_news">Новости в Google</string>
-    <string name="settings_google_news_sub">Страница заголовков рядом с домом</string>
     <string name="settings_adaptive_home">Дом адаптирующийся</string>
     <string name="settings_adaptive_home_sub">Теперь удалены предлагаемые приложения, а не домашние профили.</string>
     <string name="settings_home_modes">Домашние модели</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Включите или отключите дополнительные функции запуска</string>
     <string name="settings_feature_open">Открыть %1$s</string>
     <string name="settings_feature_turn_off">Выключить %1$s?</string>
-    <string name="settings_feature_reset_news">Сохраненная тема Новостей Google будет сброшена.</string>
     <string name="settings_feature_remove_modes">Ваши режимы и расписания сохраняются. Автоматическое переключение приостанавливается, когда домашние режимы выключены; включенные расписания возобновляются при повторном включении.</string>
     <string name="settings_feature_keep_font">Выбранный вами шрифт остается активным, пока вы не выберете другой в настройках.</string>
     <string name="settings_feature_change_error">Не удалось обновить %1$s. Попробуйте еще раз.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Редактировать папку</string>
     <string name="enable">Включить</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Обязательно включите функции или добавьте короткие пути, когда захотите. Откройте KabirUI Market позже из приложений KabirUI в вашем ящике приложений.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Определить возможности Google News на рынке KabirUI для заголовков в доме.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Одобрить доступ к уведомлениям для отображения и управления воспроизведением.</string>
     <string name="enter_a_city">Войдите в город.</string>
     <string name="example_content">Примерное содержание</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Бесплатная размещение</string>
     <string name="gesture_profiles">Профили управления</string>
     <string name="get_started">Начнём с этого.</string>
-    <string name="google_news">Новости в Google</string>
     <string name="got_it">Я понял.</string>
     <string name="grid">Сетка макета</string>
-    <string name="headlines_beside_home">Заголовки рядом с домом</string>
     <string name="hidden_apps_are_locked">Скрытые приложения заблокированы</string>
     <string name="hidden_apps_stayed_locked">Скрытые приложения оставались заблокированными.</string>
     <string name="hide">Скрыться</string>
@@ -376,17 +370,6 @@
     <string name="name">Имя</string>
     <string name="new_home_mode">Новый домашний режим</string>
     <string name="new_mode">Новый режим</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Новости из Google News. Нажмите на статью, чтобы прочитать.</string>
-    <string name="news_for_you_topics">Для вас темы</string>
-    <string name="news_for_you_local_feed_note">Это смесь KabirUI выбранных вами тем RSS на этом устройстве, а не канал с рейтингом учетной записи Google.</string>
-    <string name="news_for_you_general_feed_note">Темы не выбраны. Показаны общие заголовки Новостей Google.</string>
-    <string name="news_open_google_news">Откройте Новости Google</string>
-    <string name="news_topic_for_you">Для вас</string>
-    <string name="news_topic_technology">Технологии</string>
-    <string name="news_topic_world">Мир</string>
-    <string name="news_topic_business">Бизнес</string>
-    <string name="news_topic_science">Наука</string>
-    <string name="news_topic_entertainment">Развлечения</string>
     <string name="no_kabirui_widgets_saved_here_yet">Пока здесь нет записанных виджетов KabirUI.</string>
     <string name="no_matches">Никаких совпадений</string>
     <string name="no_music_apps_found">Музыкальных приложений не найдено.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Открытые настройки</string>
     <string name="open_wallpaper_market">Открытый рынок обоев</string>
     <string name="opening_the_app_drawer">Открытие ящика приложений</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Открывается на эту тему, когда вы просматриваете Google News.</string>
     <string name="organize_categories">Организовать категории</string>
     <string name="pause_every_routine_at_once">Прекратите все процедуры сразу</string>
     <string name="performance">Производительность</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Начни слушать</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Начните с \"Все , если хотите каждый лицо \"</string>
     <string name="stays_on_your_phone">Оставайся на телефоне</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Истории открываются в браузере. Содержание поступает из RSS Google News.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Студии поддерживают заранее установленные режимы и передачу.</string>
     <string name="study_session">\" \" Учебная сессия</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Спокойный темп с сдержанным движением.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Знакомый дом 4×6 с цветом, соответствующим обои.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Стеклянный кольцо для телефона, часов и наушников</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Внутренний канал Google News с чипами темы. Нажмите на любую историю, чтобы открыть ее в браузере.</string>
     <string name="a_list_for_your_next_shop">Список для следующего магазина</string>
     <string name="a_little_fresh_air">- Небольшой свежий воздух.</string>
     <string name="a_little_space_for_focused_work">Небольшое пространство для сосредоточенной работы.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Включить доступ к использованию в настройках Android для отображения большинства используемых приложений.</string>
     <string name="enabled">Включено</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Вы можете переключить или расписать отдельные профили дома.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Включает страницу Google News слева от дома. Выберите по умолчанию тему в любое время из этой функции.</string>
     <string name="energy_beads">Энергетические кружки</string>
     <string name="enter_a_name_for_this_category">Введите имя для этой категории.</string>
     <string name="enter_a_valid_web_address">Введите действительный веб-адрес.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Стеклянные чипы</string>
     <string name="go_for_a_walk">Иди погуляй.</string>
     <string name="google">Гугл</string>
-    <string name="google_news_beside_home">Google News рядом с домом</string>
-    <string name="google_news_today_headlines_topics_swipe">Главные новости сегодня в Google</string>
     <string name="google_search_suggestion">Предложение поиска в Google</string>
     <string name="group_several_apps_in_one_app_open_routine">Группируйте несколько приложений в одну рутину открытия приложений</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Группируйте приложения, которые вы используете для школы, работы или проекта.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Листовая клетка</string>
     <string name="left">левый</string>
     <string name="link_board">Ссылка на доску</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Ссылки из поиска и Google News открываются в браузере системы. Старые пин-почки браузера изъяты.</string>
     <string name="liquid_core">Жидкое ядро</string>
     <string name="liquid_wave">Жидкая волна</string>
     <string name="loading_weather">Погода нагрузки…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Нет движения; изменения появляются мгновенно.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Применение разрешения для запуска событий не требуется. Приложения, наушники, разблокировка, экран, Wi-Fi, батарея и изменения питания проверяются во время работы KabirUI. Временные рутины могут работать в фоне.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Не требуется разрешения. Шрифты встроены в KabirUI.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Не требуется разрешения. Истории загружаются из Google News через интернет.</string>
     <string name="no_widgets_match_your_search">Никаких виджетов не было.</string>
     <string name="none">Никаких</string>
     <string name="notes_that_stay_close">Записки, которые остаются близкими</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Солнечный лук</string>
     <string name="sunset_arc">Западный арк</string>
     <string name="swipe_down_on_home">Сдвиг вниз по дому</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Сверните прямо из дома для заголовков новостей в Google. Выберите тему и откройте истории в браузере.</string>
     <string name="swipe_up_on_home">Сдвиг вверх по дому</string>
     <string name="switch_between_grid_and_list">Перейти между сетью и списком</string>
     <string name="switch_by_hand_or_on_a_schedule">Перевод вручную или по графику</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Вы можете создать до $MAX_CUSTOM_CATEGORIES пользовательских категорий.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Здесь вы можете сохранить до $MAX_PROFILES_PER_APP профилей.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Настройки актива и сохраненные профили остаются на этом телефоне.</string>
-    <string name="your_default_google_news_topic_preference">Предпочтение темы Google News.</string>
     <string name="your_recent_apps_are_already_shown_above">Ваши последние приложения уже показаны выше.</string>
     <string name="your_reusable_text_shelf">Ваш многоразовый текстовый пол</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Ваши рутинные действия сохранены и продолжают работать.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Выберите нужные вам приложения здесь. Вы можете настроить главный экран позже.</string>
     <string name="no_installed_apps_available">Установленных приложений нет.</string>
     <string name="home_modes_limit_reached">Достигнуто максимальное количество режимов $count.</string>
-    <string name="google_news_settings_hint">Включите Новости Google в настройках, чтобы заголовки отображались рядом с главной страницей.</string>
     <string name="open_features">Открытые функции</string>
     <string name="clock_line_spacing_value">Межстрочный интервал: $value.</string>
     <string name="app_widget_count">Виджеты $count</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, черные поверхности и белые элементы управления придают лаунчеру единообразный вид.</string>
     <string name="glacier">Ледник</string>
     <string name="gold">Золото</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">Новости Google сегодня заголовки тем, дополнительная функция пролистывания</string>
     <string name="groups_camera_photo_music_and_video_apps">Группирует приложения камеры, фото, музыки и видео.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Закрыть</string>
     <string name="drawer_category_buttons">Нижние кнопки категорий</string>
     <string name="drawer_category_buttons_sub">Показывать кнопки категорий внизу панели приложений</string>
-    <string name="gesture_lock_screen">Заблокировать экран</string>
-    <string name="enable_lock_accessibility_service">Включите двойное нажатие для блокировки KabirUI в настройках Спец. возможностей.</string>
     <string name="lock_app">Заблокировать приложение</string>
     <string name="unlock_app">Разблокировать приложение</string>
     <string name="app_lock_prompt_title">Приложение заблокировано</string>

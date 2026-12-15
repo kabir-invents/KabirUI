@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (ro) — Android resource translations -->
     <string name="app_name">KabirUI 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Dimensiunea grilei, plasare liberă, accent și blocare</string>
     <string name="settings_edit_tray_labels">Editați etichetele barelor</string>
     <string name="settings_edit_tray_labels_sub">Afișați textul de fundal, widget-uri, aplicații sub fiecare pictogramă. Oprit păstrează doar pictogramele.</string>
-    <string name="settings_google_news">Știri Google</string>
-    <string name="settings_google_news_sub">Pagina cu titluri de lângă acasă</string>
     <string name="settings_adaptive_home">Acasă adaptivă</string>
     <string name="settings_adaptive_home_sub">Acum banda de aplicații sugerate – nu profiluri de acasă</string>
     <string name="settings_home_modes">Moduri de acasă</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Activați sau dezactivați funcțiile opționale ale lansatorului</string>
     <string name="settings_feature_open">Deschide %1$s</string>
     <string name="settings_feature_turn_off">Opriți %1$s?</string>
-    <string name="settings_feature_reset_news">Subiectul dvs. de Știri Google salvat se va reseta.</string>
     <string name="settings_feature_remove_modes">Ecranele dvs. de pornire rămân salvate. Programele încep din nou când reactivați Modurile Acasă.</string>
     <string name="settings_feature_keep_font">Fontul selectat rămâne activ până când îl alegeți pe altul în Setări.</string>
     <string name="settings_feature_change_error">Nu s-a putut actualiza %1$s. Încearcă din nou.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Editați folderul</string>
     <string name="enable">Permite</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Activați funcții sau adăugați comenzi rapide oricând doriți. Deschideți KabirUI Market mai târziu din aplicațiile KabirUI din sertarul de aplicații.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Activați Știri Google în KabirUI Market pentru titlurile de lângă acasă.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Activați accesul la notificări pentru a afișa și controla redarea.</string>
     <string name="enter_a_city">Intrați într-un oraș</string>
     <string name="example_content">Exemplu de conținut</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Plasare gratuită</string>
     <string name="gesture_profiles">PROFILURI GESTURILOR</string>
     <string name="get_started">Începeți â</string>
-    <string name="google_news">Știri Google</string>
     <string name="got_it">Am înţeles</string>
     <string name="grid">Grilă de aspect</string>
-    <string name="headlines_beside_home">Titluri lângă casă</string>
     <string name="hidden_apps_are_locked">Aplicațiile ascunse sunt blocate</string>
     <string name="hidden_apps_stayed_locked">Aplicațiile ascunse au rămas blocate.</string>
     <string name="hide">Ascunde</string>
@@ -376,17 +370,6 @@
     <string name="name">Nume</string>
     <string name="new_home_mode">Nou mod acasă</string>
     <string name="new_mode">Mod nou</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Știri de la Știri Google. Atingeți o poveste pentru a citi.</string>
-    <string name="news_for_you_topics">Alege subiecte</string>
-    <string name="news_for_you_local_feed_note">Acesta este o combinație KabirUI a subiectelor RSS selectate de dvs. pe acest dispozitiv, nu un feed clasificat în cont Google.</string>
-    <string name="news_for_you_general_feed_note">Nu au fost selectate subiecte. Se afișează titluri generale de Știri Google.</string>
-    <string name="news_open_google_news">Deschideți Știri Google</string>
-    <string name="news_topic_for_you">Pentru dumneavoastră</string>
-    <string name="news_topic_technology">Tehnologie</string>
-    <string name="news_topic_world">Lume</string>
-    <string name="news_topic_business">Afaceri</string>
-    <string name="news_topic_science">Ştiinţă</string>
-    <string name="news_topic_entertainment">Divertisment</string>
     <string name="no_kabirui_widgets_saved_here_yet">Niciun widget KabirUI nu a fost salvat încă aici.</string>
     <string name="no_matches">Fără meciuri</string>
     <string name="no_music_apps_found">Nu s-au găsit aplicații muzicale.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Deschideți setările</string>
     <string name="open_wallpaper_market">Deschideți piața de fundal</string>
     <string name="opening_the_app_drawer">Deschiderea sertarului de aplicații</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Se deschide pe acest subiect când glisați către Știri Google.</string>
     <string name="organize_categories">Organizați categorii</string>
     <string name="pause_every_routine_at_once">Întrerupeți fiecare rutină deodată</string>
     <string name="performance">Performanţă</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Începe să asculți</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Începe cu Featured · răsfoiește Toate dacă vrei fiecare chip</string>
     <string name="stays_on_your_phone">Rămâne pe telefonul tău</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Poveștile se deschid în browser. Conținutul provine din RSS Google News.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Studiourile păstrează presetări și transferă. Comenzile de zi cu zi sunt disponibile sub Acasă și Utilizare.</string>
     <string name="study_session">â Sesiune de studiu</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Un ritm calm cu mișcare reținută.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">O casă familiară 4 × 6 cu culoarea tapetului.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Un inel sticlos pentru telefon, ceas și căști</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Un feed de Știri Google din stânga acasă cu cipuri de subiecte. Atinge orice poveste pentru a o deschide în browser.</string>
     <string name="a_list_for_your_next_shop">O listă pentru următorul tău magazin</string>
     <string name="a_little_fresh_air">Puțin aer proaspăt</string>
     <string name="a_little_space_for_focused_work">Puțin spațiu pentru muncă concentrată.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Activați Accesul de utilizare în setările Android pentru a afișa cele mai utilizate aplicații.</string>
     <string name="enabled">Activat</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Activează profiluri de acasă separate pe care le puteți comuta sau programa. Sertarul rămâne comun.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Activează pagina Știri Google din stânga casei. Alegeți oricând un subiect prestabilit din această funcție.</string>
     <string name="energy_beads">margele energetice</string>
     <string name="enter_a_name_for_this_category">Introduceți un nume pentru această categorie.</string>
     <string name="enter_a_valid_web_address">Introduceți o adresă web validă.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Chips de sticlă</string>
     <string name="go_for_a_walk">Mergi la o plimbare</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Știri Google lângă casă</string>
-    <string name="google_news_today_headlines_topics_swipe">știri google astăzi titluri subiecte glisați</string>
     <string name="google_search_suggestion">Sugestie de căutare Google</string>
     <string name="group_several_apps_in_one_app_open_routine">Grupați mai multe aplicații într-o rutină de deschidere a aplicației</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Grupați aplicațiile pe care le utilizați pentru școală, serviciu sau un proiect.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Celula frunzelor</string>
     <string name="left">stânga</string>
     <string name="link_board">Tablă de legături</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Linkurile din Căutare și Știri Google se deschid în browserul dvs. de sistem. Știfturile vechi ale sertarului browserului sunt șterse.</string>
     <string name="liquid_core">Miez lichid</string>
     <string name="liquid_wave">Val lichid</string>
     <string name="loading_weather">Se încarcă vremea…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Fără mișcare; modificările apar instantaneu.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Nu se solicită permisiunea pentru declanșatoarele de evenimente. Modificările aplicației, căștilor, deblocării, ecranului, Wi-Fi, bateriei și energiei sunt verificate în timp ce KabirUI rulează. Rutinele de timp pot rula în fundal. Numele Wi-Fi nu sunt citite niciodată.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Nu sunt necesare permisiuni. Fonturile sunt încorporate în KabirUI.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Nu sunt necesare permisiuni. Poveștile se încarcă din Știri Google pe internet.</string>
     <string name="no_widgets_match_your_search">Niciun widget nu corespunde căutării dvs.</string>
     <string name="none">nici unul</string>
     <string name="notes_that_stay_close">Note care rămân aproape</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Arcul Răsăritului</string>
     <string name="sunset_arc">Arcul apusului</string>
     <string name="swipe_down_on_home">Glisați în jos pe acasă</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Glisați spre dreapta de acasă pentru titlurile Știri Google. Alegeți un subiect și deschideți poveștile în browser.</string>
     <string name="swipe_up_on_home">Glisați în sus pe acasă</string>
     <string name="switch_between_grid_and_list">Comutați între grilă și listă</string>
     <string name="switch_by_hand_or_on_a_schedule">Comutați manual sau după un program</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Puteți crea până la $MAX_CUSTOM_CATEGORIES categorii personalizate.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Puteți salva până la $MAX_PROFILES_PER_APP profiluri aici.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Setările active ale lansatorului și profilurile salvate rămân pe acest telefon.</string>
-    <string name="your_default_google_news_topic_preference">Preferința dvs. implicită pentru subiecte Știri Google.</string>
     <string name="your_recent_apps_are_already_shown_above">Aplicațiile dvs. recente sunt deja afișate mai sus.</string>
     <string name="your_reusable_text_shelf">Raftul dvs. de text reutilizabil</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Rutinele tale rămân salvate și continuă să ruleze.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Alegeți aplicațiile dorite aici. Puteți aranja ecranul de start mai târziu.</string>
     <string name="no_installed_apps_available">Nu sunt disponibile aplicații instalate.</string>
     <string name="home_modes_limit_reached">Maximul de moduri $count a fost atins</string>
-    <string name="google_news_settings_hint">Activați Știri Google în Setări pentru a afișa titluri lângă Acasă.</string>
     <string name="open_features">Deschideți Caracteristici</string>
     <string name="clock_line_spacing_value">Spațiere între rânduri: $value</string>
     <string name="app_widget_count">widget-uri $count</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, suprafețele negre și comenzile albe oferă lansatorului un aspect consistent.</string>
     <string name="glacier">Gheţar</string>
     <string name="gold">Aur</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">știri google astăzi titluri subiecte glisați caracteristică opțională</string>
     <string name="groups_camera_photo_music_and_video_apps">Grupează aplicațiile pentru cameră, foto, muzică și video.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Închide</string>
     <string name="drawer_category_buttons">Butoane de categorie jos</string>
     <string name="drawer_category_buttons_sub">Afișează butoanele de categorie în partea de jos a sertarului de aplicații</string>
-    <string name="gesture_lock_screen">Blochează ecranul</string>
-    <string name="enable_lock_accessibility_service">Activează dubla atingere pentru blocare KabirUI în setările de Accesibilitate.</string>
     <string name="lock_app">Blochează aplicația</string>
     <string name="unlock_app">Deblochează aplicația</string>
     <string name="app_lock_prompt_title">Aplicație blocată</string>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (km) — Android resource translations -->
     <string name="app_name">KabirUI ៦</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">ទំហំក្រឡាចត្រង្គ កន្លែងទំនេរ ការសង្កត់សំឡេង និងសោ</string>
     <string name="settings_edit_tray_labels">កែសម្រួលស្លាករបារ</string>
     <string name="settings_edit_tray_labels_sub">បង្ហាញផ្ទាំងរូបភាព ធាតុក្រាហ្វិក អត្ថបទកម្មវិធីនៅក្រោមរូបតំណាងនីមួយៗ។ បិទរក្សារូបតំណាងតែប៉ុណ្ណោះ។</string>
-    <string name="settings_google_news">Google ព័ត៌មាន</string>
-    <string name="settings_google_news_sub">ទំព័រចំណងជើងក្បែរផ្ទះ</string>
     <string name="settings_adaptive_home">ផ្ទះអាដាប់ធ័រ</string>
     <string name="settings_adaptive_home_sub">ឥឡូវនេះដកកម្មវិធីដែលបានណែនាំ — មិនមែនជាទម្រង់ផ្ទះទេ។</string>
     <string name="settings_home_modes">របៀបផ្ទះ</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">បើក ឬបិទមុខងារកម្មវិធីបើកដំណើរការស្រេចចិត្ត</string>
     <string name="settings_feature_open">បើក %1$s</string>
     <string name="settings_feature_turn_off">បិទ %1$s?</string>
-    <string name="settings_feature_reset_news">ប្រធានបទ Google News ដែលបានរក្សាទុករបស់អ្នកនឹងកំណត់ឡើងវិញ។</string>
     <string name="settings_feature_remove_modes">អេក្រង់ដើមរបស់អ្នកត្រូវបានរក្សាទុក។ កាលវិភាគរបស់អ្នកចាប់ផ្តើមម្តងទៀត នៅពេលអ្នកបើកមុខងារ Home ឡើងវិញ។</string>
     <string name="settings_feature_keep_font">ពុម្ពអក្សរដែលបានជ្រើសរើសរបស់អ្នកនៅតែសកម្មរហូតដល់អ្នកជ្រើសរើសមួយផ្សេងទៀតនៅក្នុងការកំណត់។</string>
     <string name="settings_feature_change_error">មិនអាចធ្វើបច្ចុប្បន្នភាព %1$s បានទេ។ ព្យាយាមម្តងទៀត។</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">កែសម្រួលថត</string>
     <string name="enable">បើក</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">បើកមុខងារ ឬបន្ថែមផ្លូវកាត់នៅពេលណាដែលអ្នកចង់បាន។ បើកទីផ្សារ KabirUI នៅពេលក្រោយពីកម្មវិធី KabirUI នៅក្នុងថតកម្មវិធីរបស់អ្នក។</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">បើកដំណើរការ Google News នៅក្នុងទីផ្សារ KabirUI សម្រាប់ចំណងជើងនៅក្បែរផ្ទះ។</string>
     <string name="enable_notification_access_to_show_and_control_playback">បើកដំណើរការការជូនដំណឹងដើម្បីបង្ហាញ និងគ្រប់គ្រងការចាក់សារថ្មី។</string>
     <string name="enter_a_city">ចូលទីក្រុង</string>
     <string name="example_content">ខ្លឹមសារឧទាហរណ៍</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">កន្លែងទំនេរ</string>
     <string name="gesture_profiles">ប្រវត្តិរូបកាយវិការ</string>
     <string name="get_started">ចាប់​ផ្ដើម​</string>
-    <string name="google_news">Google ព័ត៌មាន</string>
     <string name="got_it">យល់ហើយ។</string>
     <string name="grid">ប្លង់ក្រឡាចត្រង្គ</string>
-    <string name="headlines_beside_home">ចំណងជើងក្បែរផ្ទះ</string>
     <string name="hidden_apps_are_locked">កម្មវិធីដែលលាក់ត្រូវបានចាក់សោ</string>
     <string name="hidden_apps_stayed_locked">កម្មវិធីដែលលាក់ត្រូវបានចាក់សោ។</string>
     <string name="hide">លាក់</string>
@@ -376,17 +370,6 @@
     <string name="name">ឈ្មោះ</string>
     <string name="new_home_mode">របៀបផ្ទះថ្មី។</string>
     <string name="new_mode">របៀបថ្មី។</string>
-    <string name="news_from_google_news_tap_a_story_to_read">ព័ត៌មានពី Google ព័ត៌មាន។ ប៉ះរឿងមួយដើម្បីអាន។</string>
-    <string name="news_for_you_topics">ជ្រើសរើសប្រធានបទ</string>
-    <string name="news_for_you_local_feed_note">នេះគឺជាការលាយបញ្ចូលគ្នា KabirUI នៃប្រធានបទ RSS ដែលបានជ្រើសរើសរបស់អ្នកនៅលើឧបករណ៍នេះ មិនមែនជាព័ត៌មានដែលមានចំណាត់ថ្នាក់គណនី Google ទេ។</string>
-    <string name="news_for_you_general_feed_note">គ្មានប្រធានបទត្រូវបានជ្រើសរើសទេ។ បង្ហាញចំណងជើងទូទៅរបស់ Google ព័ត៌មាន។</string>
-    <string name="news_open_google_news">បើក Google ព័ត៌មាន</string>
-    <string name="news_topic_for_you">សម្រាប់អ្នក</string>
-    <string name="news_topic_technology">បច្ចេកវិទ្យា</string>
-    <string name="news_topic_world">ពិភពលោក</string>
-    <string name="news_topic_business">អាជីវកម្ម</string>
-    <string name="news_topic_science">វិទ្យាសាស្ត្រ</string>
-    <string name="news_topic_entertainment">ការកំសាន្ត</string>
     <string name="no_kabirui_widgets_saved_here_yet">មិនមានធាតុក្រាហ្វិក KabirUI ត្រូវបានរក្សាទុកនៅទីនេះនៅឡើយទេ។</string>
     <string name="no_matches">គ្មានការប្រកួត</string>
     <string name="no_music_apps_found">រកមិនឃើញកម្មវិធីតន្ត្រីទេ។</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">បើកការកំណត់</string>
     <string name="open_wallpaper_market">បើកទីផ្សារផ្ទាំងរូបភាព</string>
     <string name="opening_the_app_drawer">កំពុងបើកថតកម្មវិធី</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">បើកលើប្រធានបទនេះ នៅពេលអ្នកអូសទៅ Google ព័ត៌មាន។</string>
     <string name="organize_categories">រៀបចំប្រភេទ</string>
     <string name="pause_every_routine_at_once">ផ្អាករាល់ទម្លាប់ក្នុងពេលតែមួយ</string>
     <string name="performance">ការសម្តែង</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">ចាប់ផ្តើមស្តាប់</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">ចាប់ផ្តើមជាមួយលក្ខណៈពិសេស · រកមើលទាំងអស់ប្រសិនបើអ្នកចង់បានគ្រប់មុខ</string>
     <string name="stays_on_your_phone">ស្ថិតនៅលើទូរសព្ទរបស់អ្នក។</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">រឿងបើកនៅក្នុងកម្មវិធីរុករករបស់អ្នក។ មាតិកាបានមកពី Google News RSS ។</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">ស្ទូឌីយោរក្សាការកំណត់ជាមុន និងផ្ទេរ។ ការគ្រប់គ្រងប្រចាំថ្ងៃ រស់នៅក្រោមផ្ទះ និងការប្រើប្រាស់។</string>
     <string name="study_session">âជន​សិក្សា</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">ល្បឿនស្ងប់ស្ងាត់ជាមួយនឹងចលនារារាំង។</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">ផ្ទះ 4×6 ដែលធ្លាប់ស្គាល់ជាមួយនឹងពណ៌ដែលត្រូវនឹងផ្ទាំងរូបភាព។</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">សំឡេងរោទ៍សម្រាប់ទូរស័ព្ទ នាឡិកា និងកាសស្តាប់ត្រចៀករបស់អ្នក។</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">មតិព័ត៌មាន Google News ដែលនៅខាងឆ្វេងពីគេហដ្ឋានជាមួយបន្ទះឈីបប្រធានបទ។ ប៉ះរឿងណាមួយដើម្បីបើកវានៅក្នុងកម្មវិធីរុករករបស់អ្នក។</string>
     <string name="a_list_for_your_next_shop">បញ្ជីសម្រាប់ហាងបន្ទាប់របស់អ្នក។</string>
     <string name="a_little_fresh_air">ខ្យល់ស្រស់បន្តិច</string>
     <string name="a_little_space_for_focused_work">កន្លែងតូចមួយសម្រាប់ការងារផ្តោតអារម្មណ៍។</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">បើកដំណើរការប្រើប្រាស់ក្នុងការកំណត់ Android ដើម្បីបង្ហាញកម្មវិធីដែលប្រើច្រើនបំផុត។</string>
     <string name="enabled">បានបើក</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">បើកដំណើរការទម្រង់ផ្ទះដាច់ដោយឡែកដែលអ្នកអាចប្តូរ ឬកំណត់ពេលបាន។ Drawer បន្តចែករំលែក។</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">បើកទំព័រ Google News នៅខាងឆ្វេងផ្ទះ។ ជ្រើសរើសប្រធានបទលំនាំដើមគ្រប់ពេលពីមុខងារនេះ។</string>
     <string name="energy_beads">អង្កាំថាមពល</string>
     <string name="enter_a_name_for_this_category">បញ្ចូលឈ្មោះសម្រាប់ប្រភេទនេះ។</string>
     <string name="enter_a_valid_web_address">បញ្ចូលអាសយដ្ឋានគេហទំព័រត្រឹមត្រូវ។</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">បន្ទះសៀគ្វីកញ្ចក់</string>
     <string name="go_for_a_walk">ទៅដើរលេង</string>
     <string name="google">ហ្គូហ្គល</string>
-    <string name="google_news_beside_home">Google News នៅក្បែរផ្ទះ</string>
-    <string name="google_news_today_headlines_topics_swipe">google news today ចំណងជើងប្រធានបទ អូស</string>
     <string name="google_search_suggestion">ការណែនាំស្វែងរកតាម Google</string>
     <string name="group_several_apps_in_one_app_open_routine">ដាក់ជាក្រុមកម្មវិធីជាច្រើននៅក្នុងទម្លាប់បើកកម្មវិធីមួយ។</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">ដាក់ជាក្រុមកម្មវិធីដែលអ្នកប្រើសម្រាប់សាលារៀន ការងារ ឬគម្រោង។</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">កោសិកាស្លឹក</string>
     <string name="left">ឆ្វេង</string>
     <string name="link_board">បន្ទះភ្ជាប់</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">តំណភ្ជាប់ពីការស្វែងរក និងព័ត៌មាន Google បើកនៅក្នុងកម្មវិធីរុករកតាមអ៊ីនធឺណិតរបស់អ្នក។ ម្ជុលថតកម្មវិធីរុករកចាស់ត្រូវបានសម្អាត។</string>
     <string name="liquid_core">ស្នូលរាវ</string>
     <string name="liquid_wave">រលករាវ</string>
     <string name="loading_weather">កំពុងផ្ទុកអាកាសធាតុ…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">គ្មានចលនា; ការផ្លាស់ប្តូរលេចឡើងភ្លាមៗ។</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">គ្មាន​ការ​អនុញ្ញាត​ឱ្យ​មាន​ការ​ជំរុញ​ឱ្យ​មាន​ព្រឹត្តិការណ៍​។ កម្មវិធី កាស ដោះសោ អេក្រង់ វ៉ាយហ្វាយ ថ្ម និងការផ្លាស់ប្តូរថាមពលត្រូវបានពិនិត្យ ខណៈពេលដែល KabirUI កំពុងដំណើរការ។ ទម្លាប់ពេលវេលាអាចដំណើរការនៅផ្ទៃខាងក្រោយ។ ឈ្មោះ Wi-Fi មិនដែលអានទេ។</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">មិនត្រូវការការអនុញ្ញាតទេ។ ពុម្ពអក្សរត្រូវបានបង្កើតឡើងនៅក្នុង KabirUI ។</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">មិនត្រូវការការអនុញ្ញាតទេ។ រឿងរ៉ាវផ្ទុកឡើងពី Google ព័ត៌មានតាមអ៊ីនធឺណិត។</string>
     <string name="no_widgets_match_your_search">គ្មានធាតុក្រាហ្វិកដែលត្រូវគ្នានឹងការស្វែងរករបស់អ្នកទេ។</string>
     <string name="none">គ្មាន</string>
     <string name="notes_that_stay_close">ចំណាំដែលនៅជិត</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">ធ្នូព្រះអាទិត្យ</string>
     <string name="sunset_arc">ថ្ងៃលិចធ្នូ</string>
     <string name="swipe_down_on_home">អូសចុះក្រោមនៅលើផ្ទះ</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">អូសទៅស្តាំពីផ្ទះសម្រាប់ចំណងជើងព័ត៌មាន Google ។ ជ្រើសរើសប្រធានបទមួយ ហើយបើករឿងនៅក្នុងកម្មវិធីរុករករបស់អ្នក។</string>
     <string name="swipe_up_on_home">អូសឡើងលើផ្ទះ</string>
     <string name="switch_between_grid_and_list">ប្តូររវាងក្រឡាចត្រង្គ និងបញ្ជី</string>
     <string name="switch_by_hand_or_on_a_schedule">ប្តូរដោយដៃឬតាមកាលវិភាគ</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">អ្នកអាចបង្កើតបានរហូតដល់ $MAX_CUSTOM_CATEGORIES ប្រភេទផ្ទាល់ខ្លួន។</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">អ្នកអាចរក្សាទុកបានរហូតដល់ $MAX_PROFILES_PER_APP ទម្រង់នៅទីនេះ។</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">ការកំណត់កម្មវិធីបើកដំណើរការសកម្មរបស់អ្នក និងទម្រង់ដែលបានរក្សាទុកនៅតែមាននៅលើទូរសព្ទនេះ។</string>
-    <string name="your_default_google_news_topic_preference">ចំណូលចិត្តប្រធានបទ Google News លំនាំដើមរបស់អ្នក។</string>
     <string name="your_recent_apps_are_already_shown_above">កម្មវិធីថ្មីៗរបស់អ្នកត្រូវបានបង្ហាញខាងលើរួចហើយ។</string>
     <string name="your_reusable_text_shelf">ធ្នើអត្ថបទដែលអាចប្រើឡើងវិញបានរបស់អ្នក។</string>
     <string name="your_routines_stay_saved_and_continue_to_run">ទម្លាប់របស់អ្នកត្រូវបានរក្សាទុក ហើយបន្តដំណើរការ។</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">ជ្រើសរើសកម្មវិធីដែលអ្នកចង់បាននៅទីនេះ។ អ្នកអាចរៀបចំអេក្រង់ដើមនៅពេលក្រោយ។</string>
     <string name="no_installed_apps_available">មិនមានកម្មវិធីដែលបានដំឡើងទេ។</string>
     <string name="home_modes_limit_reached">ឈានដល់របៀប $count អតិបរមា</string>
-    <string name="google_news_settings_hint">បើកដំណើរការ Google News នៅក្នុងការកំណត់ ដើម្បីបង្ហាញចំណងជើងនៅក្បែរទំព័រដើម។</string>
     <string name="open_features">បើកលក្ខណៈពិសេស</string>
     <string name="clock_line_spacing_value">គម្លាតបន្ទាត់៖ $value</string>
     <string name="app_widget_count">ធាតុក្រាហ្វិក $count</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans ផ្ទៃខ្មៅ និងការត្រួតពិនិត្យពណ៌សផ្តល់ឱ្យកម្មវិធីបើកដំណើរការនូវរូបរាងជាប់លាប់។</string>
     <string name="glacier">ផ្ទាំងទឹកកក</string>
     <string name="gold">មាស</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">ព័ត៌មាន google ថ្ងៃនេះ ចំណងជើងប្រធានបទ អូសមុខងារស្រេចចិត្ត</string>
     <string name="groups_camera_photo_music_and_video_apps">កម្មវិធីកាមេរ៉ា រូបថត តន្ត្រី និងវីដេអូជាក្រុម។</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">បិទ</string>
     <string name="drawer_category_buttons">ប៊ូតុងប្រភេទខាងក្រោម</string>
     <string name="drawer_category_buttons_sub">បង្ហាញប៊ូតុងប្រភេទនៅផ្នែកខាងក្រោមនៃថតកម្មវិធី</string>
-    <string name="gesture_lock_screen">ចាក់សោអេក្រង់</string>
-    <string name="enable_lock_accessibility_service">បើក KabirUI ចុចពីរដងដើម្បីចាក់សោ ក្នុងការកំណត់ភាពងាយស្រួល។</string>
     <string name="lock_app">ចាក់សោកម្មវិធី</string>
     <string name="unlock_app">ដោះសោកម្មវិធី</string>
     <string name="app_lock_prompt_title">កម្មវិធីត្រូវបានចាក់សោ</string>

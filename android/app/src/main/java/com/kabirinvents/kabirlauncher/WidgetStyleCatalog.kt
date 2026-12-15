@@ -5,6 +5,10 @@ package com.kabirinvents.kabirlauncher
  * entries in place and append new choices so saved homes continue to render the same.
  */
 internal object WidgetStyleCatalog {
+    const val CLASSIC_BATTERY_STYLE = 58
+    const val SOLID_BATTERY_STYLE = 59
+    private const val RETIRED_THIN_BATTERY_STYLE = 60
+    val pickerBatteryStyles = listOf(0, CLASSIC_BATTERY_STYLE, SOLID_BATTERY_STYLE)
     val clockNames = listOf(
         "Clear face",
         "Local Time",
@@ -124,7 +128,9 @@ internal object WidgetStyleCatalog {
         "Dot Matrix",
         "Power Sweep",
         "Soft Cell",
-        "Current Wave"
+        "Current Wave",
+        "Classic bar",
+        "Solid fill"
     )
 
     private val clockGroups = linkedMapOf(
@@ -146,7 +152,7 @@ internal object WidgetStyleCatalog {
 
     // Only these IDs are available for new 6.0 layouts. Legacy IDs still render and restore.
     private val releasedClockStyles = setOf(0)
-    private val releasedBatteryStyles = setOf(0)
+    private val releasedBatteryStyles = pickerBatteryStyles.toSet()
 
     private fun releasedStyles(kind: String): Set<Int> = when (kind) {
         "clock" -> releasedClockStyles
@@ -157,7 +163,7 @@ internal object WidgetStyleCatalog {
     private val curatedGroups = setOf("Featured", "All", "New")
 
     fun groups(kind: String): List<String> {
-        if (releasedStyles(kind).size <= 1) return listOf("All")
+        if (releasedStyles(kind).size <= 4) return listOf("All")
         val groups = if (kind == "clock") clockGroups.keys else batteryGroups.keys
         return (listOf("Featured", "All", "New") + groups).filter { stylesInGroup(kind, it).isNotEmpty() }
     }
@@ -190,10 +196,13 @@ internal object WidgetStyleCatalog {
 
     /** Backup validation follows widget registries while retaining the legacy non-widget style range. */
     fun savedStyleLimit(kind: String): Int = when (kind) {
-        "clock", "battery" -> maxStyle(kind)
+        "battery" -> RETIRED_THIN_BATTERY_STYLE
+        "clock" -> maxStyle(kind)
         else -> 16
     }
 
-    fun normalize(kind: String, style: Int): Int = style.coerceIn(0, maxStyle(kind))
+    fun normalize(kind: String, style: Int): Int =
+        if (kind == "battery" && style == RETIRED_THIN_BATTERY_STYLE) CLASSIC_BATTERY_STYLE
+        else style.coerceIn(0, maxStyle(kind))
 }
 

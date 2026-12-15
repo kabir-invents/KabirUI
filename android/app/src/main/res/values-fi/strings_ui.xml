@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (fi) — Android resource translations -->
     <string name="app_name">KabirUI 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Ristikkokoko, vapaa sijoitus, korostus ja lukko</string>
     <string name="settings_edit_tray_labels">Muokkaa palkin tunnisteita</string>
     <string name="settings_edit_tray_labels_sub">Näytä taustakuva, widgetit, sovellusteksti jokaisen kuvakkeen alla. Pois päältä säilyttää vain kuvakkeet.</string>
-    <string name="settings_google_news">Google-uutiset</string>
-    <string name="settings_google_news_sub">Otsikkosivu etusivun vieressä</string>
     <string name="settings_adaptive_home">Mukautuva koti</string>
     <string name="settings_adaptive_home_sub">Nyt lista ehdotettuja sovelluksia – ei kotiprofiileja</string>
     <string name="settings_home_modes">Kotitilat</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Ota valinnaiset käynnistysominaisuudet käyttöön tai poista ne käytöstä</string>
     <string name="settings_feature_open">Avaa %1$s</string>
     <string name="settings_feature_turn_off">Sammuta %1$s?</string>
-    <string name="settings_feature_reset_news">Tallentamasi Google-uutisten aihe nollataan.</string>
     <string name="settings_feature_remove_modes">Aloitusnäytösi pysyvät tallennettuina. Aikataulusi alkavat uudelleen, kun otat Kotitilat takaisin käyttöön.</string>
     <string name="settings_feature_keep_font">Valitsemasi fontti pysyy aktiivisena, kunnes valitset toisen fontin asetuksista.</string>
     <string name="settings_feature_change_error">Ei voitu päivittää %1$s. Yritä uudelleen.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Muokkaa kansiota</string>
     <string name="enable">Ota käyttöön</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Ota ominaisuudet käyttöön tai lisää pikakuvakkeita milloin haluat. Avaa KabirUI Market myöhemmin sovelluslaatikon KabirUI-sovelluksista.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Ota Google-uutiset käyttöön KabirUI Marketissa, jotta näet kotisivun vieressä olevat otsikot.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Ota käyttöön ilmoitusten käyttöoikeus näyttääksesi ja ohjataksesi toistoa.</string>
     <string name="enter_a_city">Anna kaupunki</string>
     <string name="example_content">Esimerkki sisällöstä</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Vapaa sijoitus</string>
     <string name="gesture_profiles">ELEPROFIILIT</string>
     <string name="get_started">Aloita â</string>
-    <string name="google_news">Google-uutiset</string>
     <string name="got_it">Selvä</string>
     <string name="grid">Asetteluruudukko</string>
-    <string name="headlines_beside_home">Otsikot kodin vieressä</string>
     <string name="hidden_apps_are_locked">Piilotetut sovellukset on lukittu</string>
     <string name="hidden_apps_stayed_locked">Piilotetut sovellukset pysyivät lukittuina.</string>
     <string name="hide">Piilottaa</string>
@@ -376,17 +370,6 @@
     <string name="name">Nimi</string>
     <string name="new_home_mode">Uusi kotitila</string>
     <string name="new_mode">Uusi tila</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Uutisia Google-uutisista. Napauta tarinaa lukeaksesi.</string>
-    <string name="news_for_you_topics">Valitse aiheita</string>
-    <string name="news_for_you_local_feed_note">Tämä on KabirUI-yhdistelmä valitsemistasi RSS-aiheista tällä laitteella, ei Google-tilin arvostettu syöte.</string>
-    <string name="news_for_you_general_feed_note">Ei valittuja aiheita. Näytetään yleiset Google-uutisten otsikot.</string>
-    <string name="news_open_google_news">Avaa Google-uutiset</string>
-    <string name="news_topic_for_you">Sinulle</string>
-    <string name="news_topic_technology">Tekniikka</string>
-    <string name="news_topic_world">Maailman</string>
-    <string name="news_topic_business">Liiketoimintaa</string>
-    <string name="news_topic_science">Tiede</string>
-    <string name="news_topic_entertainment">Viihde</string>
     <string name="no_kabirui_widgets_saved_here_yet">KabirUI-widgetejä ei ole vielä tallennettu tänne.</string>
     <string name="no_matches">Ei osumia</string>
     <string name="no_music_apps_found">Musiikkisovelluksia ei löytynyt.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Avaa asetukset</string>
     <string name="open_wallpaper_market">Avaa Wallpaper Market</string>
     <string name="opening_the_app_drawer">Sovelluslaatikon avaaminen</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Avautuu tästä aiheesta, kun pyyhkäiset Google-uutisiin.</string>
     <string name="organize_categories">Järjestä luokat</string>
     <string name="pause_every_routine_at_once">Keskeytä jokainen rutiini kerralla</string>
     <string name="performance">Suorituskyky</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Aloita kuunteleminen</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Aloita kohdasta Esittely · Selaa kaikkia, jos haluat kaikki kasvot</string>
     <string name="stays_on_your_phone">Pysyy puhelimessasi</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Tarinat avautuvat selaimessasi. Sisältö tulee Google News RSS:stä.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Studiot säilyttävät esiasetukset ja siirtävät. Päivittäiset säätimet ovat Koti ja käyttö -kohdassa.</string>
     <string name="study_session">â Opintojakso</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Rauhallinen vauhti hillityllä liikkeellä.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">Tuttu 4 × 6 -koti taustakuvan väreillä.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Lasimainen sormus puhelimeen, kelloon ja kuulokkeisiin</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Kodin vasemmalla puolella oleva Google-uutissyöte, jossa on aihepiirejä. Napauta mitä tahansa tarinaa avataksesi sen selaimessasi.</string>
     <string name="a_list_for_your_next_shop">Lista seuraavaa kauppaasi varten</string>
     <string name="a_little_fresh_air">Vähän raitista ilmaa</string>
     <string name="a_little_space_for_focused_work">Vähän tilaa keskittyneelle työlle.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Ota Usage Access käyttöön Android-asetuksissa nähdäksesi eniten käytetyt sovellukset.</string>
     <string name="enabled">Käytössä</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Ottaa käyttöön erilliset kotiprofiilit, joita voit vaihtaa tai ajoittaa. Laatikko pysyy yhteisenä.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Ottaa käyttöön Google News -sivun etusivun vasemmalla puolella. Valitse oletusaihe milloin tahansa tästä ominaisuudesta.</string>
     <string name="energy_beads">Energiahelmiä</string>
     <string name="enter_a_name_for_this_category">Anna tälle luokalle nimi.</string>
     <string name="enter_a_valid_web_address">Anna kelvollinen verkko-osoite.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Lasilastut</string>
     <string name="go_for_a_walk">Mennä kävelylle</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Google-uutiset kodin vieressä</string>
-    <string name="google_news_today_headlines_topics_swipe">google-uutiset tänään otsikot aiheet pyyhkäisemällä</string>
     <string name="google_search_suggestion">Google-hakuehdotus</string>
     <string name="group_several_apps_in_one_app_open_routine">Ryhmittele useita sovelluksia yhdeksi sovelluksen avaamisrutiiniksi</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Ryhmittele sovellukset, joita käytät koulussa, töissä tai projekteissa.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Lehtisolu</string>
     <string name="left">vasemmalle</string>
     <string name="link_board">Linkkitaulu</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Haun ja Google-uutisten linkit avautuvat järjestelmäselaimessasi. Vanhat selaimen vetolaatikon nastat on tyhjennetty.</string>
     <string name="liquid_core">Nestemäinen ydin</string>
     <string name="liquid_wave">Liquid Wave</string>
     <string name="loading_weather">Ladataan säätä…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Ei liikettä; muutokset näkyvät välittömästi.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Ei lupakehotteita tapahtuman laukaisuille. Sovellus, kuulokkeet, lukituksen avaus, näyttö, Wi-Fi, akku ja virta tarkistetaan, kun KabirUI on käynnissä. Aikarutiinit voivat toimia taustalla. Wi-Fi-nimiä ei koskaan lueta.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Lupia ei tarvita. Fontit on rakennettu KabirUI:iin.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Lupia ei tarvita. Tarinat ladataan Google-uutisista Internetin kautta.</string>
     <string name="no_widgets_match_your_search">Mikään widget ei vastaa hakuasi.</string>
     <string name="none">ei yhtään</string>
     <string name="notes_that_stay_close">Muistiinpanoja, jotka pysyvät lähellä</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Auringonnousun kaari</string>
     <string name="sunset_arc">Auringonlaskun kaari</string>
     <string name="swipe_down_on_home">Pyyhkäise alas kotona</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Pyyhkäise oikealle kotoa nähdäksesi Google-uutisten otsikot. Valitse aihe ja avaa tarinat selaimessasi.</string>
     <string name="swipe_up_on_home">Pyyhkäise ylös kotona</string>
     <string name="switch_between_grid_and_list">Vaihda ruudukon ja luettelon välillä</string>
     <string name="switch_by_hand_or_on_a_schedule">Vaihda käsin tai aikataulun mukaan</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">Voit luoda enintään $MAX_CUSTOM_CATEGORIES mukautettua luokkaa.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">Voit tallentaa jopa $MAX_PROFILES_PER_APP profiilia tänne.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Aktiiviset käynnistysasetukset ja tallennetut profiilit pysyvät tässä puhelimessa.</string>
-    <string name="your_default_google_news_topic_preference">Google-uutisten oletusaiheasetuksesi.</string>
     <string name="your_recent_apps_are_already_shown_above">Viimeisimmät sovelluksesi näkyvät jo yllä.</string>
     <string name="your_reusable_text_shelf">Uudelleen käytettävä tekstihyllysi</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Rutiinisi pysyvät tallennettuina ja jatkuvat.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Valitse täältä haluamasi sovellukset. Voit järjestää aloitusnäytön myöhemmin.</string>
     <string name="no_installed_apps_available">Asennettuja sovelluksia ei ole saatavilla.</string>
     <string name="home_modes_limit_reached">$count-tilojen enimmäismäärä saavutettu</string>
-    <string name="google_news_settings_hint">Ota Google-uutiset käyttöön asetuksista, niin otsikot näkyvät Koti-kohdan vieressä.</string>
     <string name="open_features">Avaa Ominaisuudet</string>
     <string name="clock_line_spacing_value">Riviväli: $value</string>
     <string name="app_widget_count">$count-widgetit</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, mustat pinnat ja valkoiset säätimet antavat kantoraketille yhtenäisen ilmeen.</string>
     <string name="glacier">Jäätikkö</string>
     <string name="gold">Kulta</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google-uutiset tänään otsikoita aiheita pyyhkäisemällä valinnainen ominaisuus</string>
     <string name="groups_camera_photo_music_and_video_apps">Ryhmittelee kamera-, valokuva-, musiikki- ja videosovelluksia.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Sulje</string>
     <string name="drawer_category_buttons">Alareunan kategoriapainikkeet</string>
     <string name="drawer_category_buttons_sub">Näytä kategoriapainikkeet sovellusvalikon alareunassa</string>
-    <string name="gesture_lock_screen">Lukitse näyttö</string>
-    <string name="enable_lock_accessibility_service">Ota KabirUI-kaksoisnapautuslukitus käyttöön Esteettömyys-asetuksissa.</string>
     <string name="lock_app">Lukitse sovellus</string>
     <string name="unlock_app">Poista sovelluksen lukitus</string>
     <string name="app_lock_prompt_title">Sovellus lukittu</string>

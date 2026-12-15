@@ -44,6 +44,7 @@ internal object LauncherBackup {
     private val SAFE_WALLPAPER_SOURCE_PATH = Regex("^assets/wallpapers/m([0-7])_source\\.webp$")
     private val SAFE_ICON_PATH = Regex("^assets/icons/m([0-7])_i(0|[1-9][0-9]{0,2})\\.bin$")
 
+    private val discardedSharedSettings = setOf("today_news_topic")
     private val sharedTypes = linkedMapOf(
         AppDrawerStore.PREF_KEY to "string",
         "hidden_v2" to "string",
@@ -68,7 +69,6 @@ internal object LauncherBackup {
         "adaptive_usage_enabled" to "boolean",
         "adaptive_setup_picks" to "string",
         "adaptive_now_opens" to "string",
-        "today_news_topic" to "string",
         KabirUiFeatureModules.PREF_KEY to "string",
         "power" to "int",
         "onboard_v2" to "boolean",
@@ -175,9 +175,8 @@ internal object LauncherBackup {
     fun restore(
         context: Context,
         prefs: SharedPreferences,
-        source: Uri
+        parsed: ParsedBackup
     ): LauncherBackupSummary {
-        val parsed = readAndValidate(context, source)
         val token = UUID.randomUUID().toString()
         val iconRoot = File(context.filesDir, "launcher_backup_icons").apply { mkdirs() }
         val iconStage = File(iconRoot, ".stage-$token")
@@ -298,7 +297,7 @@ internal object LauncherBackup {
         }
     }
 
-    private data class ModeRow(
+    internal data class ModeRow(
         val id: String,
         val name: String,
         val snapshot: JSONObject,
@@ -307,20 +306,20 @@ internal object LauncherBackup {
         val sourceWallpaperAsset: String? = null
     )
 
-    private data class ParsedBackup(
+    internal data class ParsedBackup(
         val stageDirectory: File,
         val assets: Map<String, File>,
         val modes: List<ModeRow>,
         val activeModeId: String,
         val schedules: List<ModeSchedule>,
         val sharedSettings: Map<String, Any>,
-        var widgetPlacementsSkipped: Int
+        val widgetPlacementsSkipped: Int
     )
 
     private data class WallpaperSwap(val target: File, val temporary: File?, val backup: File, var backedUp: Boolean = false, var installed: Boolean = false)
     private class ByteCounter(var value: Long = 0L)
 
-    private fun readAndValidate(context: Context, source: Uri): ParsedBackup {
+    internal fun readAndValidate(context: Context, source: Uri): ParsedBackup {
         val stage = File(context.cacheDir, "launcher-backup-${UUID.randomUUID()}").apply { mkdirs() }
         val files = linkedMapOf<String, File>()
         val seen = mutableSetOf<String>()
@@ -482,9 +481,10 @@ internal object LauncherBackup {
     }
 
     private fun parseSharedSettings(raw: JSONObject): Map<String, Any> {
-        if (raw.keys().asSequence().any { it !in sharedTypes }) fail("This backup contains an unsupported setting.")
+        if (raw.keys().asSequence().any { it !in sharedTypes && it !in discardedSharedSettings }) fail("This backup contains an unsupported setting.")
         val parsed = linkedMapOf<String, Any>()
         raw.keys().forEach { key ->
+            if (key in discardedSharedSettings) return@forEach
             val row = raw.optJSONObject(key) ?: fail("A saved setting is invalid.")
             if (row.keys().asSequence().toSet() != setOf("type", "value") || row.optString("type") != sharedTypes[key]) fail("A saved setting has the wrong type.")
             val value = row.opt("value")
@@ -501,8 +501,13 @@ internal object LauncherBackup {
                 "string" -> value as? String ?: fail("A saved setting has the wrong type.")
                 else -> fail("A saved setting type is unsupported.")
             }
-            validateSharedValue(key, parsedValue)
-            parsed[key] = parsedValue
+            val compatibleValue = when {
+                key == "double_tap_action" && parsedValue == "lock" -> configuredDoubleTapAction("lock")
+                key == KabirUiFeatureModules.PREF_KEY -> KabirUiFeatureModules.encode(KabirUiFeatureModules.decode(parsedValue as String))
+                else -> parsedValue
+            }
+            validateSharedValue(key, compatibleValue)
+            parsed[key] = compatibleValue
         }
         return parsed
     }
@@ -524,15 +529,12 @@ internal object LauncherBackup {
             "recent_app_count" -> if ((value as Int) !in 1..5) fail("The recent apps setting is invalid.")
             "power" -> if ((value as Int) !in 1..1000) fail("The performance setting is invalid.")
             "accessibility_text_scale" -> if ((value as Float).let { !it.isFinite() || it !in .85f..1.35f }) fail("The text size setting is invalid.")
-            "double_tap_action" -> if ((value as String) !in setOf("search", "drawer", "settings", "edit", "none")) fail("A gesture setting is invalid.")
+            "double_tap_action" -> if ((value as String) !in homeGestureActions) fail("A gesture setting is invalid.")
             "swipe_down_action" -> if ((value as String) !in setOf("search", "drawer")) fail("A gesture setting is invalid.")
             "swipe_up_action" -> if ((value as String) !in homeSwipeActions) fail("A gesture setting is invalid.")
             KabirUiFeatureModules.PREF_KEY -> {
                 val decoded = KabirUiFeatureModules.decode(value as String)
                 if (decoded.any { it !in KabirUiFeatureModules.ids }) fail("The KabirUI feature list in this backup is invalid.")
-            }
-            "today_news_topic" -> if ((value as String) !in googleNewsTopics) {
-                fail("The Google News topic in this backup is invalid.")
             }
         }
     }
@@ -662,7 +664,8 @@ internal object LauncherBackup {
     private fun encodeSharedSettings(prefs: SharedPreferences): JSONObject = JSONObject().apply {
         sharedTypes.forEach { (key, expectedType) ->
             if (key == AppDrawerStore.PREF_KEY) return@forEach
-            val value = prefs.all[key] ?: return@forEach
+            val savedValue = prefs.all[key] ?: return@forEach
+            val value = if (key == "double_tap_action" && savedValue == "lock") configuredDoubleTapAction("lock") else savedValue
             val type = when (value) { is String -> "string"; is Boolean -> "boolean"; is Int -> "int"; is Float -> "float"; else -> fail("A saved setting cannot be included in a backup.") }
             if (type != expectedType) fail("A saved setting has an unsupported type.")
             validateSharedValue(key, value)

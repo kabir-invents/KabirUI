@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (eu) — Android resource translations -->
     <string name="app_name">KabirUI 6</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">Sarearen tamaina, kokapen librea, azentua eta blokeoa</string>
     <string name="settings_edit_tray_labels">Editatu barra etiketak</string>
     <string name="settings_edit_tray_labels_sub">Erakutsi horma-papera, widget-ak, aplikazioen testua ikono bakoitzaren azpian. Desaktibatuta ikonoak soilik gordetzen ditu.</string>
-    <string name="settings_google_news">Google Albisteak</string>
-    <string name="settings_google_news_sub">Tituluen orria etxearen ondoan</string>
     <string name="settings_adaptive_home">Etxe Egokigarria</string>
     <string name="settings_adaptive_home_sub">Orain iradokitako aplikazioen zerrenda, ez etxeko profilak</string>
     <string name="settings_home_modes">Hasierako moduak</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">Aktibatu edo desaktibatu abiarazlearen aukerako eginbideak</string>
     <string name="settings_feature_open">Ireki %1$s</string>
     <string name="settings_feature_turn_off">%1$s itzali?</string>
-    <string name="settings_feature_reset_news">Gordetako Google News gaia berrezarri egingo da.</string>
     <string name="settings_feature_remove_modes">Zure hasierako pantailak gordetzen dira. Zure ordutegiak berriro hasten dira hasierako moduak berriro aktibatzen dituzunean.</string>
     <string name="settings_feature_keep_font">Hautatutako letra-tipoa aktibo egongo da Ezarpenetan beste bat aukeratzen duzun arte.</string>
     <string name="settings_feature_change_error">Ezin izan da eguneratu %1$s. Saiatu berriro.</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">Editatu karpeta</string>
     <string name="enable">Gaitu</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">Gaitu eginbideak edo gehitu lasterbideak nahi duzunean. Ireki KabirUI Market geroago zure aplikazioen tiraderako KabirUI aplikazioetatik.</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">Gaitu Google Albisteak KabirUI Market-en, etxe ondoan dauden izenburuetarako.</string>
     <string name="enable_notification_access_to_show_and_control_playback">Gaitu jakinarazpenetarako sarbidea erreprodukzioa erakusteko eta kontrolatzeko.</string>
     <string name="enter_a_city">Sartu hiri batean</string>
     <string name="example_content">Adibidezko edukia</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">Doako kokatzea</string>
     <string name="gesture_profiles">keinu-profilak</string>
     <string name="get_started">Hasi â</string>
-    <string name="google_news">Google Albisteak</string>
     <string name="got_it">Lortu</string>
     <string name="grid">Diseinuaren sareta</string>
-    <string name="headlines_beside_home">Titularrak etxe ondoan</string>
     <string name="hidden_apps_are_locked">Ezkutuko aplikazioak blokeatuta daude</string>
     <string name="hidden_apps_stayed_locked">Ezkutuko aplikazioak blokeatuta geratu dira.</string>
     <string name="hide">Ezkutatu</string>
@@ -376,17 +370,6 @@
     <string name="name">Izena</string>
     <string name="new_home_mode">Etxeko modu berria</string>
     <string name="new_mode">Modu berria</string>
-    <string name="news_from_google_news_tap_a_story_to_read">Google News-en albisteak. Sakatu istorio bat irakurtzeko.</string>
-    <string name="news_for_you_topics">Aukeratu gaiak</string>
-    <string name="news_for_you_local_feed_note">Hau gailu honetan hautatutako RSS gaien KabirUI nahasketa bat da, ez Google kontuen arabera sailkatutako jario bat.</string>
-    <string name="news_for_you_general_feed_note">Ez da gairik hautatu. Google Albisteen titular orokorrak erakusten.</string>
-    <string name="news_open_google_news">Ireki Google Albisteak</string>
-    <string name="news_topic_for_you">Zuretzat</string>
-    <string name="news_topic_technology">Teknologia</string>
-    <string name="news_topic_world">Mundua</string>
-    <string name="news_topic_business">Negozioak</string>
-    <string name="news_topic_science">Zientzia</string>
-    <string name="news_topic_entertainment">Entretenimendua</string>
     <string name="no_kabirui_widgets_saved_here_yet">Oraindik ez da KabirUI widgetrik gorde hemen.</string>
     <string name="no_matches">Partidurik ez</string>
     <string name="no_music_apps_found">Ez da musika aplikaziorik aurkitu.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">Ireki ezarpenak</string>
     <string name="open_wallpaper_market">Ireki Wallpaper Market</string>
     <string name="opening_the_app_drawer">Aplikazioen tiradera irekitzea</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">Gai honi buruz irekitzen da Google News-era pasatzean.</string>
     <string name="organize_categories">Kategoriak antolatu</string>
     <string name="pause_every_routine_at_once">Pausatu errutina guztiak aldi berean</string>
     <string name="performance">Errendimendua</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">Hasi entzuten</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">Hasi Nabarmendutakoekin · arakatu Guztia aurpegi guztiak nahi badituzu</string>
     <string name="stays_on_your_phone">Zure telefonoan geratzen da</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">Istorioak zure arakatzailean irekitzen dira. Edukia Google News RSStik dator.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">Estudioek aurrezarpenak gordetzen dituzte eta transferitzen dituzte. Eguneroko kontrolak Etxea eta Erabilera atalean daude.</string>
     <string name="study_session">â Ikasketa saioa</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">Erritmo lasaia, mugimendu eutsiarekin.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">4 × 6 etxe ezagun bat horma-paperekin bat datorren kolorearekin.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">Eraztun beirazko bat zure telefonorako, erlojurako eta entzungailuetarako</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">Etxetik kanpo dagoen Google News jarioa, gai-txipekin. Sakatu edozein istorio zure arakatzailean irekitzeko.</string>
     <string name="a_list_for_your_next_shop">Zure hurrengo dendarako zerrenda</string>
     <string name="a_little_fresh_air">Aire fresko pixka bat</string>
     <string name="a_little_space_for_focused_work">Zentratu lanerako tarte txiki bat.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">Gaitu Erabilera-sarbidea Android ezarpenetan gehien erabiltzen diren aplikazioak erakusteko.</string>
     <string name="enabled">Gaituta</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">Aldatu edo programatu ditzakezun etxeko profil bereiziak gaitzen ditu. Tiradera partekatuta geratzen da.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">Etxearen ezkerraldean dagoen Google News orria gaitzen du. Aukeratu gai lehenetsi bat eginbide honetatik edonoiz.</string>
     <string name="energy_beads">Energia aleak</string>
     <string name="enter_a_name_for_this_category">Sartu izen bat kategoria honetarako.</string>
     <string name="enter_a_valid_web_address">Sartu baliozko web-helbide bat.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">Beira Txipak</string>
     <string name="go_for_a_walk">Paseo bat ematera</string>
     <string name="google">google</string>
-    <string name="google_news_beside_home">Google News etxearen ondoan</string>
-    <string name="google_news_today_headlines_topics_swipe">google albisteak gaur goiburuak gaiak irristatu</string>
     <string name="google_search_suggestion">Google bilaketa-iradokizuna</string>
     <string name="group_several_apps_in_one_app_open_routine">Taldeka hainbat aplikazio aplikazio irekitako errutina batean</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">Taldekatu eskolarako, lanerako edo proiektu baterako erabiltzen dituzun aplikazioak.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">Hosto-zelula</string>
     <string name="left">ezker</string>
     <string name="link_board">Lotura taula</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">Bilaketa eta Google News-en estekak zure sistema-arakatzailean irekitzen dira. Arakatzaileko tiradera-pin zaharrak garbitu dira.</string>
     <string name="liquid_core">Nukleo likidoa</string>
     <string name="liquid_wave">Uhin likidoa</string>
     <string name="loading_weather">Eguraldia kargatzen…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">Mugimendurik ez; aldaketak berehala agertzen dira.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">Ez dago baimenik eskatu gertaera abiarazleetarako. KabirUI martxan dagoen bitartean aplikazioa, entzungailuak, desblokeatzea, pantaila, Wi-Fi, bateria eta energia-aldaketak egiaztatzen dira. Denbora errutinak atzeko planoan exekutatu daitezke. Wi-Fi izenak ez dira inoiz irakurtzen.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">Ez da baimenik behar. Letra tipoak KabirUI-n eraikita daude.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">Ez da baimenik behar. Istorioak Google Albisteak Interneten kargatzen ditu.</string>
     <string name="no_widgets_match_your_search">Ez dago zure bilaketarekin bat datorren widgetik.</string>
     <string name="none">bat ere ez</string>
     <string name="notes_that_stay_close">Gertu geratzen diren oharrak</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">Egunsentiko arkua</string>
     <string name="sunset_arc">Ilunabarreko arkua</string>
     <string name="swipe_down_on_home">Irristatu hatza behera etxera</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">Irristatu hatza eskuinera etxetik Google Albisteen titularrak ikusteko. Aukeratu gai bat eta ireki istorioak arakatzailean.</string>
     <string name="swipe_up_on_home">Irristatu gora etxera</string>
     <string name="switch_between_grid_and_list">Aldatu sareta eta zerrenda artean</string>
     <string name="switch_by_hand_or_on_a_schedule">Aldatu eskuz edo ordutegi batean</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">$MAX_CUSTOM_CATEGORIES kategoria pertsonalizatuak sor ditzakezu.</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">$MAX_PROFILES_PER_APP profilak gorde ditzakezu hemen.</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">Zure abiarazlearen ezarpen aktiboak eta gordetako profilak telefono honetan geratzen dira.</string>
-    <string name="your_default_google_news_topic_preference">Zure Google News gai-hobespen lehenetsia.</string>
     <string name="your_recent_apps_are_already_shown_above">Zure azken aplikazioak goian erakusten dira dagoeneko.</string>
     <string name="your_reusable_text_shelf">Zure testu-apala berrerabilgarria</string>
     <string name="your_routines_stay_saved_and_continue_to_run">Zure errutinak gordeta geratzen dira eta martxan jarraitzen dute.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">Aukeratu hemen nahi dituzun aplikazioak. Hasierako pantaila geroago antolatu dezakezu.</string>
     <string name="no_installed_apps_available">Ez dago instalatutako aplikaziorik erabilgarri.</string>
     <string name="home_modes_limit_reached">Gehienezko $count modura iritsi da</string>
-    <string name="google_news_settings_hint">Gaitu Google Albisteak Ezarpenak atalean, hasierako izenburuak erakusteko.</string>
     <string name="open_features">Ireki Ezaugarriak</string>
     <string name="clock_line_spacing_value">Lerro-tartea: $value</string>
     <string name="app_widget_count">$count widget-ak</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans, gainazal beltzek eta kontrol zuriek itxura koherentea ematen diote abiarazleari.</string>
     <string name="glacier">Glaziarra</string>
     <string name="gold">Urrea</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">google news gaur goiburuak gaiak irristatu aukerako funtzioa</string>
     <string name="groups_camera_photo_music_and_video_apps">Kamera, argazki, musika eta bideo aplikazioak taldekatzen ditu.</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">Baztertu</string>
     <string name="drawer_category_buttons">Beheko kategoria-botoiak</string>
     <string name="drawer_category_buttons_sub">Erakutsi kategoria-botoiak aplikazioen tiraderaren behealdean</string>
-    <string name="gesture_lock_screen">Blokeatu pantaila</string>
-    <string name="enable_lock_accessibility_service">Gaitu KabirUI ukitu bikoitzarekin blokeatzea Irisgarritasun ezarpenetan.</string>
     <string name="lock_app">Blokeatu aplikazioa</string>
     <string name="unlock_app">Desblokeatu aplikazioa</string>
     <string name="app_lock_prompt_title">Aplikazioa blokeatuta</string>

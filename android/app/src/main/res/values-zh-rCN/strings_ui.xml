@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (zh-rCN) — Android resource translations -->
     <string name="app_name">卡比鲁伊</string>
@@ -28,8 +28,6 @@
     <string name="settings_home_layout_sub">电网尺寸,自由放置,口音和锁</string>
     <string name="settings_edit_tray_labels">编辑条标签</string>
     <string name="settings_edit_tray_labels_sub">在每个图标下显示壁纸,小工具,应用程序文本.</string>
-    <string name="settings_google_news">谷歌新闻</string>
-    <string name="settings_google_news_sub">标题页面在家旁边</string>
     <string name="settings_adaptive_home">适应家庭</string>
     <string name="settings_adaptive_home_sub">现在删除建议的应用程序 - 不是家庭配置文件</string>
     <string name="settings_home_modes">家庭模式</string>
@@ -72,7 +70,6 @@
     <string name="settings_features_sub">打开或关闭可选的启动器功能</string>
     <string name="settings_feature_open">打开%1$s</string>
     <string name="settings_feature_turn_off">关闭%1$s？</string>
-    <string name="settings_feature_reset_news">您保存的 Google 新闻主题将会重置。</string>
     <string name="settings_feature_remove_modes">您的模式和时间表将被保留。家庭模式关闭时自动切换暂停；当您重新打开它时，启用的计划将恢复。</string>
     <string name="settings_feature_keep_font">您选择的字体将保持活动状态，直到您在“设置”中选择另一种字体。</string>
     <string name="settings_feature_change_error">无法更新%1$s。再试一次。</string>
@@ -271,7 +268,6 @@
     <string name="edit_folder">编辑文件夹</string>
     <string name="enable">启用</string>
     <string name="enable_features_or_add_shortcuts_whenever_you_want_open_kabi">随时启用功能或添加快捷方式。稍后从应用程序抽屉中的 KabirUI 应用程序打开 KabirUI 市场。</string>
-    <string name="enable_google_news_in_kabirui_market_for_headlines_beside_ho">在KabirUI市场中启用Google新闻,</string>
     <string name="enable_notification_access_to_show_and_control_playback">启用通知访问显示和控制播放.</string>
     <string name="enter_a_city">进入一个城市</string>
     <string name="example_content">示例内容</string>
@@ -297,10 +293,8 @@
     <string name="free_placement">免费入住</string>
     <string name="gesture_profiles">管理的个人资料</string>
     <string name="get_started">开始</string>
-    <string name="google_news">谷歌新闻</string>
     <string name="got_it">得到了</string>
     <string name="grid">布局网格</string>
-    <string name="headlines_beside_home">在家旁边的头条新闻</string>
     <string name="hidden_apps_are_locked">隐藏的应用程序已锁定</string>
     <string name="hidden_apps_stayed_locked">隐藏的应用程序仍然锁定.</string>
     <string name="hide">隐藏</string>
@@ -376,17 +370,6 @@
     <string name="name">名称</string>
     <string name="new_home_mode">新的家庭模式</string>
     <string name="new_mode">新模式</string>
-    <string name="news_from_google_news_tap_a_story_to_read">关键一个故事,读.</string>
-    <string name="news_for_you_topics">为您准备的主题</string>
-    <string name="news_for_you_local_feed_note">这是您在此设备上选择的 RSS 主题的 KabirUI 组合，而不是 Google 帐户排名的提要。</string>
-    <string name="news_for_you_general_feed_note">未选择主题。显示常规 Google 新闻标题。</string>
-    <string name="news_open_google_news">打开谷歌新闻</string>
-    <string name="news_topic_for_you">为你推荐</string>
-    <string name="news_topic_technology">科技</string>
-    <string name="news_topic_world">世界</string>
-    <string name="news_topic_business">商业</string>
-    <string name="news_topic_science">科学</string>
-    <string name="news_topic_entertainment">娱乐</string>
     <string name="no_kabirui_widgets_saved_here_yet">没有卡比鲁伊的工具保存到这里.</string>
     <string name="no_matches">没有匹配</string>
     <string name="no_music_apps_found">没有找到音乐应用程序.</string>
@@ -415,7 +398,6 @@
     <string name="open_settings">开放设置</string>
     <string name="open_wallpaper_market">开放的壁纸市场</string>
     <string name="opening_the_app_drawer">打开应用程序抽屉</string>
-    <string name="opens_on_this_topic_when_you_swipe_to_google_news">当你浏览谷歌新闻时,就会打开这个话题.</string>
     <string name="organize_categories">组织类别</string>
     <string name="pause_every_routine_at_once">一次停止每一个程序</string>
     <string name="performance">性能</string>
@@ -555,7 +537,6 @@
     <string name="start_listening">开始听</string>
     <string name="start_with_featured_browse_all_if_you_want_every_face">开始用特色 · 浏览所有如果您想要每个脸</string>
     <string name="stays_on_your_phone">留在你的手机上</string>
-    <string name="stories_open_in_your_browser_content_comes_from_google_news">内容来自谷歌新闻RSS.</string>
     <string name="str">✓</string>
     <string name="studios_keep_presets_and_transfer_everyday_controls_live_und">工作室保持预设和转移.</string>
     <string name="study_session">Ø 学习会</string>
@@ -727,7 +708,6 @@
     <string name="a_calm_pace_with_restrained_movement">节制运动的节制节奏.</string>
     <string name="a_familiar_4_6_home_with_wallpaper_matched_color">房子的颜色与壁纸相匹配.</string>
     <string name="a_glassy_ring_for_your_phone_watch_and_earbuds">玻璃戒指用于手机,手表和耳机</string>
-    <string name="a_left_of_home_google_news_feed_with_topic_chips_6d76af9e">关键键键是打开任何故事在浏览器中.</string>
     <string name="a_list_for_your_next_shop">列表给你的下一个店</string>
     <string name="a_little_fresh_air">一点新鲜的空气.</string>
     <string name="a_little_space_for_focused_work">让我们有点专注的工作空间.</string>
@@ -989,7 +969,6 @@
     <string name="enable_usage_access_in_android_settings_to_show_40436ffe">在Android设置中启用使用访问,以显示大多数应用程序.</string>
     <string name="enabled">启用</string>
     <string name="enables_separate_home_profiles_you_can_switch_or_73328a5f">您可以切换或安排不同的家庭配置文件.</string>
-    <string name="enables_the_google_news_page_to_the_left_of_home_6c284537">在本页的左边启用Google新闻页面. 在此功能中随时选择默认主题.</string>
     <string name="energy_beads">能源珠</string>
     <string name="enter_a_name_for_this_category">输入该类别的名称.</string>
     <string name="enter_a_valid_web_address">输入一个有效的网址.</string>
@@ -1046,8 +1025,6 @@
     <string name="glass_chips">玻璃芯片</string>
     <string name="go_for_a_walk">走一散</string>
     <string name="google">谷歌</string>
-    <string name="google_news_beside_home">在家旁边的谷歌新闻</string>
-    <string name="google_news_today_headlines_topics_swipe">谷歌新闻今天的头条新闻主题</string>
     <string name="google_search_suggestion">谷歌搜索建议</string>
     <string name="group_several_apps_in_one_app_open_routine">集成多个应用程序在一个应用程序开放程序</string>
     <string name="group_the_apps_you_use_for_school_work_or_a_project">组装您在学校,工作或项目中使用的应用程序.</string>
@@ -1140,7 +1117,6 @@
     <string name="leaf_cell">叶子细胞</string>
     <string name="left">左边</string>
     <string name="link_board">链接板</string>
-    <string name="links_from_search_and_google_news_open_in_your_s_2b88bced">在系统浏览器中打开搜索和谷歌新闻的链接.</string>
     <string name="liquid_core">液体核心</string>
     <string name="liquid_wave">液体波</string>
     <string name="loading_weather">运载天气…</string>
@@ -1213,7 +1189,6 @@
     <string name="no_movement_changes_appear_instantly">没有动作,变化即刻出现.</string>
     <string name="no_permission_prompts_for_event_triggers_app_hea_f13465d0">没有允许提示的事件触发器.在KabirUI运行期间,应用程序,耳机,解锁,屏幕,Wi-Fi,电池和电源变化都会被检查.时间程序可以在背景中运行.Wi-Fi名称永远不会被读取.</string>
     <string name="no_permissions_needed_fonts_are_built_into_kabirui">没有需要许可,字体是KabirUI内置的.</string>
-    <string name="no_permissions_needed_stories_load_from_google_n_b1467f4a">没有需要许可,故事从谷歌新闻上传到互联网.</string>
     <string name="no_widgets_match_your_search">没有任何工具符合你的搜索.</string>
     <string name="none">没有</string>
     <string name="notes_that_stay_close">保持接近的笔记</string>
@@ -1483,7 +1458,6 @@
     <string name="sunrise_arc">黎明弧</string>
     <string name="sunset_arc">夕阳弧</string>
     <string name="swipe_down_on_home">往下滑回家</string>
-    <string name="swipe_right_from_home_for_google_news_headlines_fbe13ffb">在家中搜索谷歌新闻头条,选择一个主题,并在浏览器中打开故事.</string>
     <string name="swipe_up_on_home">向上滑动主页</string>
     <string name="switch_between_grid_and_list">切换网格和列表</string>
     <string name="switch_by_hand_or_on_a_schedule">按手动或按时间表切换</string>
@@ -1609,7 +1583,6 @@
     <string name="you_can_create_up_to_max_custom_categories_custo_fe373cad">您最多可以创建 $MAX_CUSTOM_CATEGORIES 个自定义类别。</string>
     <string name="you_can_save_up_to_max_profiles_per_app_profiles_here">您最多可以在此处保存 $MAX_PROFILES_PER_APP 个配置文件。</string>
     <string name="your_active_launcher_settings_and_saved_profiles_fbe7473d">您的激活发射器设置和保存的个人资料保持在此电话上.</string>
-    <string name="your_default_google_news_topic_preference">您的默认谷歌新闻主题偏好.</string>
     <string name="your_recent_apps_are_already_shown_above">你最近的应用程序已经显示上.</string>
     <string name="your_reusable_text_shelf">你的可重复使用的短信架</string>
     <string name="your_routines_stay_saved_and_continue_to_run">你的日常生活保持保存,继续运行.</string>
@@ -1757,7 +1730,6 @@
     <string name="home_mode_apps_help">在这里选择您想要的应用程序。您可以稍后安排主屏幕。</string>
     <string name="no_installed_apps_available">没有可用的已安装应用程序。</string>
     <string name="home_modes_limit_reached">已达到 $count 模式的最大值</string>
-    <string name="google_news_settings_hint">在“设置”中启用“Google 新闻”以在主页旁边显示标题。</string>
     <string name="open_features">开放功能</string>
     <string name="clock_line_spacing_value">行距：$value</string>
     <string name="app_widget_count">$count 小部件</string>
@@ -1893,7 +1865,6 @@
     <string name="geist_sans_black_surfaces_and_white_controls_giv_146c881a">Geist Sans、黑色表面和白色控件使启动器具有一致的外观。</string>
     <string name="glacier">冰川</string>
     <string name="gold">金子</string>
-    <string name="google_news_today_headlines_topics_swipe_optiona_c0b7ba98">谷歌新闻今日头条主题滑动可选功能</string>
     <string name="groups_camera_photo_music_and_video_apps">将相机、照片、音乐和视频应用程序分组。</string>
     <string name="h">H</string>
     <string name="h_mm_a">h:mm a</string>
@@ -2052,11 +2023,6 @@
     <string name="rawquery_calculatorresult">$rawQuery = $calculatorResult</string>
     <string name="query_2">%$query%</string>
     <string name="c_apps">&amp;c=apps</string>
-    <string name="headlines_section_topic_business">/headlines/section/topic/BUSINESS</string>
-    <string name="headlines_section_topic_entertainment">/headlines/section/topic/ENTERTAINMENT</string>
-    <string name="headlines_section_topic_science">/headlines/section/topic/SCIENCE</string>
-    <string name="headlines_section_topic_technology">/headlines/section/topic/TECHNOLOGY</string>
-    <string name="headlines_section_topic_world">/headlines/section/topic/WORLD</string>
     <string name="n_1080p">1080p</string>
     <string name="n_720p">720p</string>
     <string name="a_za_z0_9">[^A-Za-z0-9_-]</string>
@@ -2414,8 +2380,6 @@
     <string name="kofi_dismiss">关闭</string>
     <string name="drawer_category_buttons">底部分类按钮</string>
     <string name="drawer_category_buttons_sub">在应用抽屉底部显示分类按钮</string>
-    <string name="gesture_lock_screen">锁定屏幕</string>
-    <string name="enable_lock_accessibility_service">请在无障碍设置中启用 KabirUI 双击锁屏。</string>
     <string name="lock_app">锁定应用</string>
     <string name="unlock_app">解锁应用</string>
     <string name="app_lock_prompt_title">应用已锁定</string>
