@@ -10,6 +10,7 @@ import kotlin.math.pow
 class LauncherChangelogTest {
     @Test fun formatsBetaVersionForPeople() {
         assertEquals("2.2.0 Beta", KabirUIChangelog.displayVersion("2.2.0-beta"))
+        assertEquals("6.5", KabirUIChangelog.displayVersion("6.5.0"))
         assertEquals("3.1.0", KabirUIChangelog.displayVersion("3.1.0"))
         assertEquals("6", KabirUIChangelog.displayVersion("6.0.0"))
     }
@@ -21,7 +22,7 @@ class LauncherChangelogTest {
     }
 
     @Test fun startupBannerNamesTheNewestFeature() {
-        assertEquals("New: A new look for KabirUI · tap to read", KabirUIChangelog.bannerSummary(KabirUIChangelog.currentChanges))
+        assertEquals("New: Floating dock · tap to read", KabirUIChangelog.bannerSummary(KabirUIChangelog.currentChanges))
         assertEquals("See what changed · tap to read", KabirUIChangelog.bannerSummary(emptyList()))
     }
 
@@ -43,11 +44,11 @@ class LauncherChangelogTest {
     }
 
     @Test fun currentSourceBundlesKabirUiSixChangelog() {
-        assertEquals("6.0.0", KabirUIChangelog.VERSION_NAME)
+        assertEquals("6.5.0", KabirUIChangelog.VERSION_NAME)
         assertEquals("6", KabirUIChangelog.displayVersion("6.0.0"))
-        assertEquals(25, KabirUIChangelog.VERSION_CODE)
-        assertEquals(4, KabirUIChangelog.currentChanges.size)
-        assertTrue(KabirUIChangelog.currentChanges.any { it.title == "Phone preview and performance slider" })
+        assertEquals(28, KabirUIChangelog.VERSION_CODE)
+        assertEquals(listOf("Floating dock", "More room on Home", "Simpler setup"), KabirUIChangelog.currentChanges.map { it.title })
+        assertTrue(KabirUIChangelog.currentChanges.any { it.title == "Simpler setup" })
     }
 
     @Test fun publicationDateRequiresAReportedPastTimestamp() {
@@ -59,31 +60,31 @@ class LauncherChangelogTest {
 
     @Test fun installedCurrentReleaseUsesItsRemoteNotesWithoutBundledDuplicates() {
         val remote = LauncherRelease(
-            versionName = "6.0.0", versionCode = 25, channel = "stable", publishedAtMillis = 1,
+            versionName = "6.5.0", versionCode = 28, channel = "stable", publishedAtMillis = 1,
             importance = "normal", popupAfterDays = 14, popupReminderDays = 7,
             releaseNotes = "Remote notes", changes = listOf(
-                ReleaseChange("Home Modes", "Remote mode notes"),
+                ReleaseChange("Floating dock", "Remote mode notes"),
                 ReleaseChange("Adaptive Home", "Remote suggestion notes")
             ), updateUrl = null
         )
-        val displayed = changelogChangesForInstalledVersion("6.0.0", 25, remote)
-        assertEquals(1, displayed.count { it.title == "Home Modes" })
+        val displayed = changelogChangesForInstalledVersion("6.5.0", 28, remote)
+        assertEquals(1, displayed.count { it.title == "Floating dock" })
         assertEquals(1, displayed.count { it.title == "Adaptive Home" })
-        assertEquals("Remote mode notes", displayed.single { it.title == "Home Modes" }.detail)
-        // Bundled KabirUI 6 notes still appear when titles differ from remote.
-        assertTrue(displayed.any { it.title == "Phone preview and performance slider" })
+        assertEquals("Remote mode notes", displayed.single { it.title == "Floating dock" }.detail)
+        // Bundled 6.5 notes still appear when titles differ from remote.
+        assertTrue(displayed.any { it.title == "Simpler setup" })
     }
 
     @Test fun futureRemoteReleaseDoesNotReplaceInstalledKabirUiSixChangelog() {
         val future = LauncherRelease(
-            versionName = "6.1.0", versionCode = 26, channel = "stable", publishedAtMillis = 1,
+            versionName = "6.6.0", versionCode = 29, channel = "stable", publishedAtMillis = 1,
             importance = "normal", popupAfterDays = 14, popupReminderDays = 7,
             releaseNotes = "Future notes", changes = listOf(ReleaseChange("New feature", "Details")), updateUrl = null
         )
-        assertNull(releaseForInstalledVersion("6.0.0", 25, future))
-        val displayed = changelogChangesForInstalledVersion("6.0.0", 25, future)
-        assertEquals(4, displayed.size)
-        assertTrue(displayed.any { it.title == "Phone preview and performance slider" })
+        assertNull(releaseForInstalledVersion("6.5.0", 28, future))
+        val displayed = changelogChangesForInstalledVersion("6.5.0", 28, future)
+        assertEquals(3, displayed.size)
+        assertTrue(displayed.any { it.title == "Simpler setup" })
         assertTrue(displayed.none { it.title == "New feature" })
     }
 

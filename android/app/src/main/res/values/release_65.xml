@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="release65_heading">What’s new in 6.5</string>
+    <string name="release65_dock">Floating dock</string>
+    <string name="release65_dock_detail">Your pinned apps sit directly on your wallpaper, without a bar around them.</string>
+    <string name="release65_layout">More room on Home</string>
+    <string name="release65_layout_detail">App icons have more space between them. Menus use solid backgrounds.</string>
+    <string name="release65_intro">Simpler setup</string>
+    <string name="release65_intro_detail">The introduction walks you through Home, the app drawer, and search one screen at a time.</string>
+</resources>

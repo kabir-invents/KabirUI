@@ -360,7 +360,7 @@ class FocusedUiTest {
   compose.onNodeWithTag("intro_welcome_next").assertIsDisplayed()
   shot("intro-03-welcome")
   click("Next");shot("intro-04-whats-new")
-  compose.onNodeWithText("Built-in tools").performScrollTo();shot("intro-05-comparison")
+  compose.onNodeWithText("Simpler setup").performScrollTo();shot("intro-05-release-highlights")
   compose.runOnIdle{a.legalConsentAccepted=false}
   // Both the previous benchmark build and the revised comparison CTA are
   // supported so the same harness can be applied to either QA branch.
@@ -620,10 +620,11 @@ class FocusedUiTest {
   picture("onboarding-aurora")
   compose.onNodeWithText("Next").performClick()
   compose.onNodeWithTag("intro_whats_new").assertIsDisplayed()
-  compose.onAllNodesWithText("5.2.0").onFirst().assertIsDisplayed()
-  compose.onAllNodesWithText("6.0.0").onFirst().assertIsDisplayed()
-  compose.onNodeWithText("Built-in tools").performScrollTo().assertIsDisplayed()
-  picture("onboarding-comparison")
+  compose.onNodeWithText("5.2.0").assertDoesNotExist()
+  compose.onNodeWithText("Floating dock").assertIsDisplayed()
+  compose.onNodeWithText("More room on Home").performScrollTo().assertIsDisplayed()
+  compose.onNodeWithText("Simpler setup").performScrollTo().assertIsDisplayed()
+  picture("onboarding-release-highlights")
   compose.onNodeWithText("See photos").assertDoesNotExist()
   compose.onNodeWithText("Continue").assertIsDisplayed().performClick()
   compose.onNodeWithTag("intro_photo_home").assertIsDisplayed()

@@ -9,6 +9,14 @@ internal fun uiText(english: String): String {
 }
 
 internal fun englishStringId(english: String): Int? {
+    when (english) {
+        "Floating dock" -> return R.string.release65_dock
+        "Your pinned apps sit directly on your wallpaper, without a bar around them." -> return R.string.release65_dock_detail
+        "More room on Home" -> return R.string.release65_layout
+        "App icons have more space between them. Menus use solid backgrounds." -> return R.string.release65_layout_detail
+        "Simpler setup" -> return R.string.release65_intro
+        "The introduction walks you through Home, the app drawer, and search one screen at a time." -> return R.string.release65_intro_detail
+    }
     englishStringIdPart0(english)?.let { return it }
     englishStringIdPart1(english)?.let { return it }
     englishStringIdPart2(english)?.let { return it }
@@ -2438,4 +2446,3 @@ private fun englishStringIdPart22(english: String): Int? = when (english) {
     "✓  " -> R.string.str_2
     else -> null
 }
-

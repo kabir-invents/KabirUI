@@ -6,14 +6,12 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -21,17 +19,19 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.testTag
@@ -42,23 +42,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.util.Locale
 
-internal val whatsNewBannerSurface = Color(0xF01C1C1C)
+internal val whatsNewBannerSurface = Color(0xFF1C1C1C)
 internal val whatsNewReadForeground = Color(0xFFF5F5F5)
 
 internal data class ReleaseChange(val title: String, val detail: String)
 
 internal object KabirUIChangelog {
-    const val VERSION_CODE = 25
-    const val VERSION_NAME = "6.0.0"
+    const val VERSION_CODE = 28
+    const val VERSION_NAME = "6.5.0"
 
     val currentChanges = listOf(
-        ReleaseChange("A new look for KabirUI", "Geist Sans, black surfaces, and white controls give the launcher a consistent look."),
-        ReleaseChange("App drawer and widget picker", "Browse apps and widgets in more compact layouts. Hold an app or widget to see its actions."),
-        ReleaseChange("Feedback and bug reports", "Leave a star rating or report a problem from this screen."),
-        ReleaseChange(
-            "Phone preview and performance slider",
-            "Adjust the performance score beside a phone preview. One slider controls motion, glass, and blur, and your choice is saved.",
-        ),
+        ReleaseChange("Floating dock", "Your pinned apps sit directly on your wallpaper, without a bar around them."),
+        ReleaseChange("More room on Home", "App icons have more space between them. Menus use solid backgrounds."),
+        ReleaseChange("Simpler setup", "The introduction walks you through Home, the app drawer, and search one screen at a time."),
     )
 
     fun localizedChanges(changes: List<ReleaseChange> = currentChanges): List<ReleaseChange> =
@@ -78,7 +74,7 @@ internal object KabirUIChangelog {
     }
 
     fun displayVersion(versionName: String): String = versionName.trim().ifBlank { VERSION_NAME }
-        .let { if (it == VERSION_NAME) "6" else it }
+        .let { when (it) { VERSION_NAME -> "6.5"; "6.0.0" -> "6"; else -> it } }
         .replace("-beta", " Beta", ignoreCase = true)
         .replace("-", " ")
 
@@ -126,13 +122,12 @@ internal fun WhatsNewBanner(versionName: String, summary:String, onOpen: () -> U
     Surface(
         modifier = Modifier.fillMaxWidth().testTag("whats_new_banner"),
         shape = KabirDesign.shape(KabirDesign.Radii.md),
-        color = KabirDesign.glassFill,
+        color = whatsNewBannerSurface,
         contentColor = KabirDesign.cream,
-        border = KabirDesign.glassStrokeSoft,
+        border = null,
         shadowElevation = 2.dp
     ) {
         Box {
-            Box(Modifier.matchParentSize().background(KabirDesign.glassSheen))
             Row(
                 Modifier.padding(start = 16.dp, top = 12.dp, bottom = 10.dp, end = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -149,7 +144,7 @@ internal fun WhatsNewBanner(versionName: String, summary:String, onOpen: () -> U
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                     colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = whatsNewReadForeground)
                 ) { Text(uiString(R.string.read)) }
-                PineGlassIconButton(
+                IconButton(
                     onClick = onDismiss,
                     modifier = Modifier.semantics { contentDescription = uiString(R.string.dismiss_release_notes) }
                         .testTag("whats_new_dismiss"),
@@ -201,7 +196,7 @@ internal fun KofiHomeBanner(onOpen: () -> Unit, onDismiss: () -> Unit) {
                     modifier = Modifier.padding(top = 2.dp)
                 )
             }
-            PineGlassButton(
+            Button(
                 onClick = onOpen,
                 modifier = Modifier.testTag("kofi_home_open"),
                 shape = RoundedCornerShape(999.dp),
@@ -209,7 +204,7 @@ internal fun KofiHomeBanner(onOpen: () -> Unit, onDismiss: () -> Unit) {
             ) {
                 Text(uiString(R.string.settings_about_open), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             }
-            PineGlassIconButton(
+            IconButton(
                 onClick = onDismiss,
                 modifier = Modifier.semantics { contentDescription = uiString(R.string.kofi_dismiss) }
                     .testTag("kofi_home_dismiss"),
@@ -274,8 +269,8 @@ internal fun WhatsNewWidget(
                 else {
                     WidgetFaceText("KabirUI $version", headline, weight = FontWeight.SemiBold)
                     if (versionName == KabirUIChangelog.VERSION_NAME) {
-                        WidgetFaceText(uiString(R.string.intro_gallery_drawer), 15f, weight = FontWeight.Medium)
-                        WidgetFaceText(uiString(R.string.settings_quick_search), 14f, color = widgetFaceSecondary)
+                        WidgetFaceText(uiString(R.string.release65_dock), 15f, weight = FontWeight.Medium)
+                        WidgetFaceText(uiString(R.string.release65_layout), 14f, color = widgetFaceSecondary)
                     }
                     HorizontalDivider(color = widgetFaceLine)
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -286,88 +281,6 @@ internal fun WhatsNewWidget(
             }
         }
     }
-}
-
-@Composable
-private fun VisualReleaseCard(
-    title: String,
-    description: String,
-    tag: String,
-    preview: @Composable () -> Unit
-) {
-    val colors = MaterialTheme.colorScheme
-    Surface(
-        Modifier.fillMaxWidth().testTag(tag),
-        shape = RoundedCornerShape(22.dp),
-        color = colors.surface,
-        border = BorderStroke(1.dp, colors.onSurface.copy(alpha = .16f))
-    ) {
-        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            preview()
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            Text(description, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-        }
-    }
-}
-
-@Composable
-private fun VisualReleasePhoto(image: Int) {
-    Image(
-        painterResource(image),
-        contentDescription = null,
-        modifier = Modifier.fillMaxWidth().height(124.dp).clip(RoundedCornerShape(16.dp)),
-        contentScale = ContentScale.Crop,
-        alignment = Alignment.TopCenter
-    )
-}
-
-@Composable
-private fun VisualBatterySample(style: Int, label: String, modifier: Modifier = Modifier) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(7.dp)) {
-        Box(Modifier.fillMaxWidth().height(78.dp).background(Color(0xFF0B1010), RoundedCornerShape(16.dp))) {
-            BatteryChoicePreview(style)
-        }
-        Text(label, style = MaterialTheme.typography.labelLarge)
-    }
-}
-
-@Composable
-private fun VisualReleaseHighlights() {
-    Text(
-        uiString(R.string.changelog_at_a_glance),
-        style = MaterialTheme.typography.titleMedium,
-        fontWeight = FontWeight.SemiBold,
-        modifier = Modifier.padding(start = 2.dp)
-    )
-    VisualReleaseCard(
-        uiString(R.string.changelog_visual_battery),
-        uiString(R.string.changelog_visual_battery_sub),
-        "changelog_highlight_battery"
-    ) {
-        BoxWithConstraints(Modifier.fillMaxWidth()) {
-            if (maxWidth >= 280.dp && androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.45f) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    VisualBatterySample(0, uiString(R.string.changelog_pine_glass), Modifier.weight(1f))
-                    VisualBatterySample(WidgetStyleCatalog.CLASSIC_BATTERY_STYLE, uiString(R.string.changelog_classic_bar), Modifier.weight(1f))
-                }
-            } else {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    VisualBatterySample(0, uiString(R.string.changelog_pine_glass), Modifier.width(208.dp))
-                    VisualBatterySample(WidgetStyleCatalog.CLASSIC_BATTERY_STYLE, uiString(R.string.changelog_classic_bar), Modifier.width(208.dp))
-                }
-            }
-        }
-    }
-    VisualReleaseCard(
-        uiString(R.string.intro_gallery_drawer),
-        uiString(R.string.changelog_visual_drawer_sub),
-        "changelog_highlight_drawer"
-    ) { VisualReleasePhoto(R.drawable.intro_photo_drawer) }
-    VisualReleaseCard(
-        uiString(R.string.changelog_visual_look),
-        uiString(R.string.changelog_visual_look_sub),
-        "changelog_highlight_look"
-    ) { VisualReleasePhoto(R.drawable.intro_photo_home) }
 }
 
 @Composable
@@ -389,7 +302,7 @@ internal fun ChangeLogContent(
         ) {
             Column(
                 Modifier.fillMaxWidth()
-                    .background(Brush.verticalGradient(listOf(chrome.copy(alpha = .13f), chrome.copy(alpha = .025f))))
+                    .background(colors.surface)
                     .padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(9.dp)
             ) {
@@ -425,7 +338,6 @@ internal fun ChangeLogContent(
                 )
             }
         }
-        if (versionName.trim() == KabirUIChangelog.VERSION_NAME) VisualReleaseHighlights()
         Text(
             uiString(R.string.changes_in_this_update),
             style = MaterialTheme.typography.titleMedium,

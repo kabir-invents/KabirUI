@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="release65_heading">Baharu dalam versi 6.5</string>
+    <string name="release65_dock">Dok terapung</string>
+    <string name="release65_dock_detail">Aplikasi yang disematkan terletak terus pada kertas dinding, tanpa bar di sekelilingnya.</string>
+    <string name="release65_layout">Lebih ruang pada skrin utama</string>
+    <string name="release65_layout_detail">Ikon aplikasi lebih renggang. Menu menggunakan latar legap.</string>
+    <string name="release65_intro">Persediaan lebih ringkas</string>
+    <string name="release65_intro_detail">Pengenalan menunjukkan skrin utama, laci aplikasi dan carian, satu skrin pada satu masa.</string>
+</resources>

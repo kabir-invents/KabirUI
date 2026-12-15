@@ -204,13 +204,13 @@ class AppearanceCompletionUiTest {
             show(dark){ChangeLogScreen(a,{})}
             compose.onNodeWithTag("changelog_published_on").assertIsDisplayed()
             picture("changelog-$dark")
-            listOf("battery", "drawer", "look").forEach { card ->
-                compose.onNodeWithTag("changelog_highlight_$card").performScrollTo().assertIsDisplayed()
-                picture("changelog-$card-$dark")
+            listOf("Floating dock", "More room on Home", "Simpler setup").forEach { card ->
+                compose.onNodeWithText(card).performScrollTo().assertIsDisplayed()
+                picture("changelog-${card.lowercase().replace(' ', '-')}-$dark")
             }
             show(dark,2f){ChangeLogScreen(a,{})}
-            compose.onNodeWithTag("changelog_highlight_battery").performScrollTo().assertIsDisplayed()
-            picture("changelog-battery-large-$dark")
+            compose.onNodeWithText("Simpler setup").performScrollTo().assertIsDisplayed()
+            picture("changelog-setup-large-$dark")
             show(dark){HomeSetup(a,showIntro=true)};picture("onboarding-$dark")
             show(dark,2f){HomeSetup(a,showIntro=true)};picture("onboarding-large-$dark")
             show(dark,2f){LegalConsentScreen(a,{})};picture("consent-$dark")
