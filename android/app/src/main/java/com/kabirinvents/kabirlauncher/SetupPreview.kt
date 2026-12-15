@@ -131,7 +131,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
      }
     }
    }
-   if(!docklessSetup && dockKeys.any{it.isNotBlank()})Row(Modifier.testTag("setup_preview_dock").align(Alignment.BottomCenter).fillMaxWidth().padding(10.dp).height(70.dp).background(Color.White.copy(alpha=.14f),RoundedCornerShape(28.dp)),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceEvenly){
+   if(!docklessSetup && dockKeys.any{it.isNotBlank()})Row(Modifier.testTag("setup_preview_dock").align(Alignment.BottomCenter).fillMaxWidth().padding(10.dp).height(70.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceEvenly){
     dockKeys.take(dockCount).forEach{key->Box(Modifier.weight(1f),contentAlignment=Alignment.Center){a.apps.find{it.key==key}?.let{AppIcon(it,a.round,Modifier.size(if(cols>=5) 48.dp else 56.dp))}}}
    }
   }

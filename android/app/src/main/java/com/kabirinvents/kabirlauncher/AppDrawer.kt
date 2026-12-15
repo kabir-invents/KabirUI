@@ -98,6 +98,16 @@ import java.util.Locale
 import java.util.UUID
 import kotlin.math.roundToInt
 
+private val drawerGridGutter = 16.dp
+private val drawerGridVerticalInset = 4.dp
+private val drawerGridColumnGap = 6.dp
+private val drawerGridComfortableRowGap = 8.dp
+
+@Composable
+private fun drawerGridRowGap(compactHeight: Boolean, largeTouchTargets: Boolean) =
+    if (compactHeight || largeTouchTargets || LocalDensity.current.fontScale >= 1.5f) 6.dp
+    else drawerGridComfortableRowGap
+
 internal enum class DrawerViewMode(val labelRes: Int) {
     GRID(R.string.grid), LIST(R.string.list), LIBRARY(R.string.app_library)
 }
@@ -571,6 +581,7 @@ internal fun Drawer(
     val columns = 4
     val compactHeight = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 450
     val rows = if (compactHeight) 3 else 5
+    val gridRowGap = drawerGridRowGap(compactHeight, a.largeTouchTargets)
     val pageSize = columns * rows
     val iconSize = when (config.density) { DrawerDensity.COMPACT -> 42.dp; DrawerDensity.COMFORTABLE -> 54.dp; DrawerDensity.LARGE -> 58.dp }
 
@@ -1004,20 +1015,20 @@ internal fun Drawer(
                         ) {
                             if (pageData.items.isEmpty()) {
                                 Box(
-                                    Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 4.dp),
+                                    Modifier.fillMaxSize().padding(horizontal = drawerGridGutter, vertical = drawerGridVerticalInset),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     DrawerEmptyState(if (pageData.category.id == "hidden") "No hidden apps." else "No apps in this category yet.")
                                 }
                             } else {
                                 Column(
-                                    Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 4.dp),
-                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                    Modifier.fillMaxSize().padding(horizontal = drawerGridGutter, vertical = drawerGridVerticalInset),
+                                    verticalArrangement = Arrangement.spacedBy(gridRowGap)
                                 ) {
                                     repeat(rows) { row ->
                                         Row(
                                             Modifier.weight(1f).fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                            horizontalArrangement = Arrangement.spacedBy(drawerGridColumnGap)
                                         ) {
                                             repeat(columns) { col ->
                                                 val entry = pageData.items.getOrNull(row * columns + col)
@@ -1180,6 +1191,7 @@ private fun DrawerAppList(
     onPagedStateChanged: (currentPage: Int, pageCount: Int, onSelectPage: (Int) -> Unit) -> Unit = { _, _, _ -> }
 ) {
     val largeIndex=androidx.compose.ui.platform.LocalDensity.current.fontScale>=1.5f
+    val largeTouchTargets = (androidx.activity.compose.LocalActivity.current as? MainActivity)?.largeTouchTargets == true
     val indexWidth=if(largeIndex)48.dp else 28.dp
     val gridState = rememberLazyGridState()
     val listState = rememberLazyListState()
@@ -1247,9 +1259,9 @@ private fun DrawerAppList(
         LazyVerticalGrid(
             columns = GridCells.Fixed(4),
             state = gridState,
-            verticalArrangement = Arrangement.spacedBy(9.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp).testTag("drawer_grid")
+            verticalArrangement = Arrangement.spacedBy(drawerGridComfortableRowGap),
+            horizontalArrangement = Arrangement.spacedBy(drawerGridColumnGap),
+            modifier = Modifier.fillMaxSize().padding(horizontal = drawerGridGutter).testTag("drawer_grid")
         ) {
             if (kabirHeadingVisible) item(key = "kabirui_apps_heading", span = { GridItemSpan(maxLineSpan) }) { DrawerSectionHeading(uiString(R.string.kabirui_apps_2)) }
             gridItemsIndexed(kabirApps, key = { _, app -> "kabirui_${app.key}" }, contentType = { _, _ -> "drawer-app" }) { _, app ->
@@ -1265,6 +1277,7 @@ private fun DrawerAppList(
         val columns = 4
         val compactHeight = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 450
         val rows = if (compactHeight) 3 else 5
+        val gridRowGap = drawerGridRowGap(compactHeight, largeTouchTargets)
         val pageSize = columns * rows
         val baseItems = remember(kabirApps, sorted, config.sortMode, config.customOrder) {
             val combined = kabirApps.map { it to true } + sorted.map { it to false }
@@ -1290,15 +1303,19 @@ private fun DrawerAppList(
         var edgeFlipJob by remember { mutableStateOf<Job?>(null) }
         var edgeDir by remember { mutableIntStateOf(0) }
 
+        val padX = with(density) { drawerGridGutter.toPx() }
+        val padY = with(density) { drawerGridVerticalInset.toPx() }
+        val gapX = with(density) { drawerGridColumnGap.toPx() }
+        val gapY = with(density) { gridRowGap.toPx() }
+        val cellStrideX = ((pagerSize.width - padX * 2f + gapX) / columns).coerceAtLeast(1f)
+        val cellStrideY = ((pagerSize.height - padY * 2f + gapY) / rows).coerceAtLeast(1f)
+
         fun moveDraggedTo(pointerInPager: Offset) {
             val active = draggedEntry ?: return
             if (pagerSize.width <= 0 || pagerSize.height <= 0 || workingItems.isEmpty()) return
-            val padX = with(density) { 14.dp.toPx() }
-            val padY = with(density) { 4.dp.toPx() }
-            val cellW = ((pagerSize.width - padX * 2f) / columns).coerceAtLeast(1f)
-            val cellH = ((pagerSize.height - padY * 2f) / rows).coerceAtLeast(1f)
-            val col = ((pointerInPager.x - padX) / cellW).toInt().coerceIn(0, columns - 1)
-            val row = ((pointerInPager.y - padY) / cellH).toInt().coerceIn(0, rows - 1)
+            // Split the gutters in half so drag reorder follows the cells the user sees.
+            val col = ((pointerInPager.x - padX + gapX / 2f) / cellStrideX).toInt().coerceIn(0, columns - 1)
+            val row = ((pointerInPager.y - padY + gapY / 2f) / cellStrideY).toInt().coerceIn(0, rows - 1)
             val targetIdx = (appPager.currentPage * pageSize + row * columns + col).coerceIn(0, workingItems.size - 1)
             val currentIdx = workingItems.indexOfFirst { it.first.key == active.first.key }
             if (currentIdx >= 0 && currentIdx != targetIdx) {
@@ -1409,38 +1426,35 @@ private fun DrawerAppList(
                     val pageItems = pages.getOrElse(pageIndex) { emptyList() }
                     if (pageItems.isEmpty()) {
                         Box(
-                            Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 4.dp),
+                            Modifier.fillMaxSize().padding(horizontal = drawerGridGutter, vertical = drawerGridVerticalInset),
                             contentAlignment = Alignment.Center
                         ) {
                             DrawerEmptyState(emptyText)
                         }
                     } else {
                         Column(
-                            Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 4.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                            Modifier.fillMaxSize().padding(horizontal = drawerGridGutter, vertical = drawerGridVerticalInset),
+                            verticalArrangement = Arrangement.spacedBy(gridRowGap)
                         ) {
                             repeat(rows) { row ->
                                 Row(
                                     Modifier.weight(1f).fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(drawerGridColumnGap)
                                 ) {
                                     repeat(columns) { col ->
                                         val entry = pageItems.getOrNull(row * columns + col)
                                         if (entry != null) {
                                             val (app, isKabir) = entry
                                             val isBeingDragged = draggedEntry?.first?.key == app.key
-                                            val padX = with(density) { 14.dp.toPx() }
-                                            val padY = with(density) { 4.dp.toPx() }
-                                            val cellW = ((pagerSize.width - padX * 2f) / columns).coerceAtLeast(1f)
-                                            val cellH = ((pagerSize.height - padY * 2f) / rows).coerceAtLeast(1f)
+
                                             val dragMod = if (reordering) {
-                                                Modifier.pointerInput(app.key, reordering, pagerSize) {
+                                                Modifier.pointerInput(app.key, reordering, pagerSize, gridRowGap) {
                                                     detectDragGestures(
                                                         onDragStart = { localOffset ->
                                                             draggedEntry = entry
                                                             dragPointer = Offset(
-                                                                padX + col * cellW + localOffset.x,
-                                                                padY + row * cellH + localOffset.y
+                                                                padX + col * cellStrideX + localOffset.x,
+                                                                padY + row * cellStrideY + localOffset.y
                                                             )
                                                             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                                         },

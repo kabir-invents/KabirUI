@@ -194,6 +194,20 @@ import org.junit.runner.RunWith
   Assert.assertTrue("Keep padding on both sides", slots.first().left>full.left && slots.last().right<full.right)
   Assert.assertTrue("Keep gaps between all app slots", slots.zipWithNext().all{(left,right)->left.right<right.left})
   slots.forEach{Assert.assertTrue("Keep vertical padding", it.top>full.top && it.bottom<full.bottom)}
+  val gaps=slots.zipWithNext{left,right->right.left-left.right}
+  Assert.assertTrue("Keep icon slot spacing even", gaps.maxOrNull()!!-gaps.minOrNull()!!<=2f)
+ }
+ @Test fun floatingDockKeepsClickableAppsInHighContrast(){
+  val a=compose.activity
+  val previousContrast=compose.runOnIdle{a.highContrast.also{a.highContrast=true}}
+  try {
+   repeat(4){ index ->
+    val inSlot=hasAnyAncestor(hasTestTag("home_dock_slot_$index"))
+    compose.onNode(inSlot and hasClickAction(),useUnmergedTree=true).assertIsDisplayed()
+   }
+  } finally {
+   compose.runOnIdle{a.highContrast=previousContrast}
+  }
  }
  @Test fun drawerOpensOnAllAppsAndResetsAfterBrowsingACategory(){
   val a=compose.activity

@@ -308,20 +308,17 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
             } else 72.dp
             val slotHeight = dockHeight - 8.dp
             val dockShape = KabirDesign.shape(KabirDesign.Radii.dock)
-            Surface(
-                Modifier.wrapContentWidth().widthIn(min = 140.dp).height(dockHeight).testTag("home_dock"),
-                shape = dockShape,
-                color = when {
-                    dockHighlight -> Color.White.copy(alpha = .20f)
-                    a.highContrast -> Color.White.copy(alpha = .16f)
-                    dockApps.isNotEmpty() && LocalLauncherOptics.current != null -> KabirDesign.chromeSurface
-                    else -> Color.Transparent
-                },
-                border = when {
-                    dockHighlight -> BorderStroke(1.5.dp, Color.White.copy(alpha = .75f))
-                    a.highContrast -> BorderStroke(1.5.dp, Color.White.copy(alpha = .28f))
-                    else -> null
-                }
+            // Dock icons float directly on the wallpaper; draw only the active drop target.
+            Box(
+                Modifier.wrapContentWidth().widthIn(min = 140.dp).height(dockHeight)
+                    .then(
+                        if (dockHighlight) Modifier
+                            .background(Color.White.copy(alpha = .20f), dockShape)
+                            .border(1.5.dp, Color.White.copy(alpha = .75f), dockShape)
+                        else Modifier
+                    )
+                    .testTag("home_dock"),
+                contentAlignment = Alignment.Center
             ) {
                 Row(
                     Modifier
