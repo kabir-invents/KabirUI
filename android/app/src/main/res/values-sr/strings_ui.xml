@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Потврдите да сте то ви да бисте откључали ову апликацију.</string>
     <string name="app_lock_requires_security">Прво подесите закључавање екрана (PIN или отисак прста) у Android подешавањима.</string>
     <string name="intro_introducing">Представљамо</string>
-    <string name="intro_live_preview_title">Испробајте KabirUI 6</string>
+    <string name="intro_live_preview_title">Испробајте KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Почетна</string>
     <string name="intro_preview_tab_drawer">Апликације</string>
     <string name="intro_preview_tab_search">Претрага</string>

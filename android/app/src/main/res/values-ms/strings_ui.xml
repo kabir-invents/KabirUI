@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Kongsi penilaian atau laporkan pepijat untuk membantu menambah baik KabirUI 6.</string>
     <string name="feedback_rate_action">Beri penilaian dan kongsi maklum balas</string>
     <string name="feedback_bug_action">Laporkan pepijat</string>
-    <string name="feedback_rating_title">Nilai KabirUI 6</string>
-    <string name="feedback_rating_prompt">Bagaimanakah KabirUI 6 berfungsi untuk anda?</string>
-    <string name="feedback_star_description">Nilai KabirUI 6: %1$d bintang</string>
+    <string name="feedback_rating_title">Nilai KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Bagaimanakah KabirUI 6.5 berfungsi untuk anda?</string>
+    <string name="feedback_star_description">Nilai KabirUI 6.5: %1$d bintang</string>
     <string name="feedback_comment_label">Komen (pilihan)</string>
     <string name="feedback_bug_title">Laporkan pepijat</string>
     <string name="feedback_bug_description_label">Apakah yang berlaku?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Sahkan bahawa ini anda untuk membuka kunci aplikasi ini.</string>
     <string name="app_lock_requires_security">Tetapkan kunci skrin (PIN atau cap jari) dalam Tetapan Android dahulu.</string>
     <string name="intro_introducing">Memperkenalkan</string>
-    <string name="intro_live_preview_title">Cuba KabirUI 6</string>
+    <string name="intro_live_preview_title">Cuba KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Utama</string>
     <string name="intro_preview_tab_drawer">Aplikasi</string>
     <string name="intro_preview_tab_search">Cari</string>

@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">ការមើលការស្វែងរករហ័សជាមួយឈ្មោះកម្មវិធីដែលបានវាយបញ្ចូល និងលទ្ធផលដែលត្រូវគ្នា។</string>
     <string name="skip_intro">រំលងការណែនាំ</string>
     <string name="feedback_section_title">មតិកែលម្អ</string>
-    <string name="feedback_section_copy">ចែករំលែកការវាយតម្លៃ ឬរាយការណ៍អំពីបញ្ហា ដើម្បីជួយកែលម្អ KabirUI 6។</string>
+    <string name="feedback_section_copy">ចែករំលែកការវាយតម្លៃ ឬរាយការណ៍អំពីបញ្ហា ដើម្បីជួយកែលម្អ KabirUI 6.5។</string>
     <string name="feedback_rate_action">វាយតម្លៃ និងចែករំលែកមតិកែលម្អ</string>
     <string name="feedback_bug_action">រាយការណ៍អំពីបញ្ហា</string>
-    <string name="feedback_rating_title">វាយតម្លៃ KabirUI 6</string>
-    <string name="feedback_rating_prompt">តើ KabirUI 6 ដំណើរការសម្រាប់អ្នកយ៉ាងដូចម្តេច?</string>
-    <string name="feedback_star_description">វាយតម្លៃ KabirUI 6៖ %1$d ផ្កាយ</string>
+    <string name="feedback_rating_title">វាយតម្លៃ KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">តើ KabirUI 6.5 ដំណើរការសម្រាប់អ្នកយ៉ាងដូចម្តេច?</string>
+    <string name="feedback_star_description">វាយតម្លៃ KabirUI 6.5៖ %1$d ផ្កាយ</string>
     <string name="feedback_comment_label">មតិយោបល់ (ជាជម្រើស)</string>
     <string name="feedback_bug_title">រាយការណ៍អំពីបញ្ហា</string>
     <string name="feedback_bug_description_label">តើមានអ្វីកើតឡើង?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">បញ្ជាក់ថាជាអ្នក ដើម្បីដោះសោកម្មវិធីនេះ។</string>
     <string name="app_lock_requires_security">សូមកំណត់ការចាក់សោអេក្រង់ (PIN ឬស្នាមម្រាមដៃ) នៅក្នុងការកំណត់ Android ជាមុនសិន។</string>
     <string name="intro_introducing">សូមណែនាំ</string>
-    <string name="intro_live_preview_title">សាកល្បង KabirUI 6</string>
+    <string name="intro_live_preview_title">សាកល្បង KabirUI 6.5</string>
     <string name="intro_preview_tab_home">ទំព័រដើម</string>
     <string name="intro_preview_tab_drawer">កម្មវិធី</string>
     <string name="intro_preview_tab_search">ស្វែងរក</string>

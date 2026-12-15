@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- KabirUI UI catalog (Rumantsch Grischun) -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Widget betg disponibel</string>
     <string name="settings_title">Configuraziun</string>
     <string name="settings_language">Lingua</string>
@@ -1617,10 +1617,10 @@
     <string name="feedback_section_copy">Parta ina valitaziun u annunzia in sbagl per gidar a meglierar KabirUI 6.</string>
     <string name="feedback_rate_action">Valitar e parter feedback</string>
     <string name="feedback_bug_action">Annunziar in sbagl</string>
-    <string name="feedback_rating_title">Bewertet KabirUI 6</string>
-    <string name="feedback_rating_prompt">Co funcziuna KabirUI 6 per Vus?</string>
+    <string name="feedback_rating_title">Bewertet KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Co funcziuna KabirUI 6.5 per Vus?</string>
     <string name="feedback_rating_private_note">These Stars Are Private Feedback For KabirUI. You won\'t publish a Play Store review.</string>
-    <string name="feedback_star_description">Valitai KabirUI 6: %1$d Stars</string>
+    <string name="feedback_star_description">Valitai KabirUI 6.5: %1$d Stars</string>
     <string name="feedback_comment_label">Commentari (opziunal)</string>
     <string name="feedback_bug_title">Report a mistake</string>
     <string name="feedback_bug_description_label">Tge è capità?</string>
@@ -2299,7 +2299,7 @@
     <string name="app_lock_remove_sub">Conferma che ti es per debloccar questa applicaziun.</string>
     <string name="app_lock_requires_security">Definescha l\'emprim ina bloccada dal visur (PIN u impronta) en ils parameters d\'Android.</string>
     <string name="intro_introducing">Nus preschentain</string>
-    <string name="intro_live_preview_title">Emprova KabirUI 6</string>
+    <string name="intro_live_preview_title">Emprova KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Chasa</string>
     <string name="intro_preview_tab_drawer">Apps</string>
     <string name="intro_preview_tab_search">Tschertgar</string>

@@ -1617,8 +1617,8 @@
     <string name="feedback_rate_action">Novērtējiet un dalieties atsauksmēs</string>
     <string name="feedback_bug_action">Ziņot par kļūdu</string>
     <string name="feedback_rating_title">Novērtējiet KabirUI 6</string>
-    <string name="feedback_rating_prompt">Kā KabirUI 6 darbojas jūsu labā?</string>
-    <string name="feedback_star_description">Novērtējiet KabirUI 6: %1$d zvaigznes</string>
+    <string name="feedback_rating_prompt">Kā KabirUI 6.5 darbojas jūsu labā?</string>
+    <string name="feedback_star_description">Novērtējiet KabirUI 6.5: %1$d zvaigznes</string>
     <string name="feedback_comment_label">Komentēt (pēc izvēles)</string>
     <string name="feedback_bug_title">Ziņot par kļūdu</string>
     <string name="feedback_bug_description_label">Kas noticis?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Apstipriniet identitāti, lai atbloķētu šo lietotni.</string>
     <string name="app_lock_requires_security">Vispirms Android iestatījumos iestatiet ekrāna bloķēšanu (PIN vai pirkstu nospiedumu).</string>
     <string name="intro_introducing">Iepazīstiet</string>
-    <string name="intro_live_preview_title">Izmēģiniet KabirUI 6</string>
+    <string name="intro_live_preview_title">Izmēģiniet KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Sākums</string>
     <string name="intro_preview_tab_drawer">Lietotnes</string>
     <string name="intro_preview_tab_search">Meklēt</string>

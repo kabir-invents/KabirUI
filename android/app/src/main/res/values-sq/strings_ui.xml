@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (sq) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Miniaplikacioni i padisponueshëm</string>
     <string name="settings_title">Cilësimet</string>
     <string name="settings_language">Gjuha</string>
@@ -1616,8 +1616,8 @@
     <string name="feedback_section_copy">Ndani një vlerësim ose raportoni një gabim për të ndihmuar në përmirësimin e KabirUI 6.</string>
     <string name="feedback_rate_action">Vlerësoni dhe ndani komentet</string>
     <string name="feedback_bug_action">Raportoni një defekt</string>
-    <string name="feedback_rating_title">Vlerësoni KabirUI 6</string>
-    <string name="feedback_rating_prompt">Si funksionon KabirUI 6 për ju?</string>
+    <string name="feedback_rating_title">Vlerësoni KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Si funksionon KabirUI 6.5 për ju?</string>
     <string name="feedback_star_description">Vlerëso KabirUI me 6: %1$d yje</string>
     <string name="feedback_comment_label">Koment (opsionale)</string>
     <string name="feedback_bug_title">Raportoni një defekt</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Konfirmo që je ti për të zhbllokuar këtë aplikacion.</string>
     <string name="app_lock_requires_security">Vendos më parë një kyçje ekrani (PIN ose gjurmë gishti) te cilësimet e Android.</string>
     <string name="intro_introducing">Ju prezantojmë</string>
-    <string name="intro_live_preview_title">Provoni KabirUI 6</string>
+    <string name="intro_live_preview_title">Provoni KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Kryefaqja</string>
     <string name="intro_preview_tab_drawer">Aplikacionet</string>
     <string name="intro_preview_tab_search">Kërko</string>

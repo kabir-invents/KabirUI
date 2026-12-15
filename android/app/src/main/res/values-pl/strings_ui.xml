@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (pl) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Widżet niedostępny</string>
     <string name="settings_title">Ustawienia</string>
     <string name="settings_language">Język</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Podziel się oceną lub zgłoś błąd, aby pomóc ulepszyć KabirUI 6.</string>
     <string name="feedback_rate_action">Oceniaj i udostępniaj opinie</string>
     <string name="feedback_bug_action">Zgłoś błąd</string>
-    <string name="feedback_rating_title">Oceń KabirUI 6</string>
-    <string name="feedback_rating_prompt">Jak sprawdza się u Ciebie KabirUI 6?</string>
-    <string name="feedback_star_description">Oceń KabirUI 6: %1$d gwiazdek</string>
+    <string name="feedback_rating_title">Oceń KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Jak sprawdza się u Ciebie KabirUI 6.5?</string>
+    <string name="feedback_star_description">Oceń KabirUI 6.5: %1$d gwiazdek</string>
     <string name="feedback_comment_label">Komentarz (opcjonalnie)</string>
     <string name="feedback_bug_title">Zgłoś błąd</string>
     <string name="feedback_bug_description_label">Co się stało?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Potwierdź tożsamość, aby odblokować tę aplikację.</string>
     <string name="app_lock_requires_security">Najpierw ustaw blokadę ekranu (PIN lub odcisk palca) w ustawieniach Androida.</string>
     <string name="intro_introducing">Przedstawiamy</string>
-    <string name="intro_live_preview_title">Wypróbuj KabirUI 6</string>
+    <string name="intro_live_preview_title">Wypróbuj KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Ekran główny</string>
     <string name="intro_preview_tab_drawer">Aplikacje</string>
     <string name="intro_preview_tab_search">Szukaj</string>

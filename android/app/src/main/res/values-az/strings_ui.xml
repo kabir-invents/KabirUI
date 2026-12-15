@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">Yazılmış proqram adı və uyğun nəticə ilə Tez Axtarış önizləməsi</string>
     <string name="skip_intro">Girişi keçin</string>
     <string name="feedback_section_title">Əlaqə</string>
-    <string name="feedback_section_copy">KabirUI 6-nı təkmilləşdirməyə kömək etmək üçün reytinq paylaşın və ya səhv barədə məlumat verin.</string>
+    <string name="feedback_section_copy">KabirUI 6.5-nı təkmilləşdirməyə kömək etmək üçün reytinq paylaşın və ya səhv barədə məlumat verin.</string>
     <string name="feedback_rate_action">Qiymətləndirin və rəy paylaşın</string>
     <string name="feedback_bug_action">Səhv barədə məlumat verin</string>
-    <string name="feedback_rating_title">KabirUI 6-nı qiymətləndirin</string>
-    <string name="feedback_rating_prompt">KabirUI 6 sizin üçün necə işləyir?</string>
-    <string name="feedback_star_description">KabirUI 6-nı qiymətləndirin: %1$d ulduz</string>
+    <string name="feedback_rating_title">KabirUI 6.5-nı qiymətləndirin</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 sizin üçün necə işləyir?</string>
+    <string name="feedback_star_description">KabirUI 6.5-nı qiymətləndirin: %1$d ulduz</string>
     <string name="feedback_comment_label">Şərh (istəyə görə)</string>
     <string name="feedback_bug_title">Səhv barədə məlumat verin</string>
     <string name="feedback_bug_description_label">Nə oldu?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Bu tətbiqin kilidini açmaq üçün siz olduğunuzu təsdiqləyin.</string>
     <string name="app_lock_requires_security">Əvvəlcə Android Ayarlarında ekran kilidi (PIN və ya barmaq izi) təyin edin.</string>
     <string name="intro_introducing">Təqdim edirik</string>
-    <string name="intro_live_preview_title">KabirUI 6-nı sınayın</string>
+    <string name="intro_live_preview_title">KabirUI 6.5-nı sınayın</string>
     <string name="intro_preview_tab_home">Əsas</string>
     <string name="intro_preview_tab_drawer">Tətbiqlər</string>
     <string name="intro_preview_tab_search">Axtarış</string>

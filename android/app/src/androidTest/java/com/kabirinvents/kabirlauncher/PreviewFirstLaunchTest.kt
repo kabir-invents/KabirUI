@@ -32,7 +32,7 @@ class PreviewFirstLaunchTest {
         val a = compose.activity
         Assume.assumeTrue(a.packageName.endsWith(".preview") && !a.onboarded)
         compose.waitUntil(30_000) { a.apps.size >= 10 }
-        compose.runOnIdle { Assert.assertFalse(a.dockOutlineEnabled) }
+        compose.runOnIdle { Assert.assertFalse(a.dockOutlineEnabled); Assert.assertFalse(a.actionSounds.enabled) }
         compose.onNodeWithContentDescription("Introducing KabirUI 6.5").assertIsDisplayed()
         compose.onNodeWithText("A minimal home screen, built for speed.").assertDoesNotExist()
         compose.onNodeWithTag("startup_loading_screen", useUnmergedTree = true).assertDoesNotExist()
@@ -66,6 +66,7 @@ class PreviewFirstLaunchTest {
         compose.onNodeWithText("Continue").performClick()
         compose.onNodeWithTag("setup_completion_check", useUnmergedTree = true).assertIsDisplayed()
         compose.runOnIdle {
+            Assert.assertFalse(a.actionSounds.enabled)
             Assert.assertTrue(a.onboarded && !a.labels && !a.dockOutlineEnabled)
             Assert.assertEquals(1.15f, a.iconConfig.scale, .0001f)
             Assert.assertEquals(8, (a.dock + a.items.filter { it.kind == "app" }.map { it.key }).distinct().size)

@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">Терилген колдонмонун аталышы жана дал келген натыйжа менен Ыкчам издөө алдын ала көрүү</string>
     <string name="skip_intro">Киргизүүнү өткөрүп жиберүү</string>
     <string name="feedback_section_title">Пикир</string>
-    <string name="feedback_section_copy">KabirUI 6ны жакшыртууга жардам берүү үчүн рейтингди бөлүшүңүз же ката жөнүндө кабарлаңыз.</string>
+    <string name="feedback_section_copy">KabirUI 6.5ны жакшыртууга жардам берүү үчүн рейтингди бөлүшүңүз же ката жөнүндө кабарлаңыз.</string>
     <string name="feedback_rate_action">Баалаңыз жана пикир бөлүшүңүз</string>
     <string name="feedback_bug_action">Мүчүлүштүк тууралуу кабарлоо</string>
-    <string name="feedback_rating_title">KabirUI 6га баа берүү</string>
-    <string name="feedback_rating_prompt">KabirUI 6 сиз үчүн кандай иштейт?</string>
-    <string name="feedback_star_description">KabirUI 6га баа бериңиз: %1$d жылдыз</string>
+    <string name="feedback_rating_title">KabirUI 6.5га баа берүү</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 сиз үчүн кандай иштейт?</string>
+    <string name="feedback_star_description">KabirUI 6.5га баа бериңиз: %1$d жылдыз</string>
     <string name="feedback_comment_label">Комментарий (милдеттүү эмес)</string>
     <string name="feedback_bug_title">Мүчүлүштүк тууралуу кабарлоо</string>
     <string name="feedback_bug_description_label">Не болду?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Бул колдонмонун кулпусун ачуу үчүн өзүңүз экениңизди ырастаңыз.</string>
     <string name="app_lock_requires_security">Алгач Android жөндөөлөрүндө экран кулпусун (PIN же манжа изи) коюңуз.</string>
     <string name="intro_introducing">Тааныштырабыз</string>
-    <string name="intro_live_preview_title">KabirUI 6 сынап көрүңүз</string>
+    <string name="intro_live_preview_title">KabirUI 6.5 сынап көрүңүз</string>
     <string name="intro_preview_tab_home">Башкы</string>
     <string name="intro_preview_tab_drawer">Колдонмолор</string>
     <string name="intro_preview_tab_search">Издөө</string>

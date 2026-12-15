@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (el) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Το γραφικό στοιχείο δεν είναι διαθέσιμο</string>
     <string name="settings_title">Ρυθμίσεις</string>
     <string name="settings_language">Γλώσσα</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Μοιραστείτε μια βαθμολογία ή αναφέρετε ένα σφάλμα για να βοηθήσετε στη βελτίωση του KabirUI 6.</string>
     <string name="feedback_rate_action">Αξιολογήστε και μοιραστείτε σχόλια</string>
     <string name="feedback_bug_action">Αναφορά σφάλματος</string>
-    <string name="feedback_rating_title">Βαθμολογήστε το KabirUI 6</string>
-    <string name="feedback_rating_prompt">Πώς λειτουργεί το KabirUI 6 για εσάς;</string>
-    <string name="feedback_star_description">Βαθμολογήστε το KabirUI 6: %1$d αστέρια</string>
+    <string name="feedback_rating_title">Βαθμολογήστε το KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Πώς λειτουργεί το KabirUI 6.5 για εσάς;</string>
+    <string name="feedback_star_description">Βαθμολογήστε το KabirUI 6.5: %1$d αστέρια</string>
     <string name="feedback_comment_label">Σχόλιο (προαιρετικό)</string>
     <string name="feedback_bug_title">Αναφορά σφάλματος</string>
     <string name="feedback_bug_description_label">Τι συνέβη;</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Επιβεβαιώστε ότι είστε εσείς για να ξεκλειδώσετε αυτήν την εφαρμογή.</string>
     <string name="app_lock_requires_security">Ορίστε πρώτα ένα κλείδωμα οθόνης (PIN ή δακτυλικό αποτύπωμα) στις Ρυθμίσεις Android.</string>
     <string name="intro_introducing">Παρουσιάζουμε</string>
-    <string name="intro_live_preview_title">Δοκιμάστε το KabirUI 6</string>
+    <string name="intro_live_preview_title">Δοκιμάστε το KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Αρχική</string>
     <string name="intro_preview_tab_drawer">Εφαρμογές</string>
     <string name="intro_preview_tab_search">Αναζήτηση</string>

@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">একটি টাইপ করা অ্যাপের নাম এবং ম্যাচিং ফলাফল সহ দ্রুত অনুসন্ধান পূর্বরূপ</string>
     <string name="skip_intro">ভূমিকা এড়িয়ে যান</string>
     <string name="feedback_section_title">প্রতিক্রিয়া</string>
-    <string name="feedback_section_copy">KabirUI 6 উন্নত করতে সাহায্য করার জন্য একটি রেটিং শেয়ার করুন বা একটি বাগ রিপোর্ট করুন।</string>
+    <string name="feedback_section_copy">KabirUI 6.5 উন্নত করতে সাহায্য করার জন্য একটি রেটিং শেয়ার করুন বা একটি বাগ রিপোর্ট করুন।</string>
     <string name="feedback_rate_action">রেট এবং মতামত শেয়ার করুন</string>
     <string name="feedback_bug_action">একটি বাগ রিপোর্ট করুন</string>
-    <string name="feedback_rating_title">KabirUI 6 রেট করুন</string>
-    <string name="feedback_rating_prompt">KabirUI 6 আপনার জন্য কেমন কাজ করছে?</string>
-    <string name="feedback_star_description">KabirUI 6: %1$d তারা রেট করুন</string>
+    <string name="feedback_rating_title">KabirUI 6.5 রেট করুন</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 আপনার জন্য কেমন কাজ করছে?</string>
+    <string name="feedback_star_description">KabirUI 6.5: %1$d তারা রেট করুন</string>
     <string name="feedback_comment_label">মন্তব্য (ঐচ্ছিক)</string>
     <string name="feedback_bug_title">একটি বাগ রিপোর্ট করুন</string>
     <string name="feedback_bug_description_label">কি হয়েছে?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">এই অ্যাপটি আনলক করতে আপনিই যে তা নিশ্চিত করুন।</string>
     <string name="app_lock_requires_security">প্রথমে Android সেটিংসে একটি স্ক্রিন লক (PIN বা ফিঙ্গারপ্রিন্ট) সেট করুন।</string>
     <string name="intro_introducing">পরিচিতি</string>
-    <string name="intro_live_preview_title">KabirUI 6 ব্যবহার করে দেখুন</string>
+    <string name="intro_live_preview_title">KabirUI 6.5 ব্যবহার করে দেখুন</string>
     <string name="intro_preview_tab_home">হোম</string>
     <string name="intro_preview_tab_drawer">অ্যাপস</string>
     <string name="intro_preview_tab_search">খুঁজুন</string>

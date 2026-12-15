@@ -1613,11 +1613,11 @@
     <string name="intro_search_preview_cd">Бичсэн програмын нэр болон тохирох илэрц бүхий Түргэн хайлтыг урьдчилан харах</string>
     <string name="skip_intro">Танилцуулга алгасах</string>
     <string name="feedback_section_title">Санал хүсэлт</string>
-    <string name="feedback_section_copy">KabirUI 6-г сайжруулахад туслах үнэлгээг хуваалц эсвэл алдааг мэдээлнэ үү.</string>
+    <string name="feedback_section_copy">KabirUI 6.5-г сайжруулахад туслах үнэлгээг хуваалц эсвэл алдааг мэдээлнэ үү.</string>
     <string name="feedback_rate_action">Үнэлгээ өгч, санал хүсэлтээ хуваалцаарай</string>
     <string name="feedback_bug_action">Алдаа мэдээлэх</string>
     <string name="feedback_rating_title">КабирUI 6-г үнэл</string>
-    <string name="feedback_rating_prompt">KabirUI 6 таны хувьд хэр ажиллаж байна вэ?</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 таны хувьд хэр ажиллаж байна вэ?</string>
     <string name="feedback_star_description">КабирUI 6-г үнэлнэ үү: %1$d одоор</string>
     <string name="feedback_comment_label">Сэтгэгдэл (заавал биш)</string>
     <string name="feedback_bug_title">Алдаа мэдээлэх</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Энэ аппын түгжээг тайлахын тулд өөрөө мөн гэдгээ баталгаажуулна уу.</string>
     <string name="app_lock_requires_security">Эхлээд Android тохиргоонд дэлгэцийн түгжээ (PIN эсвэл хурууны хээ) тохируулна уу.</string>
     <string name="intro_introducing">Танилцуулж байна</string>
-    <string name="intro_live_preview_title">KabirUI 6-г турших</string>
+    <string name="intro_live_preview_title">KabirUI 6.5-г турших</string>
     <string name="intro_preview_tab_home">Нүүр</string>
     <string name="intro_preview_tab_drawer">Аппууд</string>
     <string name="intro_preview_tab_search">Хайх</string>

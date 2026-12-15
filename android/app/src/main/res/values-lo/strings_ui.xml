@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (lo) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">ບໍ່ມີວິດເຈັດ</string>
     <string name="settings_title">ການຕັ້ງຄ່າ</string>
     <string name="settings_language">ພາສາ</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">ແບ່ງປັນການຈັດອັນດັບ ຫຼືລາຍງານຂໍ້ຜິດພາດເພື່ອຊ່ວຍປັບປຸງ KabirUI 6.</string>
     <string name="feedback_rate_action">ໃຫ້ຄະແນນ ແລະແບ່ງປັນຄໍາຕິຊົມ</string>
     <string name="feedback_bug_action">ລາຍງານຂໍ້ຜິດພາດ</string>
-    <string name="feedback_rating_title">ໃຫ້ຄະແນນ KabirUI 6</string>
-    <string name="feedback_rating_prompt">KabirUI 6 ເຮັດວຽກແນວໃດສໍາລັບທ່ານ?</string>
-    <string name="feedback_star_description">ໃຫ້ຄະແນນ KabirUI 6: %1$d ດາວ</string>
+    <string name="feedback_rating_title">ໃຫ້ຄະແນນ KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 ເຮັດວຽກແນວໃດສໍາລັບທ່ານ?</string>
+    <string name="feedback_star_description">ໃຫ້ຄະແນນ KabirUI 6.5: %1$d ດາວ</string>
     <string name="feedback_comment_label">ຄຳເຫັນ (ທາງເລືອກ)</string>
     <string name="feedback_bug_title">ລາຍງານຂໍ້ຜິດພາດ</string>
     <string name="feedback_bug_description_label">ເກີດຫຍັງຂຶ້ນ?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">ຢືນຢັນວ່າແມ່ນທ່ານເພື່ອປົດລັອກແອັບນີ້.</string>
     <string name="app_lock_requires_security">ຕັ້ງຄ່າການລັອກໜ້າຈໍ (PIN ຫຼື ລາຍນິ້ວມື) ໃນການຕັ້ງຄ່າ Android ກ່ອນ.</string>
     <string name="intro_introducing">ຂໍແນະນຳ</string>
-    <string name="intro_live_preview_title">ລອງໃຊ້ KabirUI 6</string>
+    <string name="intro_live_preview_title">ລອງໃຊ້ KabirUI 6.5</string>
     <string name="intro_preview_tab_home">ໜ້າຫຼັກ</string>
     <string name="intro_preview_tab_drawer">ແອັບ</string>
     <string name="intro_preview_tab_search">ຄົ້ນຫາ</string>

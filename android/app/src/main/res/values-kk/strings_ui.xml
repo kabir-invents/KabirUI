@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">Терілген қолданба атымен және сәйкес нәтижемен жылдам іздеуді алдын ала қарау</string>
     <string name="skip_intro">Кіріспеді өткізіп жіберу</string>
     <string name="feedback_section_title">Кері байланыс</string>
-    <string name="feedback_section_copy">KabirUI 6 жақсартуға көмектесу үшін бағалауды бөлісіңіз немесе қате туралы хабарлаңыз.</string>
+    <string name="feedback_section_copy">KabirUI 6.5 жақсартуға көмектесу үшін бағалауды бөлісіңіз немесе қате туралы хабарлаңыз.</string>
     <string name="feedback_rate_action">Бағалаңыз және пікір бөлісіңіз</string>
     <string name="feedback_bug_action">Қате туралы хабарлау</string>
-    <string name="feedback_rating_title">KabirUI 6-ны бағалаңыз</string>
-    <string name="feedback_rating_prompt">KabirUI 6 сіз үшін қалай жұмыс істейді?</string>
-    <string name="feedback_star_description">KabirUI 6 бағасы: %1$d жұлдызша</string>
+    <string name="feedback_rating_title">KabirUI 6.5-ны бағалаңыз</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5 сіз үшін қалай жұмыс істейді?</string>
+    <string name="feedback_star_description">KabirUI 6.5 бағасы: %1$d жұлдызша</string>
     <string name="feedback_comment_label">Түсініктеме (міндетті емес)</string>
     <string name="feedback_bug_title">Қате туралы хабарлау</string>
     <string name="feedback_bug_description_label">Не болды?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Бұл қолданбаның құлпын ашу үшін өзіңіз екеніңізді растаңыз.</string>
     <string name="app_lock_requires_security">Алдымен Android баптауларында экран құлпын (PIN немесе саусақ ізі) орнатыңыз.</string>
     <string name="intro_introducing">Таныстырамыз</string>
-    <string name="intro_live_preview_title">KabirUI 6 сынап көріңіз</string>
+    <string name="intro_live_preview_title">KabirUI 6.5 сынап көріңіз</string>
     <string name="intro_preview_tab_home">Басты</string>
     <string name="intro_preview_tab_drawer">Қолданбалар</string>
     <string name="intro_preview_tab_search">Іздеу</string>

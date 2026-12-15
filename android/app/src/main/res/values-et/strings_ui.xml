@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (et) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Vidin pole saadaval</string>
     <string name="settings_title">Seaded</string>
     <string name="settings_language">Keel</string>
@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">Kiirotsingu eelvaade sisestatud rakenduse nime ja vastava tulemusega</string>
     <string name="skip_intro">Jäta sissejuhatus vahele</string>
     <string name="feedback_section_title">Tagasiside</string>
-    <string name="feedback_section_copy">Jagage hinnangut või teatage veast, et aidata KabirUI 6 täiustada.</string>
+    <string name="feedback_section_copy">Jagage hinnangut või teatage veast, et aidata KabirUI 6.5 täiustada.</string>
     <string name="feedback_rate_action">Hinnake ja jagage tagasisidet</string>
     <string name="feedback_bug_action">Teatage veast</string>
-    <string name="feedback_rating_title">Hinda KabirUI 6</string>
-    <string name="feedback_rating_prompt">Kuidas KabirUI 6 teie jaoks töötab?</string>
-    <string name="feedback_star_description">Hinda KabirUI 6: %1$d tärni</string>
+    <string name="feedback_rating_title">Hinda KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Kuidas KabirUI 6.5 teie jaoks töötab?</string>
+    <string name="feedback_star_description">Hinda KabirUI 6.5: %1$d tärni</string>
     <string name="feedback_comment_label">Kommentaar (valikuline)</string>
     <string name="feedback_bug_title">Teatage veast</string>
     <string name="feedback_bug_description_label">Mis juhtus?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Kinnita, et see oled sina, et see rakendus avada.</string>
     <string name="app_lock_requires_security">Määra esmalt Androidi seadetes ekraanilukk (PIN või sõrmejälg).</string>
     <string name="intro_introducing">Tutvustame</string>
-    <string name="intro_live_preview_title">Proovi KabirUI 6</string>
+    <string name="intro_live_preview_title">Proovi KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Avakuva</string>
     <string name="intro_preview_tab_drawer">Rakendused</string>
     <string name="intro_preview_tab_search">Otsi</string>

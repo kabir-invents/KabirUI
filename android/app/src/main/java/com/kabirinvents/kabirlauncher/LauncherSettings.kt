@@ -215,7 +215,7 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
       RootSettingsEntry(stringResource(R.string.settings_gestures), stringResource(R.string.settings_gestures_sub), "gestures double tap swipe down up", SettingsNavIcon.GESTURES, SettingsRootSection.GESTURES) { page = SettingsPage.GESTURES },
       // System
       RootSettingsEntry(languageTitle, languageSubtitle, languageKeywords, SettingsNavIcon.LANGUAGE, SettingsRootSection.SYSTEM, advanced = true) { page = SettingsPage.LANGUAGE },
-      RootSettingsEntry(stringResource(R.string.settings_accessibility), stringResource(R.string.settings_accessibility_sub), "accessibility scale high contrast larger buttons", SettingsNavIcon.ACCESSIBILITY, SettingsRootSection.SYSTEM, advanced = true) { page = SettingsPage.ACCESSIBILITY },
+      RootSettingsEntry(stringResource(R.string.settings_accessibility), stringResource(R.string.settings_accessibility_sub), "accessibility scale high contrast larger buttons action sounds audio chime ${stringResource(R.string.action_sounds)}", SettingsNavIcon.ACCESSIBILITY, SettingsRootSection.SYSTEM, advanced = true) { page = SettingsPage.ACCESSIBILITY },
       RootSettingsEntry(stringResource(R.string.settings_launcher), stringResource(R.string.settings_launcher_sub), "launcher default home setup introduction replay", SettingsNavIcon.LAUNCHER, SettingsRootSection.SYSTEM) { page = SettingsPage.LAUNCHER },
       RootSettingsEntry(stringResource(R.string.settings_performance), stringResource(R.string.settings_performance_sub), "power battery motion refresh rate performance root boost", SettingsNavIcon.PERFORMANCE, SettingsRootSection.SYSTEM) { page = SettingsPage.POWER_LEVEL },
       RootSettingsEntry(stringResource(R.string.settings_backup), stringResource(R.string.settings_backup_sub), "export import restore zip backup transfer", SettingsNavIcon.BACKUP, SettingsRootSection.SYSTEM, advanced = true) { page = SettingsPage.BACKUP },
@@ -524,6 +524,9 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
                     Text("${stringResource(R.string.launcher_text_size)} · ${java.text.NumberFormat.getPercentInstance(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]).format(a.accessibilityTextScale.toDouble())}",style=MaterialTheme.typography.bodyLarge)
                     LauncherSlider(modifier=Modifier.semantics{contentDescription=uiString(R.string.launcher_text_size)},value=a.accessibilityTextScale,onValueChange={a.accessibilityTextScale=it},onValueChangeFinished={a.save()},valueRange=.85f..1.35f,steps=9)
                     SettingToggle(uiString(R.string.larger_touch_targets), "Increase button and row height", a.largeTouchTargets) { a.largeTouchTargets=it;a.save() }
+                    FocusToggle(stringResource(R.string.action_sounds), a.actionSounds.enabled,
+                        stringResource(R.string.action_sounds_description), Modifier.testTag("action_sounds"),
+                        onChange = a.actionSounds::change)
                     SettingToggle(uiString(R.string.higher_contrast), "Stronger borders and text contrast", a.highContrast) { a.highContrast=it;a.save() }
 
     }

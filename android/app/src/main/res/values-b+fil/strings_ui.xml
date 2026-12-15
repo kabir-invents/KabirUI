@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Magbahagi ng rating o mag-ulat ng bug upang makatulong na mapabuti ang KabirUI 6.</string>
     <string name="feedback_rate_action">I-rate at ibahagi ang feedback</string>
     <string name="feedback_bug_action">Mag-ulat ng bug</string>
-    <string name="feedback_rating_title">I-rate ang KabirUI 6</string>
-    <string name="feedback_rating_prompt">Paano gumagana ang KabirUI 6 para sa iyo?</string>
-    <string name="feedback_star_description">I-rate ang KabirUI 6: %1$d mga bituin</string>
+    <string name="feedback_rating_title">I-rate ang KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Paano gumagana ang KabirUI 6.5 para sa iyo?</string>
+    <string name="feedback_star_description">I-rate ang KabirUI 6.5: %1$d mga bituin</string>
     <string name="feedback_comment_label">Komento (opsyonal)</string>
     <string name="feedback_bug_title">Mag-ulat ng bug</string>
     <string name="feedback_bug_description_label">anong nangyari?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Kumpirmahin na ikaw ito para i-unlock ang app na ito.</string>
     <string name="app_lock_requires_security">Magtakda muna ng screen lock (PIN o fingerprint) sa Mga Setting ng Android.</string>
     <string name="intro_introducing">Ipinapakilala</string>
-    <string name="intro_live_preview_title">Subukan ang KabirUI 6</string>
+    <string name="intro_live_preview_title">Subukan ang KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Home</string>
     <string name="intro_preview_tab_drawer">Mga App</string>
     <string name="intro_preview_tab_search">Maghanap</string>

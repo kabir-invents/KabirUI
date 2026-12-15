@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (cs) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Widget není k dispozici</string>
     <string name="settings_title">Nastavení</string>
     <string name="settings_language">Jazyk</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Sdílejte hodnocení nebo nahlaste chybu, abyste pomohli zlepšit KabirUI 6.</string>
     <string name="feedback_rate_action">Ohodnoťte a sdílejte zpětnou vazbu</string>
     <string name="feedback_bug_action">Nahlásit chybu</string>
-    <string name="feedback_rating_title">Ohodnoťte KabirUI 6</string>
-    <string name="feedback_rating_prompt">Jak vám KabirUI 6 funguje?</string>
-    <string name="feedback_star_description">Ohodnoťte KabirUI 6: %1$d hvězdiček</string>
+    <string name="feedback_rating_title">Ohodnoťte KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Jak vám KabirUI 6.5 funguje?</string>
+    <string name="feedback_star_description">Ohodnoťte KabirUI 6.5: %1$d hvězdiček</string>
     <string name="feedback_comment_label">Komentář (volitelné)</string>
     <string name="feedback_bug_title">Nahlásit chybu</string>
     <string name="feedback_bug_description_label">Co se stalo?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Potvrďte svou totožnost pro odemknutí této aplikace.</string>
     <string name="app_lock_requires_security">Nejprve v nastavení Androidu nastavte zámek obrazovky (PIN nebo otisk prstu).</string>
     <string name="intro_introducing">Představujeme</string>
-    <string name="intro_live_preview_title">Vyzkoušejte KabirUI 6</string>
+    <string name="intro_live_preview_title">Vyzkoušejte KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Domů</string>
     <string name="intro_preview_tab_drawer">Aplikace</string>
     <string name="intro_preview_tab_search">Hledat</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (he) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">ווידג\'ט לא זמין</string>
     <string name="settings_title">הגדרות</string>
     <string name="settings_language">שָׂפָה</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">שתף דירוג או דווח על באג כדי לעזור לשפר את KabirUI 6.</string>
     <string name="feedback_rate_action">דרג ושתף משוב</string>
     <string name="feedback_bug_action">דווח על באג</string>
-    <string name="feedback_rating_title">דרג KabirUI 6</string>
-    <string name="feedback_rating_prompt">איך KabirUI 6 עובד בשבילך?</string>
-    <string name="feedback_star_description">דרג KabirUI 6: %1$d כוכבים</string>
+    <string name="feedback_rating_title">דרג KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">איך KabirUI 6.5 עובד בשבילך?</string>
+    <string name="feedback_star_description">דרג KabirUI 6.5: %1$d כוכבים</string>
     <string name="feedback_comment_label">הערה (אופציונלי)</string>
     <string name="feedback_bug_title">דווח על באג</string>
     <string name="feedback_bug_description_label">מה קרה?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">אמת שזה אתה כדי לבטל את נעילת האפליקציה.</string>
     <string name="app_lock_requires_security">הגדר תחילה נעילת מסך (קוד PIN או טביעת אצבע) בהגדרות Android.</string>
     <string name="intro_introducing">מציגים את</string>
-    <string name="intro_live_preview_title">נסו את KabirUI 6</string>
+    <string name="intro_live_preview_title">נסו את KabirUI 6.5</string>
     <string name="intro_preview_tab_home">בית</string>
     <string name="intro_preview_tab_drawer">אפליקציות</string>
     <string name="intro_preview_tab_search">חיפוש</string>

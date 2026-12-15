@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (da) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Widget er ikke tilgængelig</string>
     <string name="settings_title">Indstillinger</string>
     <string name="settings_language">Sprog</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Del en vurdering eller rapporter en fejl for at hjælpe med at forbedre KabirUI 6.</string>
     <string name="feedback_rate_action">Bedøm og del feedback</string>
     <string name="feedback_bug_action">Rapporter en fejl</string>
-    <string name="feedback_rating_title">Bedøm KabirUI 6</string>
-    <string name="feedback_rating_prompt">Hvordan fungerer KabirUI 6 for dig?</string>
-    <string name="feedback_star_description">Bedøm KabirUI 6: %1$d stjerner</string>
+    <string name="feedback_rating_title">Bedøm KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Hvordan fungerer KabirUI 6.5 for dig?</string>
+    <string name="feedback_star_description">Bedøm KabirUI 6.5: %1$d stjerner</string>
     <string name="feedback_comment_label">Kommentar (valgfrit)</string>
     <string name="feedback_bug_title">Rapporter en fejl</string>
     <string name="feedback_bug_description_label">Hvad skete der?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Bekræft, at det er dig, for at låse denne app op.</string>
     <string name="app_lock_requires_security">Indstil først en skærmlås (PIN eller fingeraftryk) i Android-indstillinger.</string>
     <string name="intro_introducing">Vi præsenterer</string>
-    <string name="intro_live_preview_title">Prøv KabirUI 6</string>
+    <string name="intro_live_preview_title">Prøv KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Hjem</string>
     <string name="intro_preview_tab_drawer">Apps</string>
     <string name="intro_preview_tab_search">Søg</string>

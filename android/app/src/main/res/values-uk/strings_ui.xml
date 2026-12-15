@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (uk) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Віджет недоступний</string>
     <string name="settings_title">Налаштування</string>
     <string name="settings_language">Мова</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Поділіться оцінкою або повідомте про помилку, щоб допомогти покращити KabirUI 6.</string>
     <string name="feedback_rate_action">Оцініть і поділіться відгуками</string>
     <string name="feedback_bug_action">Повідомити про помилку</string>
-    <string name="feedback_rating_title">Оцініть KabirUI 6</string>
-    <string name="feedback_rating_prompt">Як KabirUI 6 працює для вас?</string>
-    <string name="feedback_star_description">Оцініть KabirUI 6: %1$d зірок</string>
+    <string name="feedback_rating_title">Оцініть KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Як KabirUI 6.5 працює для вас?</string>
+    <string name="feedback_star_description">Оцініть KabirUI 6.5: %1$d зірок</string>
     <string name="feedback_comment_label">Коментар (необов\'язково)</string>
     <string name="feedback_bug_title">Повідомити про помилку</string>
     <string name="feedback_bug_description_label">що сталося</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Підтвердьте, що це ви, щоб розблокувати цю програму.</string>
     <string name="app_lock_requires_security">Спочатку налаштуйте блокування екрана (PIN або відбиток пальця) в налаштуваннях Android.</string>
     <string name="intro_introducing">Представляємо</string>
-    <string name="intro_live_preview_title">Спробуйте KabirUI 6</string>
+    <string name="intro_live_preview_title">Спробуйте KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Головна</string>
     <string name="intro_preview_tab_drawer">Програми</string>
     <string name="intro_preview_tab_search">Пошук</string>

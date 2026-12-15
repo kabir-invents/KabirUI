@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (ka) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">ვიჯეტი მიუწვდომელია</string>
     <string name="settings_title">პარამეტრები</string>
     <string name="settings_language">ენა</string>
@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">სწრაფი ძიების გადახედვა აკრეფილი აპის სახელით და შესაბამისი შედეგით</string>
     <string name="skip_intro">გამოტოვეთ შესავალი</string>
     <string name="feedback_section_title">კავშირი</string>
-    <string name="feedback_section_copy">გააზიარეთ რეიტინგი ან შეატყობინეთ ხარვეზის შესახებ KabirUI 6-ის გასაუმჯობესებლად.</string>
+    <string name="feedback_section_copy">გააზიარეთ რეიტინგი ან შეატყობინეთ ხარვეზის შესახებ KabirUI 6.5-ის გასაუმჯობესებლად.</string>
     <string name="feedback_rate_action">შეაფასეთ და გააზიარეთ გამოხმაურება</string>
     <string name="feedback_bug_action">შეატყობინეთ შეცდომის შესახებ</string>
-    <string name="feedback_rating_title">შეაფასეთ KabirUI 6</string>
-    <string name="feedback_rating_prompt">როგორ მუშაობს KabirUI 6 თქვენთვის?</string>
-    <string name="feedback_star_description">შეაფასეთ KabirUI 6: %1$d ვარსკვლავი</string>
+    <string name="feedback_rating_title">შეაფასეთ KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">როგორ მუშაობს KabirUI 6.5 თქვენთვის?</string>
+    <string name="feedback_star_description">შეაფასეთ KabirUI 6.5: %1$d ვარსკვლავი</string>
     <string name="feedback_comment_label">კომენტარი (არასავალდებულო)</string>
     <string name="feedback_bug_title">შეატყობინეთ შეცდომის შესახებ</string>
     <string name="feedback_bug_description_label">რა მოხდა?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">დაადასტურეთ ვინაობა ამ აპის განსაბლოკად.</string>
     <string name="app_lock_requires_security">ჯერ დააყენეთ ეკრანის ბლოკი (PIN ან თითის ანაბეჭდი) Android-ის პარამეტრებში.</string>
     <string name="intro_introducing">წარმოგიდგენთ</string>
-    <string name="intro_live_preview_title">გამოსცადეთ KabirUI 6</string>
+    <string name="intro_live_preview_title">გამოსცადეთ KabirUI 6.5</string>
     <string name="intro_preview_tab_home">მთავარი</string>
     <string name="intro_preview_tab_drawer">აპები</string>
     <string name="intro_preview_tab_search">ძიება</string>

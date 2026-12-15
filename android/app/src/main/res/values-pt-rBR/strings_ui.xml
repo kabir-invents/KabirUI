@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Compartilhe uma avaliação ou relate um erro para ajudar a melhorar o KabirUI 6.</string>
     <string name="feedback_rate_action">Avaliar e enviar feedback</string>
     <string name="feedback_bug_action">Relatar um erro</string>
-    <string name="feedback_rating_title">Avalie o KabirUI 6</string>
-    <string name="feedback_rating_prompt">Como está sendo sua experiência com o KabirUI 6?</string>
-    <string name="feedback_star_description">Avaliar o KabirUI 6: %1$d estrelas</string>
+    <string name="feedback_rating_title">Avalie o KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Como está sendo sua experiência com o KabirUI 6.5?</string>
+    <string name="feedback_star_description">Avaliar o KabirUI 6.5: %1$d estrelas</string>
     <string name="feedback_comment_label">Comentário (opcional)</string>
     <string name="feedback_bug_title">Relatar um erro</string>
     <string name="feedback_bug_description_label">O que aconteceu?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Confirme que é você para desbloquear este app.</string>
     <string name="app_lock_requires_security">Defina primeiro um bloqueio de tela (PIN ou digital) nas configurações do Android.</string>
     <string name="intro_introducing">Apresentamos</string>
-    <string name="intro_live_preview_title">Experimente o KabirUI 6</string>
+    <string name="intro_live_preview_title">Experimente o KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Início</string>
     <string name="intro_preview_tab_drawer">Apps</string>
     <string name="intro_preview_tab_search">Buscar</string>

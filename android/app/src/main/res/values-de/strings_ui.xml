@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">Vorschau der Schnellsuche mit einem eingegebenen App-Namen und einem passenden Ergebnis</string>
     <string name="skip_intro">Einführung überspringen</string>
     <string name="feedback_section_title">Rückmeldung</string>
-    <string name="feedback_section_copy">Teile eine Bewertung oder melde einen Fehler, um KabirUI 6 zu verbessern.</string>
+    <string name="feedback_section_copy">Teile eine Bewertung oder melde einen Fehler, um KabirUI 6.5 zu verbessern.</string>
     <string name="feedback_rate_action">Bewerten und Feedback teilen</string>
     <string name="feedback_bug_action">Fehler melden</string>
-    <string name="feedback_rating_title">KabirUI 6 bewerten</string>
-    <string name="feedback_rating_prompt">Wie funktioniert KabirUI 6 für dich?</string>
-    <string name="feedback_star_description">KabirUI 6 bewerten: %1$d Sterne</string>
+    <string name="feedback_rating_title">KabirUI 6.5 bewerten</string>
+    <string name="feedback_rating_prompt">Wie funktioniert KabirUI 6.5 für dich?</string>
+    <string name="feedback_star_description">KabirUI 6.5 bewerten: %1$d Sterne</string>
     <string name="feedback_comment_label">Kommentar (optional)</string>
     <string name="feedback_bug_title">Fehler melden</string>
     <string name="feedback_bug_description_label">Was ist passiert?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Bestätige deine Identität, um diese App zu entsperren.</string>
     <string name="app_lock_requires_security">Richte zuerst eine Bildschirmsperre (PIN oder Fingerabdruck) in den Android-Einstellungen ein.</string>
     <string name="intro_introducing">Wir stellen vor</string>
-    <string name="intro_live_preview_title">KabirUI 6 testen</string>
+    <string name="intro_live_preview_title">KabirUI 6.5 testen</string>
     <string name="intro_preview_tab_home">Home</string>
     <string name="intro_preview_tab_drawer">Apps</string>
     <string name="intro_preview_tab_search">Suche</string>

@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Bagikan penilaian atau laporkan bug untuk membantu meningkatkan KabirUI 6.</string>
     <string name="feedback_rate_action">Beri rating dan bagikan masukan</string>
     <string name="feedback_bug_action">Laporkan bug</string>
-    <string name="feedback_rating_title">Beri rating KabirUI 6</string>
-    <string name="feedback_rating_prompt">Bagaimana KabirUI 6 bekerja untuk Anda?</string>
-    <string name="feedback_star_description">Beri rating KabirUI 6: %1$d bintang</string>
+    <string name="feedback_rating_title">Beri rating KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Bagaimana KabirUI 6.5 bekerja untuk Anda?</string>
+    <string name="feedback_star_description">Beri rating KabirUI 6.5: %1$d bintang</string>
     <string name="feedback_comment_label">Komentar (opsional)</string>
     <string name="feedback_bug_title">Laporkan bug</string>
     <string name="feedback_bug_description_label">Apa yang terjadi?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Konfirmasi bahwa ini Anda untuk membuka kunci aplikasi ini.</string>
     <string name="app_lock_requires_security">Atur kunci layar (PIN atau sidik jari) di Setelan Android terlebih dahulu.</string>
     <string name="intro_introducing">Memperkenalkan</string>
-    <string name="intro_live_preview_title">Coba KabirUI 6</string>
+    <string name="intro_live_preview_title">Coba KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Beranda</string>
     <string name="intro_preview_tab_drawer">Aplikasi</string>
     <string name="intro_preview_tab_search">Cari</string>

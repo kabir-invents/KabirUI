@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Partagez une note ou signalez un bug pour aider à améliorer KabirUI 6.</string>
     <string name="feedback_rate_action">Noter et partager un commentaire</string>
     <string name="feedback_bug_action">Signaler un bug</string>
-    <string name="feedback_rating_title">Noter KabirUI 6</string>
-    <string name="feedback_rating_prompt">Que pensez-vous de KabirUI 6 ?</string>
-    <string name="feedback_star_description">Noter KabirUI 6 : %1$d étoiles</string>
+    <string name="feedback_rating_title">Noter KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Que pensez-vous de KabirUI 6.5 ?</string>
+    <string name="feedback_star_description">Noter KabirUI 6.5 : %1$d étoiles</string>
     <string name="feedback_comment_label">Commentaire (facultatif)</string>
     <string name="feedback_bug_title">Signaler un bug</string>
     <string name="feedback_bug_description_label">Que s’est-il passé ?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Confirmez votre identité pour déverrouiller cette application.</string>
     <string name="app_lock_requires_security">Définissez d\'abord un verrouillage d\'écran (code PIN ou empreinte) dans les paramètres Android.</string>
     <string name="intro_introducing">Voici</string>
-    <string name="intro_live_preview_title">Découvrir KabirUI 6</string>
+    <string name="intro_live_preview_title">Découvrir KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Accueil</string>
     <string name="intro_preview_tab_drawer">Apps</string>
     <string name="intro_preview_tab_search">Recherche</string>

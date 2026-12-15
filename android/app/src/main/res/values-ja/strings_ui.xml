@@ -1613,12 +1613,12 @@
     <string name="intro_search_preview_cd">入力したアプリ名と一致する結果が表示されたクイック検索のプレビュー</string>
     <string name="skip_intro">イントロをスキップ</string>
     <string name="feedback_section_title">フィードバック</string>
-    <string name="feedback_section_copy">評価の共有や不具合の報告で、KabirUI 6の改善にご協力ください。</string>
+    <string name="feedback_section_copy">評価の共有や不具合の報告で、KabirUI 6.5の改善にご協力ください。</string>
     <string name="feedback_rate_action">評価してフィードバックを送信</string>
     <string name="feedback_bug_action">不具合を報告</string>
-    <string name="feedback_rating_title">KabirUI 6を評価</string>
-    <string name="feedback_rating_prompt">KabirUI 6の使い心地はいかがですか？</string>
-    <string name="feedback_star_description">KabirUI 6を評価：%1$dつ星</string>
+    <string name="feedback_rating_title">KabirUI 6.5を評価</string>
+    <string name="feedback_rating_prompt">KabirUI 6.5の使い心地はいかがですか？</string>
+    <string name="feedback_star_description">KabirUI 6.5を評価：%1$dつ星</string>
     <string name="feedback_comment_label">コメント（任意）</string>
     <string name="feedback_bug_title">不具合を報告</string>
     <string name="feedback_bug_description_label">何が起きましたか？</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">このアプリのロックを解除するには本人確認を行ってください。</string>
     <string name="app_lock_requires_security">先に Android の設定で画面ロック（PIN または指紋）を設定してください。</string>
     <string name="intro_introducing">新登場</string>
-    <string name="intro_live_preview_title">KabirUI 6 を体験</string>
+    <string name="intro_live_preview_title">KabirUI 6.5 を体験</string>
     <string name="intro_preview_tab_home">ホーム</string>
     <string name="intro_preview_tab_drawer">アプリ</string>
     <string name="intro_preview_tab_search">検索</string>

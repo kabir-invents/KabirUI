@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (lt) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Valdiklis nepasiekiamas</string>
     <string name="settings_title">Nustatymai</string>
     <string name="settings_language">Kalba</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Pasidalykite įvertinimu arba praneškite apie riktą, kad padėtumėte tobulinti KabirUI 6.</string>
     <string name="feedback_rate_action">Įvertinkite ir dalinkitės atsiliepimais</string>
     <string name="feedback_bug_action">Pranešti apie klaidą</string>
-    <string name="feedback_rating_title">Įvertinkite KabirUI 6</string>
-    <string name="feedback_rating_prompt">Kaip „KabirUI 6“ veikia jums?</string>
-    <string name="feedback_star_description">Įvertinkite KabirUI 6: %1$d žvaigždutėmis</string>
+    <string name="feedback_rating_title">Įvertinkite KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Kaip „KabirUI 6.5“ veikia jums?</string>
+    <string name="feedback_star_description">Įvertinkite KabirUI 6.5: %1$d žvaigždutėmis</string>
     <string name="feedback_comment_label">Komentuoti (neprivaloma)</string>
     <string name="feedback_bug_title">Pranešti apie klaidą</string>
     <string name="feedback_bug_description_label">Kas atsitiko?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Patvirtinkite tapatybę, kad atrakintumėte šią programą.</string>
     <string name="app_lock_requires_security">Pirmiausia „Android“ nustatymuose nustatykite ekrano užraktą (PIN arba piršto atspaudą).</string>
     <string name="intro_introducing">Pristatome</string>
-    <string name="intro_live_preview_title">Išbandykite KabirUI 6</string>
+    <string name="intro_live_preview_title">Išbandykite KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Pradžia</string>
     <string name="intro_preview_tab_drawer">Programos</string>
     <string name="intro_preview_tab_search">Paieška</string>

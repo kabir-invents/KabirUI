@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (sk) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Widget nie je k dispozícii</string>
     <string name="settings_title">Nastavenia</string>
     <string name="settings_language">Jazyk</string>
@@ -1616,9 +1616,9 @@
     <string name="feedback_section_copy">Zdieľajte hodnotenie alebo nahláste chybu, aby ste pomohli zlepšiť KabirUI 6.</string>
     <string name="feedback_rate_action">Ohodnoťte a zdieľajte spätnú väzbu</string>
     <string name="feedback_bug_action">Nahlásiť chybu</string>
-    <string name="feedback_rating_title">Ohodnoťte KabirUI 6</string>
-    <string name="feedback_rating_prompt">Ako vám KabirUI 6 funguje?</string>
-    <string name="feedback_star_description">Hodnotenie KabirUI 6: %1$d hviezdičiek</string>
+    <string name="feedback_rating_title">Ohodnoťte KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Ako vám KabirUI 6.5 funguje?</string>
+    <string name="feedback_star_description">Hodnotenie KabirUI 6.5: %1$d hviezdičiek</string>
     <string name="feedback_comment_label">Komentár (voliteľné)</string>
     <string name="feedback_bug_title">Nahlásiť chybu</string>
     <string name="feedback_bug_description_label">čo sa stalo?</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Potvrďte totožnosť na odomknutie tejto aplikácie.</string>
     <string name="app_lock_requires_security">Najprv v nastaveniach Androidu nastavte zámok obrazovky (PIN alebo odtlačok prsta).</string>
     <string name="intro_introducing">Predstavujeme</string>
-    <string name="intro_live_preview_title">Vyskúšajte KabirUI 6</string>
+    <string name="intro_live_preview_title">Vyskúšajte KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Domov</string>
     <string name="intro_preview_tab_drawer">Aplikácie</string>
     <string name="intro_preview_tab_search">Hľadať</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- UI catalog (hy) — Android resource translations -->
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Վիջեթն անհասանելի է</string>
     <string name="settings_title">Կարգավորումներ</string>
     <string name="settings_language">Լեզու</string>
@@ -1613,11 +1613,11 @@
     <string name="intro_search_preview_cd">Արագ որոնման նախադիտում մուտքագրված հավելվածի անունով և համապատասխան արդյունքով</string>
     <string name="skip_intro">Բաց թողնել ներածությունը</string>
     <string name="feedback_section_title">Հետադարձ կապ</string>
-    <string name="feedback_section_copy">Կիսվեք վարկանիշով կամ զեկուցեք սխալի մասին՝ օգնելու բարելավել KabirUI 6-ը:</string>
+    <string name="feedback_section_copy">Կիսվեք վարկանիշով կամ զեկուցեք սխալի մասին՝ օգնելու բարելավել KabirUI 6.5-ը:</string>
     <string name="feedback_rate_action">Գնահատեք և կիսվեք կարծիքներով</string>
     <string name="feedback_bug_action">Հաղորդել սխալի մասին</string>
-    <string name="feedback_rating_title">Գնահատեք KabirUI 6</string>
-    <string name="feedback_rating_prompt">Ինչպե՞ս է KabirUI 6-ն աշխատում ձեզ համար:</string>
+    <string name="feedback_rating_title">Գնահատեք KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">Ինչպե՞ս է KabirUI 6.5-ն աշխատում ձեզ համար:</string>
     <string name="feedback_star_description">Գնահատեք KabirUI-ն 6՝ %1$d աստղ</string>
     <string name="feedback_comment_label">Մեկնաբանություն (ըստ ցանկության)</string>
     <string name="feedback_bug_title">Հաղորդել սխալի մասին</string>
@@ -2387,7 +2387,7 @@
     <string name="app_lock_remove_sub">Հաստատեք, որ դուք եք՝ այս հավելվածն ապակողպելու համար։</string>
     <string name="app_lock_requires_security">Նախ սահմանեք էկրանի կողպում (PIN կամ մատնահետք) Android կարգավորումներում։</string>
     <string name="intro_introducing">Ներկայացնում ենք</string>
-    <string name="intro_live_preview_title">Փորձեք KabirUI 6-ը</string>
+    <string name="intro_live_preview_title">Փորձեք KabirUI 6.5-ը</string>
     <string name="intro_preview_tab_home">Գլխավոր</string>
     <string name="intro_preview_tab_drawer">Հավելվածներ</string>
     <string name="intro_preview_tab_search">Որոնում</string>

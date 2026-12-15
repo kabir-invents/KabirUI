@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KabirUI 6</string>
+    <string name="app_name">KabirUI 6.5</string>
     <string name="app_widget_unavailable">Widget unavailable</string>
 
     <string name="settings_title">Settings</string>
@@ -1643,10 +1643,10 @@
     <string name="feedback_section_copy">Share a rating or report a bug to help improve KabirUI 6.</string>
     <string name="feedback_rate_action">Rate and share feedback</string>
     <string name="feedback_bug_action">Report a bug</string>
-    <string name="feedback_rating_title">Rate KabirUI 6</string>
-    <string name="feedback_rating_prompt">How is KabirUI 6 working for you?</string>
+    <string name="feedback_rating_title">Rate KabirUI 6.5</string>
+    <string name="feedback_rating_prompt">How is KabirUI 6.5 working for you?</string>
     <string name="feedback_rating_private_note">These stars are private feedback for KabirUI. They will not post a Play Store review.</string>
-    <string name="feedback_star_description">Rate KabirUI 6: %1$d stars</string>
+    <string name="feedback_star_description">Rate KabirUI 6.5: %1$d stars</string>
     <string name="feedback_comment_label">Comment (optional)</string>
     <string name="feedback_bug_title">Report a bug</string>
     <string name="feedback_bug_description_label">What happened?</string>
@@ -2394,7 +2394,7 @@
     <string name="app_lock_remove_sub">Confirm it\'s you to unlock this app.</string>
     <string name="app_lock_requires_security">Set a screen lock (PIN or fingerprint) in Android Settings first.</string>
     <string name="intro_introducing">Introducing</string>
-    <string name="intro_live_preview_title">Try KabirUI 6</string>
+    <string name="intro_live_preview_title">Try KabirUI 6.5</string>
     <string name="intro_preview_tab_home">Home</string>
     <string name="intro_preview_tab_drawer">Apps</string>
     <string name="intro_preview_tab_search">Search</string>
