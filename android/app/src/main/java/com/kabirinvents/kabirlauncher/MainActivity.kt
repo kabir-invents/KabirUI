@@ -120,6 +120,12 @@ class MainActivity: AppCompatActivity() {
  var rows by mutableIntStateOf(6)
  var homePageCount by mutableIntStateOf(3)
  var dockSlots by mutableIntStateOf(4)
+ internal var dockOutlineEnabled by mutableStateOf(false)
+  private set
+ internal fun setDockOutlineEnabled(enabled: Boolean) {
+  dockOutlineEnabled = enabled
+  prefs.edit().putBoolean("dock_outline_enabled", enabled).apply()
+ }
  internal var homeDockVisibilityOverride by mutableStateOf<Boolean?>(null)
   private set
  internal val showHomeDock: Boolean
@@ -435,6 +441,7 @@ class MainActivity: AppCompatActivity() {
   }
   runCatching {dock.addAll(LauncherWorkspaceStore.decodeDock(prefs.getString(LauncherWorkspaceStore.DOCK_PREF_KEY,"[]")))}
   homeDockVisibilityOverride = if (prefs.contains("show_home_dock")) prefs.getBoolean("show_home_dock", false) else null
+  dockOutlineEnabled = prefs.getBoolean("dock_outline_enabled", false)
   val inferredHomePageCount=maxOf(3,(items.maxOfOrNull{it.page}?:0)+2).coerceAtMost(8)
   homePageCount=prefs.getInt("home_page_count",inferredHomePageCount).coerceIn(((items.maxOfOrNull{it.page}?:0)+1).coerceIn(1,8),8)
   dockSlots=prefs.getInt("dock_slots",dock.size.takeIf{it in 1..5}?:4).coerceIn(1,5)

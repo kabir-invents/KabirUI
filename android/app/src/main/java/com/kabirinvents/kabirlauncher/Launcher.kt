@@ -312,10 +312,14 @@ internal val QuickSearchGestureProgress = SemanticsPropertyKey<Float>("QuickSear
             Box(
                 Modifier.wrapContentWidth().widthIn(min = 140.dp).height(dockHeight)
                     .then(
-                        if (dockHighlight) Modifier
-                            .background(Color.White.copy(alpha = .20f), dockShape)
-                            .border(1.5.dp, Color.White.copy(alpha = .75f), dockShape)
-                        else Modifier
+                        when {
+                            dockHighlight -> Modifier
+                                .background(Color.White.copy(alpha = .20f), dockShape)
+                                .border(1.5.dp, Color.White.copy(alpha = .75f), dockShape)
+                            a.dockOutlineEnabled && dockApps.isNotEmpty() -> Modifier
+                                .border(1.dp, Color.White.copy(alpha = if (a.highContrast) .88f else .55f), dockShape)
+                            else -> Modifier
+                        }
                     )
                     .testTag("home_dock"),
                 contentAlignment = Alignment.Center

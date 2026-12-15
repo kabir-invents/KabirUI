@@ -390,6 +390,11 @@ internal fun resetSettingsNavigationState(context: android.content.Context) {
                         stringResource(R.string.settings_show_home_dock_sub),
                         a.showHomeDock
                     ) { a.setHomeDockVisibility(it) }
+                    SettingToggle(
+                        stringResource(R.string.settings_dock_outline),
+                        stringResource(R.string.settings_dock_outline_sub),
+                        a.dockOutlineEnabled,
+                    ) { a.setDockOutlineEnabled(it) }
                     SettingToggle(uiString(R.string.lock_layout), "Prevent accidental changes on your home screen", a.locked) { a.locked = it; a.save() }
                     SettingToggle(
                      stringResource(R.string.settings_edit_tray_labels),
