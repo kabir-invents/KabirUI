@@ -158,7 +158,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
  }
 }
 
-@Composable internal fun SetupCelebration(a:MainActivity){
+@Composable internal fun SetupCelebration(a:MainActivity,onReplayComplete:(()->Unit)?=null){
  val addedKeys=(a.dock.filter{it.isNotBlank()}+a.items.filter{it.kind=="app"}.map{it.key}).distinct()
  val appCount=addedKeys.size
  val reveal=remember(a.reducedMotion){Animatable(if(a.reducedMotion)1f else 0f)}
@@ -170,6 +170,10 @@ internal fun setupPreviewWeatherReading():WeatherReading{
   finishing=true
   scope.launch{
    opacity.animateTo(0f,if(a.reducedMotion)snap()else tween(a.motionDuration(220),easing=LinearEasing))
+   if(onReplayComplete!=null){
+    onReplayComplete()
+    return@launch
+   }
    a.setupCelebration=false
    val widgets=a.setupCelebrationWidgets
    a.setupCelebrationWidgets=emptyList()
@@ -203,7 +207,7 @@ internal fun setupPreviewWeatherReading():WeatherReading{
      Spacer(Modifier.height(if(compact)16.dp else 24.dp))
      Text(uiString(R.string.all_set),fontSize=36.sp,lineHeight=43.sp,fontWeight=FontWeight.Bold,color=ink,
       modifier=Modifier.semantics{heading()},textAlign=TextAlign.Center)
-     if(appCount>0){
+     if(onReplayComplete==null && appCount>0){
       val addedAppsText=uiFormat(R.string.appcount_apps_added_to_your_home_screen,"appCount" to appCount)
        .let{if(appCount==1)it.replace("1 apps ","1 app ")else it}
       Text(addedAppsText,fontSize=15.sp,lineHeight=22.sp,color=secondary,

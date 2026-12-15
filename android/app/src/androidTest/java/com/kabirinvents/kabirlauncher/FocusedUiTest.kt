@@ -381,22 +381,34 @@ class FocusedUiTest {
   checkGalleryPage("search");shot("intro-09-photo-search");click("Start setup");shot("setup-01-choice")
   val originalIcons = a.iconConfig
   val originalLabels = a.labels
+  val originalItems = a.items.toList()
+  val originalDock = a.dock.toList()
+  val originalWeather = a.weatherSource to a.weatherPlace
+  val originalClock = a.clockConfig
   val originalDrawer = a.drawerConfig
   compose.onNodeWithTag("setup_app_selection_list").assertIsDisplayed()
+  compose.onNodeWithTag("setup_app_selection_list").performScrollToNode(hasTestTag("setup_first_app_row"))
   compose.onAllNodesWithTag("setup_first_app_row").onFirst().performClick()
   click("Continue")
   compose.onNodeWithText("Weather city").assertIsDisplayed()
   compose.onNodeWithText("Refresh interval").assertDoesNotExist()
   compose.onNodeWithText("Do later").performScrollTo().performClick()
-  compose.onNodeWithText("List").performScrollTo().performClick()
+  val otherMode = if(originalDrawer.viewMode==DrawerViewMode.LIST) "Grid" else "List"
+  compose.onNodeWithText(otherMode).performScrollTo().performClick()
   click("Continue")
+  compose.onNodeWithText("All set").assertIsDisplayed()
+  compose.onNodeWithTag("all_set_continue").performClick()
+  compose.waitUntil(10_000){finished.value}
+  Assert.assertEquals(originalItems,a.items.toList())
+  Assert.assertEquals(originalDock,a.dock.toList())
   Assert.assertEquals(originalDrawer,a.drawerConfig)
-  compose.onNodeWithTag("setup_apply").assertIsDisplayed()
-  compose.onNodeWithText(a.getString(R.string.this_will_replace_your_current_home_screen_layout)).assertIsDisplayed()
+  Assert.assertEquals(originalClock,a.clockConfig)
+  Assert.assertEquals(originalWeather,a.weatherSource to a.weatherPlace)
   Assert.assertEquals(originalIcons,a.iconConfig)
   Assert.assertEquals(originalLabels,a.labels)
 
   // The optional Settings editor still offers the full set of controls.
+  compose.runOnIdle{finished.value=false}
   show{HomeSetup(a,onComplete={finished.value=true})}
   click("Start guided setup")
   click("Choose myself");shot("setup-02-pick-apps")
@@ -668,6 +680,9 @@ class FocusedUiTest {
  }
  @Test fun freshEverydayNeedsOnlyAppsCityAndDrawerBeforeCompletion(){
   val a=compose.activity
+  val originalIcons=a.iconConfig
+  val originalPack=a.iconPack
+  val originalBadges=a.badgeConfig
   val clock24=android.text.format.DateFormat.is24HourFormat(a)
   compose.runOnIdle{a.onboarded=false;a.legalConsentAccepted=true}
   val done=mutableStateOf(false)
@@ -675,6 +690,7 @@ class FocusedUiTest {
   compose.onNodeWithTag("intro_welcome_next").performClick()
   compose.onNodeWithTag("page_title").assertTextEquals("Pick your most-used apps")
   compose.onNodeWithText("Continue").assertIsNotEnabled()
+  compose.onNodeWithTag("setup_app_selection_list").performScrollToNode(hasTestTag("setup_first_app_row"))
   compose.onAllNodesWithTag("setup_first_app_row").onFirst().performClick()
   compose.onNodeWithText("Continue").performClick()
   compose.onNodeWithTag("page_title").assertTextEquals("Weather city")
@@ -694,7 +710,9 @@ class FocusedUiTest {
   compose.runOnIdle{
    Assert.assertEquals(DrawerViewMode.LIBRARY,a.drawerConfig.viewMode)
    Assert.assertTrue(done.value && a.onboarded && a.setupCelebration)
-   Assert.assertEquals(1.15f,a.iconConfig.scale,.0001f)
+   Assert.assertEquals(originalIcons.copy(scale=1.15f),a.iconConfig)
+   Assert.assertEquals(originalPack,a.iconPack)
+   Assert.assertEquals(originalBadges,a.badgeConfig)
    Assert.assertFalse(a.labels)
    Assert.assertEquals(clock24,a.clockConfig.time24)
    Assert.assertTrue(a.dock.first().isNotBlank() && a.showHomeDock)

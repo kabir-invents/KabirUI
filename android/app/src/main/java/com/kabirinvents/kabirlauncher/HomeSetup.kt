@@ -42,7 +42,7 @@ internal enum class SetupPage(val title:String,val description:String="") {
  SUGGEST("Set up your home screen.","Pick your apps, choose a layout, done."),
  APPS("Pick your apps","Choose up to 14 apps. You can change this anytime."),
  PLACE("Choose a layout","Pick a layout or build your own with apps, widgets, and wallpaper."), PLACE_CITY("Weather city","Set the city for your weather forecast."),
- DRAWER("App drawer"),
+ DRAWER("App drawer"), ALL_SET("All set"),
  CLOCK("Clock widget","Pick a clock style, or turn it off."),
  BATTERY("Battery widget","Pick a battery style, or turn it off."),
  WEATHER("Weather widget","Pick a weather size, or turn it off."),
@@ -88,6 +88,12 @@ internal fun restoreFirstRunStep(page:SetupPage, legalAccepted:Boolean, hasSelec
  else -> SetupPage.APPS
 }
 
+internal fun restoreTourStep(page:SetupPage, legalAccepted:Boolean, hasSelection:Boolean):SetupPage = when(page){
+ SetupPage.LANGUAGE,SetupPage.WELCOME,SetupPage.WHATS_NEW,SetupPage.LEGAL -> page
+ SetupPage.HOME_FEATURE,SetupPage.ALL_SET -> if(legalAccepted) page else SetupPage.LEGAL
+ else -> restoreFirstRunStep(page,legalAccepted,hasSelection)
+}
+
 internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<String>): List<String> =
  chosen.asSequence().filter { it in installedVisibleKeys }.distinct().take(14).toList()
 
@@ -95,7 +101,6 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
  val quickFirstRun = !a.onboarded && !showIntro && !creatingMode
  val everydaySetup = useEverydaySetup(a.onboarded,showIntro,creatingMode)
  var page by rememberSaveable(stateSaver=setupPageStateSaver){mutableStateOf(initialHomeSetupPage(a.onboarded,showIntro,creatingMode))}
- var skipAfterLegal by rememberSaveable { mutableStateOf(false) }
  var modeName by rememberSaveable { mutableStateOf("") }
  val validModeName = !creatingMode || (modeName.isNotBlank() && a.homeModes.none { it.name.equals(modeName.trim(), true) } && a.homeModes.size < HomeModeRepository.MAX_MODES)
  var drawerMode by rememberSaveable{mutableStateOf(if(a.onboarded) a.drawerConfig.viewMode else DrawerViewMode.GRID)}
@@ -138,7 +143,7 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
  var clockJson by rememberSaveable{mutableStateOf(a.clockConfig.toJson().toString())}
  var pack by rememberSaveable{mutableStateOf(a.iconPack)}
  var labels by rememberSaveable{mutableStateOf(a.labels)}
- var weatherSource by rememberSaveable{mutableStateOf(if(everydaySetup && (!a.onboarded || a.weatherPlace==null)) "auto" else a.weatherSource)}
+ var weatherSource by rememberSaveable{mutableStateOf(if(everydaySetup) "auto" else a.weatherSource)}
  var locationDenied by rememberSaveable{mutableStateOf(false)}
  var weatherPlaceJson by rememberSaveable{mutableStateOf(a.weatherPlace?.toJson()?.toString())}
  var weatherRefreshMinutes by rememberSaveable{mutableIntStateOf(a.weatherRefreshMinutes)}
@@ -169,10 +174,12 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
   if(previous!=null)page=previous else onCancel?.invoke()
  }
  BackHandler(enabled = !quickFirstRun || page != SetupPage.WELCOME){back()}
- LaunchedEffect(quickFirstRun,page,a.legalConsentAccepted){
-  if (quickFirstRun) {
-   val restored = restoreFirstRunStep(page,a.legalConsentAccepted,chosen.isNotEmpty())
-   if (restored != page) page = restored
+ if(everydaySetup){
+  val restored=if(quickFirstRun)restoreFirstRunStep(page,a.legalConsentAccepted,chosen.isNotEmpty())
+   else restoreTourStep(page,a.legalConsentAccepted,chosen.isNotEmpty())
+  if(restored!=page){
+   LaunchedEffect(restored){page=restored}
+   return
   }
  }
  LaunchedEffect(a.wallpaperPhotoRevision){if(a.pendingWallpaperPhotoFile(a.activeHomeModeId).isFile)wallpaper=PersonalWallpaper.STYLE}
@@ -217,7 +224,6 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
    a.setupCelebrationWidgets=selectedWidgets.toList()
    a.setupCelebration=true
    phase="build home layout";a.applyGuidedHome(slots.toList(),if(clock)clockStyle else null,if(battery)batteryStyle else null,searchBar,quickApps,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,preservePreviousModeWidgets=creatingMode,showWeather=weather,weatherWidth=weatherWidth,weatherHeight=weatherHeight,gridColumns=gridColumns,gridRows=gridRows,gridDockSlots=gridDockSlots,chosenPresetName=if(creatingMode) null else chosenPresetName)
-   if(everydaySetup && drawerMode!=a.drawerConfig.viewMode)a.drawerConfigChanged{it.copy(viewMode=drawerMode)}
    a.save()
    onComplete()
   }catch(e:CancellationException){throw e}catch(e:Exception){android.util.Log.e("HomeSetup","Failed during $phase (wallpaperApplied=$wallpaperApplied)",e);applyError=when{wallpaperApplied->uiText("Your wallpaper was applied, but home setup did not finish. Your choices are saved; tap Finish to retry.");wallpaper==-1->uiText("Home setup did not finish. Your choices are saved; tap Finish to retry.");else->uiString(R.string.setup_wallpaper_apply_error)};applying=false}finally{
@@ -226,6 +232,10 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
   }
  }}
  @Composable fun preview(){CompositionLocalProvider(LocalPreviewIcons provides icons,LocalPreviewClock provides clockConfig,LocalPreviewPack provides pack,LocalPreviewLabels provides labels,LocalPreviewBadges provides badges){GuidedHomePreview(a,slots.toList(),wallpaper,if(clock)clockStyle else null,if(battery)batteryStyle else null,searchBar,quickApps,placementStyle,clockWidth,clockHeight,batteryWidth,batteryHeight,weather=weather,weatherWidth=weatherWidth,weatherHeight=weatherHeight,weatherPlace=weatherPlace,weatherSource=weatherSource,large=page==SetupPage.REVIEW,columns=gridColumns,rows=gridRows,dockSlots=gridDockSlots)}}
+ if(page==SetupPage.ALL_SET){
+  FocusedTheme(a){SetupCelebration(a,onReplayComplete=onComplete)}
+  return
+ }
  if(page==SetupPage.REVIEW){
   FocusedTheme(a){
    Box(Modifier.fillMaxSize().testTag("setup_review")){
@@ -307,11 +317,7 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
  fun completeEveryday(){
   if(!a.legalConsentAccepted){go(SetupPage.LEGAL);return}
   if(!a.onboarded){finishFirstRun();return}
-  // Replay never changes an existing Home without the review and Apply action.
-  slots.clear()
-  slots.addAll(everydayHomeKeys(chosen,apps))
-  if(slots.isEmpty()){chosen.clear();page=SetupPage.APPS;return}
-  go(SetupPage.REVIEW)
+  go(SetupPage.ALL_SET)
  }
  val requestWeatherPermission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){granted->
   if(page==SetupPage.PLACE_CITY && everydaySetup && weatherSource=="auto"){
@@ -341,7 +347,7 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
  if(page==SetupPage.WELCOME){
   FocusedTheme(a){
    androidx.activity.compose.BackHandler(enabled = !quickFirstRun){back()}
-   WelcomeScreen(a,onBack=if(quickFirstRun)null else ::back,onNext={skipAfterLegal=false;next()})
+   WelcomeScreen(a,onBack=if(quickFirstRun)null else ::back,onNext={next()})
   }
   return
  }
@@ -360,7 +366,7 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
   val setupDescription=when{
    compactAppSelection || page==SetupPage.LANGUAGE || page==SetupPage.OPTIMIZE -> ""
    page==SetupPage.DRAWER -> uiString(R.string.drawer_layout_and_categories_description)
-   page==SetupPage.APPS && everydaySetup -> uiString(R.string.everyday_setup_apps)
+   page==SetupPage.APPS && everydaySetup -> uiString(if(a.onboarded) R.string.everyday_setup_replay else R.string.everyday_setup_apps)
    page==SetupPage.WEATHER -> uiString(R.string.setup_weather_description)
    page==SetupPage.PLACE && showPlacementOptions -> uiString(R.string.pick_from_five_preset_layouts)
    page==SetupPage.PLACE && !showPlacementOptions -> uiString(R.string.setup_pick_apps_or_layout)
@@ -437,13 +443,7 @@ internal fun firstRunAppKeys(chosen: List<String>, installedVisibleKeys: Set<Str
     activity = a,
     onAccept = {
      a.acceptLegalConsent()
-     if (skipAfterLegal) {
-      skipAfterLegal = false
-      history.clear()
-      page = SetupPage.SUGGEST
-     } else {
-      next()
-     }
+     next()
     },
     embedded = true
    )

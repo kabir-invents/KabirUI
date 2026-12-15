@@ -33,6 +33,14 @@ class QuickFirstRunTest {
         }
     }
 
+    @Test fun restoredReplayCannotApplyAnOldEditorDraft() {
+        for (page in listOf(SetupPage.REVIEW, SetupPage.CHOICE, SetupPage.PLACE, SetupPage.CLOCK_OPTIONS)) {
+            assertEquals(SetupPage.APPS, restoreTourStep(page, true, true))
+        }
+        assertEquals(SetupPage.ALL_SET, restoreTourStep(SetupPage.ALL_SET, true, true))
+        assertEquals(SetupPage.LEGAL, restoreTourStep(SetupPage.ALL_SET, false, true))
+    }
+
     @Test fun everydayPinsOnlySelectedEssentialsAndOneRowInSelectionOrder() {
         val roles = listOf(
             DeviceApp("com.samsung.android.dialer/Main", "Teléfono"),

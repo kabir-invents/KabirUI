@@ -1,3 +1,4 @@
 <resources>
     <string name="everyday_setup_apps">Hasta 8 apps van a Inicio, con las de uso diario en el dock. Todas siguen en el cajón.</string>
+    <string name="everyday_setup_replay">Prueba los pasos de configuración. Se conservarán los ajustes de la pantalla de inicio, el tiempo y el cajón de aplicaciones.</string>
 </resources>
